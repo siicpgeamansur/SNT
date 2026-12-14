@@ -48,6 +48,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn{font-weight:500;font-size:13px;padding:6px 11px;border:1px solid var(--line);background:var(--panel);border-radius:7px;cursor:pointer}
 .btn:hover{border-color:var(--accent)}
 .btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.okbtn{background:var(--run);color:#fff;border-color:var(--run)}
 .btn.sm{padding:3px 8px;font-size:12px}
 .btn.del{color:var(--bad)}
 :is(button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -92,6 +93,8 @@ code.k{font-family:var(--font-mono);background:var(--panel2);padding:1px 5px;bor
 .steps{margin:0 0 10px;padding-left:20px}.steps li{margin-bottom:9px}
 .defi{border:1px dashed var(--accent);border-radius:8px;padding:8px 10px;margin:0 0 12px;background:#fafcff}.defi p{margin:6px 0}
 .defi summary{cursor:pointer;font-weight:600;color:var(--accent-ink)}
+.defi-crea{border:2px solid var(--run);background:#f3fbf5;border-radius:10px;padding:10px 12px;margin:12px 0}
+.defi-crea b.tcrea{color:var(--ok);font-size:14.5px;display:block;margin-bottom:4px}
 fieldset.q{border:1px solid var(--line);border-radius:8px;padding:8px 10px 6px;margin:0 0 10px;min-width:0}
 fieldset.q legend{font-weight:600;padding:0 4px;max-width:100%}
 .opt{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer}
@@ -169,12 +172,12 @@ pre.code{font:12.5px/1.5 var(--font-mono);margin:6px 0 0;white-space:pre-wrap;wo
 .pgbar{font-size:12.5px;color:var(--muted);margin-top:4px}
 .broken{display:inline-block;border:1px dashed var(--muted);padding:2px 6px;font:12px var(--font-mono);color:var(--muted)}
 
-/* ---- atelier 3 : HTML & CSS + Mémo élèves ---- */
+/* ---- atelier 3 : HTML & CSS + Commentaires + Sauvegarde ---- */
 .ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-top:10px;align-items:start}
 .ed>div{min-width:0}
-.code-in{width:100%;min-height:285px;font:13px/1.5 var(--font-mono);tab-size:2;white-space:pre;overflow:auto;resize:vertical;border-radius:0 0 6px 6px;padding:10px}
-.prevbox{border:1px solid var(--line);border-radius:0 0 8px 8px;min-height:285px;overflow:auto;background:#fff;max-width:100%}
-.tree{border:1px solid var(--line);border-radius:0 0 8px 8px;min-height:285px;padding:8px 10px;font:12.5px/1.6 var(--font-mono);overflow:auto;background:var(--panel)}
+.code-in{width:100%;min-height:290px;font:13px/1.5 var(--font-mono);tab-size:2;white-space:pre;overflow:auto;resize:vertical;border-radius:0 0 6px 6px;padding:10px}
+.prevbox{border:1px solid var(--line);border-radius:0 0 8px 8px;min-height:290px;overflow:auto;background:#fff;max-width:100%}
+.tree{border:1px solid var(--line);border-radius:0 0 8px 8px;min-height:290px;padding:8px 10px;font:12.5px/1.6 var(--font-mono);overflow:auto;background:var(--panel)}
 .tree .tg{color:var(--accent-ink)}.tree .tx{color:var(--muted)}
 .checks{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:5px}
 .checks li{border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:flex;gap:10px;align-items:flex-start;font-size:14px}
@@ -183,16 +186,28 @@ pre.code{font:12.5px/1.5 var(--font-mono);margin:6px 0 0;white-space:pre-wrap;wo
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #ws .small{font-size:12.5px}
 
-/* Mémo pédagogique dépliable */
-.memo-box{border:1px solid #9ec2e6;background:#f4f9fe;border-radius:8px;padding:10px 14px;margin:10px 0 14px}
+.memo-box{border:1px solid #9ec2e6;background:#f4f9fe;border-radius:8px;padding:10px 14px;margin:10px 0 12px}
 .memo-box summary{cursor:pointer;font-weight:600;color:var(--accent-ink);font-size:14px;user-select:none}
-.memo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.memo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:10px}
 .memo-card{background:#fff;border:1px solid #d5e2ef;border-radius:6px;padding:9px 11px}
 .memo-card h4{margin:0 0 6px;font-size:13.5px;color:var(--accent-ink)}
 .memo-card p{margin:4px 0;font-size:13px}
 .memo-card pre{margin:6px 0;background:var(--panel2);padding:6px 8px;border-radius:5px;font:12px/1.45 var(--font-mono);overflow-x:auto}
+.warn-strip{background:#fff6e5;border:1px solid #e0b354;color:#6e4200;border-radius:8px;padding:8px 12px;font-size:13px;margin:8px 0 10px}
+
 .snip-bar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px;align-items:center}
 .snip-bar span{font-size:12px;color:var(--muted);font-weight:500}
+
+/* Enregistrement des mises en page */
+.save-panel{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:18px 0;background:var(--panel2)}
+.save-panel h3{margin:0 0 6px;font-size:16px}
+.save-form{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.save-form input{flex:1 1 220px;min-width:180px}
+.saved-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.saved-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.saved-item .meta{min-width:0;flex:1}
+.saved-item .meta b{font-size:14px;display:block}
+.saved-item .meta small{font-size:12px;color:var(--muted)}
 
 /* ---- atelier 4 ---- */
 .gwrap{border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:#fff}
@@ -204,7 +219,7 @@ pre.code{font:12.5px/1.5 var(--font-mono);margin:6px 0 0;white-space:pre-wrap;wo
 .rlog{margin:6px 0;padding-left:22px;font:12.5px/1.6 var(--font-mono);max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding-top:6px;padding-bottom:6px;background:var(--panel2);list-style-position:inside}
 .rlog:empty{display:none}
 .res{display:flex;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;background:var(--panel)}
-.res .rk{font:600 18px var(--font-mono);color:var(--muted);width:26px;flex-none;text-align:center}
+.res .rk{font:600 18px var(--font-mono);color:var(--muted);width:26px;flex:none;text-align:center}
 .res .rb{min-width:0;flex:1}.res .rt{font-weight:600;color:#1558c0;font-size:15px}
 .res .rs{margin:3px 0 6px;font-size:13.5px}.res mark{background:#fff0a8;padding:0 1px}
 .sc{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
@@ -271,7 +286,11 @@ function h(tag, attrs, ...kids) {
 let toastT = null;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3000); }
 function isSmall() { try { return window.matchMedia('(max-width:820px)').matches; } catch (e) { return false; } }
-const KEYS = { act: 'atelier-web-activites-v1', code: 'atelier-web-code-v2' };
+const KEYS = {
+  act: 'atelier-web-activites-v1',
+  code: 'atelier-web-code-v3',
+  layouts: 'atelier-web-mises-en-page-v1'
+};
 function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } }
 
@@ -507,10 +526,10 @@ WORKSHOPS.push({ id: 'w2', title: 'URL et HTTP', hint: 'Décodez une URL, puis s
 /*W12-END*/
 
 /*W3-START*/
-/* ================= Atelier 3 : HTML et CSS (Version enrichie pour élèves) ================= */
+/* ================= Atelier 3 : HTML et CSS (Guidage + Défi création + Enregistrement) ================= */
 const HTML0 =
-`<!-- Astuce : vous pouvez aussi styliser directement une balise avec l'attribut style, par exemple : -->
-<!-- <h1 style="color: darkblue;">Lycée Exemple - SNT</h1> -->
+`<!-- Astuce : vous pouvez styliser une balise directement avec style="..." -->
+<!-- Exemple : <h1 style="color: darkblue;">Lycée Exemple - SNT</h1> -->
 
 <h1>Lycée Exemple</h1>
 <p>Bienvenue sur le site du lycée.</p>
@@ -518,29 +537,58 @@ const HTML0 =
 <h2>Nos clubs</h2>
 <p>Robotique, théâtre et photo.</p>
 
-<!-- Ajoutez ci-dessous votre liste (<ul>), votre lien (<a>) et votre image (<img>) : -->
+<!-- Ajoutez ci-dessous : une liste (<ul>), un lien (<a>) et une image (<img>) -->
 `;
 
 const CSS0 =
-`/* Le CSS décrit la présentation de la page (couleurs, polices, tailles...) */
+`/* COMMENTAIRE CSS : commence par /* et finit par */
+   Le navigateur ignore tout ce qui est entre /* et */.
+   Attention : si tu ouvres /* sans fermer */, tout le reste du CSS sera ignoré ! */
 
 body {
   font-family: sans-serif;
-  /* Défi 6 : changez la couleur de fond ci-dessous (ex: lightyellow, aliceblue, #f0f4f8) */
+  /* Défi 6 : change la couleur de fond ci-dessous (ex: lightyellow ou aliceblue) */
   background-color: white;
 }
 
 h1 {
-  /* Défi 5 : changez la couleur du titre (ex: color: darkblue; ou color: #2e6da4;) */
-  
+  /* Défi 5 : écris   color: darkblue;   sur une ligne sans /* autour */
+}
+`;
+
+const HTML_CREATION_START =
+`<!-- Défi "Créer sa page web" : invente ta propre page (passion, club, jeu, projet...) -->
+<h1 style="color: darkblue;">Mon Club de Robotique — SNT</h1>
+<p>Bienvenue sur ma page ! Nous construisons des robots et nous apprenons à coder.</p>
+
+<h2>Au programme cette année</h2>
+<ul>
+  <li>Découvrir les capteurs et moteurs</li>
+  <li>Programmer des déplacements</li>
+  <li>Préparer un défi en équipe</li>
+</ul>
+
+<p>Ressource utile : <a href="http://cours-reseaux.fr">Site sur les réseaux</a></p>
+<img src="planete.svg" alt="Illustration spatiale du club">`;
+
+const CSS_CREATION_START =
+`/* Personnalise ta mise en page : modifie les couleurs, polices, marges ou bordures */
+body {
+  font-family: sans-serif;
+  background-color: #f4f8fc;
 }
 
-/* Autres exemples utiles :
-p {
-  font-size: 16px;
+h1 {
+  color: darkblue;
 }
-*/
-`;
+
+li {
+  margin-bottom: 4px;
+}
+
+img {
+  border-radius: 8px;
+}`;
 
 const HTML_EXAMPLE =
 `<h1 style="color: darkblue;">Lycée Exemple — Espace SNT</h1>
@@ -569,20 +617,28 @@ h1 {
 }
 
 li {
+  font-weight: bold;
   color: #1b4a76;
 }`;
 
-const W3 = Object.assign({ html: HTML0, css: CSS0 }, lsGet(KEYS.code, {}));
+const W3 = Object.assign({ html: HTML0, css: CSS0, layouts: [] }, lsGet(KEYS.code, {}));
+if (!Array.isArray(W3.layouts)) W3.layouts = [];
 W3.tabIn = 'html'; W3.tabOut = 'view';
+
 const W3_BASE = '#body{font:16px/1.5 Georgia,"Times New Roman",serif;color:#1d2733;background:#fff;min-height:250px;padding:14px 16px;contain:layout paint;overflow:auto;box-sizing:border-box}a{color:#1558c0;text-decoration:underline;cursor:pointer}img{max-width:100%}.broken{display:inline-block;border:1px dashed #8a949f;padding:2px 6px;font:12px monospace;color:#5a6068}';
 const W3_CHECKS = [
   ['Le titre principal (h1) contient « SNT ».', sr => { const e = sr.querySelector('h1'); return !!e && /SNT/i.test(e.textContent); }],
   ['Une liste à puces (ul) contient au moins 3 éléments (li).', sr => [...sr.querySelectorAll('ul')].some(u => u.querySelectorAll(':scope > li').length >= 3)],
   ['Un lien (a) mène vers cours-reseaux.fr.', sr => [...sr.querySelectorAll('a')].some(a => /cours-reseaux\.fr/.test(a.dataset.href || ''))],
   ['L’image logo.svg est affichée, avec un texte alternatif (alt).', sr => [...sr.querySelectorAll('img[data-ok]')].some(i => (i.getAttribute('alt') || '').trim() !== '')],
-  ['CSS : la couleur du titre h1 est modifiée (via l’onglet CSS ou style="color: darkblue;").', sr => { const e = sr.querySelector('h1'); return !!e && getComputedStyle(e).color !== 'rgb(29, 39, 51)'; }],
+  ['Style : la couleur du titre h1 est modifiée (ex : style="color: darkblue;" ou h1 { color: darkblue; }).', sr => { const e = sr.querySelector('h1'); return !!e && getComputedStyle(e).color !== 'rgb(29, 39, 51)'; }],
   ['CSS : la page a une couleur de fond autre que le blanc (background-color).', sr => { const b = sr.getElementById('body'); if (!b) return false; const c = getComputedStyle(b).backgroundColor; return c !== 'rgb(255, 255, 255)' && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent'; }]
 ];
+
+function persistW3() {
+  lsSet(KEYS.code, { html: W3.html, css: W3.css, layouts: W3.layouts });
+}
+
 function treeEl(node, depth) {
   const box = h('div', { class: 'tn', style: 'margin-left:' + (depth ? 16 : 0) + 'px' });
   for (const c of node.childNodes) {
@@ -596,39 +652,53 @@ function treeEl(node, depth) {
   }
   return box;
 }
+
+function downloadHtmlFile(name, htmlCode, cssCode) {
+  const safeName = (name || 'ma-page-snt').toLowerCase().replace(/[^a-z0-9-_]+/g, '-').replace(/^-|-$/g, '') || 'ma-page-snt';
+  const doc = `<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n<title>${esc(name || 'Ma page SNT')}</title>\n<style>\n${cssCode}\n</style>\n</head>\n<body>\n${htmlCode}\n</body>\n</html>\n`;
+  const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = safeName + '.html';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function mountW3(root) {
   root.append(
-    h('h2', null, 'HTML et CSS : construire une page'),
-    h('p', null, 'Le HTML décrit le contenu (titres, paragraphes, listes, images). Le CSS décrit l’apparence (couleurs, polices, fond). Modifiez le code ci-dessous : l’aperçu change en direct et les défis se valident automatiquement.')
+    h('h2', null, 'HTML et CSS : construire et personnaliser une page'),
+    h('p', null, 'Le HTML structure le contenu (titres, paragraphes, listes, liens, images). Le CSS met en forme l’apparence (couleurs, polices, espaces). Modifiez le code : l’aperçu se met à jour en direct et vos mises en page peuvent être enregistrées.')
   );
 
-  /* Bloc Aide-mémoire avec exemples concrets pour les élèves */
+  /* Aide-mémoire : HTML, attribut style="color: darkblue;", et décodage de /* ... */ */
   const memo = h('details', { class: 'memo-box', open: true },
-    h('summary', null, '💡 Aide-mémoire & Exemples de code (cliquez pour masquer/afficher)'),
+    h('summary', null, '💡 Guide CSS & Commentaires /* ... */ + Exemples (cliquez pour réduire/ouvrir)'),
+    h('div', { class: 'warn-strip' },
+      h('b', null, 'Attention aux commentaires /* ... */ en CSS : '),
+      'Tout ce qui est placé entre ', h('code', { class: 'k' }, '/*'), ' et ', h('code', { class: 'k' }, '*/'),
+      ' est une note ignorée par le navigateur. Si tu ouvres ', h('code', { class: 'k' }, '/*'),
+      ' sans écrire ', h('code', { class: 'k' }, '*/'),
+      ' à la fin, toute la suite du CSS est désactivée ! Et si une ligne commence par ', h('code', { class: 'k' }, '/*'),
+      ', enlève ', h('code', { class: 'k' }, '/*'), ' et ', h('code', { class: 'k' }, '*/'),
+      ' pour qu’elle s’applique.'
+    ),
     h('div', { class: 'memo-grid' },
       h('div', { class: 'memo-card' },
-        h('h4', null, '1. Balises HTML essentielles'),
-        h('p', null, 'Chaque élément est entouré d’une balise ouvrante et fermante :'),
-        h('pre', null,
-`<h1>Grand titre</h1>
-<p>Un paragraphe de texte.</p>
-<ul>
-  <li>Premier élément</li>
-  <li>Deuxième élément</li>
-</ul>`)),
+        h('h4', null, '1. Lire les commentaires /* ... */'),
+        h('p', null, 'Désactivé (ignoré) :'),
+        h('pre', null, `/* h1 { color: darkblue; } */`),
+        h('p', null, 'Actif (appliqué sur la page) :'),
+        h('pre', null, `h1 {\n  color: darkblue;\n}`)),
       h('div', { class: 'memo-card' },
-        h('h4', null, '2. Liens et images (attributs)'),
-        h('p', null, 'Les attributs précisent l’adresse ou la description :'),
-        h('pre', null,
-`<a href="http://cours-reseaux.fr">Texte du lien</a>
-
-<img src="logo.svg" alt="Logo du lycée">`)),
+        h('h4', null, '2. Mettre style="color: darkblue;"'),
+        h('p', null, 'Directement dans une balise HTML :'),
+        h('pre', null, `<h1 style="color: darkblue;">Titre bleu foncé</h1>\n<p style="color: darkblue;">Texte bleu foncé</p>`)),
       h('div', { class: 'memo-card' },
-        h('h4', null, '3. Changer les couleurs (2 méthodes)'),
-        h('p', null, 'Méthode A — Directement dans la balise HTML :'),
-        h('pre', null, `<h1 style="color: darkblue;">Titre bleu</h1>`),
-        h('p', null, 'Méthode B — Dans l’onglet CSS (recommandé) :'),
-        h('pre', null, `h1 { color: darkblue; }\nbody { background-color: lightyellow; }`))
+        h('h4', null, '3. Liste, lien et image'),
+        h('pre', null, `<ul>\n  <li>Élément 1</li>\n  <li>Élément 2</li>\n</ul>\n<a href="http://cours-reseaux.fr">Lien</a>\n<img src="logo.svg" alt="Logo">`))
     )
   );
   root.append(memo);
@@ -636,17 +706,20 @@ function mountW3(root) {
   const taH = h('textarea', { id: 'wHtml', class: 'code-in', spellcheck: 'false', 'aria-label': 'Code HTML', autocapitalize: 'off' }, W3.html);
   const taC = h('textarea', { id: 'wCss', class: 'code-in', spellcheck: 'false', 'aria-label': 'Code CSS', autocapitalize: 'off' }, W3.css);
   [taH, taC].forEach(t => t.addEventListener('keydown', e => { if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const s = t.selectionStart; t.setRangeText('  ', s, t.selectionEnd, 'end'); t.dispatchEvent(new Event('input')); } }));
+
   const host = h('div', { class: 'prevbox' }), shadowHost = h('div'); host.append(shadowHost);
   const sr = shadowHost.attachShadow({ mode: 'open' });
   const tree = h('div', { class: 'tree' }), status = h('div', { class: 'pgbar' }, 'Survolez ou cliquez un lien : l’adresse visée s’affiche ici.');
   const checks = h('ul', { class: 'checks' }), sumEl = h('p', { class: 'score' });
   const tabsIn = h('div', { class: 'tabs', role: 'tablist' }), tabsOut = h('div', { class: 'tabs', role: 'tablist' });
+
   const drawTabs = () => {
     const mk = (box, cur, items, set) => { box.innerHTML = ''; items.forEach(i => box.append(h('button', { type: 'button', role: 'tab', 'aria-selected': cur === i[0] ? 'true' : 'false', onclick: () => { set(i[0]); drawTabs(); } }, i[1]))); };
     mk(tabsIn, W3.tabIn, [['html', '1. Code HTML'], ['css', '2. Style CSS']], v => { W3.tabIn = v; });
     mk(tabsOut, W3.tabOut, [['view', 'Aperçu de la page'], ['tree', 'Arbre des balises']], v => { W3.tabOut = v; });
     taH.hidden = W3.tabIn !== 'html'; taC.hidden = W3.tabIn !== 'css'; host.hidden = W3.tabOut !== 'view'; tree.hidden = W3.tabOut !== 'tree'; status.hidden = W3.tabOut !== 'view';
   };
+
   let tmr = null;
   const refresh = () => {
     const r = safeDom(W3.html);
@@ -661,40 +734,125 @@ function mountW3(root) {
     sumEl.textContent = ok + ' défi' + (ok > 1 ? 's' : '') + ' réussi' + (ok > 1 ? 's' : '') + ' sur ' + W3_CHECKS.length + (ok === W3_CHECKS.length ? ' : bravo !' : '');
     W3.ok = ok;
   };
-  const onIn = () => { W3.html = taH.value; W3.css = taC.value; lsSet(KEYS.code, { html: W3.html, css: W3.css }); clearTimeout(tmr); tmr = setTimeout(refresh, 120); };
+
+  const applyCode = (newHtml, newCss, msg) => {
+    W3.html = newHtml;
+    W3.css = newCss;
+    taH.value = newHtml;
+    taC.value = newCss;
+    persistW3();
+    refresh();
+    if (msg) toast(msg);
+  };
+
+  const onIn = () => {
+    W3.html = taH.value;
+    W3.css = taC.value;
+    persistW3();
+    clearTimeout(tmr);
+    tmr = setTimeout(refresh, 120);
+  };
   taH.addEventListener('input', onIn); taC.addEventListener('input', onIn);
 
-  /* Boutons d'insertion rapide d'exemples pour aider les élèves */
   const insertHtml = snippet => {
     W3.tabIn = 'html';
     drawTabs();
-    taH.value = taH.value.trimEnd() + '\n' + snippet + '\n';
-    onIn();
-    refresh();
-    toast('Exemple inséré dans le HTML');
+    applyCode(taH.value.trimEnd() + '\n' + snippet + '\n', taC.value, 'Exemple inséré dans le HTML');
   };
 
   const snipBar = h('div', { class: 'snip-bar' },
-    h('span', null, 'Insérer un exemple :'),
-    h('button', { class: 'chip', type: 'button', onclick: () => insertHtml('<h1 style="color: darkblue;">Lycée Exemple - SNT</h1>') }, '+ Titre bleu'),
+    h('span', null, 'Insérer :'),
+    h('button', { class: 'chip', type: 'button', onclick: () => insertHtml('<h1 style="color: darkblue;">Lycée Exemple - SNT</h1>') }, '+ Titre style="color: darkblue;"'),
     h('button', { class: 'chip', type: 'button', onclick: () => insertHtml('<ul>\n  <li>Internet</li>\n  <li>Le Web</li>\n  <li>Réseaux sociaux</li>\n</ul>') }, '+ Liste <ul>'),
-    h('button', { class: 'chip', type: 'button', onclick: () => insertHtml('<p><a href="http://cours-reseaux.fr">Voir le cours réseaux</a></p>') }, '+ Lien <a>'),
+    h('button', { class: 'chip', type: 'button', onclick: () => insertHtml('<p><a href="http://cours-reseaux.fr">Cours réseaux</a></p>') }, '+ Lien <a>'),
     h('button', { class: 'chip', type: 'button', onclick: () => insertHtml('<img src="logo.svg" alt="Logo du lycée">') }, '+ Image <img>')
   );
 
-  const reset = h('button', { class: 'btn sm', type: 'button', onclick: () => { W3.html = HTML0; W3.css = CSS0; taH.value = HTML0; taC.value = CSS0; lsSet(KEYS.code, { html: W3.html, css: W3.css }); refresh(); toast('Code de départ rétabli'); } }, 'Réinitialiser le code');
-  const loadSolution = h('button', { class: 'btn sm', type: 'button', onclick: () => { W3.html = HTML_EXAMPLE; W3.css = CSS_EXAMPLE; taH.value = HTML_EXAMPLE; taC.value = CSS_EXAMPLE; lsSet(KEYS.code, { html: W3.html, css: W3.css }); refresh(); toast('Exemple complet chargé'); } }, 'Charger un exemple complet');
+  const reset = h('button', { class: 'btn sm', type: 'button', onclick: () => applyCode(HTML0, CSS0, 'Code de départ rétabli') }, 'Réinitialiser le code');
+  const loadSolution = h('button', { class: 'btn sm', type: 'button', onclick: () => applyCode(HTML_EXAMPLE, CSS_EXAMPLE, 'Exemple complet chargé') }, 'Charger un exemple complet');
+  const startCreation = h('button', { class: 'btn sm okbtn', type: 'button', onclick: () => applyCode(HTML_CREATION_START, CSS_CREATION_START, 'Base « Créer sa page web » chargée') }, 'Défi « Créer sa page web »');
 
   root.append(
     h('div', { class: 'ed' },
       h('div', null, tabsIn, taH, taC, snipBar,
         h('p', { class: 'small', style: 'margin-top:4px' }, 'Images disponibles : ', h('code', { class: 'k' }, 'logo.svg'), ' et ', h('code', { class: 'k' }, 'planete.svg'), '.'),
-        h('div', { class: 'files' }, reset, loadSolution)),
+        h('div', { class: 'files' }, reset, loadSolution, startCreation)),
       h('div', null, tabsOut, host, tree, status)),
-    h('h3', null, 'Défis à réaliser'), checks, sumEl);
-  drawTabs(); refresh();
+    h('h3', null, 'Défis guidés'), checks, sumEl
+  );
+
+  /* Zone d'enregistrement des mises en page des élèves */
+  const saveBox = h('div', { class: 'save-panel' });
+  const nameInp = h('input', { type: 'text', placeholder: 'Nom de ta mise en page (ex. Club robotique, Ma page SNT...)', 'aria-label': 'Nom de la mise en page' });
+  const savedList = h('div', { class: 'saved-list' });
+
+  const drawSaved = () => {
+    savedList.innerHTML = '';
+    if (!W3.layouts.length) {
+      savedList.append(h('p', { class: 'small' }, 'Aucune mise en page enregistrée pour l’instant. Donne un nom ci-dessus et clique sur « Enregistrer cette mise en page ».'));
+      return;
+    }
+    W3.layouts.forEach((item, idx) => {
+      const row = h('div', { class: 'saved-item' },
+        h('div', { class: 'meta' },
+          h('b', null, item.name),
+          h('small', null, 'Enregistrée le ' + item.date)
+        ),
+        h('div', { class: 'files' },
+          h('button', { class: 'btn sm pri', type: 'button', onclick: () => {
+            applyCode(item.html, item.css, 'Mise en page « ' + item.name + ' » chargée');
+          } }, 'Charger'),
+          h('button', { class: 'btn sm', type: 'button', onclick: () => {
+            downloadHtmlFile(item.name, item.html, item.css);
+            toast('Fichier HTML téléchargé');
+          } }, 'Télécharger .html'),
+          h('button', { class: 'btn sm del', type: 'button', onclick: () => {
+            W3.layouts.splice(idx, 1);
+            persistW3();
+            drawSaved();
+            toast('Mise en page supprimée');
+          } }, 'Supprimer')
+        )
+      );
+      savedList.append(row);
+    });
+  };
+
+  const saveBtn = h('button', { class: 'btn pri', type: 'button', onclick: () => {
+    const raw = (nameInp.value || '').trim();
+    const title = raw || ('Ma page #' + (W3.layouts.length + 1));
+    const now = new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+    W3.layouts.unshift({
+      id: Date.now(),
+      name: title,
+      date: now,
+      html: taH.value,
+      css: taC.value
+    });
+    persistW3();
+    nameInp.value = '';
+    drawSaved();
+    toast('Mise en page « ' + title + ' » enregistrée');
+  } }, 'Enregistrer cette mise en page');
+
+  const exportCurBtn = h('button', { class: 'btn', type: 'button', onclick: () => {
+    downloadHtmlFile(nameInp.value.trim() || 'ma-page-snt', taH.value, taC.value);
+    toast('Export .html lancé');
+  } }, 'Exporter en fichier .html');
+
+  saveBox.append(
+    h('h3', null, '💾 Enregistrer et retrouver tes mises en page'),
+    h('p', { class: 'small' }, 'Ton travail est sauvegardé automatiquement dans ce navigateur. Tu peux aussi enregistrer plusieurs versions (ex. brouillon, version finale, autre thème) et les exporter en fichier HTML.'),
+    h('div', { class: 'save-form' }, nameInp, saveBtn, exportCurBtn),
+    savedList
+  );
+  root.append(saveBox);
+
+  drawSaved();
+  drawTabs();
+  refresh();
 }
-WORKSHOPS.push({ id: 'w3', title: 'HTML et CSS', hint: 'Utilisez l’aide-mémoire et modifiez le HTML et le CSS : l’aperçu se met à jour en direct.', mount: mountW3, reset: () => { W3.html = HTML0; W3.css = CSS0; lsSet(KEYS.code, { html: HTML0, css: CSS0 }); W3.tabIn = 'html'; W3.tabOut = 'view'; } });
+WORKSHOPS.push({ id: 'w3', title: 'HTML et CSS', hint: 'Suis le guide CSS/commentaires, relève les défis, puis crée et enregistre ta propre page web.', mount: mountW3, reset: () => { W3.html = HTML0; W3.css = CSS0; persistW3(); W3.tabIn = 'html'; W3.tabOut = 'view'; } });
 /*W3-END*/
 
 /*W4-START*/
@@ -983,27 +1141,35 @@ const ACT = {
     ]
   },
   w3: {
-    title: 'HTML et CSS', level: 'Niveau 2 · Construire', time: '25 min', course: 'html',
-    goal: 'Écrire une page simple : structurer le contenu avec le HTML, mettre en forme avec le CSS.',
+    title: 'HTML et CSS', level: 'Niveau 2 · Construire', time: '30 min', course: 'html',
+    goal: 'Maîtriser les bases du HTML et du CSS, comprendre les commentaires /* ... */, créer sa propre page et enregistrer sa mise en page.',
     steps: [
-      'Lisez le code de l’onglet <b>1. Code HTML</b> et l’<b>Aide-mémoire</b>. Quelle balise produit le grand titre ? un paragraphe ?',
-      'Ouvrez l’onglet <b>Arbre des balises</b> à droite : le document est un arbre de balises imbriquées.',
-      '<b>Défi 1.</b> Modifiez le texte du titre <code class="k">&lt;h1&gt;</code> pour qu’il contienne « SNT » (ex : <code class="k">&lt;h1&gt;Lycée Exemple - SNT&lt;/h1&gt;</code>).',
-      '<b>Défis 2 et 3.</b> Ajoutez une liste de 3 éléments :<br><code class="k">&lt;ul&gt;&lt;li&gt;Internet&lt;/li&gt;&lt;li&gt;Web&lt;/li&gt;&lt;li&gt;Données&lt;/li&gt;&lt;/ul&gt;</code><br>puis un lien :<br><code class="k">&lt;a href="http://cours-reseaux.fr"&gt;Cours&lt;/a&gt;</code>.',
-      '<b>Défi 4.</b> Ajoutez l’image :<br><code class="k">&lt;img src="logo.svg" alt="Logo du lycée"&gt;</code>. À quoi sert « alt » ?',
-      '<b>Défi 5 (Couleur du titre).</b> Écrivez <code class="k">style="color: darkblue;"</code> dans la balise <code class="k">&lt;h1 style="color: darkblue;"&gt;</code>, OU allez dans l’onglet <b>2. Style CSS</b> et ajoutez <code class="k">color: darkblue;</code> dans la règle <code class="k">h1 { ... }</code>.',
-      '<b>Défi 6 (Couleur de fond).</b> Dans l’onglet <b>2. Style CSS</b>, remplacez <code class="k">white</code> par <code class="k">lightyellow</code> (ou <code class="k">aliceblue</code>) dans la règle <code class="k">body</code>.'
+      'Lisez le <b>Guide CSS & Commentaires</b> : rappelez-vous que ce qui est entre <code class="k">/*</code> et <code class="k">*/</code> est ignoré par le navigateur.',
+      '<b>Défi 1.</b> Modifiez le titre <code class="k">&lt;h1&gt;</code> pour qu’il contienne « SNT ».',
+      '<b>Défis 2 et 3.</b> Ajoutez une liste <code class="k">&lt;ul&gt;</code> avec au moins 3 <code class="k">&lt;li&gt;</code>, puis un lien <code class="k">&lt;a href="http://cours-reseaux.fr"&gt;…&lt;/a&gt;</code>.',
+      '<b>Défi 4.</b> Ajoutez <code class="k">&lt;img src="logo.svg" alt="Logo du lycée"&gt;</code>.',
+      '<b>Défi 5.</b> Mettez le titre en bleu foncé avec <code class="k">style="color: darkblue;"</code> dans la balise <code class="k">&lt;h1&gt;</code> ou <code class="k">color: darkblue;</code> dans l’onglet CSS.',
+      '<b>Défi 6.</b> Dans l’onglet <b>2. Style CSS</b>, changez <code class="k">background-color</code> de <code class="k">body</code> (ex : <code class="k">lightyellow</code>).'
     ],
+    creation: {
+      title: 'Défi « Créer sa page web »',
+      desc: 'Clique sur le bouton vert <b>« Défi « Créer sa page web » »</b> (ou écris directement ton propre code) pour fabriquer une page sur un thème de ton choix : ton club, un sport, un jeu, un voyage, un métier ou un projet de classe.',
+      checklist: [
+        'Un titre principal (<code class="k">&lt;h1&gt;</code>) et au moins un paragraphe (<code class="k">&lt;p&gt;</code>).',
+        'Une mise en forme avec <code class="k">style="color: darkblue;"</code> ou une règle CSS personnalisée.',
+        'Au moins une liste (<code class="k">&lt;ul&gt;</code>), un lien (<code class="k">&lt;a&gt;</code>) ou une image (<code class="k">&lt;img&gt;</code>).',
+        'Enregistre ta mise en page dans la zone <b>« Enregistrer et retrouver tes mises en page »</b>.'
+      ]
+    },
     defi: { q: 'Sans modifier le HTML, utilisez seulement l’onglet <b>2. Style CSS</b> pour centrer le titre, mettre en gras les éléments de la liste et encadrer les images. Quelles propriétés avez-vous utilisées ?',
-      a: 'Dans l’onglet CSS : <code>h1 { text-align: center; }</code>, <code>li { font-weight: bold; }</code>, <code>img { border: 2px solid black; }</code>. Le HTML décrit le contenu et la structure, le CSS décrit la présentation : on peut changer tout l’aspect de la page sans toucher au HTML.' },
+      a: 'Dans l’onglet CSS : <code>h1 { text-align: center; }</code>, <code>li { font-weight: bold; }</code>, <code>img { border: 2px solid black; }</code>. Séparer HTML (contenu) et CSS (présentation) permet de changer l’apparence sans toucher au contenu.' },
     qcm: [
       { q: 'HTML signifie…', o: ['HyperText Markup Language', 'High Tech Modern Language', 'HyperText Transfer Language', 'Hyper Tool Making Language'], a: 0, w: 'Langage à balises pour décrire des pages hypertextes.' },
       { q: 'Quel est le rôle du CSS ?', o: ['Transmettre les pages', 'Décrire la présentation (couleurs, polices, mise en page)', 'Traduire les noms de domaine', 'Chiffrer les pages'], a: 1, w: 'CSS : Cascading Style Sheets, feuilles de style.' },
-      { q: 'Quelle balise crée un lien ?', o: ['<link>', '<a>', '<url>', '<href>'], a: 1, w: 'Le lien s’écrit <a href="adresse">texte</a> : href est un attribut de la balise a.' },
-      { q: 'À quoi sert l’attribut alt d’une image ?', o: ['À changer sa taille', 'À donner l’adresse de l’image', 'À donner un texte de remplacement, lu par les lecteurs d’écran', 'À ajouter une bordure'], a: 2, w: 'Il aide les personnes malvoyantes et s’affiche si l’image est introuvable.' },
-      { q: 'Dans « h1 { color: darkblue; } », que sont h1, color et darkblue ?', o: ['propriété, sélecteur, valeur', 'sélecteur, propriété, valeur', 'valeur, propriété, sélecteur', 'balise, attribut, texte'], a: 1, w: 'h1 est le sélecteur (ce qu’on met en forme), color la propriété, darkblue la valeur.' },
-      { q: 'Comment écrire un titre bleu foncé directement dans la balise HTML ?', o: ['<h1 color="darkblue">', '<h1 style="color: darkblue;">', '<h1 css="darkblue">', '<style h1="darkblue">'], a: 1, w: 'On utilise l’attribut HTML style="propriété: valeur;".' },
-      { q: 'Pourquoi sépare-t-on généralement HTML et CSS dans deux fichiers ?', o: ['Pour pouvoir changer l’apparence de tout un site sans modifier le contenu', 'Pour que la page soit chiffrée', 'Pour accélérer Internet', 'Parce que le navigateur l’impose'], a: 0, w: 'Une même feuille de style CSS peut servir à des centaines de pages HTML.' }
+      { q: 'Que fait un commentaire /* ... */ en CSS ?', o: ['Il affiche un message en rouge sur la page', 'Il est ignoré par le navigateur (utile pour des notes ou désactiver une ligne)', 'Il crée un lien hypertexte', 'Il change la police de tout le site'], a: 1, w: 'Les commentaires servent à documenter le code ou à tester/désactiver des règles.' },
+      { q: 'Comment écrire un titre bleu foncé directement dans la balise HTML ?', o: ['<h1 color="darkblue">', '<h1 style="color: darkblue;">', '<h1 css="darkblue">', '<style h1="darkblue">'], a: 1, w: 'On utilise l’attribut style="color: darkblue;".' },
+      { q: 'Dans « h1 { color: darkblue; } », que sont h1, color et darkblue ?', o: ['propriété, sélecteur, valeur', 'sélecteur, propriété, valeur', 'valeur, propriété, sélecteur', 'balise, attribut, texte'], a: 1, w: 'h1 est le sélecteur, color la propriété, darkblue la valeur.' },
+      { q: 'À quoi sert l’attribut alt d’une image ?', o: ['À changer sa taille', 'À donner l’adresse de l’image', 'À donner un texte de remplacement, lu par les lecteurs d’écran', 'À ajouter une bordure'], a: 2, w: 'Il aide les personnes malvoyantes et s’affiche si l’image est introuvable.' }
     ]
   },
   w4: {
@@ -1067,231 +1233,80 @@ COURSE.push({ id: 'web', t: 'Web et Internet', h: `
 <tr><td><b>Langages et formats</b></td><td>-</td><td>HTML, CSS, URL</td></tr>
 <tr><td><b>Matériel et logiciels</b></td><td>Routeurs, commutateurs, modems.</td><td>Navigateurs, serveurs web.</td></tr>
 </tbody></table>
-<p>D’autres services utilisent Internet sans être le Web : le courrier électronique (SMTP, POP3, IMAP), la visioconférence, les jeux en ligne, le transfert de fichiers.</p>
-<h3>Client et serveur</h3>
-<ul>
-<li>Le <b>navigateur</b> (Firefox, Chrome, Safari, Edge…) est le <b>client</b> : il demande des pages.</li>
-<li>Le <b>serveur web</b> est un programme, sur une machine toujours allumée, qui répond aux demandes en envoyant des pages.</li>
-<li>Le client demande, le serveur répond : c’est toujours le client qui commence.</li>
-</ul>
-<h3>Vocabulaire</h3>
-<ul>
-<li>Une <b>page web</b> est un document (en HTML) affiché par un navigateur. Un <b>site web</b> est un ensemble de pages d’un même domaine.</li>
-<li>Un <b>lien hypertexte</b> relie une page à une autre : en cliquant, on passe de l’une à l’autre. C’est l’idée centrale du Web.</li>
-<li>Une <b>ressource</b> est n’importe quel élément qu’on peut demander : page, image, feuille de style, vidéo.</li>
-</ul>
-<div class="retain"><b>À retenir.</b> Internet = l’infrastructure. Le Web = un service qui l’utilise, fondé sur HTTP, HTML et les URL. Navigateur = client, serveur web = serveur.</div>` });
+<div class="retain"><b>À retenir.</b> Internet = l’infrastructure. Le Web = un service qui l’utilise, fondé sur HTTP, HTML et les URL.</div>` });
 
 COURSE.push({ id: 'histoire', t: 'Histoire du Web', h: `
 <table class="ctable"><thead><tr><th>Date</th><th>Événement</th></tr></thead><tbody>
 <tr><td>1969</td><td>ARPANET : premiers ordinateurs reliés en réseau, aux États-Unis.</td></tr>
 <tr><td>1983</td><td>TCP/IP est adopté : Internet devient un réseau de réseaux.</td></tr>
-<tr><td>1989</td><td>Au CERN (Suisse), Tim Berners-Lee propose un système de documents reliés par des liens, pour partager les connaissances des chercheurs.</td></tr>
-<tr><td>1990</td><td>Premier navigateur et premier serveur web. Il invente HTML, HTTP et les URL, avec l’aide de collègues dont Robert Cailliau.</td></tr>
-<tr><td>1991</td><td>Premier site web ouvert au public : il présente le projet lui-même.</td></tr>
-<tr><td>1993</td><td>Le CERN place la technologie du Web dans le domaine public : n’importe qui peut l’utiliser librement. Le navigateur Mosaic popularise le Web.</td></tr>
+<tr><td>1989</td><td>Au CERN, Tim Berners-Lee propose un système de documents reliés par des liens.</td></tr>
+<tr><td>1991</td><td>Premier site web ouvert au public.</td></tr>
 <tr><td>1994</td><td>Création du W3C, qui publie les standards du Web (HTML, CSS…).</td></tr>
-<tr><td>1998</td><td>Google : un moteur qui classe les pages en tenant compte des liens.</td></tr>
-<tr><td>2001</td><td>Wikipédia : l’encyclopédie écrite par ses lecteurs.</td></tr>
-<tr><td>2004 et après</td><td>Les réseaux sociaux : le Web devient participatif. Chacun publie du contenu.</td></tr>
-<tr><td>2007 et après</td><td>Les smartphones : le Web dans la poche.</td></tr>
 <tr><td>vers 2016</td><td>Des certificats gratuits généralisent le HTTPS.</td></tr>
 </tbody></table>
-<h3>Trois idées qui ont fait le succès du Web</h3>
-<ul>
-<li><b>Un standard ouvert et gratuit</b> : tout le monde peut créer un site ou un navigateur.</li>
-<li><b>Une adresse unique par ressource</b> : l’URL.</li>
-<li><b>Le lien hypertexte</b> : n’importe quelle page peut pointer vers n’importe quelle autre.</li>
-</ul>
-<div class="retain"><b>À retenir.</b> Internet date de 1969 à 1983. Le Web a été inventé en 1989-1991 par Tim Berners-Lee au CERN. Le W3C maintient ses standards.</div>` });
+<div class="retain"><b>À retenir.</b> Internet date de 1969 à 1983. Le Web a été inventé en 1989-1991 par Tim Berners-Lee au CERN.</div>` });
 
 COURSE.push({ id: 'url', t: 'Client, serveur et URL', h: `
-<p>Une <b>URL</b> (<i>Uniform Resource Locator</i>) est l’adresse d’une ressource du Web. Elle contient tout ce qu’il faut pour la trouver. Modifiez celle-ci pour voir chaque morceau :</p>
+<p>Une <b>URL</b> est l’adresse d’une ressource du Web. Modifiez celle-ci pour voir chaque morceau :</p>
 <div class="widget" data-w="url"></div>
-<h3>Les parties d’une URL</h3>
-<table class="ctable"><thead><tr><th>Partie</th><th>Exemple</th><th>Rôle</th></tr></thead><tbody>
-<tr><td>Protocole</td><td><code>https://</code></td><td>Comment dialoguer : http (non chiffré) ou https (chiffré).</td></tr>
-<tr><td>Nom de domaine</td><td><code>www.lycee-exemple.fr</code></td><td>Quel serveur. Traduit en adresse IP par le DNS.</td></tr>
-<tr><td>Port (facultatif)</td><td><code>:8080</code></td><td>Quel programme du serveur. Par défaut 80 pour http, 443 pour https.</td></tr>
-<tr><td>Chemin</td><td><code>/snt/reseaux.html</code></td><td>Quelle page sur le serveur.</td></tr>
-<tr><td>Paramètres (facultatif)</td><td><code>?page=2&amp;lang=fr</code></td><td>Informations envoyées au serveur, sous la forme clé=valeur séparées par &amp;.</td></tr>
-<tr><td>Ancre (facultative)</td><td><code>#masques</code></td><td>Endroit précis de la page. Elle n’est pas envoyée au serveur.</td></tr>
-</tbody></table>
-<h3>Lire un nom de domaine</h3>
-<p>On le lit de <b>droite à gauche</b>.</p>
 <div class="encap"><span class="e4">fr</span><span class="e3">lycee-exemple</span><span class="e2">www</span></div>
-<ul>
-<li><b>fr</b> : le domaine de premier niveau (extension : .fr, .com, .org…).</li>
-<li><b>lycee-exemple.fr</b> : le <b>domaine principal</b>, choisi et réservé par le propriétaire.</li>
-<li><b>www</b> : un <b>sous-domaine</b>. Le propriétaire du domaine peut en créer autant qu’il veut : aide.lycee-exemple.fr, par exemple.</li>
-</ul>
-<p>Pour savoir à qui appartient un site, on regarde le domaine principal, c’est-à-dire ce qui précède immédiatement l’extension. Tout ce qui est à gauche est choisi par le propriétaire du domaine.</p>
-<p>Le <b>nom de domaine</b> est traduit en <b>adresse IP</b> par le DNS (voir la page sur le réseau).</p>
-<div class="retain"><b>À retenir.</b> URL = protocole + nom de domaine + chemin (+ port, paramètres, ancre). Le domaine principal est juste avant l’extension.</div>` });
+<p>Pour savoir à qui appartient un site, on lit le nom de domaine de <b>droite à gauche</b> : le domaine principal (<code>lycee-exemple.fr</code>) est juste avant l’extension.</p>
+<div class="retain"><b>À retenir.</b> URL = protocole + nom de domaine + chemin (+ port, paramètres, ancre).</div>` });
 
 COURSE.push({ id: 'http', t: 'Le protocole HTTP', h: `
-<p><b>HTTP</b> (<i>HyperText Transfer Protocol</i>) fixe comment un navigateur demande une ressource et comment le serveur répond.</p>
-<h3>Ce qui se passe quand on tape une adresse</h3>
-<ol>
-<li><b>DNS</b> : le navigateur obtient l’adresse IP du nom de domaine.</li>
-<li><b>TCP</b> : il ouvre une connexion vers cette adresse (port 80, ou 443 pour https).</li>
-<li><b>TLS</b> (seulement en https) : le serveur présente son certificat, les deux côtés choisissent une clé de chiffrement.</li>
-<li><b>HTTP</b> : requête, puis réponse.</li>
-<li>Le navigateur affiche la page. S’il manque des ressources (images, feuille de style), il envoie d’autres requêtes : une page web demande en général plusieurs dizaines de requêtes.</li>
-</ol>
-<h3>La requête</h3>
-<pre class="code">GET /snt HTTP/1.1
-Host: www.lycee-exemple.fr
-User-Agent: navigateur-exemple
-Accept: text/html</pre>
-<ul>
-<li><b>Première ligne</b> : la méthode, le chemin, la version du protocole.</li>
-<li><b>GET</b> demande une ressource. <b>POST</b> envoie des données au serveur (par exemple un formulaire de connexion) dans le corps de la requête.</li>
-<li><b>Host</b> : le nom de domaine voulu. Un même serveur peut héberger plusieurs sites.</li>
-</ul>
-<h3>La réponse</h3>
-<pre class="code">HTTP/1.1 200 OK
-Content-Type: text/html; charset=utf-8
-Content-Length: 118
-
-&lt;h1&gt;SNT en seconde&lt;/h1&gt; ...</pre>
-<ul>
-<li><b>Ligne d’état</b> : version, code, texte du code.</li>
-<li><b>En-têtes</b> : informations sur la réponse (type de contenu, taille, cookie…).</li>
-<li><b>Corps</b> : le contenu (ici du HTML).</li>
-</ul>
-<h3>Les codes de réponse</h3>
-<table class="ctable"><thead><tr><th>Code</th><th>Famille</th><th>Signification</th></tr></thead><tbody>
-<tr><td><b>200</b> OK</td><td>2xx : succès</td><td>La ressource est envoyée.</td></tr>
-<tr><td><b>301</b> Moved Permanently</td><td>3xx : redirection</td><td>La page a changé d’adresse (en-tête <code>Location</code>). Le navigateur renvoie une requête vers la nouvelle adresse.</td></tr>
-<tr><td><b>403</b> Forbidden</td><td rowspan="2">4xx : erreur du client</td><td>Accès interdit.</td></tr>
-<tr><td><b>404</b> Not Found</td><td>La ressource n’existe pas.</td></tr>
-<tr><td><b>500</b> Internal Server Error</td><td>5xx : erreur du serveur</td><td>Le serveur a rencontré un problème.</td></tr>
-</tbody></table>
-<h3>HTTP ne se souvient de rien</h3>
-<p>Chaque requête est indépendante : le serveur ne sait pas, a priori, que deux requêtes viennent du même visiteur. Pour garder un panier ou une connexion, les sites utilisent des <b>cookies</b> (voir la section suivante sur les cookies).</p>
-<div class="retain"><b>À retenir.</b> Le client envoie une requête (méthode, chemin, en-têtes), le serveur répond (code, en-têtes, corps). 200 = succès, 301 = redirection, 404 = introuvable, 500 = erreur serveur.</div>` });
+<p><b>HTTP</b> fixe comment un navigateur demande une ressource et comment le serveur répond (codes 200 OK, 301 redirection, 404 introuvable, 500 erreur serveur).</p>
+<div class="retain"><b>À retenir.</b> Le client envoie une requête (GET, POST, Host…), le serveur répond avec un code d’état et le contenu.</div>` });
 
 COURSE.push({ id: 'html', t: 'HTML : structurer une page', h: `
-<p>Le <b>HTML</b> (<i>HyperText Markup Language</i>) est un langage à <b>balises</b> qui décrit le <b>contenu</b> et la <b>structure</b> d’une page : ceci est un titre, ceci un paragraphe, ceci un lien.</p>
-<h3>Anatomie d’une balise</h3>
-<pre class="code">&lt;a href="http://cours-reseaux.fr"&gt;Cours sur les réseaux&lt;/a&gt;
- ↑ balise ouvrante + attribut        ↑ contenu          ↑ balise fermante</pre>
-<ul>
-<li>Une balise s’écrit entre <code>&lt;</code> et <code>&gt;</code>. La plupart vont par paires : ouvrante <code>&lt;p&gt;</code> et fermante <code>&lt;/p&gt;</code>.</li>
-<li>Un <b>attribut</b> précise une balise : <code>href</code> donne l’adresse d’un lien, <code>src</code> la source d’une image, <code>alt</code> son texte de remplacement, <code>style</code> sa mise en forme directe.</li>
-<li>Certaines balises n’ont pas de contenu et ne se ferment pas : <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>.</li>
-<li>Les balises s’<b>imbriquent</b> : une liste contient des éléments, un élément contient du texte. On obtient un <b>arbre</b> (voir l’onglet « Arbre des balises » de l’atelier).</li>
-</ul>
-<h3>Structure d’un document</h3>
-<pre class="code">&lt;!doctype html&gt;
-&lt;html lang="fr"&gt;
-  &lt;head&gt;
-    &lt;meta charset="utf-8"&gt;
-    &lt;title&gt;Titre de l’onglet&lt;/title&gt;
-  &lt;/head&gt;
-  &lt;body&gt;
-    &lt;h1&gt;Titre de la page&lt;/h1&gt;
-    &lt;p&gt;Un paragraphe.&lt;/p&gt;
-  &lt;/body&gt;
-&lt;/html&gt;</pre>
-<p>Le <code>head</code> contient des informations sur la page (titre de l’onglet, jeu de caractères, feuille de style). Le <code>body</code> contient ce qui s’affiche.</p>
-<h3>Balises courantes avec exemples</h3>
-<table class="ctable"><thead><tr><th>Balise</th><th>Rôle</th><th>Exemple prêt à l’emploi</th></tr></thead><tbody>
-<tr><td><code>h1</code> à <code>h6</code></td><td>Titres, du plus grand au plus petit.</td><td><code>&lt;h1&gt;Mon site SNT&lt;/h1&gt;</code></td></tr>
-<tr><td><code>p</code></td><td>Paragraphe.</td><td><code>&lt;p&gt;Voici mon texte.&lt;/p&gt;</code></td></tr>
-<tr><td><code>a href="…"</code></td><td>Lien hypertexte.</td><td><code>&lt;a href="http://cours-reseaux.fr"&gt;Cliquer ici&lt;/a&gt;</code></td></tr>
-<tr><td><code>img src="…" alt="…"</code></td><td>Image avec texte de remplacement.</td><td><code>&lt;img src="logo.svg" alt="Logo du lycée"&gt;</code></td></tr>
-<tr><td><code>ul</code>, <code>ol</code>, <code>li</code></td><td>Liste à puces, liste numérotée, élément de liste.</td><td><code>&lt;ul&gt;&lt;li&gt;Élément 1&lt;/li&gt;&lt;li&gt;Élément 2&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
-<tr><td><code>strong</code>, <code>em</code></td><td>Texte important (gras), texte mis en relief (italique).</td><td><code>&lt;strong&gt;Important&lt;/strong&gt;</code></td></tr>
-</tbody></table>
-<h3>Pourquoi bien écrire son HTML ?</h3>
-<ul>
-<li>Un navigateur est <b>tolérant</b> : il corrige un code incorrect de son mieux, mais le résultat peut être surprenant.</li>
-<li>Les <b>textes alternatifs</b> (<code>alt</code>) et les titres bien hiérarchisés rendent la page accessible aux lecteurs d’écran.</li>
-<li>Les moteurs de recherche lisent la structure : le contenu de <code>h1</code> ou de <code>title</code> compte plus que le reste du texte.</li>
-</ul>
-<div class="retain"><b>À retenir.</b> HTML = contenu et structure, avec des balises et des attributs imbriqués. Le navigateur transforme ce code en page affichée.</div>` });
-
-COURSE.push({ id: 'css', t: 'CSS : mettre en forme', h: `
-<p>Le <b>CSS</b> (<i>Cascading Style Sheets</i>, « feuilles de style en cascade ») décrit la <b>présentation</b> : couleurs, polices, tailles, marges, positions.</p>
-<h3>Les 3 façons d’appliquer du CSS</h3>
-<ol>
-<li><b>Dans un fichier séparé</b> (ex : <code>style.css</code>) : la méthode professionnelle, qui permet de donner le même style à toutes les pages d’un site.</li>
-<li><b>Dans une balise <code>&lt;style&gt;</code></b> en haut de la page HTML.</li>
-<li><b>Directement dans une balise HTML</b> avec l’attribut <code>style="..."</code>. Exemple :<br>
+<p>Le <b>HTML</b> est un langage à <b>balises</b> qui décrit le <b>contenu</b> et la <b>structure</b> d’une page.</p>
 <pre class="code">&lt;h1 style="color: darkblue;"&gt;Titre bleu foncé&lt;/h1&gt;
-&lt;p style="color: darkgreen; font-size: 18px;"&gt;Paragraphe vert&lt;/p&gt;</pre></li>
-</ol>
-<h3>Syntaxe d’une règle CSS (dans un fichier CSS)</h3>
-<pre class="code">h1 {
-  color: darkblue;
-  text-align: center;
+&lt;p&gt;Un paragraphe de texte.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Premier élément&lt;/li&gt;
+  &lt;li&gt;Deuxième élément&lt;/li&gt;
+&lt;/ul&gt;
+&lt;a href="http://cours-reseaux.fr"&gt;Lien vers le cours&lt;/a&gt;
+&lt;img src="logo.svg" alt="Logo du lycée"&gt;</pre>
+<div class="retain"><b>À retenir.</b> HTML = contenu et structure, avec des balises et des attributs (<code>href</code>, <code>src</code>, <code>alt</code>, <code>style</code>).</div>` });
+
+COURSE.push({ id: 'css', t: 'CSS et commentaires /* ... */', h: `
+<p>Le <b>CSS</b> décrit la <b>présentation</b> : couleurs, polices, tailles, marges, bordures.</p>
+<h3>Bien comprendre /* ... */</h3>
+<p>En CSS, tout ce qui se trouve entre <code>/*</code> et <code>*/</code> est un <b>commentaire</b> : le navigateur l’ignore.</p>
+<pre class="code">/* Ce commentaire est ignoré par le navigateur :
+   h1 { color: red; } */
+
+h1 {
+  color: darkblue; /* texte bleu foncé */
+}
+
+body {
+  background-color: lightyellow;
 }</pre>
-<ul>
-<li><b>h1</b> est le <b>sélecteur</b> : il désigne les éléments concernés.</li>
-<li><b>color</b> et <b>text-align</b> sont des <b>propriétés</b>.</li>
-<li><b>darkblue</b> et <b>center</b> sont les <b>valeurs</b>. Chaque déclaration se termine par un point-virgule.</li>
-</ul>
-<h3>Quelques propriétés courantes</h3>
-<table class="ctable"><thead><tr><th>Propriété</th><th>Effet</th><th>Exemple</th></tr></thead><tbody>
-<tr><td><code>color</code></td><td>Couleur du texte</td><td><code>color: darkblue;</code></td></tr>
-<tr><td><code>background-color</code></td><td>Couleur de fond</td><td><code>background-color: lightyellow;</code></td></tr>
-<tr><td><code>font-family</code>, <code>font-size</code></td><td>Police, taille</td><td><code>font-size: 18px;</code></td></tr>
-<tr><td><code>font-weight</code></td><td>Gras</td><td><code>font-weight: bold;</code></td></tr>
-<tr><td><code>text-align</code></td><td>Alignement</td><td><code>text-align: center;</code></td></tr>
-<tr><td><code>margin</code>, <code>padding</code></td><td>Espace autour, espace dedans</td><td><code>padding: 10px;</code></td></tr>
-<tr><td><code>border</code></td><td>Bordure</td><td><code>border: 2px solid black;</code></td></tr>
-</tbody></table>
-<p>Une couleur s’écrit par son <b>nom anglais</b> (<code>darkblue</code>, <code>red</code>, <code>lightyellow</code>), en <b>hexadécimal</b> <code>#rrggbb</code> (<code>#2e6da4</code>) ou avec <code>rgb(46, 109, 164)</code>.</p>
-<div class="retain"><b>À retenir.</b> HTML = quoi (contenu, structure). CSS = comment (présentation). Une règle : sélecteur { propriété: valeur; } ou style="propriété: valeur;".</div>` });
+<p><b>Piège à éviter :</b> si tu écris <code>/*</code> sans mettre <code>*/</code> pour le fermer, le navigateur considère que tout le reste du CSS est un commentaire.</p>
+<div class="retain"><b>À retenir.</b> Une règle CSS s’écrit <code>sélecteur { propriété: valeur; }</code>. Les commentaires <code>/* ... */</code> doivent toujours être refermés par <code>*/</code>.</div>` });
 
 COURSE.push({ id: 'moteurs', t: 'Les moteurs de recherche', h: `
-<p>Un moteur de recherche ne parcourt pas le Web quand vous tapez une requête : il l’a fait avant. Il travaille en trois étapes.</p>
-<h3>1. Explorer</h3>
-<p>Des programmes appelés <b>robots d’indexation</b> (<i>crawlers</i>) partent de pages connues, lisent chaque page et <b>suivent tous ses liens</b>, de proche en proche. Une page que personne ne cite n’est jamais découverte, sauf si son propriétaire la signale au moteur.</p>
-<h3>2. Indexer</h3>
-<p>Pour chaque page lue, le moteur note les mots qu’elle contient (sans les mots vides comme « le » ou « de »). Il construit un <b>index</b> : pour chaque mot, la liste des pages qui le contiennent.</p>
-<h3>3. Classer</h3>
-<p>À chaque requête, le moteur retrouve les pages qui contiennent les mots demandés, puis les <b>classe</b> selon la pertinence (mots dans le titre ou le texte) et la popularité (nombre de liens entrants).</p>
-<div class="retain"><b>À retenir.</b> Un moteur explore (robot et liens), indexe (mot → pages), puis classe (pertinence et popularité) pour chaque requête.</div>` });
+<p>Un moteur de recherche fonctionne en trois étapes : <b>explorer</b> (avec un robot qui suit les liens), <b>indexer</b> (associer les mots aux pages) et <b>classer</b> (pertinence et popularité).</p>
+<div class="retain"><b>À retenir.</b> Un moteur ne cherche pas en direct sur tout le Web : il interroge son index puis classe les résultats.</div>` });
 
 COURSE.push({ id: 'cookies', t: 'Cookies et traces', h: `
-<h3>Qu’est-ce qu’un cookie ?</h3>
-<p>Un <b>cookie</b> est une petite information qu’un site demande au navigateur de mémoriser, et que le navigateur lui <b>renvoie à chaque requête suivante</b> vers ce site.</p>
-<pre class="code">Réponse du serveur :   Set-Cookie: session=S1000; Path=/
-Requêtes suivantes :   Cookie: session=S1000</pre>
-<h3>Cookies propres et cookies tiers</h3>
-<ul>
-<li>Un cookie <b>propre</b> est déposé par le site que vous visitez (ex : garder votre panier).</li>
-<li>Un cookie <b>tiers</b> est déposé par un autre domaine dont le contenu est intégré dans la page (publicité, bouton de partage…) afin de suivre votre navigation d’un site à l’autre.</li>
-</ul>
-<div class="retain"><b>À retenir.</b> Cookie = information renvoyée au site à chaque requête. Le RGPD et la CNIL imposent que refuser les cookies publicitaires soit aussi simple que les accepter.</div>` });
+<p>Un <b>cookie</b> est une petite information mémorisée par le navigateur et renvoyée au serveur à chaque requête (ex : garder un panier ou suivre la navigation via des cookies tiers).</p>
+<div class="retain"><b>À retenir.</b> Le RGPD et la CNIL encadrent les cookies non essentiels et exigent un refus aussi simple que l’acceptation.</div>` });
 
 COURSE.push({ id: 'secu', t: 'Sécurité : HTTPS et hameçonnage', h: `
-<h3>HTTP et HTTPS</h3>
-<p>En <b>HTTP</b>, tout circule en clair sur le réseau. <b>HTTPS</b> chiffre les échanges grâce au protocole <b>TLS</b> : confidentialité, intégrité et authenticité du serveur grâce à son certificat.</p>
-<p><b>Attention</b> : le cadenas prouve que la <b>connexion</b> est chiffrée, pas que le site est honnête.</p>
-<h3>L’hameçonnage (<i>phishing</i>)</h3>
-<p>Pour vérifier l’adresse d’un site, on lit le nom de domaine de <b>droite à gauche</b>, juste avant l’extension : dans <code>banque-exemple.fr.verif-securite.com</code>, le vrai site est <code>verif-securite.com</code>.</p>
-<div class="retain"><b>À retenir.</b> HTTPS = HTTP + TLS. Contre l’hameçonnage : lire le domaine principal juste avant l’extension, ne jamais cliquer dans l’urgence.</div>` });
+<p><b>HTTPS</b> chiffre les échanges HTTP grâce à <b>TLS</b>. Contre l’hameçonnage, vérifie toujours le <b>domaine principal</b> (juste avant l’extension) et méfie-toi des messages urgents.</p>
+<div class="retain"><b>À retenir.</b> Le cadenas indique une connexion chiffrée, pas que le site est digne de confiance.</div>` });
 
 COURSE.push({ id: 'glossaire', t: 'Glossaire', h: `
 <dl class="gloss">
 <dt>Attribut</dt><dd>Précision donnée à une balise HTML (href, src, alt, style…).</dd>
 <dt>Balise</dt><dd>Élément de syntaxe HTML écrit entre &lt; et &gt;.</dd>
-<dt>Certificat</dt><dd>Document qui associe une clé à un nom de domaine, signé par une autorité.</dd>
-<dt>Client</dt><dd>Programme qui demande un service (le navigateur).</dd>
-<dt>CNIL</dt><dd>Autorité française qui veille à la protection des données personnelles.</dd>
+<dt>Commentaire CSS</dt><dd>Note placée entre /* et */ et ignorée par le navigateur.</dd>
 <dt>Cookie</dt><dd>Information mémorisée par le navigateur et renvoyée au site à chaque requête.</dd>
 <dt>CSS</dt><dd>Langage de mise en forme des pages.</dd>
-<dt>Domaine principal</dt><dd>Nom situé juste avant l’extension (lycee-exemple.fr).</dd>
-<dt>Hameçonnage</dt><dd>Fraude qui imite un site connu pour voler des informations.</dd>
 <dt>HTML</dt><dd>Langage à balises qui décrit le contenu d’une page.</dd>
-<dt>HTTP, HTTPS</dt><dd>Protocole du Web ; sa version chiffrée.</dd>
-<dt>Index</dt><dd>Table qui associe chaque mot aux pages qui le contiennent.</dd>
-<dt>RGPD</dt><dd>Règlement européen sur la protection des données personnelles.</dd>
-<dt>Serveur web</dt><dd>Programme qui répond aux requêtes HTTP.</dd>
+<dt>HTTPS</dt><dd>Protocole HTTP sécurisé par chiffrement TLS.</dd>
 <dt>URL</dt><dd>Adresse d’une ressource du Web.</dd>
 </dl>` });
 /*COURSE-END*/
@@ -1340,6 +1355,15 @@ function renderAct() {
   if (AS.tab === 'steps') {
     body.append(h('p', { class: 'small' }, a.level + ' · environ ' + a.time), h('div', { class: 'goal' }, h('b', null, 'Objectif. '), a.goal));
     body.append(h('ol', { class: 'steps' }, a.steps.map(s => h('li', { html: s }))));
+    if (a.creation) {
+      body.append(
+        h('div', { class: 'defi-crea' },
+          h('b', { class: 'tcrea' }, '🌟 ' + a.creation.title),
+          h('p', { html: a.creation.desc }),
+          h('ul', { class: 'steps', style: 'margin-bottom:4px' }, a.creation.checklist.map(c => h('li', { html: c })))
+        )
+      );
+    }
     body.append(h('div', { class: 'defi' }, h('b', null, 'Défi bonus'), h('p', { html: a.defi.q }), h('details', null, h('summary', null, 'Voir la réponse'), h('p', { html: a.defi.a }))));
     if (a.course) body.append(h('p', null, h('button', { class: 'btn', type: 'button', onclick: () => openCourse(a.course) }, 'Voir le cours : ' + courseSection(a.course).t)));
     body.append(h('p', null, h('button', { class: 'btn', type: 'button', onclick: ev => {
@@ -1412,8 +1436,8 @@ function openDlg(title, body) {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#dlg').hidden) closeDlg(); });
 $('#bHelp').addEventListener('click', () => {
   openDlg('Aide', h('div', { html: '<p>Cinq ateliers pour comprendre le Web (SNT, seconde). Le Web utilisé ici est fictif : aucun vrai site n’est consulté.</p>' +
-    '<h3>Utilisation</h3><ul><li>Choisissez un atelier dans la barre du haut.</li><li>Le bouton <b>Activité</b> affiche les consignes, un défi et un QCM avec correction.</li><li>Le bouton <b>Cours</b> détaille toutes les notions.</li></ul>' +
-    '<h3>Vos données</h3><p>Les réponses au QCM et votre code HTML/CSS sont mémorisés dans ce navigateur uniquement.</p>' }));
+    '<h3>Utilisation</h3><ul><li>Choisissez un atelier dans la barre du haut.</li><li>Le bouton <b>Activité</b> affiche les consignes, les défis et un QCM avec correction.</li><li>Le bouton <b>Cours</b> détaille toutes les notions.</li></ul>' +
+    '<h3>Enregistrement</h3><p>Les réponses au QCM, votre code HTML/CSS et vos mises en page enregistrées sont conservés dans ce navigateur (ou exportables en fichier <code>.html</code>).</p>' }));
 });
 
 /* ---------- démarrage ---------- */

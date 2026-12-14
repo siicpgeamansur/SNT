@@ -1,18 +1,22 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le Web : HTML, CSS, HTTP — Activité SNT seconde interactive</title>
 <meta name="description" content="Comprendre les dessous du Web : langages HTML et CSS, protocole HTTP, navigateurs et serveurs. Activité interactive de SNT pour la seconde.">
 <link rel="canonical" href="https://siicpgeamansur.github.io/SNT/activite_snt_Web.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Le Web — Activité SNT seconde interactive">
 <meta property="og:description" content="HTML, CSS, HTTP, navigateurs, serveurs : comprends le fonctionnement du Web avec cette activité interactive de SNT.">
-<meta property="og:url" href="https://siicpgeamansur.github.io/SNT/activite_snt_Web.html">
+<meta property="og:url" content="https://siicpgeamansur.github.io/SNT/activite_snt_Web.html">
 <meta property="og:locale" content="fr_FR">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* Mise en page : barre d'outils en haut, palette à gauche, zone de travail blanche, panneau de l'appareil à droite (feuille basse sur téléphone). */
+/* Mise en page : barre d'outils en haut, zone de travail blanche, panneau de l'activité à droite */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{
@@ -26,9 +30,13 @@
   --ok:#1e7a2e;--warn:#9a5b00;--bad:#c0281f;
   --c-arp:#c98a00;--c-icmp:#7b4fc2;--c-dns:#1478b8;--c-dhcp:#c2347f;--c-tcp:#6d8a14;--c-http:#0f8c68;--c-mail:#d1561b;
   color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 var(--font-ui)}
+body{margin:0;padding:0;background:var(--bg);color:var(--fg);font:14px/1.45 var(--font-ui)}
+img{max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 .inner{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 #app{height:100%;display:flex;flex-direction:column;min-height:0}
@@ -43,53 +51,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.sm{padding:3px 8px;font-size:12px}
 .btn.del{color:var(--bad)}
 :is(button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
-.seg button{border:0;background:transparent;padding:7px 14px;font-weight:500;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);max-width:100%;overflow-x:auto}
+.seg button{border:0;background:transparent;padding:7px 14px;font-weight:500;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
-.seg button[data-mode=sim][aria-pressed="true"]{background:var(--run)}
-#simctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#simctl label{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px}
-#simctl select{width:auto}
-.live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--run);font-weight:500}
-.live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.live.paused{color:var(--warn)}
 .work{flex:1;min-height:0;display:flex;gap:10px;padding-block:10px}
-#palette{flex:none;width:92px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
-.tool{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 4px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-weight:500;font-size:11.5px;min-width:74px;text-align:center}
-.tool svg{width:34px;height:34px;overflow:visible}
-.tool:hover{border-color:var(--accent)}
-.tool.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
-.sep{height:1px;background:var(--line);flex:none;margin:2px 0}
 #stage{flex:1;min-width:0;position:relative;border:1px solid var(--line);border-radius:10px;background:var(--canvas);display:flex;flex-direction:column;overflow:hidden}
 #hint{flex:none;padding:6px 12px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--bar)}
 #scroller{flex:1;min-height:0;overflow:auto}
-#svg{display:block;width:1400px;height:900px;touch-action:none;user-select:none;-webkit-user-select:none}
-.node{cursor:pointer}
-.mode-design .node,.mode-doc .note{cursor:grab}
-.ic-body{fill:var(--node-fill);stroke:var(--node-stroke);stroke-width:2;stroke-linejoin:round}
-.ic-screen{fill:var(--screen);stroke:var(--node-stroke);stroke-width:1.2}
-.ic-acc{stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.ic-led{fill:var(--accent)}
-.nlabel{font:600 12.5px var(--font-ui);fill:var(--fg)}
-.nip{font:11px var(--font-mono);fill:var(--muted)}
-.selbox{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}
-.lk .selbox{stroke-dasharray:none;stroke-width:2.5}
-.cab{stroke:var(--cable);stroke-width:2.2;stroke-linecap:round}
-.cab.on{stroke:var(--accent);stroke-width:4}
-.hit{stroke:transparent;stroke-width:16;cursor:pointer}
-.note rect{fill:var(--note-bg);stroke:var(--note-line)}
-.note text{font:12.5px var(--font-ui);fill:var(--note-fg)}
-#panel{flex:none;width:360px;max-height:100%;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-height:0}
-#panel.wide{width:clamp(380px,38vw,600px)}
-.phead{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);flex:none}
-.phead b{font-size:15px}
-.phead .sub{color:var(--muted);font-size:12.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tabs{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
 .tabs button{border:0;border-bottom:2px solid transparent;background:transparent;padding:6px 10px;font-weight:500;font-size:13px;cursor:pointer;white-space:nowrap;color:var(--muted)}
 .tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
 .pbody{overflow:auto;padding:12px;flex:1;min-height:0}
-.pbody.fill{display:flex;flex-direction:column;gap:8px}
 .fld{display:flex;flex-direction:column;gap:3px;margin-bottom:9px;font-size:12.5px;color:var(--muted)}
 .fld.chk{flex-direction:row;align-items:center;gap:8px;color:var(--fg);font-size:13px}
 .fld.chk input{width:auto}
@@ -97,72 +70,35 @@ input[type=text],textarea,select{width:100%;background:var(--field);border:1px s
 .mono{font-family:var(--font-mono);font-size:12.5px}
 textarea{resize:vertical;min-height:70px}
 .bad{border-color:var(--bad)!important}
-.grp{border:1px solid var(--line);border-radius:8px;padding:10px 10px 2px;margin-bottom:10px}
-.grp>h3{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.line3{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center}
-.line2{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-bottom:6px;align-items:center}
 .small{font-size:12px;color:var(--muted);margin:0 0 9px}
-.term{display:flex;flex-direction:column;flex:1;min-height:240px;background:var(--term-bg);color:var(--term-fg);border-radius:8px;font:12.5px/1.5 var(--font-mono);overflow:hidden}
-.tout{flex:1;overflow:auto;padding:10px;white-space:pre-wrap;word-break:break-word}
-.tout .ok{color:#6fdc9a}.tout .err{color:#ff9a94}.tout .dim{color:#8da0b5}.tout .cmd{color:#fff}
-.tin{display:flex;gap:8px;align-items:center;padding:7px 10px;border-top:1px solid #2a3542}
-.tin:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
-.tin input{flex:1;background:transparent;border:0;color:inherit;font:inherit;outline:none;padding:2px 0}
-.tin .prm{color:#6fdc9a;white-space:nowrap}
-.bar-url{display:flex;gap:6px}
-.bstat{font-size:12.5px;color:var(--muted)}
+.bar-url{display:flex;gap:6px;margin:8px 0}
 .page{flex:1;min-height:180px;overflow:auto;background:var(--page-bg);color:var(--page-fg);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font:15px/1.5 Georgia,'Times New Roman',serif}
 .page h1{font-size:24px;margin:.2em 0 .4em}.page h2{font-size:19px}.page a{color:#1558c0;text-decoration:underline;cursor:pointer}
-.exch{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
-.extop{display:flex;align-items:center;gap:8px;justify-content:space-between;flex:none}
-.tscroll{overflow:auto;border:1px solid var(--line);border-radius:8px;flex:1;min-height:110px}
-.tbl{border-collapse:collapse;width:100%;font-size:12px}
-.tbl th{position:sticky;top:0;background:var(--panel2);text-align:left;padding:5px 8px;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line)}
-.tbl td{padding:4px 8px;white-space:nowrap;border-bottom:1px solid var(--line);font-family:var(--font-mono)}
-.tbl td.info{white-space:normal;min-width:150px}
-.tbl tbody tr{cursor:pointer}
-.tbl tbody tr:hover{background:var(--panel2)}
-.tbl tbody tr.sel{background:var(--accent-soft)}
-.tbl tr.ign td{opacity:.55}
-tr[data-pk=arp] td:first-child{box-shadow:inset 4px 0 var(--c-arp)}tr[data-pk=icmp] td:first-child{box-shadow:inset 4px 0 var(--c-icmp)}
-tr[data-pk=dns] td:first-child{box-shadow:inset 4px 0 var(--c-dns)}tr[data-pk=dhcp] td:first-child{box-shadow:inset 4px 0 var(--c-dhcp)}
-tr[data-pk=tcp] td:first-child{box-shadow:inset 4px 0 var(--c-tcp)}tr[data-pk=http] td:first-child{box-shadow:inset 4px 0 var(--c-http)}
-.detail{overflow:auto;flex:none;max-height:46%}
-.layer{border:1px solid var(--line);border-radius:8px;margin-bottom:6px;overflow:hidden}
-.layer h4{margin:0;padding:4px 10px;font-size:12px;background:var(--panel2);display:flex;justify-content:space-between}
-.layer h4 span{color:var(--muted);font-weight:400}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:1px 12px;padding:6px 10px;font-size:12px}
-.kv dt{color:var(--muted)}.kv dd{margin:0;font-family:var(--font-mono);white-space:pre-wrap;word-break:break-word}
-.layer.empty .kv{color:var(--muted)}
-.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
-.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11.5px;background:var(--panel2)}
-.mono-tbl{font:12px var(--font-mono);width:100%;border-collapse:collapse;margin-bottom:10px}
-.mono-tbl th{text-align:left;color:var(--muted);font-weight:500;padding:3px 6px;border-bottom:1px solid var(--line)}
-.mono-tbl td{padding:3px 6px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border-bottom:3px solid transparent;background:var(--panel2);white-space:nowrap}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;z-index:60;max-width:90vw}
 #dlg{position:fixed;inset:0;background:rgba(10,16,22,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
 .dlgbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;width:min(640px,100%);max-height:88%;display:flex;flex-direction:column}
 .dlgbox header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 .dlgbox header b{font-size:16px}
 .dlgbox .dbody{padding:14px 16px;overflow:auto}
-.dlgbox footer{display:flex;gap:8px;justify-content:flex-end;padding:10px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .dlgbox h3{margin:14px 0 4px;font-size:14px}.dlgbox p,.dlgbox li{margin:4px 0;font-size:13.5px}.dlgbox code{font-family:var(--font-mono);background:var(--panel2);padding:0 4px;border-radius:4px;font-size:12.5px}
-#act{flex:none;width:clamp(280px,24vw,340px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-height:0;max-height:100%}
+#act{flex:none;width:clamp(290px,26vw,360px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:var(--panel);min-height:0;max-height:100%}
 #act .pbody{font-size:13.5px}
-code.k{font-family:var(--font-mono);background:var(--panel2);padding:0 4px;border-radius:4px;font-size:12.5px;white-space:nowrap}
+.phead{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);flex:none}
+.phead b{font-size:15px}
+.phead .sub{color:var(--muted);font-size:12.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+code.k{font-family:var(--font-mono);background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:12.5px;white-space:normal;word-break:break-word;border:1px solid #d5dbe3}
 .goal{background:var(--accent-soft);color:var(--accent-ink);border-radius:8px;padding:8px 10px;margin:0 0 10px}
 .steps{margin:0 0 10px;padding-left:20px}.steps li{margin-bottom:9px}
-.defi{border:1px dashed var(--accent);border-radius:8px;padding:8px 10px;margin:0 0 12px}.defi p{margin:6px 0}
-.defi summary{cursor:pointer;font-weight:500;color:var(--accent-ink)}
+.defi{border:1px dashed var(--accent);border-radius:8px;padding:8px 10px;margin:0 0 12px;background:#fafcff}.defi p{margin:6px 0}
+.defi summary{cursor:pointer;font-weight:600;color:var(--accent-ink)}
 fieldset.q{border:1px solid var(--line);border-radius:8px;padding:8px 10px 6px;margin:0 0 10px;min-width:0}
 fieldset.q legend{font-weight:600;padding:0 4px;max-width:100%}
 .opt{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer}
 .opt input{margin-top:3px;width:auto;flex:none}
 .opt.good{background:rgba(30,122,46,.15)}.opt.bad{background:rgba(192,40,31,.15)}
 .why{font-size:12.5px;color:var(--muted);margin:6px 4px 2px}
-.score{font-weight:600;font-size:15px;margin:4px 0 8px}
+.score{font-weight:600;font-size:15px;margin:6px 0}
 #course{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
 .ctop,.cwrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .ctop{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:8px;border-bottom:1px solid var(--line);background:var(--bar)}
@@ -182,23 +118,11 @@ fieldset.q legend{font-weight:600;padding:0 4px;max-width:100%}
 .ctable{border-collapse:collapse;font-size:13.5px;margin:8px 0 12px}
 .ctable th,.ctable td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
 .ctable th{background:var(--panel2);font-weight:600}
-.ctable.narrow td,.ctable.narrow th{text-align:center;font-family:var(--font-mono);font-size:13px}
-.ctable td.on1{background:var(--accent);color:var(--accent-fg);font-weight:600}
 .retain{background:var(--accent-soft);color:var(--accent-ink);border-radius:8px;padding:9px 12px;margin:16px 0 6px;font-size:14px}
-.bits{font:13px var(--font-mono);overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;background:var(--panel2)}
-.bits>div{display:flex;white-space:nowrap;align-items:baseline;line-height:1.8}
-.bits .lbl{width:96px;flex:none;color:var(--muted);font-family:var(--font-ui);font-size:12px}
-.bits .n{color:var(--accent-ink);font-weight:600}.bits .m{color:#8a949f}
-.bits .dec{margin-left:14px;color:var(--fg);font-family:var(--font-ui);font-size:12.5px}
 .encap{display:flex;flex-wrap:wrap;margin:8px 0 12px}
 .encap span{padding:7px 14px;font:13px var(--font-mono);border:1px solid var(--node-stroke);margin-left:-1px}
-.encap .e4{background:#f6dede}.encap .e3{background:#dfeaf7}.encap .e2{background:#e0f1dc}.encap .e1{background:#fff4c2}
+.encap .e4{background:#f6dede}.encap .e3{background:#dfeaf7}.encap .e2{background:#e0f1dc}
 .widget{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0 14px;background:var(--panel)}
-.verdict{border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14px}
-.verdict.yes{background:rgba(30,122,46,.15)}.verdict.no{background:rgba(192,40,31,.13)}
-.formula{background:var(--panel2);border-left:3px solid var(--accent);padding:8px 12px;margin:8px 0;font-size:15px}
-.bars{display:flex;flex-direction:column;gap:6px;margin-top:10px}.bars>div{display:flex;align-items:center;gap:8px}
-.bars .bl{width:44px;flex:none;font-size:12.5px;color:var(--muted)}.bars .bar{display:inline-block;height:14px;background:var(--accent);border-radius:3px}.bars .bar.alt{background:var(--run)}.bars .bv{font:13px var(--font-mono)}
 input[type=range]{width:100%;padding:0}
 .gloss{display:grid;grid-template-columns:max-content 1fr;gap:5px 18px;font-size:14px}.gloss dt{font-weight:600}.gloss dd{margin:0}
 .cpn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 32px}
@@ -206,15 +130,10 @@ input[type=range]{width:100%;padding:0}
   .ctoc{display:none}.ctoc-sel{display:block}.cwrap{padding-top:8px}.cbody{padding-right:0}.gloss{grid-template-columns:1fr}.gloss dd{margin-bottom:6px}
   #act{position:fixed;left:0;right:0;bottom:0;width:auto;height:70%;max-height:none;border-radius:14px 14px 0 0;z-index:35;box-shadow:0 -8px 30px rgba(0,0,0,.28);padding-bottom:env(safe-area-inset-bottom,0px)}
   .work{flex-direction:column;gap:8px}
-  #palette{flex-direction:row;width:auto;overflow-x:auto;overflow-y:hidden;flex:none}
-  .sep{width:1px;height:auto;margin:0 2px}
-  .tool{min-width:70px}
-  #panel,#panel.wide{position:fixed;left:0;right:0;bottom:0;width:auto;height:62%;max-height:none;border-radius:14px 14px 0 0;z-index:30;box-shadow:0 -8px 30px rgba(0,0,0,.28);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-  .phead,.pbody,.tabs{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .line3{grid-template-columns:1fr 1fr}
 }
-@media (prefers-reduced-motion:no-preference){.tool,.btn{transition:border-color .12s,background .12s}}
-/* ---- ateliers : commun, 1 et 2 ---- */
+@media (prefers-reduced-motion:no-preference){.btn{transition:border-color .12s,background .12s}}
+
+/* ---- ateliers ---- */
 #ws{padding:16px max(16px,env(safe-area-inset-left,0px)) 30px;max-width:980px}
 #ws h2{font-size:24px;margin:0 0 8px;text-wrap:balance}
 #ws h3{font-size:16.5px;margin:24px 0 6px}
@@ -237,13 +156,10 @@ input[type=range]{width:100%;padding:0}
 .sortrow .si{flex:1 1 260px;min-width:0;font-size:14px}.sortrow .sb{display:flex;gap:6px}
 .sortrow .sf{flex:1 1 100%;font-size:13px}.sf.ok{color:var(--ok)}.sf.ko{color:var(--bad)}
 .btn.good{background:rgba(30,122,46,.18);border-color:var(--ok)}.btn.badc{background:rgba(192,40,31,.16);border-color:var(--bad)}
-.score{font-weight:600;font-size:15px;margin:6px 0}
 .urlseg{font:15px var(--font-mono);padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin:10px 0;overflow-x:auto;white-space:nowrap;background:var(--panel2)}
 .urlseg span{padding:2px 1px;border-bottom:3px solid transparent}
 .u-s{border-bottom-color:#c98a00!important}.u-h{border-bottom-color:#1478b8!important}.u-p{border-bottom-color:#7b4fc2!important}
 .u-c{border-bottom-color:#1e7a2e!important}.u-q{border-bottom-color:#c2347f!important}.u-a{border-bottom-color:#d1561b!important}
-.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border-bottom:3px solid transparent;background:var(--panel2);white-space:nowrap}
-.bar-url{display:flex;gap:6px;margin:8px 0}
 .wout{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .stepc{border:1px solid var(--line);border-left:5px solid var(--muted);border-radius:8px;padding:8px 10px;background:var(--panel)}
 .stepc.k-dns{border-left-color:var(--c-dns)}.stepc.k-tcp{border-left-color:var(--c-tcp)}.stepc.k-http{border-left-color:var(--c-http)}.stepc.k-tls{border-left-color:var(--c-icmp)}.stepc.k-nav{border-left-color:var(--accent)}
@@ -252,14 +168,13 @@ input[type=range]{width:100%;padding:0}
 pre.code{font:12.5px/1.5 var(--font-mono);margin:6px 0 0;white-space:pre-wrap;word-break:break-word;background:var(--panel2);border-radius:6px;padding:7px 9px;overflow-x:auto}
 .pgbar{font-size:12.5px;color:var(--muted);margin-top:4px}
 .broken{display:inline-block;border:1px dashed var(--muted);padding:2px 6px;font:12px var(--font-mono);color:var(--muted)}
-.files{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 
-/* ---- atelier 3 ---- */
+/* ---- atelier 3 : HTML & CSS + Mémo élèves ---- */
 .ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-top:10px;align-items:start}
 .ed>div{min-width:0}
-.code-in{width:100%;min-height:270px;font:13px/1.5 var(--font-mono);tab-size:2;white-space:pre;overflow:auto;resize:vertical;border-radius:0 0 6px 6px}
-.prevbox{border:1px solid var(--line);border-radius:0 0 8px 8px;min-height:270px;overflow:auto;background:#fff;max-width:100%}
-.tree{border:1px solid var(--line);border-radius:0 0 8px 8px;min-height:270px;padding:8px 10px;font:12.5px/1.6 var(--font-mono);overflow:auto;background:var(--panel)}
+.code-in{width:100%;min-height:285px;font:13px/1.5 var(--font-mono);tab-size:2;white-space:pre;overflow:auto;resize:vertical;border-radius:0 0 6px 6px;padding:10px}
+.prevbox{border:1px solid var(--line);border-radius:0 0 8px 8px;min-height:285px;overflow:auto;background:#fff;max-width:100%}
+.tree{border:1px solid var(--line);border-radius:0 0 8px 8px;min-height:285px;padding:8px 10px;font:12.5px/1.6 var(--font-mono);overflow:auto;background:var(--panel)}
 .tree .tg{color:var(--accent-ink)}.tree .tx{color:var(--muted)}
 .checks{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:5px}
 .checks li{border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:flex;gap:10px;align-items:flex-start;font-size:14px}
@@ -267,6 +182,17 @@ pre.code{font:12.5px/1.5 var(--font-mono);margin:6px 0 0;white-space:pre-wrap;wo
 .checks .ck{font-weight:700;width:16px;flex:none;color:var(--muted)}.checks li.ok .ck{color:var(--ok)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #ws .small{font-size:12.5px}
+
+/* Mémo pédagogique dépliable */
+.memo-box{border:1px solid #9ec2e6;background:#f4f9fe;border-radius:8px;padding:10px 14px;margin:10px 0 14px}
+.memo-box summary{cursor:pointer;font-weight:600;color:var(--accent-ink);font-size:14px;user-select:none}
+.memo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.memo-card{background:#fff;border:1px solid #d5e2ef;border-radius:6px;padding:9px 11px}
+.memo-card h4{margin:0 0 6px;font-size:13.5px;color:var(--accent-ink)}
+.memo-card p{margin:4px 0;font-size:13px}
+.memo-card pre{margin:6px 0;background:var(--panel2);padding:6px 8px;border-radius:5px;font:12px/1.45 var(--font-mono);overflow-x:auto}
+.snip-bar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px;align-items:center}
+.snip-bar span{font-size:12px;color:var(--muted);font-weight:500}
 
 /* ---- atelier 4 ---- */
 .gwrap{border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:#fff}
@@ -278,7 +204,7 @@ pre.code{font:12.5px/1.5 var(--font-mono);margin:6px 0 0;white-space:pre-wrap;wo
 .rlog{margin:6px 0;padding-left:22px;font:12.5px/1.6 var(--font-mono);max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding-top:6px;padding-bottom:6px;background:var(--panel2);list-style-position:inside}
 .rlog:empty{display:none}
 .res{display:flex;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;background:var(--panel)}
-.res .rk{font:600 18px var(--font-mono);color:var(--muted);width:26px;flex:none;text-align:center}
+.res .rk{font:600 18px var(--font-mono);color:var(--muted);width:26px;flex-none;text-align:center}
 .res .rb{min-width:0;flex:1}.res .rt{font-weight:600;color:#1558c0;font-size:15px}
 .res .rs{margin:3px 0 6px;font-size:13.5px}.res mark{background:#fff0a8;padding:0 1px}
 .sc{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
@@ -301,12 +227,10 @@ pre.code{font:12.5px/1.5 var(--font-mono);margin:6px 0 0;white-space:pre-wrap;wo
 pre.code.leak{background:rgba(192,40,31,.1);color:var(--bad)}
 .warn{font-size:12.5px;color:var(--bad);margin:0 0 9px}
 .urlx{font:13.5px var(--font-mono);word-break:break-all}.urlx .dim{color:#8a949f}.urlx .okd{color:var(--ok)}.urlx .kod{color:var(--bad)}
-
-#act code.k{white-space:normal;word-break:break-all}
-.seg{max-width:100%;overflow-x:auto}.seg button{white-space:nowrap}
 #act.sheet{position:fixed;left:0;right:0;bottom:0;max-height:72vh;z-index:20}
-
 </style>
+</head>
+<body>
 <div id="app">
   <header class="band"><div class="inner row">
     <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--fg)" stroke-width="1.6"/><ellipse cx="13" cy="13" rx="4.2" ry="10" fill="none" stroke="var(--accent)" stroke-width="1.6"/><path d="M3.5 13h19M5 8h16M5 18h16" stroke="var(--accent)" stroke-width="1.4" fill="none"/></svg><span>Atelier du Web <small>SNT</small></span></div>
@@ -347,11 +271,9 @@ function h(tag, attrs, ...kids) {
 let toastT = null;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3000); }
 function isSmall() { try { return window.matchMedia('(max-width:820px)').matches; } catch (e) { return false; } }
-const KEYS = { act: 'atelier-web-activites-v1', code: 'atelier-web-code-v1' };
+const KEYS = { act: 'atelier-web-activites-v1', code: 'atelier-web-code-v2' };
 function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* stockage indisponible */ } }
-const cm = t => '<code class="k">' + t + '</code>';
-const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- images virtuelles (pour le HTML des élèves) ---------- */
 const dataSvg = s => 'data:image/svg+xml;utf8,' + encodeURIComponent(s);
@@ -473,7 +395,6 @@ function mountW1(root) {
         h('div', { class: 'stk oth' }, h('b', null, 'Courrier électronique'), h('span', null, 'protocoles SMTP, POP3')),
         h('div', { class: 'stk oth' }, h('b', null, 'Visioconférence, jeux…'), h('span', null, 'autres protocoles'))),
       h('div', { class: 'stk net' }, h('b', null, 'Internet'), h('span', null, 'réseau de réseaux : TCP/IP, routeurs, câbles, fibres, Wi-Fi'))));
-  /* frise */
   const tl = h('div', { class: 'tl' }), chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Filtrer la frise' });
   const drawTl = () => {
     tl.innerHTML = '';
@@ -482,7 +403,6 @@ function mountW1(root) {
     [['all', 'Tout'], ['net', 'Internet'], ['web', 'Web']].forEach(c => chips.append(h('button', { type: 'button', class: 'chip' + (W1.filter === c[0] ? ' on' : ''), 'aria-pressed': W1.filter === c[0] ? 'true' : 'false', onclick: () => { W1.filter = c[0]; drawTl(); } }, c[1])));
   };
   root.append(h('h3', null, 'Frise historique'), chips, tl); drawTl();
-  /* tri */
   const list = h('div', { class: 'sorts' }), score = h('p', { class: 'score' });
   const drawSort = () => {
     list.innerHTML = ''; let ok = 0, done = 0;
@@ -587,9 +507,71 @@ WORKSHOPS.push({ id: 'w2', title: 'URL et HTTP', hint: 'Décodez une URL, puis s
 /*W12-END*/
 
 /*W3-START*/
-/* ================= Atelier 3 : HTML et CSS ================= */
-const HTML0 = '<h1>Lycée Exemple</h1>\n<p>Bienvenue sur le site du lycée.</p>\n<h2>Nos clubs</h2>\n<p>Robotique, théâtre et photo.</p>\n';
-const CSS0 = '/* Le CSS décrit la présentation de la page. */\nbody {\n  font-family: sans-serif;\n}\n\nh1 {\n  /* essayez : color: darkblue; */\n}\n';
+/* ================= Atelier 3 : HTML et CSS (Version enrichie pour élèves) ================= */
+const HTML0 =
+`<!-- Astuce : vous pouvez aussi styliser directement une balise avec l'attribut style, par exemple : -->
+<!-- <h1 style="color: darkblue;">Lycée Exemple - SNT</h1> -->
+
+<h1>Lycée Exemple</h1>
+<p>Bienvenue sur le site du lycée.</p>
+
+<h2>Nos clubs</h2>
+<p>Robotique, théâtre et photo.</p>
+
+<!-- Ajoutez ci-dessous votre liste (<ul>), votre lien (<a>) et votre image (<img>) : -->
+`;
+
+const CSS0 =
+`/* Le CSS décrit la présentation de la page (couleurs, polices, tailles...) */
+
+body {
+  font-family: sans-serif;
+  /* Défi 6 : changez la couleur de fond ci-dessous (ex: lightyellow, aliceblue, #f0f4f8) */
+  background-color: white;
+}
+
+h1 {
+  /* Défi 5 : changez la couleur du titre (ex: color: darkblue; ou color: #2e6da4;) */
+  
+}
+
+/* Autres exemples utiles :
+p {
+  font-size: 16px;
+}
+*/
+`;
+
+const HTML_EXAMPLE =
+`<h1 style="color: darkblue;">Lycée Exemple — Espace SNT</h1>
+<p>Bienvenue sur la page des <strong>Sciences Numériques et Technologie</strong>.</p>
+
+<h2>Les thèmes du programme</h2>
+<ul>
+  <li>Internet et les réseaux</li>
+  <li>Le Web (HTML, CSS, HTTP)</li>
+  <li>Les données structurées</li>
+</ul>
+
+<p>Pour réviser les réseaux : <a href="http://cours-reseaux.fr">Accéder au cours sur les réseaux</a></p>
+
+<img src="logo.svg" alt="Logo du lycée Exemple">`;
+
+const CSS_EXAMPLE =
+`body {
+  font-family: sans-serif;
+  background-color: lightyellow;
+}
+
+h1 {
+  color: darkblue;
+  text-align: center;
+}
+
+li {
+  color: #1b4a76;
+}`;
+
 const W3 = Object.assign({ html: HTML0, css: CSS0 }, lsGet(KEYS.code, {}));
 W3.tabIn = 'html'; W3.tabOut = 'view';
 const W3_BASE = '#body{font:16px/1.5 Georgia,"Times New Roman",serif;color:#1d2733;background:#fff;min-height:250px;padding:14px 16px;contain:layout paint;overflow:auto;box-sizing:border-box}a{color:#1558c0;text-decoration:underline;cursor:pointer}img{max-width:100%}.broken{display:inline-block;border:1px dashed #8a949f;padding:2px 6px;font:12px monospace;color:#5a6068}';
@@ -598,14 +580,14 @@ const W3_CHECKS = [
   ['Une liste à puces (ul) contient au moins 3 éléments (li).', sr => [...sr.querySelectorAll('ul')].some(u => u.querySelectorAll(':scope > li').length >= 3)],
   ['Un lien (a) mène vers cours-reseaux.fr.', sr => [...sr.querySelectorAll('a')].some(a => /cours-reseaux\.fr/.test(a.dataset.href || ''))],
   ['L’image logo.svg est affichée, avec un texte alternatif (alt).', sr => [...sr.querySelectorAll('img[data-ok]')].some(i => (i.getAttribute('alt') || '').trim() !== '')],
-  ['CSS : la couleur du titre h1 est modifiée.', sr => { const e = sr.querySelector('h1'); return !!e && getComputedStyle(e).color !== 'rgb(29, 39, 51)'; }],
-  ['CSS : la page a une couleur de fond autre que le blanc.', sr => { const b = sr.getElementById('body'); if (!b) return false; const c = getComputedStyle(b).backgroundColor; return c !== 'rgb(255, 255, 255)' && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent'; }]
+  ['CSS : la couleur du titre h1 est modifiée (via l’onglet CSS ou style="color: darkblue;").', sr => { const e = sr.querySelector('h1'); return !!e && getComputedStyle(e).color !== 'rgb(29, 39, 51)'; }],
+  ['CSS : la page a une couleur de fond autre que le blanc (background-color).', sr => { const b = sr.getElementById('body'); if (!b) return false; const c = getComputedStyle(b).backgroundColor; return c !== 'rgb(255, 255, 255)' && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent'; }]
 ];
 function treeEl(node, depth) {
   const box = h('div', { class: 'tn', style: 'margin-left:' + (depth ? 16 : 0) + 'px' });
   for (const c of node.childNodes) {
     if (c.nodeType === 1) {
-      const t = c.tagName.toLowerCase(), at = [...c.attributes].map(a => ' ' + a.name + '="' + (a.value.length > 22 ? a.value.slice(0, 22) + '…' : a.value) + '"').join('');
+      const t = c.tagName.toLowerCase(), at = [...c.attributes].map(a => ' ' + a.name + '="' + (a.value.length > 26 ? a.value.slice(0, 26) + '…' : a.value) + '"').join('');
       const kids = [...c.childNodes].some(x => x.nodeType === 1 || (x.nodeType === 3 && x.textContent.trim()));
       box.append(h('div', { class: 'tl1' }, h('span', { class: 'tg' }, '<' + t + at + '>')), kids ? treeEl(c, depth + 1) : null);
     } else if (c.nodeType === 3 && c.textContent.trim()) {
@@ -615,8 +597,42 @@ function treeEl(node, depth) {
   return box;
 }
 function mountW3(root) {
-  root.append(h('h2', null, 'HTML et CSS : construire une page'),
-    h('p', null, 'Le <b>HTML</b> décrit le contenu et la structure de la page. Le <b>CSS</b> décrit sa présentation. Modifiez le code : l’aperçu se met à jour tout de suite, et les défis se valident au fur et à mesure.'.replace(/<\/?b>/g, '')));
+  root.append(
+    h('h2', null, 'HTML et CSS : construire une page'),
+    h('p', null, 'Le HTML décrit le contenu (titres, paragraphes, listes, images). Le CSS décrit l’apparence (couleurs, polices, fond). Modifiez le code ci-dessous : l’aperçu change en direct et les défis se valident automatiquement.')
+  );
+
+  /* Bloc Aide-mémoire avec exemples concrets pour les élèves */
+  const memo = h('details', { class: 'memo-box', open: true },
+    h('summary', null, '💡 Aide-mémoire & Exemples de code (cliquez pour masquer/afficher)'),
+    h('div', { class: 'memo-grid' },
+      h('div', { class: 'memo-card' },
+        h('h4', null, '1. Balises HTML essentielles'),
+        h('p', null, 'Chaque élément est entouré d’une balise ouvrante et fermante :'),
+        h('pre', null,
+`<h1>Grand titre</h1>
+<p>Un paragraphe de texte.</p>
+<ul>
+  <li>Premier élément</li>
+  <li>Deuxième élément</li>
+</ul>`)),
+      h('div', { class: 'memo-card' },
+        h('h4', null, '2. Liens et images (attributs)'),
+        h('p', null, 'Les attributs précisent l’adresse ou la description :'),
+        h('pre', null,
+`<a href="http://cours-reseaux.fr">Texte du lien</a>
+
+<img src="logo.svg" alt="Logo du lycée">`)),
+      h('div', { class: 'memo-card' },
+        h('h4', null, '3. Changer les couleurs (2 méthodes)'),
+        h('p', null, 'Méthode A — Directement dans la balise HTML :'),
+        h('pre', null, `<h1 style="color: darkblue;">Titre bleu</h1>`),
+        h('p', null, 'Méthode B — Dans l’onglet CSS (recommandé) :'),
+        h('pre', null, `h1 { color: darkblue; }\nbody { background-color: lightyellow; }`))
+    )
+  );
+  root.append(memo);
+
   const taH = h('textarea', { id: 'wHtml', class: 'code-in', spellcheck: 'false', 'aria-label': 'Code HTML', autocapitalize: 'off' }, W3.html);
   const taC = h('textarea', { id: 'wCss', class: 'code-in', spellcheck: 'false', 'aria-label': 'Code CSS', autocapitalize: 'off' }, W3.css);
   [taH, taC].forEach(t => t.addEventListener('keydown', e => { if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); const s = t.selectionStart; t.setRangeText('  ', s, t.selectionEnd, 'end'); t.dispatchEvent(new Event('input')); } }));
@@ -627,8 +643,8 @@ function mountW3(root) {
   const tabsIn = h('div', { class: 'tabs', role: 'tablist' }), tabsOut = h('div', { class: 'tabs', role: 'tablist' });
   const drawTabs = () => {
     const mk = (box, cur, items, set) => { box.innerHTML = ''; items.forEach(i => box.append(h('button', { type: 'button', role: 'tab', 'aria-selected': cur === i[0] ? 'true' : 'false', onclick: () => { set(i[0]); drawTabs(); } }, i[1]))); };
-    mk(tabsIn, W3.tabIn, [['html', 'HTML'], ['css', 'CSS']], v => { W3.tabIn = v; });
-    mk(tabsOut, W3.tabOut, [['view', 'Aperçu'], ['tree', 'Structure']], v => { W3.tabOut = v; });
+    mk(tabsIn, W3.tabIn, [['html', '1. Code HTML'], ['css', '2. Style CSS']], v => { W3.tabIn = v; });
+    mk(tabsOut, W3.tabOut, [['view', 'Aperçu de la page'], ['tree', 'Arbre des balises']], v => { W3.tabOut = v; });
     taH.hidden = W3.tabIn !== 'html'; taC.hidden = W3.tabIn !== 'css'; host.hidden = W3.tabOut !== 'view'; tree.hidden = W3.tabOut !== 'tree'; status.hidden = W3.tabOut !== 'view';
   };
   let tmr = null;
@@ -647,14 +663,38 @@ function mountW3(root) {
   };
   const onIn = () => { W3.html = taH.value; W3.css = taC.value; lsSet(KEYS.code, { html: W3.html, css: W3.css }); clearTimeout(tmr); tmr = setTimeout(refresh, 120); };
   taH.addEventListener('input', onIn); taC.addEventListener('input', onIn);
-  const reset = h('button', { class: 'btn sm', type: 'button', onclick: () => { W3.html = HTML0; W3.css = CSS0; taH.value = HTML0; taC.value = CSS0; lsSet(KEYS.code, { html: W3.html, css: W3.css }); refresh(); toast('Code réinitialisé'); } }, 'Réinitialiser le code');
-  root.append(h('div', { class: 'ed' },
-    h('div', null, tabsIn, taH, taC, h('p', { class: 'small', style: 'margin-top:6px' }, 'Images disponibles : ', h('code', { class: 'k' }, 'logo.svg'), ' et ', h('code', { class: 'k' }, 'planete.svg'), '. Le CSS peut aussi s’écrire dans une balise ', h('code', { class: 'k' }, '<style>'), '.'), h('p', null, reset)),
-    h('div', null, tabsOut, host, tree, status)),
-    h('h3', null, 'Défis'), checks, sumEl);
+
+  /* Boutons d'insertion rapide d'exemples pour aider les élèves */
+  const insertHtml = snippet => {
+    W3.tabIn = 'html';
+    drawTabs();
+    taH.value = taH.value.trimEnd() + '\n' + snippet + '\n';
+    onIn();
+    refresh();
+    toast('Exemple inséré dans le HTML');
+  };
+
+  const snipBar = h('div', { class: 'snip-bar' },
+    h('span', null, 'Insérer un exemple :'),
+    h('button', { class: 'chip', type: 'button', onclick: () => insertHtml('<h1 style="color: darkblue;">Lycée Exemple - SNT</h1>') }, '+ Titre bleu'),
+    h('button', { class: 'chip', type: 'button', onclick: () => insertHtml('<ul>\n  <li>Internet</li>\n  <li>Le Web</li>\n  <li>Réseaux sociaux</li>\n</ul>') }, '+ Liste <ul>'),
+    h('button', { class: 'chip', type: 'button', onclick: () => insertHtml('<p><a href="http://cours-reseaux.fr">Voir le cours réseaux</a></p>') }, '+ Lien <a>'),
+    h('button', { class: 'chip', type: 'button', onclick: () => insertHtml('<img src="logo.svg" alt="Logo du lycée">') }, '+ Image <img>')
+  );
+
+  const reset = h('button', { class: 'btn sm', type: 'button', onclick: () => { W3.html = HTML0; W3.css = CSS0; taH.value = HTML0; taC.value = CSS0; lsSet(KEYS.code, { html: W3.html, css: W3.css }); refresh(); toast('Code de départ rétabli'); } }, 'Réinitialiser le code');
+  const loadSolution = h('button', { class: 'btn sm', type: 'button', onclick: () => { W3.html = HTML_EXAMPLE; W3.css = CSS_EXAMPLE; taH.value = HTML_EXAMPLE; taC.value = CSS_EXAMPLE; lsSet(KEYS.code, { html: W3.html, css: W3.css }); refresh(); toast('Exemple complet chargé'); } }, 'Charger un exemple complet');
+
+  root.append(
+    h('div', { class: 'ed' },
+      h('div', null, tabsIn, taH, taC, snipBar,
+        h('p', { class: 'small', style: 'margin-top:4px' }, 'Images disponibles : ', h('code', { class: 'k' }, 'logo.svg'), ' et ', h('code', { class: 'k' }, 'planete.svg'), '.'),
+        h('div', { class: 'files' }, reset, loadSolution)),
+      h('div', null, tabsOut, host, tree, status)),
+    h('h3', null, 'Défis à réaliser'), checks, sumEl);
   drawTabs(); refresh();
 }
-WORKSHOPS.push({ id: 'w3', title: 'HTML et CSS', hint: 'Modifiez le HTML et le CSS : l’aperçu se met à jour, les défis se valident tout seuls.', mount: mountW3, reset: () => { W3.html = HTML0; W3.css = CSS0; lsSet(KEYS.code, { html: HTML0, css: CSS0 }); W3.tabIn = 'html'; W3.tabOut = 'view'; } });
+WORKSHOPS.push({ id: 'w3', title: 'HTML et CSS', hint: 'Utilisez l’aide-mémoire et modifiez le HTML et le CSS : l’aperçu se met à jour en direct.', mount: mountW3, reset: () => { W3.html = HTML0; W3.css = CSS0; lsSet(KEYS.code, { html: HTML0, css: CSS0 }); W3.tabIn = 'html'; W3.tabOut = 'view'; } });
 /*W3-END*/
 
 /*W4-START*/
@@ -677,7 +717,7 @@ const WEB = [
 ];
 const INLINKS = WEB.map(p => WEB.filter(q => q.l.includes(p.id)).map(q => q.id));
 const STOP = new Set('le la les l un une des de du d et en au aux est a ce ces cette pour par sur dans qui que n y ne pas on se son sa ses nos notre vos vous nous il elle ils elles ou mais'.split(' '));
-const normW = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const normW = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const wordsOf = s => normW(s).split(/[^a-z0-9]+/).filter(w => w.length > 1 && !STOP.has(w));
 const W4 = { visited: [], seeds: [0], q: 'gateau', w: 50, sel: null, running: false, log: [], idxWord: 'web', timer: null };
 function crawlOrder(seeds) {
@@ -706,7 +746,6 @@ function hlNodes(text, qs) { return text.split(/([\p{L}\p{N}]+)/gu).map(s => (/^
 function mountW4(root) {
   root.append(h('h2', null, 'Comment un moteur de recherche trouve une page'),
     h('p', null, 'Un moteur ne cherche pas sur le Web au moment de votre requête. Il a d’abord exploré les pages avec un robot, construit un index, puis il classe les pages qui contiennent vos mots. Ce mini-web a 14 pages et un moteur très simplifié.'));
-  /* graphe */
   const svgNS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(svgNS, 'svg');
   svg.setAttribute('viewBox', '0 0 780 400'); svg.setAttribute('class', 'webg'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Graphe des liens entre les pages du mini-web');
   const card = h('div', { class: 'pcard' });
@@ -716,7 +755,7 @@ function mountW4(root) {
     WEB.forEach(p => p.l.forEach(t => { const a = p.p, b = WEB[t].p, dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1, r1 = 15 + 2 * INLINKS[p.id].length, r2 = 15 + 2 * INLINKS[t].length;
       const on = W4.visited.includes(p.id); s += '<line x1="' + (a[0] + dx / d * r1).toFixed(1) + '" y1="' + (a[1] + dy / d * r1).toFixed(1) + '" x2="' + (b[0] - dx / d * (r2 + 3)).toFixed(1) + '" y2="' + (b[1] - dy / d * (r2 + 3)).toFixed(1) + '" stroke="' + (on ? '#2e6da4' : '#b9bfc7') + '" stroke-width="' + (on ? 1.8 : 1.2) + '" marker-end="url(#ar)"/>'; }));
     WEB.forEach(p => { const v = W4.visited.includes(p.id), r = 15 + 2 * INLINKS[p.id].length, isSel = W4.sel === p.id;
-      s += '<g class="gn" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.u) + ', ' + INLINKS[p.id].length + ' lien(s) entrant(s)"><circle cx="' + p.p[0] + '" cy="' + p.p[1] + '" r="' + r + '" fill="' + (p.id === cur ? '#d1561b' : v ? '#2e6da4' : '#eef2f6') + '" stroke="' + (isSel ? '#111' : '#33475b') + '" stroke-width="' + (isSel ? 3 : 1.5) + '"/><text x="' + p.p[0] + '" y="' + (p.p[1] + 4) + '" text-anchor="middle" font-size="12" font-weight="600" fill="' + (v || p.id === cur ? '#fff' : '#1c2733') + '">' + INLINKS[p.id].length + '</text><text x="' + p.p[0] + '" y="' + (p.p[1] + r + 14) + '" text-anchor="middle" font-size="11" fill="#1c2733">' + esc(p.u.replace(/\/.*/, '') === p.u ? p.u : p.u) + '</text></g>'; });
+      s += '<g class="gn" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.u) + ', ' + INLINKS[p.id].length + ' lien(s) entrant(s)"><circle cx="' + p.p[0] + '" cy="' + p.p[1] + '" r="' + r + '" fill="' + (p.id === cur ? '#d1561b' : v ? '#2e6da4' : '#eef2f6') + '" stroke="' + (isSel ? '#111' : '#33475b') + '" stroke-width="' + (isSel ? 3 : 1.5) + '"/><text x="' + p.p[0] + '" y="' + (p.p[1] + 4) + '" text-anchor="middle" font-size="12" font-weight="600" fill="' + (v || p.id === cur ? '#fff' : '#1c2733') + '">' + INLINKS[p.id].length + '</text><text x="' + p.p[0] + '" y="' + (p.p[1] + r + 14) + '" text-anchor="middle" font-size="11" fill="#1c2733">' + esc(p.u) + '</text></g>'; });
     svg.innerHTML = s;
     svg.querySelectorAll('.gn').forEach(g => { const pick = () => { W4.sel = +g.dataset.id; drawGraph(); drawCard(); }; g.addEventListener('click', pick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }); });
   };
@@ -728,7 +767,6 @@ function mountW4(root) {
       h('p', { class: 'small' }, 'Liens entrants (' + INLINKS[p.id].length + ') : ' + (INLINKS[p.id].length ? INLINKS[p.id].map(i => WEB[i].u).join(', ') : 'aucun : aucune page ne mène ici') + '.'));
   };
   root.append(h('h3', null, 'Le mini-web'), h('div', { class: 'gwrap' }, svg), card);
-  /* robot */
   const log = h('ol', { class: 'rlog' }), stat = h('p', { class: 'score' }), idxBox = h('div'), resBox = h('div');
   const startBtn = h('button', { class: 'btn pri', type: 'button' }), allBtn = h('button', { class: 'btn', type: 'button' }), subBtn = h('button', { class: 'btn', type: 'button' }), rstBtn = h('button', { class: 'btn', type: 'button' }, 'Vider l’index');
   const drawBot = () => {
@@ -753,7 +791,6 @@ function mountW4(root) {
   rstBtn.addEventListener('click', () => { W4.visited = []; W4.log = []; W4.seeds = [0]; drawGraph(); drawBot(); drawIdx(); drawRes(); });
   root.append(h('h3', null, 'Le robot d’indexation'), h('p', { class: 'small' }, 'Le robot part de l’annuaire, visite chaque page et suit tous ses liens. Il note les mots de chaque page dans un index. Une page qu’aucun lien ne désigne reste invisible.'),
     h('div', { class: 'files' }, startBtn, allBtn, subBtn, rstBtn), stat, log);
-  /* index */
   const idxIn = h('input', { type: 'text', class: 'mono', value: W4.idxWord, 'aria-label': 'Mot à chercher dans l’index', autocomplete: 'off', spellcheck: 'false', style: 'max-width:200px' });
   const drawIdx = () => {
     idxBox.innerHTML = ''; const idx = buildIndex(W4.visited), k = normW(idxIn.value.trim());
@@ -765,7 +802,6 @@ function mountW4(root) {
   };
   idxIn.addEventListener('input', () => { W4.idxWord = idxIn.value; drawIdx(); });
   root.append(h('h3', null, 'L’index : mot → pages'), h('label', { class: 'fld' }, h('span', null, 'Mot'), idxIn), idxBox);
-  /* requête */
   const qIn = h('input', { type: 'text', value: W4.q, 'aria-label': 'Requête', autocomplete: 'off', spellcheck: 'false' });
   const wR = h('input', { type: 'range', min: 0, max: 100, step: 10, value: W4.w, 'aria-label': 'Importance de la popularité' }), wLab = h('span', { class: 'small' });
   const drawRes = () => {
@@ -805,7 +841,7 @@ function boutiqueReq(method, path, body) {
   W5.last = method + ' ' + path + ' HTTP/1.1\nHost: ' + d + (sent ? '\nCookie: ' + sent : '') + (body ? '\n\nproduit=' + body : '') + '\n\n→ HTTP/1.1 200 OK' + (set ? '\n→ Set-Cookie: ' + set : '') + '\n→ (la page contient le panier de la session ' + sid + ')';
 }
 function adReq(siteDom) {
-  const d = DOMS.ad, allowed = W5.accept && !W5.block, sent = allowed ? jarHeader(d) : ''; let id = allowed && W5.jar[d] && W5.jar[d].id_pub, set = '', known = !!id;
+  const d = DOMS.ad, allowed = W5.accept && !W5.block, sent = allowed ? jarHeader(d) : ''; let id = allowed && W5.jar[d] && W5.jar[d].id_pub, set = '';
   if (!id) { id = 'u' + (W5.ad.next++); set = 'id_pub=' + id + '; SameSite=None; Secure'; if (allowed) (W5.jar[d] = W5.jar[d] || {}).id_pub = id; }
   if (allowed) { const p = W5.ad.profiles[id] = W5.ad.profiles[id] || { sites: [] }; p.sites.push(siteDom); }
   else W5.ad.anon++;
@@ -844,7 +880,6 @@ function cookiesTab(box, redraw) {
   box.append(h('div', { class: 'opts' }, h('label', { class: 'fld chk' }, acc, 'Accepter les cookies'), h('label', { class: 'fld chk' }, blk, 'Bloquer les cookies tiers'),
     h('button', { class: 'btn sm', type: 'button', onclick: () => { W5.jar = {}; toast('Cookies du navigateur effacés'); redraw(); } }, 'Effacer les cookies du navigateur'),
     h('button', { class: 'btn sm', type: 'button', onclick: () => { const t = W5.tab; Object.assign(W5, newW5()); W5.tab = t; W5.loaded = false; redraw(); } }, 'Tout réinitialiser')));
-  /* navigateur */
   const sites = h('div', { class: 'chips', role: 'group', 'aria-label': 'Site visité' }, ['boutique', 'blog'].map(s => h('button', { type: 'button', class: 'chip' + (W5.site === s ? ' on' : ''), 'aria-pressed': W5.site === s ? 'true' : 'false', onclick: () => { W5.site = s; loadSite(); redraw(); } }, 'Aller sur ' + DOMS[s])),
     h('button', { type: 'button', class: 'chip', onclick: () => { loadSite(); redraw(); } }, 'Recharger la page'));
   const page = h('div', { class: 'page mini' });
@@ -951,24 +986,24 @@ const ACT = {
     title: 'HTML et CSS', level: 'Niveau 2 · Construire', time: '25 min', course: 'html',
     goal: 'Écrire une page simple : structurer le contenu avec le HTML, mettre en forme avec le CSS.',
     steps: [
-      'Lisez le code de l’onglet <b>HTML</b> et comparez avec l’aperçu. Quelle balise produit le grand titre ? un paragraphe ?',
-      'Ouvrez l’onglet <b>Structure</b> à droite : le document est un arbre de balises imbriquées.',
-      '<b>Défi 1.</b> Modifiez le titre pour qu’il contienne « SNT ».',
-      '<b>Défis 2 et 3.</b> Ajoutez une liste de 3 éléments : <code class="k">&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code>, puis un lien : <code class="k">&lt;a href="http://cours-reseaux.fr"&gt;Cours&lt;/a&gt;</code>.',
-      '<b>Défi 4.</b> Ajoutez l’image : <code class="k">&lt;img src="logo.svg" alt="Logo du lycée"&gt;</code>. À quoi sert « alt » ?',
-      'Onglet <b>CSS</b>. <b>Défi 5</b> : dans la règle h1, écrivez <code class="k">color: darkblue;</code>. <b>Défi 6</b> : dans la règle body, ajoutez <code class="k">background-color: lightyellow;</code>.',
-      'Cassez volontairement le code (supprimez un <code class="k">&gt;</code> ou une balise fermante) : que fait le navigateur ?'
+      'Lisez le code de l’onglet <b>1. Code HTML</b> et l’<b>Aide-mémoire</b>. Quelle balise produit le grand titre ? un paragraphe ?',
+      'Ouvrez l’onglet <b>Arbre des balises</b> à droite : le document est un arbre de balises imbriquées.',
+      '<b>Défi 1.</b> Modifiez le texte du titre <code class="k">&lt;h1&gt;</code> pour qu’il contienne « SNT » (ex : <code class="k">&lt;h1&gt;Lycée Exemple - SNT&lt;/h1&gt;</code>).',
+      '<b>Défis 2 et 3.</b> Ajoutez une liste de 3 éléments :<br><code class="k">&lt;ul&gt;&lt;li&gt;Internet&lt;/li&gt;&lt;li&gt;Web&lt;/li&gt;&lt;li&gt;Données&lt;/li&gt;&lt;/ul&gt;</code><br>puis un lien :<br><code class="k">&lt;a href="http://cours-reseaux.fr"&gt;Cours&lt;/a&gt;</code>.',
+      '<b>Défi 4.</b> Ajoutez l’image :<br><code class="k">&lt;img src="logo.svg" alt="Logo du lycée"&gt;</code>. À quoi sert « alt » ?',
+      '<b>Défi 5 (Couleur du titre).</b> Écrivez <code class="k">style="color: darkblue;"</code> dans la balise <code class="k">&lt;h1 style="color: darkblue;"&gt;</code>, OU allez dans l’onglet <b>2. Style CSS</b> et ajoutez <code class="k">color: darkblue;</code> dans la règle <code class="k">h1 { ... }</code>.',
+      '<b>Défi 6 (Couleur de fond).</b> Dans l’onglet <b>2. Style CSS</b>, remplacez <code class="k">white</code> par <code class="k">lightyellow</code> (ou <code class="k">aliceblue</code>) dans la règle <code class="k">body</code>.'
     ],
-    defi: { q: 'Sans modifier le HTML, utilisez seulement le CSS pour centrer le titre, mettre en gras les éléments de la liste et encadrer les images. Quelles propriétés avez-vous utilisées ? Que montre cet exercice ?',
-      a: 'text-align: center; sur h1, font-weight: bold; sur li, border: 2px solid black; sur img. Le HTML décrit le contenu et la structure, le CSS décrit la présentation : on peut changer l’aspect de la page sans toucher à son contenu.' },
+    defi: { q: 'Sans modifier le HTML, utilisez seulement l’onglet <b>2. Style CSS</b> pour centrer le titre, mettre en gras les éléments de la liste et encadrer les images. Quelles propriétés avez-vous utilisées ?',
+      a: 'Dans l’onglet CSS : <code>h1 { text-align: center; }</code>, <code>li { font-weight: bold; }</code>, <code>img { border: 2px solid black; }</code>. Le HTML décrit le contenu et la structure, le CSS décrit la présentation : on peut changer tout l’aspect de la page sans toucher au HTML.' },
     qcm: [
       { q: 'HTML signifie…', o: ['HyperText Markup Language', 'High Tech Modern Language', 'HyperText Transfer Language', 'Hyper Tool Making Language'], a: 0, w: 'Langage à balises pour décrire des pages hypertextes.' },
       { q: 'Quel est le rôle du CSS ?', o: ['Transmettre les pages', 'Décrire la présentation (couleurs, polices, mise en page)', 'Traduire les noms de domaine', 'Chiffrer les pages'], a: 1, w: 'CSS : Cascading Style Sheets, feuilles de style.' },
       { q: 'Quelle balise crée un lien ?', o: ['<link>', '<a>', '<url>', '<href>'], a: 1, w: 'Le lien s’écrit <a href="adresse">texte</a> : href est un attribut de la balise a.' },
       { q: 'À quoi sert l’attribut alt d’une image ?', o: ['À changer sa taille', 'À donner l’adresse de l’image', 'À donner un texte de remplacement, lu par les lecteurs d’écran', 'À ajouter une bordure'], a: 2, w: 'Il aide les personnes malvoyantes et s’affiche si l’image est introuvable.' },
-      { q: 'Dans « h1 { color: red; } », que sont h1, color et red ?', o: ['propriété, sélecteur, valeur', 'sélecteur, propriété, valeur', 'valeur, propriété, sélecteur', 'balise, attribut, texte'], a: 1, w: 'h1 est le sélecteur (ce qu’on met en forme), color la propriété, red la valeur.' },
-      { q: 'Une balise <p> n’est pas fermée. Que fait en général le navigateur ?', o: ['Il affiche une page blanche', 'Il refuse la page', 'Il envoie une erreur 404', 'Il corrige comme il peut et affiche la page'], a: 3, w: 'Les navigateurs sont tolérants, mais le résultat peut ne pas être celui attendu : mieux vaut un HTML correct.' },
-      { q: 'Pourquoi sépare-t-on HTML et CSS ?', o: ['Pour pouvoir changer l’apparence sans modifier le contenu', 'Pour que la page soit chiffrée', 'Pour accélérer Internet', 'Parce que le navigateur l’impose'], a: 0, w: 'Une même feuille de style peut servir à toutes les pages d’un site.' }
+      { q: 'Dans « h1 { color: darkblue; } », que sont h1, color et darkblue ?', o: ['propriété, sélecteur, valeur', 'sélecteur, propriété, valeur', 'valeur, propriété, sélecteur', 'balise, attribut, texte'], a: 1, w: 'h1 est le sélecteur (ce qu’on met en forme), color la propriété, darkblue la valeur.' },
+      { q: 'Comment écrire un titre bleu foncé directement dans la balise HTML ?', o: ['<h1 color="darkblue">', '<h1 style="color: darkblue;">', '<h1 css="darkblue">', '<style h1="darkblue">'], a: 1, w: 'On utilise l’attribut HTML style="propriété: valeur;".' },
+      { q: 'Pourquoi sépare-t-on généralement HTML et CSS dans deux fichiers ?', o: ['Pour pouvoir changer l’apparence de tout un site sans modifier le contenu', 'Pour que la page soit chiffrée', 'Pour accélérer Internet', 'Parce que le navigateur l’impose'], a: 0, w: 'Une même feuille de style CSS peut servir à des centaines de pages HTML.' }
     ]
   },
   w4: {
@@ -1127,7 +1162,7 @@ Content-Length: 118
 </ul>
 <h3>Les codes de réponse</h3>
 <table class="ctable"><thead><tr><th>Code</th><th>Famille</th><th>Signification</th></tr></thead><tbody>
-<tr><td><b>200</b> OK</td><td rowspan="1">2xx : succès</td><td>La ressource est envoyée.</td></tr>
+<tr><td><b>200</b> OK</td><td>2xx : succès</td><td>La ressource est envoyée.</td></tr>
 <tr><td><b>301</b> Moved Permanently</td><td>3xx : redirection</td><td>La page a changé d’adresse (en-tête <code>Location</code>). Le navigateur renvoie une requête vers la nouvelle adresse.</td></tr>
 <tr><td><b>403</b> Forbidden</td><td rowspan="2">4xx : erreur du client</td><td>Accès interdit.</td></tr>
 <tr><td><b>404</b> Not Found</td><td>La ressource n’existe pas.</td></tr>
@@ -1144,9 +1179,9 @@ COURSE.push({ id: 'html', t: 'HTML : structurer une page', h: `
  ↑ balise ouvrante + attribut        ↑ contenu          ↑ balise fermante</pre>
 <ul>
 <li>Une balise s’écrit entre <code>&lt;</code> et <code>&gt;</code>. La plupart vont par paires : ouvrante <code>&lt;p&gt;</code> et fermante <code>&lt;/p&gt;</code>.</li>
-<li>Un <b>attribut</b> précise une balise : <code>href</code> donne l’adresse d’un lien, <code>src</code> la source d’une image, <code>alt</code> son texte de remplacement.</li>
+<li>Un <b>attribut</b> précise une balise : <code>href</code> donne l’adresse d’un lien, <code>src</code> la source d’une image, <code>alt</code> son texte de remplacement, <code>style</code> sa mise en forme directe.</li>
 <li>Certaines balises n’ont pas de contenu et ne se ferment pas : <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>.</li>
-<li>Les balises s’<b>imbriquent</b> : une liste contient des éléments, un élément contient du texte. On obtient un <b>arbre</b> (voir l’onglet « Structure » de l’atelier).</li>
+<li>Les balises s’<b>imbriquent</b> : une liste contient des éléments, un élément contient du texte. On obtient un <b>arbre</b> (voir l’onglet « Arbre des balises » de l’atelier).</li>
 </ul>
 <h3>Structure d’un document</h3>
 <pre class="code">&lt;!doctype html&gt;
@@ -1161,17 +1196,14 @@ COURSE.push({ id: 'html', t: 'HTML : structurer une page', h: `
   &lt;/body&gt;
 &lt;/html&gt;</pre>
 <p>Le <code>head</code> contient des informations sur la page (titre de l’onglet, jeu de caractères, feuille de style). Le <code>body</code> contient ce qui s’affiche.</p>
-<h3>Balises courantes</h3>
-<table class="ctable"><thead><tr><th>Balise</th><th>Rôle</th></tr></thead><tbody>
-<tr><td><code>h1</code> à <code>h6</code></td><td>Titres, du plus important au moins important.</td></tr>
-<tr><td><code>p</code></td><td>Paragraphe.</td></tr>
-<tr><td><code>a href="…"</code></td><td>Lien hypertexte.</td></tr>
-<tr><td><code>img src="…" alt="…"</code></td><td>Image avec texte de remplacement.</td></tr>
-<tr><td><code>ul</code>, <code>ol</code>, <code>li</code></td><td>Liste à puces, liste numérotée, élément de liste.</td></tr>
-<tr><td><code>table</code>, <code>tr</code>, <code>td</code>, <code>th</code></td><td>Tableau, ligne, cellule, cellule d’en-tête.</td></tr>
-<tr><td><code>strong</code>, <code>em</code></td><td>Texte important, texte mis en relief.</td></tr>
-<tr><td><code>div</code>, <code>span</code></td><td>Regroupements sans signification particulière (bloc, ou dans une ligne).</td></tr>
-<tr><td><code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code></td><td>Parties de la page : en-tête, menu, contenu principal, pied de page.</td></tr>
+<h3>Balises courantes avec exemples</h3>
+<table class="ctable"><thead><tr><th>Balise</th><th>Rôle</th><th>Exemple prêt à l’emploi</th></tr></thead><tbody>
+<tr><td><code>h1</code> à <code>h6</code></td><td>Titres, du plus grand au plus petit.</td><td><code>&lt;h1&gt;Mon site SNT&lt;/h1&gt;</code></td></tr>
+<tr><td><code>p</code></td><td>Paragraphe.</td><td><code>&lt;p&gt;Voici mon texte.&lt;/p&gt;</code></td></tr>
+<tr><td><code>a href="…"</code></td><td>Lien hypertexte.</td><td><code>&lt;a href="http://cours-reseaux.fr"&gt;Cliquer ici&lt;/a&gt;</code></td></tr>
+<tr><td><code>img src="…" alt="…"</code></td><td>Image avec texte de remplacement.</td><td><code>&lt;img src="logo.svg" alt="Logo du lycée"&gt;</code></td></tr>
+<tr><td><code>ul</code>, <code>ol</code>, <code>li</code></td><td>Liste à puces, liste numérotée, élément de liste.</td><td><code>&lt;ul&gt;&lt;li&gt;Élément 1&lt;/li&gt;&lt;li&gt;Élément 2&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+<tr><td><code>strong</code>, <code>em</code></td><td>Texte important (gras), texte mis en relief (italique).</td><td><code>&lt;strong&gt;Important&lt;/strong&gt;</code></td></tr>
 </tbody></table>
 <h3>Pourquoi bien écrire son HTML ?</h3>
 <ul>
@@ -1179,13 +1211,19 @@ COURSE.push({ id: 'html', t: 'HTML : structurer une page', h: `
 <li>Les <b>textes alternatifs</b> (<code>alt</code>) et les titres bien hiérarchisés rendent la page accessible aux lecteurs d’écran.</li>
 <li>Les moteurs de recherche lisent la structure : le contenu de <code>h1</code> ou de <code>title</code> compte plus que le reste du texte.</li>
 </ul>
-<h3>À faire dans votre navigateur</h3>
-<p>Sur n’importe quel site : <b>Ctrl + U</b> affiche le code source de la page, <b>F12</b> ouvre les outils de développement, avec l’arbre des balises. Vous voyez le HTML que le serveur a envoyé.</p>
 <div class="retain"><b>À retenir.</b> HTML = contenu et structure, avec des balises et des attributs imbriqués. Le navigateur transforme ce code en page affichée.</div>` });
 
 COURSE.push({ id: 'css', t: 'CSS : mettre en forme', h: `
 <p>Le <b>CSS</b> (<i>Cascading Style Sheets</i>, « feuilles de style en cascade ») décrit la <b>présentation</b> : couleurs, polices, tailles, marges, positions.</p>
-<h3>Une règle CSS</h3>
+<h3>Les 3 façons d’appliquer du CSS</h3>
+<ol>
+<li><b>Dans un fichier séparé</b> (ex : <code>style.css</code>) : la méthode professionnelle, qui permet de donner le même style à toutes les pages d’un site.</li>
+<li><b>Dans une balise <code>&lt;style&gt;</code></b> en haut de la page HTML.</li>
+<li><b>Directement dans une balise HTML</b> avec l’attribut <code>style="..."</code>. Exemple :<br>
+<pre class="code">&lt;h1 style="color: darkblue;"&gt;Titre bleu foncé&lt;/h1&gt;
+&lt;p style="color: darkgreen; font-size: 18px;"&gt;Paragraphe vert&lt;/p&gt;</pre></li>
+</ol>
+<h3>Syntaxe d’une règle CSS (dans un fichier CSS)</h3>
 <pre class="code">h1 {
   color: darkblue;
   text-align: center;
@@ -1195,16 +1233,9 @@ COURSE.push({ id: 'css', t: 'CSS : mettre en forme', h: `
 <li><b>color</b> et <b>text-align</b> sont des <b>propriétés</b>.</li>
 <li><b>darkblue</b> et <b>center</b> sont les <b>valeurs</b>. Chaque déclaration se termine par un point-virgule.</li>
 </ul>
-<h3>Les sélecteurs</h3>
-<table class="ctable"><thead><tr><th>Sélecteur</th><th>Désigne</th></tr></thead><tbody>
-<tr><td><code>p</code></td><td>Tous les paragraphes.</td></tr>
-<tr><td><code>.important</code></td><td>Tous les éléments avec <code>class="important"</code>.</td></tr>
-<tr><td><code>#titre</code></td><td>L’élément avec <code>id="titre"</code> (un id est unique dans la page).</td></tr>
-<tr><td><code>ul li</code></td><td>Les <code>li</code> situés à l’intérieur d’un <code>ul</code>.</td></tr>
-</tbody></table>
-<h3>Quelques propriétés</h3>
+<h3>Quelques propriétés courantes</h3>
 <table class="ctable"><thead><tr><th>Propriété</th><th>Effet</th><th>Exemple</th></tr></thead><tbody>
-<tr><td><code>color</code></td><td>Couleur du texte</td><td><code>color: red;</code></td></tr>
+<tr><td><code>color</code></td><td>Couleur du texte</td><td><code>color: darkblue;</code></td></tr>
 <tr><td><code>background-color</code></td><td>Couleur de fond</td><td><code>background-color: lightyellow;</code></td></tr>
 <tr><td><code>font-family</code>, <code>font-size</code></td><td>Police, taille</td><td><code>font-size: 18px;</code></td></tr>
 <tr><td><code>font-weight</code></td><td>Gras</td><td><code>font-weight: bold;</code></td></tr>
@@ -1212,162 +1243,56 @@ COURSE.push({ id: 'css', t: 'CSS : mettre en forme', h: `
 <tr><td><code>margin</code>, <code>padding</code></td><td>Espace autour, espace dedans</td><td><code>padding: 10px;</code></td></tr>
 <tr><td><code>border</code></td><td>Bordure</td><td><code>border: 2px solid black;</code></td></tr>
 </tbody></table>
-<p>Une couleur s’écrit par son <b>nom</b> (<code>red</code>), en <b>hexadécimal</b> <code>#rrggbb</code> (<code>#2e6da4</code> : rouge 2e, vert 6d, bleu a4) ou avec <code>rgb(46, 109, 164)</code>.</p>
-<h3>Cascade et héritage</h3>
-<ul>
-<li>Quand deux règles s’appliquent au même élément, la plus <b>précise</b> l’emporte ; à précision égale, la <b>dernière</b> écrite l’emporte.</li>
-<li>Beaucoup de propriétés (couleur du texte, police) sont <b>héritées</b> : un élément les reprend de son parent.</li>
-</ul>
-<h3>Où écrire le CSS ?</h3>
-<ul>
-<li>Dans un fichier à part <code>style.css</code>, relié avec <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> (la meilleure solution : une feuille pour tout un site).</li>
-<li>Dans une balise <code>&lt;style&gt;</code> de la page.</li>
-<li>Dans un attribut <code>style="…"</code> sur un élément.</li>
-</ul>
-<div class="retain"><b>À retenir.</b> HTML = quoi (contenu, structure). CSS = comment (présentation). Une règle : sélecteur { propriété: valeur; }. Séparer les deux permet de changer l’apparence sans toucher au contenu.</div>` });
+<p>Une couleur s’écrit par son <b>nom anglais</b> (<code>darkblue</code>, <code>red</code>, <code>lightyellow</code>), en <b>hexadécimal</b> <code>#rrggbb</code> (<code>#2e6da4</code>) ou avec <code>rgb(46, 109, 164)</code>.</p>
+<div class="retain"><b>À retenir.</b> HTML = quoi (contenu, structure). CSS = comment (présentation). Une règle : sélecteur { propriété: valeur; } ou style="propriété: valeur;".</div>` });
 
 COURSE.push({ id: 'moteurs', t: 'Les moteurs de recherche', h: `
 <p>Un moteur de recherche ne parcourt pas le Web quand vous tapez une requête : il l’a fait avant. Il travaille en trois étapes.</p>
 <h3>1. Explorer</h3>
-<p>Des programmes appelés <b>robots d’indexation</b> (<i>crawlers</i>) partent de pages connues, lisent chaque page et <b>suivent tous ses liens</b>, de proche en proche. Une page que personne ne cite n’est jamais découverte, sauf si son propriétaire la signale au moteur. Un fichier <code>robots.txt</code> permet à un site de demander aux robots d’éviter certaines pages.</p>
+<p>Des programmes appelés <b>robots d’indexation</b> (<i>crawlers</i>) partent de pages connues, lisent chaque page et <b>suivent tous ses liens</b>, de proche en proche. Une page que personne ne cite n’est jamais découverte, sauf si son propriétaire la signale au moteur.</p>
 <h3>2. Indexer</h3>
 <p>Pour chaque page lue, le moteur note les mots qu’elle contient (sans les mots vides comme « le » ou « de »). Il construit un <b>index</b> : pour chaque mot, la liste des pages qui le contiennent.</p>
-<table class="ctable"><thead><tr><th>Mot</th><th>Pages qui le contiennent</th></tr></thead><tbody>
-<tr><td>web</td><td>web-histoire.fr, lycee-exemple.fr/snt, cours-reseaux.fr…</td></tr>
-<tr><td>chocolat</td><td>cuisine-facile.fr/gateau, gateau-gratuit.fr…</td></tr>
-</tbody></table>
-<p>Grâce à cet index, le moteur répond en une fraction de seconde sans relire le Web.</p>
 <h3>3. Classer</h3>
-<p>À chaque requête, le moteur retrouve les pages qui contiennent les mots demandés, puis les <b>classe</b> avec plusieurs critères :</p>
-<ul>
-<li>la <b>pertinence</b> : combien de fois et où les mots apparaissent (le titre compte plus que le texte) ;</li>
-<li>la <b>popularité</b> : combien de pages pointent vers elle. L’idée du <b>PageRank</b> de Google (1998) est qu’une page est importante si des pages importantes pointent vers elle ;</li>
-<li>d’autres critères : langue, lieu, fraîcheur, vitesse de chargement, et la <b>personnalisation</b> d’après l’historique de l’utilisateur.</li>
-</ul>
-<h3>Référencement et triche</h3>
-<ul>
-<li>Le <b>référencement</b> (SEO) consiste à améliorer la position d’un site : bons titres, contenu utile, liens depuis d’autres sites.</li>
-<li>Répéter un mot-clé des dizaines de fois (le <b>bourrage de mots-clés</b>) est une triche que les moteurs pénalisent : c’est le rôle des critères de popularité. C’est ce que montre le faux site « gateau-gratuit.fr » de l’atelier.</li>
-</ul>
-<h3>Publicité, biais et esprit critique</h3>
-<ul>
-<li>Les résultats <b>sponsorisés</b> sont payés par des annonceurs et signalés comme tels.</li>
-<li>Le moteur garde souvent trace de vos requêtes : ce sont des données personnelles.</li>
-<li>L’ordre des résultats n’est pas une mesure de vérité. Il faut croiser plusieurs sources et regarder qui publie.</li>
-<li>Une grande partie du Web n’est pas indexée : pages derrière un mot de passe, messageries, pages sans lien entrant.</li>
-</ul>
-<div class="retain"><b>À retenir.</b> Un moteur explore (robot et liens), indexe (mot → pages), puis classe (pertinence et popularité) pour chaque requête. Les résultats dépendent du moteur, de l’utilisateur et de la publicité.</div>` });
+<p>À chaque requête, le moteur retrouve les pages qui contiennent les mots demandés, puis les <b>classe</b> selon la pertinence (mots dans le titre ou le texte) et la popularité (nombre de liens entrants).</p>
+<div class="retain"><b>À retenir.</b> Un moteur explore (robot et liens), indexe (mot → pages), puis classe (pertinence et popularité) pour chaque requête.</div>` });
 
 COURSE.push({ id: 'cookies', t: 'Cookies et traces', h: `
 <h3>Qu’est-ce qu’un cookie ?</h3>
 <p>Un <b>cookie</b> est une petite information qu’un site demande au navigateur de mémoriser, et que le navigateur lui <b>renvoie à chaque requête suivante</b> vers ce site.</p>
 <pre class="code">Réponse du serveur :   Set-Cookie: session=S1000; Path=/
 Requêtes suivantes :   Cookie: session=S1000</pre>
-<h3>À quoi servent-ils ?</h3>
-<ul>
-<li><b>Garder une session</b> : rester connecté, garder un panier. Le cookie contient seulement un identifiant ; le panier est stocké sur le serveur, qui retrouve votre session grâce à cet identifiant.</li>
-<li><b>Mémoriser des préférences</b> : langue, thème.</li>
-<li><b>Mesurer l’audience</b>, et surtout <b>suivre les internautes</b> pour la publicité.</li>
-</ul>
-<p>Un cookie de <b>session</b> disparaît à la fermeture du navigateur ; un cookie <b>persistant</b> a une date d’expiration (parfois très lointaine).</p>
 <h3>Cookies propres et cookies tiers</h3>
 <ul>
-<li>Un cookie <b>propre</b> est déposé par le site que vous visitez.</li>
-<li>Un cookie <b>tiers</b> est déposé par un autre domaine dont le contenu est intégré dans la page (publicité, bouton de partage…).</li>
+<li>Un cookie <b>propre</b> est déposé par le site que vous visitez (ex : garder votre panier).</li>
+<li>Un cookie <b>tiers</b> est déposé par un autre domaine dont le contenu est intégré dans la page (publicité, bouton de partage…) afin de suivre votre navigation d’un site à l’autre.</li>
 </ul>
-<p>Si deux sites intègrent la publicité du même tiers, le navigateur renvoie à ce tiers <b>le même cookie</b> depuis les deux sites. Le tiers reconnaît alors le visiteur et reconstitue sa navigation, pour lui proposer des publicités ciblées. C’est ce que montre l’atelier.</p>
-<h3>Autres traceurs</h3>
-<ul>
-<li>Les <b>pixels espions</b> : images invisibles chargées depuis un serveur de suivi.</li>
-<li>L’<b>empreinte numérique</b> (<i>fingerprinting</i>) : combinaison de réglages du navigateur (écran, polices, langue…) assez unique pour reconnaître un visiteur sans cookie.</li>
-<li>L’<b>adresse IP</b>, que tout site visité reçoit.</li>
-</ul>
-<h3>Le cadre juridique</h3>
-<ul>
-<li>Les traces laissées sur le Web sont des <b>données personnelles</b> : elles permettent de reconnaître une personne.</li>
-<li>Le <b>RGPD</b> (règlement européen, en vigueur depuis 2018) encadre leur usage. En France, la <b>CNIL</b> contrôle son application.</li>
-<li>Pour les cookies qui ne sont pas indispensables (traçage publicitaire), le site doit demander le <b>consentement</b> : libre, éclairé, spécifique. <b>Refuser doit être aussi simple qu’accepter.</b></li>
-<li>Les cookies strictement nécessaires (session, panier) ne demandent pas de consentement.</li>
-</ul>
-<h3>Se protéger</h3>
-<ul>
-<li>Refuser les cookies non nécessaires, effacer régulièrement les cookies, bloquer les cookies tiers dans les paramètres du navigateur.</li>
-<li>La <b>navigation privée</b> n’enregistre ni l’historique ni les cookies après fermeture de la fenêtre, mais ne rend pas anonyme : le site visité, votre fournisseur d’accès, ou votre établissement voient quand même la connexion.</li>
-</ul>
-<h3>À faire dans votre navigateur</h3>
-<p>Ouvrez les outils de développement (<b>F12</b>), onglet « Application » ou « Stockage », rubrique « Cookies » : vous voyez les cookies du site avec leur nom, leur valeur et leur date d’expiration. Les réglages de confidentialité du navigateur permettent de les effacer ou de les bloquer.</p>
-<div class="retain"><b>À retenir.</b> Cookie = information renvoyée au site à chaque requête (Set-Cookie puis Cookie). Les cookies tiers permettent de suivre un internaute d’un site à l’autre. Le RGPD exige un consentement clair pour les cookies non nécessaires.</div>` });
+<div class="retain"><b>À retenir.</b> Cookie = information renvoyée au site à chaque requête. Le RGPD et la CNIL imposent que refuser les cookies publicitaires soit aussi simple que les accepter.</div>` });
 
 COURSE.push({ id: 'secu', t: 'Sécurité : HTTPS et hameçonnage', h: `
 <h3>HTTP et HTTPS</h3>
-<p>En <b>HTTP</b>, tout circule en clair : une personne qui écoute le réseau (Wi-Fi public, par exemple) peut lire les pages, les mots de passe, les formulaires. <b>HTTPS</b> est HTTP à l’intérieur d’une connexion chiffrée par le protocole <b>TLS</b> (successeur de SSL), sur le port 443. Il apporte :</p>
-<ul>
-<li>la <b>confidentialité</b> : un espion ne voit que des données illisibles ;</li>
-<li>l’<b>intégrité</b> : le contenu ne peut pas être modifié en route sans que cela se voie ;</li>
-<li>l’<b>authenticité</b> : on a la preuve que l’on parle bien au serveur qui détient le certificat du nom de domaine.</li>
-</ul>
-<h3>Chiffrer, en deux mots</h3>
-<ul>
-<li>Chiffrer transforme un message en suite illisible à l’aide d’une <b>clé</b> ; sans la clé, on ne peut pas retrouver le message.</li>
-<li>Au début d’une connexion TLS, le navigateur et le serveur utilisent un <b>chiffrement à clé publique</b> pour se mettre d’accord sur une clé secrète commune, puis chiffrent toute la suite avec elle.</li>
-</ul>
-<h3>Le certificat</h3>
-<p>Un <b>certificat</b> associe une clé à un <b>nom de domaine</b>. Il est signé par une <b>autorité de certification</b> que le navigateur connaît. Le navigateur vérifie que le nom du certificat correspond au site visité, que l’autorité est reconnue et que le certificat n’est pas expiré. Sinon, il affiche un avertissement.</p>
-<p><b>Attention</b> : le cadenas prouve que la <b>connexion</b> est protégée vers le domaine affiché, pas que le site est honnête. Des sites frauduleux utilisent aussi HTTPS.</p>
+<p>En <b>HTTP</b>, tout circule en clair sur le réseau. <b>HTTPS</b> chiffre les échanges grâce au protocole <b>TLS</b> : confidentialité, intégrité et authenticité du serveur grâce à son certificat.</p>
+<p><b>Attention</b> : le cadenas prouve que la <b>connexion</b> est chiffrée, pas que le site est honnête.</p>
 <h3>L’hameçonnage (<i>phishing</i>)</h3>
-<p>Un message (courriel, SMS) imite une banque, une administration ou un service connu et pousse à cliquer sur un lien vers un <b>faux site</b> pour récupérer identifiants, mots de passe ou numéros de carte.</p>
-<ul>
-<li><b>Lire le domaine</b> : de droite à gauche, jusqu’au premier point avant l’extension. <code>banque-exemple.fr.verif-securite.com</code> appartient à <code>verif-securite.com</code>.</li>
-<li>Repérer les <b>fausses lettres</b> (<code>banque-exemp1e.fr</code>), les tirets ajoutés, les extensions inhabituelles.</li>
-<li>Se méfier de l’<b>urgence</b>, de la menace (« compte bloqué »), des fautes, des pièces jointes inattendues.</li>
-<li>Ne pas cliquer : taper soi-même l’adresse du site ou utiliser ses favoris.</li>
-<li>Signaler le message, et si l’on a donné ses informations, changer le mot de passe et prévenir l’organisme concerné. Le site <b>cybermalveillance.gouv.fr</b> propose de l’aide.</li>
-</ul>
-<h3>Quelques bonnes pratiques</h3>
-<ul>
-<li>Un mot de passe <b>long</b>, <b>différent pour chaque site</b>, éventuellement géré par un gestionnaire de mots de passe.</li>
-<li>La <b>double authentification</b> quand elle existe.</li>
-<li>Mettre à jour le système et le navigateur.</li>
-<li>Éviter de saisir des informations sensibles sur un site en HTTP, ou depuis un Wi-Fi public sans protection.</li>
-</ul>
-<div class="retain"><b>À retenir.</b> HTTPS = HTTP + TLS : confidentialité, intégrité, authenticité du serveur. Le cadenas ne garantit pas l’honnêteté. Contre l’hameçonnage : lire le domaine principal, ne pas cliquer sous la pression.</div>` });
-
-COURSE.push({ id: 'limites', t: 'Ce que la page simplifie', h: `
-<p>Cette page est un outil pédagogique. Elle simplifie la réalité sur plusieurs points :</p>
-<ul>
-<li>Le Web des ateliers est <b>fictif</b> : aucun vrai site n’est affiché ni consulté.</li>
-<li>Le simulateur HTTP ne montre qu’une requête par page : en réalité, images, feuilles de style et scripts déclenchent d’autres requêtes. Il n’y a ni cache ni compression.</li>
-<li>L’aperçu HTML n’exécute <b>aucun script</b> ; les formulaires et les images extérieures sont ignorés. Seules deux images sont disponibles : logo.svg et planete.svg.</li>
-<li>Le moteur de recherche est très simplifié : il exige tous les mots, compte les occurrences et les liens entrants, sans calcul itératif de type PageRank, sans personnalisation.</li>
-<li>Les cookies sont simplifiés (pas de durée de vie, pas de SameSite détaillé). Le « chiffrement » affiché pour HTTPS est une illustration, pas un vrai algorithme.</li>
-<li>Les durées et les identifiants sont fictifs.</li>
-</ul>` });
+<p>Pour vérifier l’adresse d’un site, on lit le nom de domaine de <b>droite à gauche</b>, juste avant l’extension : dans <code>banque-exemple.fr.verif-securite.com</code>, le vrai site est <code>verif-securite.com</code>.</p>
+<div class="retain"><b>À retenir.</b> HTTPS = HTTP + TLS. Contre l’hameçonnage : lire le domaine principal juste avant l’extension, ne jamais cliquer dans l’urgence.</div>` });
 
 COURSE.push({ id: 'glossaire', t: 'Glossaire', h: `
 <dl class="gloss">
-<dt>Attribut</dt><dd>Précision donnée à une balise HTML (href, src, alt…).</dd>
+<dt>Attribut</dt><dd>Précision donnée à une balise HTML (href, src, alt, style…).</dd>
 <dt>Balise</dt><dd>Élément de syntaxe HTML écrit entre &lt; et &gt;.</dd>
 <dt>Certificat</dt><dd>Document qui associe une clé à un nom de domaine, signé par une autorité.</dd>
-<dt>Chiffrement</dt><dd>Transformation d’un message en suite illisible sans la clé.</dd>
 <dt>Client</dt><dd>Programme qui demande un service (le navigateur).</dd>
 <dt>CNIL</dt><dd>Autorité française qui veille à la protection des données personnelles.</dd>
 <dt>Cookie</dt><dd>Information mémorisée par le navigateur et renvoyée au site à chaque requête.</dd>
 <dt>CSS</dt><dd>Langage de mise en forme des pages.</dd>
 <dt>Domaine principal</dt><dd>Nom situé juste avant l’extension (lycee-exemple.fr).</dd>
-<dt>Hameçonnage</dt><dd>Fraude qui imite un site ou un message connu pour voler des informations.</dd>
+<dt>Hameçonnage</dt><dd>Fraude qui imite un site connu pour voler des informations.</dd>
 <dt>HTML</dt><dd>Langage à balises qui décrit le contenu d’une page.</dd>
 <dt>HTTP, HTTPS</dt><dd>Protocole du Web ; sa version chiffrée.</dd>
-<dt>Hyperlien</dt><dd>Lien qui relie une page à une autre.</dd>
 <dt>Index</dt><dd>Table qui associe chaque mot aux pages qui le contiennent.</dd>
-<dt>Moteur de recherche</dt><dd>Service qui explore, indexe et classe les pages du Web.</dd>
-<dt>Navigateur</dt><dd>Logiciel qui demande et affiche les pages du Web.</dd>
-<dt>PageRank</dt><dd>Méthode de classement de Google fondée sur les liens entre pages.</dd>
 <dt>RGPD</dt><dd>Règlement européen sur la protection des données personnelles.</dd>
-<dt>Robot d’indexation</dt><dd>Programme qui parcourt le Web en suivant les liens.</dd>
 <dt>Serveur web</dt><dd>Programme qui répond aux requêtes HTTP.</dd>
-<dt>TLS</dt><dd>Protocole qui chiffre les échanges (HTTPS).</dd>
 <dt>URL</dt><dd>Adresse d’une ressource du Web.</dd>
-<dt>W3C</dt><dd>Organisme qui définit les standards du Web.</dd>
 </dl>` });
 /*COURSE-END*/
 
@@ -1402,7 +1327,7 @@ function renderAct() {
   box.hidden = !AS.open; box.classList.toggle('sheet', AS.open && isSmall());
   if (!AS.open) { box.innerHTML = ''; return; }
   const oldB = box.querySelector('.pbody'), tag = AS.key + '|' + AS.tab, keep = oldB && box.dataset.k === tag ? oldB.scrollTop : 0;
-box.dataset.k = tag;
+  box.dataset.k = tag;
   box.innerHTML = '';
   const a = ACT[AS.key];
   const close = h('button', { class: 'btn sm', type: 'button', onclick: () => { AS.open = false; renderAct(); } }, 'Fermer');
@@ -1415,7 +1340,7 @@ box.dataset.k = tag;
   if (AS.tab === 'steps') {
     body.append(h('p', { class: 'small' }, a.level + ' · environ ' + a.time), h('div', { class: 'goal' }, h('b', null, 'Objectif. '), a.goal));
     body.append(h('ol', { class: 'steps' }, a.steps.map(s => h('li', { html: s }))));
-    body.append(h('div', { class: 'defi' }, h('b', null, 'Défi'), h('p', { html: a.defi.q }), h('details', null, h('summary', null, 'Voir la réponse'), h('p', { html: a.defi.a }))));
+    body.append(h('div', { class: 'defi' }, h('b', null, 'Défi bonus'), h('p', { html: a.defi.q }), h('details', null, h('summary', null, 'Voir la réponse'), h('p', { html: a.defi.a }))));
     if (a.course) body.append(h('p', null, h('button', { class: 'btn', type: 'button', onclick: () => openCourse(a.course) }, 'Voir le cours : ' + courseSection(a.course).t)));
     body.append(h('p', null, h('button', { class: 'btn', type: 'button', onclick: ev => {
       const b = ev.currentTarget;
@@ -1444,7 +1369,7 @@ box.dataset.k = tag;
     if (show) row.append(h('button', { class: 'btn', type: 'button', onclick: () => { AS.st[AS.key] = { a: {}, checked: false, shown: false }; actSave(); renderAct(); } }, 'Recommencer'));
     body.append(row);
   }
-box.append(body); body.scrollTop = keep;
+  box.append(body); body.scrollTop = keep;
 }
 function actToggle() {
   if (CS.open) { CS.open = false; renderCourse(); }
@@ -1493,11 +1418,9 @@ $('#bHelp').addEventListener('click', () => {
 
 /* ---------- démarrage ---------- */
 (function init() {
-  const cd = lsGet(KEYS.code, null);
   AS.open = !isSmall();
   renderSeg(); mountWs(); renderAct(); renderCourse();
 })();
-
 </script>
-
-</body></html>
+</body>
+</html>

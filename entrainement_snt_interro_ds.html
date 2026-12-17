@@ -16,7 +16,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Entraînement SNT en Python">
 <meta property="og:title" content="Entraînement SNT en Python : questions, corrigés et examen chronométré">
-<meta property="og:description" content="Révisez les thèmes de SNT avec des questions Python à trois niveaux (★, ★★, ★★★) : mode entraînement avec explications détaillées et mode examen avec chrono.">
+<meta property="og:description" content="Révisez les thèmes de SNT avec des questions Python à trois niveaux (●, ●●, ●●●) : mode entraînement avec explications détaillées et mode examen avec chrono.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Entraînement SNT en Python">
 <meta name="twitter:description" content="Questions Python à trois niveaux sur tous les thèmes de SNT, avec corrigés détaillés et mode examen chronométré.">
@@ -1997,7 +1997,7 @@ print(commande)`, ans: '80', e: 'Régulation proportionnelle : l’écart vaut 2
 /* ---------- données dérivées ---------- */
 (() => { const c = {}; Q.forEach(q => { const k = q.s + q.l; c[k] = (c[k] || 0) + 1; q.id = q.s + '-' + q.l + '-' + c[k]; }); })();
 const SEC = Object.fromEntries(SECS.map(s => [s.id, s]));
-const STAR = { 1: '★', 2: '★★', 3: '★★★' }, LVN = { 1: 'Niveau ★ · facile', 2: 'Niveau ★★ · intermédiaire', 3: 'Niveau ★★★ · difficile' }, PTS = { 1: 1, 2: 2, 3: 3 };
+const STAR = { 1: '●', 2: '●●', 3: '●●●' }, LVN = { 1: 'Niveau 1 ● · facile', 2: 'Niveau 2 ●● · intermédiaire', 3: 'Niveau 3 ●●● · difficile' }, PTS = { 1: 1, 2: 2, 3: 3 };
 const store = () => { const d = lsGet(KEYS.act, null); return d && d.res ? d : { res: {}, exams: [] }; };
 const saveStore = d => lsSet(KEYS.act, d);
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -3562,7 +3562,7 @@ function cfgBlock(root, redraw, o) {
     h('h3', null, 'Niveaux'),
     h('div', { class: 'chips', role: 'group', 'aria-label': 'Niveaux' }, [1, 2, 3].map(l => h('button', { type: 'button', class: 'chip' + (CFG.lvs.includes(l) ? ' on' : ''), 'aria-pressed': CFG.lvs.includes(l) ? 'true' : 'false', onclick: () => tog(CFG.lvs, l) }, STAR[l] + ' ' + ['facile', 'intermédiaire', 'difficile'][l - 1]))));
 }
-const LEGEND = h('p', { class: 'small' }, '★ : lire un petit programme et en prédire le résultat · ★★ : combiner plusieurs notions · ★★★ : raisonner sur un programme plus long ou écrire une fonction.');
+const LEGEND = h('p', { class: 'small' }, '● : lire un petit programme et en prédire le résultat · ●● : combiner plusieurs notions · ●●● : raisonner sur un programme plus long ou écrire une fonction.');
 
 /* ---------- ENTRAÎNEMENT ---------- */
 const T = { sess: null };
@@ -3809,7 +3809,7 @@ init();
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

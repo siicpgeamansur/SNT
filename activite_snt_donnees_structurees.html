@@ -829,8 +829,8 @@ const ACT = {
       a: 'Camille : la colonne club est vide (elle n’a pas de club, ou la donnée est manquante). Nathan : club n° 9, un numéro qui n’existe pas dans la table des clubs (clé étrangère orpheline, donc erreur de saisie). Pour corriger : renseigner le club de Camille si elle en a un, et remplacer le n° 9 de Nathan par un numéro valide de 1 à 4.' },
     qcm: [
       { q: 'Pourquoi sépare-t-on les données en plusieurs tables ?', o: ['Pour utiliser plus de place', 'Pour éviter de répéter les informations et les incohérences', 'Pour ralentir les recherches', 'Pour cacher des colonnes'], a: 1, w: 'Chaque information n’est écrite qu’une fois : une modification n’a lieu qu’à un seul endroit.' },
-      { q: 'Une clé primaire est…', o: ['Une colonne qui identifie de façon unique chaque ligne', 'Un mot de passe', 'La première colonne, toujours', 'Une colonne de dates'], a: 0, w: 'Exemple : id_club identifie un seul club.' },
-      { q: 'La colonne « club » de la table élèves est une clé étrangère. Cela signifie que…', o: ['Elle est écrite en anglais', 'Elle contient des valeurs de la clé primaire d’une autre table', 'Elle ne sert à rien', 'Elle est cachée'], a: 1, w: 'Une clé étrangère renvoie vers la clé primaire d’une autre table.' },
+      { q: '★ Une clé primaire est…', o: ['Une colonne qui identifie de façon unique chaque ligne', 'Un mot de passe', 'La première colonne, toujours', 'Une colonne de dates'], a: 0, w: 'Exemple : id_club identifie un seul club.' },
+      { q: '★ La colonne « club » de la table élèves est une clé étrangère. Cela signifie que…', o: ['Elle est écrite en anglais', 'Elle contient des valeurs de la clé primaire d’une autre table', 'Elle ne sert à rien', 'Elle est cachée'], a: 1, w: 'Une clé étrangère renvoie vers la clé primaire d’une autre table.' },
       { q: 'Dans la jointure par défaut, Camille n’apparaît pas car…', o: ['Elle est absente', 'Son club n’est pas renseigné, il n’y a pas de correspondance', 'Elle est dans une autre classe', 'Son prénom est trop long'], a: 1, w: 'La valeur est vide : aucune ligne de clubs ne correspond.' },
       { q: 'Nathan a le club n° 9. Que dit-on de cette valeur ?', o: ['Elle est correcte', 'Elle ne correspond à aucun club : c’est une erreur d’intégrité', 'Elle est un décimal', 'Elle est une clé primaire'], a: 1, w: 'La clé étrangère doit toujours renvoyer à une clé primaire existante.' },
       { q: 'Si le club Robotique change de salle, combien de cellules faut-il modifier avec deux tables ?', o: ['1', '2', '8', 'Toutes'], a: 0, w: 'La salle n’est écrite qu’une seule fois, dans la table des clubs.' },
@@ -976,11 +976,13 @@ COURSE.push({ id: 'calculs', t: 'Calculs et statistiques', h: `
 
 COURSE.push({ id: 'croiser', t: 'Croiser des tables : clés et jointures', h: `
 <p>Quand une information concerne plusieurs objets (le club d’un élève, l’auteur d’un livre), la répéter à chaque ligne crée des <b>redondances</b> : de la place perdue, et des risques d’incohérence à la moindre modification. On préfère mettre cette information dans <b>une autre table</b>.</p>
+<div class="plus">
 <h3>Clé primaire et clé étrangère</h3>
 <ul>
 <li>La <b>clé primaire</b> est un descripteur dont la valeur identifie de façon <b>unique</b> chaque enregistrement (par exemple <code>id_club</code>).</li>
 <li>Une <b>clé étrangère</b> est un descripteur dont les valeurs sont des clés primaires d’une autre table (la colonne <code>club</code> de la table des élèves).</li>
 </ul>
+</div>
 <h3>La jointure</h3>
 <p>Une <b>jointure</b> associe chaque ligne d’une table aux lignes d’une autre qui ont la même valeur de clé. On obtient un tableau plus complet, sans avoir répété les données.</p>
 <h3>Qualité des données</h3>
@@ -991,7 +993,9 @@ COURSE.push({ id: 'croiser', t: 'Croiser des tables : clés et jointures', h: `
 </ul>
 <div class="retain"><b>À retenir.</b> Clé primaire = identifiant unique d’une ligne. Clé étrangère = renvoi vers la clé primaire d’une autre table. La jointure relie les tables et évite les redondances.</div>` });
 
-COURSE.push({ id: 'bases', t: 'Bases de données', h: `
+COURSE.push({ id: 'bases', t: 'Bases de données ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <p>Quand les données sont nombreuses, partagées par beaucoup d’utilisateurs et modifiées en permanence, un simple fichier ne suffit plus. On utilise une <b>base de données</b>, gérée par un <b>système de gestion de base de données</b> (SGBD).</p>
 <h3>Ce que fait un SGBD</h3>
 <ul>
@@ -1330,7 +1334,7 @@ $('#bHelp').addEventListener('click', () => {
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

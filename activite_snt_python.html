@@ -1406,7 +1406,7 @@ const PYEX = {
       hint: 'La fonction affiche la valeur mais ne la renvoie pas : resultat vaut None.',
       solution: 'def moyenne(a, b):\n    m = (a + b) / 2\n    return m\n\nresultat = moyenne(10, 15)\nprint("Le résultat plus 1 vaut", resultat + 1)' },
     { id: 'a5l2', kind: 'try', title: 'Un module : random',
-      html: 'Un <b>module</b> est une boîte à outils qu’on importe. <code>random.randint(a, b)</code> tire un entier au hasard entre a et b inclus. Exécute plusieurs fois le programme : le nombre secret change. La zone « Entrées » contient ta proposition.',
+      html: 'Un <b>module</b> est une boîte à outils qu’on importe. <code>random.randint(a, b)</code> tire un entier au hasard entre a et b inclus. Exécutez plusieurs fois le programme : le nombre secret change. La zone « Entrées » contient votre proposition.',
       code: 'import random\n\nsecret = random.randint(1, 10)\nprint("Le nombre secret est entre 1 et 10")\nproposition = int(input("Ta proposition : "))\nif proposition == secret:\n    print("Gagné !")\nelse:\n    print("Perdu, c\'était", secret)',
       inputs: '5' },
     { id: 'a5e4', kind: 'exo', title: 'Mini-projet : devine le nombre',
@@ -1520,7 +1520,7 @@ function codeBox(ex, onProgress) {
   function verify() {
     fb.innerHTML = ''; extra.innerHTML = ''; const r = pyCheck(ex, ed.ta.value); render(pyRun(ed.ta.value, { inputs: inputs() }));
     const fails = r.results.filter(x => !x.ok);
-    if (r.pass) { if (!st.ok) { st.ok = true; pySave(); refreshStatus(); onProgress && onProgress(); } fb.append(h('div', { class: 'pok', role: 'status' }, h('b', null, 'Bravo ! '), (r.results.length > 1 ? 'Les ' + r.results.length + ' vérifications sont réussies' : 'La vérification est réussie') + '. Tu peux comparer avec la solution proposée.')); }
+    if (r.pass) { if (!st.ok) { st.ok = true; pySave(); refreshStatus(); onProgress && onProgress(); } fb.append(h('div', { class: 'pok', role: 'status' }, h('b', null, 'Bravo ! '), (r.results.length > 1 ? 'Les ' + r.results.length + ' vérifications sont réussies' : 'La vérification est réussie') + '. Vous pouvez comparer avec la solution proposée.')); }
     else fb.append(h('div', { class: 'pko', role: 'status' }, h('b', null, 'Pas encore. '), 'Vérifications échouées : ' + fails.length + ' sur ' + r.results.length + '.', h('ul', null, fails.slice(0, 4).map(f => h('li', null, h('b', null, f.label + ' : '), f.detail.includes('\n') ? h('pre', null, f.detail) : f.detail)))));
   }
   const btns = h('div', { class: 'pbtns' }, h('button', { class: 'btn pri sm', type: 'button', onclick: run }, '▶ Exécuter'), h('button', { class: 'btn sm', type: 'button', onclick: stepper }, 'Pas à pas'));
@@ -1558,11 +1558,11 @@ function pyWorkshop(id, title, hint, heading, intro) {
     },
     reset() { exs.forEach(e => { delete PYS[e.id]; }); pySave(); } });
 }
-pyWorkshop('a1', 'Premiers pas', 'Afficher, calculer, variables, types et saisie : vos premières lignes de Python.', 'Premiers pas en Python', 'Un programme est une suite d’instructions que l’ordinateur exécute dans l’ordre. Ici, chaque zone est un petit éditeur : tu peux modifier le code, l’exécuter, le suivre <b>pas à pas</b> et, dans les exercices, le faire <b>vérifier</b>.');
+pyWorkshop('a1', 'Premiers pas', 'Afficher, calculer, variables, types et saisie : vos premières lignes de Python.', 'Premiers pas en Python', 'Un programme est une suite d’instructions que l’ordinateur exécute dans l’ordre. Ici, chaque zone est un petit éditeur : vous pouvez modifier le code, l’exécuter, le suivre <b>pas à pas</b> et, dans les exercices, le faire <b>vérifier</b>.');
 pyWorkshop('a2', 'Décider', 'Conditions : if, elif, else, comparaisons et opérateurs logiques.', 'Prendre des décisions', 'Un programme peut choisir quoi faire selon une <b>condition</b>. C’est ce qui lui permet de réagir à des valeurs différentes.');
 pyWorkshop('a3', 'Répéter', 'Boucles for et while, accumulateurs, dessin avec la tortue.', 'Répéter des instructions', 'Les ordinateurs sont rapides pour répéter. Une <b>boucle</b> évite d’écrire cent fois la même chose.');
 pyWorkshop('a4', 'Listes et dictionnaires', 'Listes, chaînes de caractères et dictionnaires : ranger et parcourir des données.', 'Listes, chaînes et dictionnaires', 'Pour manipuler beaucoup de valeurs à la fois, Python propose des <b>structures de données</b> : listes, chaînes de caractères, dictionnaires.');
-pyWorkshop('a5', 'Fonctions et mini-projet', 'Définir et utiliser des fonctions, importer un module, créer un petit jeu.', 'Fonctions et mini-projet', 'Une <b>fonction</b> regroupe des instructions sous un nom. Elle rend le programme plus lisible et réutilisable. Tu termines par un petit jeu complet.');
+pyWorkshop('a5', 'Fonctions et mini-projet', 'Définir et utiliser des fonctions, importer un module, créer un petit jeu.', 'Fonctions et mini-projet', 'Une <b>fonction</b> regroupe des instructions sous un nom. Elle rend le programme plus lisible et réutilisable. Vous terminez par un petit jeu complet.');
 
 /*ACT-START*/
 const ACT = {
@@ -1570,14 +1570,14 @@ const ACT = {
     title: 'Premiers pas', level: 'Niveau 1 · Découvrir', time: '25 min', course: 'variables',
     goal: 'Écrire et exécuter un premier programme : afficher, utiliser des variables, comprendre les types et lire une saisie.',
     steps: [
-      'Dans « Afficher et calculer », exécute le programme. Change un texte et un nombre, puis exécute à nouveau.',
-      'Clique sur « Pas à pas » et avance ligne par ligne : observe l’affichage se construire.',
-      'Dans « Trouve les erreurs », lis chaque message d’erreur pour corriger le programme.',
-      'Réussis « Périmètre et aire » : le bouton « Vérifier » teste ton code avec d’autres valeurs.',
-      'Dans « Types et conversions », devine le résultat de chaque ligne avant d’exécuter.',
-      'Réussis « Heures et minutes » puis « Le double d’un nombre ».'
+      'Dans « Afficher et calculer », exécutez le programme. Changez un texte et un nombre, puis exécutez à nouveau.',
+      'Cliquez sur « Pas à pas » et avancez ligne par ligne : observez l’affichage se construire.',
+      'Dans « Trouve les erreurs », lisez chaque message d’erreur pour corriger le programme.',
+      'Réussissez « Périmètre et aire » : le bouton « Vérifier » teste votre code avec d’autres valeurs.',
+      'Dans « Types et conversions », devinez le résultat de chaque ligne avant d’exécuter.',
+      'Réussissez « Heures et minutes » puis « Le double d’un nombre ».'
     ],
-    defi: { q: 'Écris un programme qui, pour la variable secondes = 3725, affiche 1 h 2 min 5 s (heures, minutes et secondes).',
+    defi: { q: 'Écrivez un programme qui, pour la variable secondes = 3725, affiche 1 h 2 min 5 s (heures, minutes et secondes).',
       a: 'secondes = 3725\nh = secondes // 3600\nreste = secondes % 3600\nm = reste // 60\ns = reste % 60\nprint(h, "h", m, "min", s, "s")\n\nAffiche : 1 h 2 min 5 s. On enchaîne deux divisions euclidiennes : // donne le quotient, % donne le reste.' },
     qcm: [
       { q: 'Que fait l’instruction print("Bonjour") ?', o: ['Elle demande un texte à l’utilisateur', 'Elle affiche Bonjour à l’écran', 'Elle crée une variable Bonjour', 'Elle efface l’écran'], a: 1, w: 'print() affiche ce qu’on lui donne.' },
@@ -1593,14 +1593,14 @@ const ACT = {
     title: 'Décider', level: 'Niveau 1 · Comprendre', time: '25 min', course: 'conditions',
     goal: 'Utiliser if, elif et else, écrire des conditions avec les opérateurs de comparaison et and, or, not.',
     steps: [
-      'Dans « if / else », change la valeur de age pour obtenir les deux affichages.',
-      'Réussis « Admis ou refusé » : le bouton « Vérifier » teste plusieurs notes.',
-      'Réussis « La mention » avec if / elif / else. Attention à l’ordre des tests.',
-      'Dans « and, or, not », prédis le résultat avant d’exécuter, puis teste d’autres valeurs de x.',
-      'Réussis « Année bissextile ».',
-      'Dans « Trouve les erreurs », corrige les deux-points et l’indentation.'
+      'Dans « if / else », changez la valeur de age pour obtenir les deux affichages.',
+      'Réussissez « Admis ou refusé » : le bouton « Vérifier » teste plusieurs notes.',
+      'Réussissez « La mention » avec if / elif / else. Attention à l’ordre des tests.',
+      'Dans « and, or, not », prédisez le résultat avant d’exécuter, puis testez d’autres valeurs de x.',
+      'Réussissez « Année bissextile ».',
+      'Dans « Trouve les erreurs », corrigez les deux-points et l’indentation.'
     ],
-    defi: { q: 'Un cinéma propose : moins de 12 ans, 5 € ; de 12 à 25 ans, 8 € ; de 26 à 64 ans, 11 € ; 65 ans et plus, 7 €. Écris un programme qui affiche le tarif pour age = 30.',
+    defi: { q: 'Un cinéma propose : moins de 12 ans, 5 € ; de 12 à 25 ans, 8 € ; de 26 à 64 ans, 11 € ; 65 ans et plus, 7 €. Écrivez un programme qui affiche le tarif pour age = 30.',
       a: 'age = 30\nif age < 12:\n    prix = 5\nelif age <= 25:\n    prix = 8\nelif age <= 64:\n    prix = 11\nelse:\n    prix = 7\nprint("Tarif :", prix, "euros")\n\nAffiche : Tarif : 11 euros. Chaque elif n’est testé que si les tests précédents sont faux : on n’a donc pas besoin de réécrire « age >= 12 ».' },
     qcm: [
       { q: 'Quel opérateur teste l’égalité de deux valeurs ?', o: ['=', '==', '!=', '=>'], a: 1, w: '= range une valeur dans une variable ; == compare.' },
@@ -1616,12 +1616,12 @@ const ACT = {
     title: 'Répéter', level: 'Niveau 2 · Analyser', time: '25 min', course: 'boucles',
     goal: 'Utiliser les boucles for et while, un accumulateur, et reconnaître une boucle infinie.',
     steps: [
-      'Dans « for, range et while », exécute puis utilise « Pas à pas » pour suivre la variable i et la variable compteur.',
-      'Réussis « Somme de 1 à 100 » avec un accumulateur.',
-      'Dans « Dessiner avec la tortue », change le nombre de répétitions et l’angle : que dessines-tu avec 3 répétitions et 120° ?',
-      'Réussis « Table de multiplication ».',
-      'Réussis « Un hexagone ».',
-      'Dans « Boucle infinie », trouve ce qui manque et corrige.'
+      'Dans « for, range et while », exécutez puis utilisez « Pas à pas » pour suivre la variable i et la variable compteur.',
+      'Réussissez « Somme de 1 à 100 » avec un accumulateur.',
+      'Dans « Dessiner avec la tortue », changez le nombre de répétitions et l’angle : que dessinez-vous avec 3 répétitions et 120° ?',
+      'Réussissez « Table de multiplication ».',
+      'Réussissez « Un hexagone ».',
+      'Dans « Boucle infinie », trouvez ce qui manque et corrigez.'
     ],
     defi: { q: 'Quelle est la plus petite puissance de 2 supérieure à 1000 ? Trouve-la avec une boucle while, sans calculer à la main.',
       a: 'p = 1\nwhile p <= 1000:\n    p = p * 2\nprint(p)\n\nAffiche 1024 (2 puissance 10). La boucle double p tant qu’il n’a pas dépassé 1000 : on ne sait pas à l’avance combien de tours il faudra, c’est un cas typique de while.' },
@@ -1632,29 +1632,29 @@ const ACT = {
       { q: 'Qu’est-ce qui cause une boucle infinie ?', o: ['Une condition qui ne devient jamais fausse', 'Une indentation de 4 espaces', 'Un commentaire', 'Un print'], a: 0, w: 'Si rien ne change dans la boucle, la condition reste vraie pour toujours.' },
       { q: 'Dans total = total + i, à quoi sert la variable total ?', o: ['À compter les lettres', 'À accumuler un résultat au fil des tours', 'À arrêter la boucle', 'À dessiner'], a: 1, w: 'On parle d’accumulateur.' },
       { q: 'Combien de fois s’exécute le bloc de « for i in range(1, 6) » ?', o: ['4 fois', '5 fois', '6 fois', '1 fois'], a: 1, w: 'i vaut 1, 2, 3, 4, 5 : cinq tours.' },
-      { q: 'Que fait l’instruction break dans une boucle ?', o: ['Elle saute un tour', 'Elle quitte la boucle immédiatement', 'Elle recommence le programme', 'Elle affiche une erreur'], a: 1, w: 'break sort de la boucle.' }
+      { q: '★ Que fait l’instruction break dans une boucle ?', o: ['Elle saute un tour', 'Elle quitte la boucle immédiatement', 'Elle recommence le programme', 'Elle affiche une erreur'], a: 1, w: 'break sort de la boucle.' }
     ]
   },
   a4: {
     title: 'Listes et dictionnaires', level: 'Niveau 2 · Manipuler', time: '25 min', course: 'listes',
     goal: 'Créer, parcourir et modifier des listes, des chaînes de caractères et des dictionnaires.',
     steps: [
-      'Dans « Les listes », prédis l’affichage de chaque ligne, puis vérifie. Que vaut notes[-1] ?',
-      'Réussis « La moyenne » avec sum et len.',
-      'Réussis « Les nombres pairs » en construisant une nouvelle liste.',
-      'Dans « Chaînes et dictionnaires », modifie le dictionnaire : ajoute un élève et affiche son âge.',
-      'Réussis « Compter les voyelles ».',
-      'Réussis « Le stock » en parcourant un dictionnaire.'
+      'Dans « Les listes », prédisez l’affichage de chaque ligne, puis vérifiez. Que vaut notes[-1] ?',
+      'Réussissez « La moyenne » avec sum et len.',
+      'Réussissez « Les nombres pairs » en construisant une nouvelle liste.',
+      '<span class="star">★</span> Dans « Chaînes et dictionnaires », modifiez le dictionnaire : ajoutez un élève et affichez son âge.',
+      'Réussissez « Compter les voyelles ».',
+      '<span class="star">★</span> Réussissez « Le stock » en parcourant un dictionnaire.'
     ],
     defi: { q: 'Avec un dictionnaire, compte combien de fois chaque lettre apparaît dans le mot "banane" et affiche le résultat.',
       a: 'mot = "banane"\nfreq = {}\nfor lettre in mot:\n    if lettre in freq:\n        freq[lettre] = freq[lettre] + 1\n    else:\n        freq[lettre] = 1\nprint(freq)\n\nAffiche : {\'b\': 1, \'a\': 2, \'n\': 2, \'e\': 1}. Si la lettre est déjà une clé, on ajoute 1 ; sinon on crée la clé avec la valeur 1.' },
     qcm: [
       { q: 'Dans la liste l = [4, 7, 9], que vaut l[0] ?', o: ['7', '4', '9', 'Une erreur'], a: 1, w: 'Les indices commencent à 0.' },
-      { q: 'Dans la liste l = [4, 7, 9], que vaut l[-1] ?', o: ['4', '7', '9', 'Une erreur'], a: 2, w: 'l[-1] est le dernier élément.' },
+      { q: '★ Dans la liste l = [4, 7, 9], que vaut l[-1] ?', o: ['4', '7', '9', 'Une erreur'], a: 2, w: 'l[-1] est le dernier élément.' },
       { q: 'Que vaut len("Python") ?', o: ['5', '6', '7', '"Python"'], a: 1, w: 'Il y a 6 caractères.' },
       { q: 'Que fait l.append(5) ?', o: ['Elle supprime 5', 'Elle ajoute 5 à la fin de la liste', 'Elle ajoute 5 à chaque élément', 'Elle trie la liste'], a: 1, w: 'append ajoute un élément à la fin.' },
       { q: 'Pour d = {"a": 1, "b": 2}, que vaut d["b"] ?', o: ['1', '2', '"b"', 'Une erreur'], a: 1, w: 'On accède à la valeur associée à la clé "b".' },
-      { q: 'Que vaut "Python"[1:3] ?', o: ['"Py"', '"yth"', '"yt"', '"ytho"'], a: 2, w: 'La tranche prend les indices 1 et 2 (le 3 est exclu).' },
+      { q: '★ Que vaut "Python"[1:3] ?', o: ['"Py"', '"yth"', '"yt"', '"ytho"'], a: 2, w: 'La tranche prend les indices 1 et 2 (le 3 est exclu).' },
       { q: 'Dans quel cas obtient-on une IndexError ?', o: ['On utilise un indice trop grand pour la liste', 'On oublie les deux-points', 'On divise par zéro', 'On utilise une variable non définie'], a: 0, w: 'Pour une liste de 3 éléments, l[3] n’existe pas (les indices vont de 0 à 2).' }
     ]
   },
@@ -1662,14 +1662,14 @@ const ACT = {
     title: 'Fonctions et mini-projet', level: 'Niveau 3 · Créer', time: '25 min', course: 'fonctions',
     goal: 'Définir et appeler des fonctions, comprendre la différence entre print et return, importer un module et assembler un petit programme.',
     steps: [
-      'Dans « Définir une fonction », exécute puis utilise « Pas à pas » : observe ce qui se passe quand la fonction est appelée.',
-      'Réussis « Le cube » : la fonction doit renvoyer son résultat.',
-      'Réussis « Pair ou impair ? » (la fonction renvoie True ou False).',
-      'Dans « Trouve l’erreur », comprends pourquoi resultat vaut None.',
-      'Dans « Un module : random », exécute plusieurs fois et modifie la plage de tirage.',
-      'Termine par le mini-projet « Devine le nombre ».'
+      'Dans « Définir une fonction », exécutez puis utilisez « Pas à pas » : observez ce qui se passe quand la fonction est appelée.',
+      'Réussissez « Le cube » : la fonction doit renvoyer son résultat.',
+      'Réussissez « Pair ou impair ? » (la fonction renvoie True ou False).',
+      'Dans « Trouve l’erreur », comprenez pourquoi resultat vaut None.',
+      'Dans « Un module : random », exécutez plusieurs fois et modifiez la plage de tirage.',
+      'Terminez par le mini-projet « Devine le nombre ».'
     ],
-    defi: { q: 'Écris une fonction moyenne(liste) qui renvoie la moyenne d’une liste de nombres, puis utilise-la pour afficher la moyenne de [12, 8, 15] arrondie à 2 décimales.',
+    defi: { q: 'Écrivez une fonction moyenne(liste) qui renvoie la moyenne d’une liste de nombres, puis utilise-la pour afficher la moyenne de [12, 8, 15] arrondie à 2 décimales.',
       a: 'def moyenne(liste):\n    return sum(liste) / len(liste)\n\nprint(round(moyenne([12, 8, 15]), 2))\n\nAffiche 11.67. La fonction renvoie la valeur : on peut donc la réutiliser dans round(…) ou dans d’autres calculs.' },
     qcm: [
       { q: 'À quoi sert le mot-clé def ?', o: ['À définir une fonction', 'À définir un commentaire', 'À supprimer une variable', 'À importer un module'], a: 0, w: 'def introduit la définition d’une fonction.' },
@@ -1709,7 +1709,7 @@ COURSE.push({ id: 'variables', t: 'Variables et types', h: `
 <ul>
 <li><code>type(x)</code> donne le type de x.</li>
 <li>Conversions : <code>int("12")</code>, <code>float("2.5")</code>, <code>str(3)</code>.</li>
-<li>Un nom de variable : lettres, chiffres et <code>_</code>, sans espace, sans commencer par un chiffre. Choisis des noms clairs (<code>prix</code>, <code>nb_eleves</code>).</li>
+<li>Un nom de variable : lettres, chiffres et <code>_</code>, sans espace, sans commencer par un chiffre. Choisissez des noms clairs (<code>prix</code>, <code>nb_eleves</code>).</li>
 </ul>
 <div class="retain"><b>À retenir.</b> Une variable a un nom, une valeur et un type. On peut changer sa valeur : <code>x = x + 1</code>.</div>` });
 
@@ -1742,7 +1742,7 @@ else:
 <li>Le bloc d’un <code>if</code> est décalé de <b>4 espaces</b> ; la ligne du <code>if</code> finit par <code>:</code>.</li>
 <li>Test de divisibilité : <code>n % 2 == 0</code> signifie « n est pair ».</li>
 </ul>
-<div class="retain"><b>À retenir.</b> Une seule branche est exécutée dans if / elif / else. Ne confonds pas <code>=</code> (affecter) et <code>==</code> (comparer).</div>` });
+<div class="retain"><b>À retenir.</b> Une seule branche est exécutée dans if / elif / else. Ne confondez pas <code>=</code> (affecter) et <code>==</code> (comparer).</div>` });
 
 COURSE.push({ id: 'boucles', t: 'Les boucles', h: `
 <pre class="code">for i in range(5):        # i vaut 0, 1, 2, 3, 4
@@ -1760,7 +1760,7 @@ while compteur > 0:       # tant que la condition est vraie
 <li><code>range(a, b, pas)</code> : de a inclus à b <b>exclu</b>, avec un pas.</li>
 <li><code>while</code> : répète tant que la condition est vraie. Si elle ne devient jamais fausse, c’est une <b>boucle infinie</b>.</li>
 <li><b>Accumulateur</b> : variable qui grossit à chaque tour (somme, compteur).</li>
-<li><code>break</code> quitte la boucle ; <code>continue</code> passe au tour suivant.</li>
+<li><span class="star">★</span> <i>Pour aller plus loin :</i> <code>break</code> quitte la boucle ; <code>continue</code> passe au tour suivant.</li>
 </ul>
 <div class="retain"><b>À retenir.</b> Pour une boucle while : une condition de départ, un changement dans la boucle, et une fin possible.</div>` });
 
@@ -1776,6 +1776,7 @@ for n in notes:
     print(n)</pre>
 <h3>Chaînes de caractères</h3>
 <p>Elles se parcourent comme des listes (<code>mot[0]</code>, <code>mot[1:4]</code>, <code>len(mot)</code>). Méthodes utiles : <code>upper()</code>, <code>lower()</code>, <code>split()</code>, <code>replace(a, b)</code>, <code>count(x)</code>. Une chaîne ne se modifie pas : on en crée une nouvelle.</p>
+<div class="plus">
 <h3>Dictionnaires</h3>
 <pre class="code">age = {"Léa": 15, "Tom": 16}
 age["Sam"] = 14        # ajoute ou modifie
@@ -1783,6 +1784,7 @@ age["Tom"]             # 16
 "Léa" in age           # True (test sur les clés)
 for nom in age:
     print(nom, age[nom])</pre>
+</div>
 <div class="retain"><b>À retenir.</b> Liste : valeurs ordonnées repérées par un indice (qui commence à 0). Dictionnaire : valeurs repérées par une clé. Dépasser la taille d’une liste provoque une IndexError.</div>` });
 
 COURSE.push({ id: 'fonctions', t: 'Les fonctions et les modules', h: `
@@ -1858,7 +1860,7 @@ COURSE.push({ id: 'limites', t: 'Ce que la page simplifie', h: `
 <li>La fonction <code>input()</code> lit les valeurs de la zone « Entrées » et non un clavier en direct.</li>
 <li>Les messages d’erreur imitent ceux de Python mais peuvent différer légèrement.</li>
 <li>Un programme est arrêté s’il tourne trop longtemps (protection contre les boucles infinies).</li>
-<li>Le code est enregistré dans ton navigateur, sur cet appareil seulement.</li>
+<li>Le code est enregistré dans votre navigateur, sur cet appareil seulement.</li>
 </ul>` });
 
 COURSE.push({ id: 'glossaire', t: 'Glossaire', h: `
@@ -2079,7 +2081,7 @@ $('#bHelp').addEventListener('click', () => {
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

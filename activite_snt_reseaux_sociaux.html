@@ -781,7 +781,7 @@ const ACT = {
     goal: 'Représenter un réseau social par un graphe et comprendre pourquoi une information (ou une rumeur) s’y propage si vite.',
     steps: [
       'Dans le graphe de LycéeGram, cliquez sur quelques personnes. Le nombre dans le rond est son <b>degré</b> : son nombre d’amis. Qui en a le plus ?',
-      'Regardez les <b>statistiques</b> : comparez « Somme des degrés » et « Relations ». Que remarquez-vous ? Pourquoi (pensez à la poignée de mains) ?',
+      '<span class="star">★</span> Regardez les <b>statistiques</b> : comparez « Somme des degrés » et « Relations ». Que remarquez-vous ? Pourquoi (pensez à la poignée de mains) ?',
       'Dans <b>« Le chemin le plus court »</b>, cherchez le chemin de Malo à Tom. Combien d’intermédiaires ?',
       'Supprimez le compte d’Inès, puis recalculez ce chemin et regardez la distance moyenne. Que devient le réseau ?',
       'Dans <b>« Une rumeur se propage »</b>, lancez la rumeur depuis Tom, étape par étape. Combien d’étapes pour informer tout le monde ?',
@@ -792,11 +792,13 @@ const ACT = {
     qcm: [
       { q: 'Dans le graphe d’un réseau social, qu’est-ce qu’une arête ?', o: ['Une personne', 'Une relation entre deux personnes', 'Un message', 'Une publication'], a: 1, w: 'Les sommets sont les personnes, les arêtes les relations.' },
       { q: 'Le degré d’un sommet est…', o: ['Son âge', 'Le nombre de chemins du graphe', 'Son nombre d’amis (d’arêtes)', 'La distance au centre'], a: 2, w: 'C’est le nombre d’arêtes qui touchent le sommet.' },
-      { q: 'Dans un graphe, la somme des degrés vaut…', o: ['Le nombre d’arêtes', 'Deux fois le nombre d’arêtes', 'Le nombre de sommets au carré', 'Toujours 100'], a: 1, w: 'Chaque arête compte pour deux : une fois pour chacune de ses extrémités. C’est le lemme des poignées de mains.' },
+      { q: '★ Dans un graphe, la somme des degrés vaut…', o: ['Le nombre d’arêtes', 'Deux fois le nombre d’arêtes', 'Le nombre de sommets au carré', 'Toujours 100'], a: 1, w: 'Chaque arête compte pour deux : une fois pour chacune de ses extrémités. C’est le lemme des poignées de mains.' },
       { q: 'La « distance » entre deux personnes est…', o: ['Le nombre de kilomètres qui les séparent', 'Le nombre de messages échangés', 'Le plus petit nombre de relations à franchir pour aller de l’une à l’autre', 'Le nombre d’amis communs'], a: 2, w: 'Distance = longueur du plus court chemin dans le graphe.' },
       { q: 'L’expérience de Milgram (1967) et les « six degrés de séparation » suggèrent que…', o: ['Deux personnes quelconques sont reliées par une courte chaîne de connaissances', 'Chacun a exactement six amis', 'Les réseaux sociaux existent depuis 1967', 'Il faut six clics pour se connecter'], a: 0, w: 'C’est le phénomène du « petit monde » : peu d’intermédiaires suffisent.' },
       { q: 'Pourquoi supprimer le compte très connecté (Inès) change-t-il autant le graphe ?', o: ['Il supprime tous les messages', 'Il rend le graphe plus petit uniquement', 'Il casse des chemins courts : les distances augmentent', 'Il n’a aucun effet'], a: 2, w: 'Les sommets de fort degré servent de raccourcis. Les retirer allonge les chemins, voire isole des groupes.' },
-      { q: 'Pour freiner une rumeur, il vaut mieux que ceux qui vérifient avant de partager soient…', o: ['Les moins connectés', 'Choisis au hasard obligatoirement', 'Très connectés, car ils bloquent beaucoup de chemins', 'Uniquement le premier auteur'], a: 2, w: 'Un sommet de fort degré relaie à beaucoup de personnes : s’il vérifie, il coupe beaucoup de chemins.' }
+      { q: 'Pour freiner une rumeur, il vaut mieux que ceux qui vérifient avant de partager soient…', o: ['Les moins connectés', 'Choisis au hasard obligatoirement', 'Très connectés, car ils bloquent beaucoup de chemins', 'Uniquement le premier auteur'], a: 2, w: 'Un sommet de fort degré relaie à beaucoup de personnes : s’il vérifie, il coupe beaucoup de chemins.' },
+      { q: 'Quatre amis forment une chaîne Ana – Ben – Cléo – Dan. Quel est le diamètre de ce graphe ?', o: ['1', '2', '3', '4'], a: 2, w: 'La plus grande distance est celle entre Ana et Dan : 3 arêtes.' },
+      { q: 'Dans la même chaîne Ana – Ben – Cléo – Dan, quel est le centre du graphe ?', o: ['Ana et Dan', 'Ben et Cléo', 'Ben seulement', 'Tous les sommets'], a: 1, w: 'Ben et Cléo ont un écartement de 2, qui est le rayon ; Ana et Dan ont un écartement de 3.' }
     ]
   },
   s2: {
@@ -922,10 +924,24 @@ COURSE.push({ id: 'graphe', t: 'Réseau social et graphe', h: `
 <li>Un graphe est <b>connexe</b> si l’on peut aller de n’importe quel sommet à n’importe quel autre.</li>
 </ul>
 <p>Dans un réseau où les amitiés sont réciproques, le graphe est <b>non orienté</b>. Quand on peut suivre quelqu’un sans être suivi en retour (abonnements), il est <b>orienté</b> : les arêtes sont des flèches.</p>
+<h3>Écartement, diamètre, rayon et centre</h3>
+<ul>
+<li>L’<b>écartement</b> d’un sommet est sa plus grande distance aux autres sommets : le nombre d’étapes qu’il lui faut pour atteindre la personne la plus « éloignée ».</li>
+<li>Le <b>diamètre</b> du graphe est le plus grand écartement : la plus grande distance entre deux sommets.</li>
+<li>Le <b>rayon</b> du graphe est le plus petit écartement.</li>
+<li>Le <b>centre</b> est formé du ou des sommets dont l’écartement est égal au rayon : ce sont les personnes les mieux placées pour toucher tout le réseau rapidement.</li>
+</ul>
+<p>Exemple : quatre amis forment une chaîne Ana – Ben – Cléo – Dan (Ana est amie avec Ben, Ben avec Cléo, Cléo avec Dan).</p>
+<table class="ctable narrow"><thead><tr><th>Sommet</th><th>Ana</th><th>Ben</th><th>Cléo</th><th>Dan</th></tr></thead><tbody>
+<tr><td>Écartement</td><td>3</td><td>2</td><td>2</td><td>3</td></tr>
+</tbody></table>
+<p>Diamètre = 3 (d’Ana à Dan), rayon = 2, centre = {Ben, Cléo}.</p>
+<div class="plus">
 <h3>La somme des degrés</h3>
 <p>Chaque arête relie deux sommets, donc elle compte pour 2 dans la somme des degrés :</p>
 <div class="formula">somme des degrés = 2 × nombre d’arêtes</div>
 <p>C’est le lemme des poignées de mains. Il impose que la somme des degrés soit toujours un nombre pair. Dans un graphe complet de <i>n</i> personnes, le nombre de relations est <i>n</i>(<i>n</i> − 1)/2 (voir la page sur Internet, avec les câbles).</p>
+</div>
 <h3>Le petit monde</h3>
 <p>Dans la plupart des réseaux sociaux, deux personnes quelconques sont séparées par un <b>petit nombre d’intermédiaires</b>. C’est le phénomène du <b>petit monde</b> (« six degrés de séparation »). Il vient de quelques personnes très connectées (les <b>hubs</b>), qui servent de raccourcis. Essayez :</p>
 <div class="widget" data-w="hand"></div>
@@ -936,7 +952,7 @@ COURSE.push({ id: 'graphe', t: 'Réseau social et graphe', h: `
 <li>Les personnes très connectées ont un <b>poids énorme</b> : les supprimer ou les convaincre change beaucoup de choses.</li>
 <li>Les réseaux utilisent le graphe pour <b>suggérer des amis</b> : les amis d’amis sont des candidats naturels.</li>
 </ul>
-<div class="retain"><b>À retenir.</b> Réseau social = graphe (sommets = personnes, arêtes = relations). Somme des degrés = 2 × arêtes. Petit monde : peu d’intermédiaires entre deux personnes, grâce aux hubs.</div>` });
+<div class="retain"><b>À retenir.</b> Réseau social = graphe (sommets = personnes, arêtes = relations). Distance = longueur du plus court chemin. Diamètre = plus grand écartement, rayon = plus petit écartement, centre = sommets dont l’écartement vaut le rayon. <span class="star">★</span> Somme des degrés = 2 × arêtes. Petit monde : peu d’intermédiaires entre deux personnes, grâce aux hubs.</div>` });
 
 COURSE.push({ id: 'algo', t: 'Algorithmes de recommandation', h: `
 <p>Un réseau social possède bien plus de contenus à montrer que ce qu’un utilisateur peut lire. Un <b>algorithme de recommandation</b> trie les contenus et choisit ceux qui apparaissent dans votre fil.</p>
@@ -1362,7 +1378,7 @@ $('#bHelp').addEventListener('click', () => {
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

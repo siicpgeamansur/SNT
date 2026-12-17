@@ -1199,6 +1199,7 @@ COURSE.push({ id: 'equip', t: 'Les équipements', h: `
 <tr><td><b>Modem</b></td><td>Adapte les signaux à la ligne qui relie le réseau à l’extérieur.</td><td>Rien (il relaie)</td><td>Deux prises. Case « Connecté à Internet ».</td></tr>
 <tr><td><b>Câble</b></td><td>Transporte les signaux (cuivre, fibre).</td><td>-</td><td>Une bille colorée = une trame en transit.</td></tr>
 </tbody></table>
+<div class="plus">
 <h3>Comment un commutateur apprend</h3>
 <ol>
 <li>Une trame arrive par une prise. Le commutateur note : « cette adresse MAC source est derrière cette prise ».</li>
@@ -1206,6 +1207,7 @@ COURSE.push({ id: 'equip', t: 'Les équipements', h: `
 <li>Sinon, ou si la trame est une diffusion, il la copie sur toutes les autres prises. Au début, sa table est vide : il diffuse beaucoup.</li>
 </ol>
 <p>Observez-le : en simulation, cliquez sur le commutateur, onglet « Table de commutation », avant et après un ping.</p>
+</div>
 <h3>Commutateur ou routeur ?</h3>
 <p>Le commutateur travaille <b>à l’intérieur</b> d’un réseau (adresses MAC). Le routeur travaille <b>entre</b> les réseaux (adresses IP). Une machine ne peut parler à une machine d’un autre réseau qu’en passant par un routeur.</p>
 <div class="retain"><b>À retenir.</b> Commutateur = adresses MAC, un seul réseau. Routeur = adresses IP, relie plusieurs réseaux. Modem = interface avec la ligne.</div>` });
@@ -1236,6 +1238,7 @@ COURSE.push({ id: 'cables', t: 'Pourquoi un commutateur ? Compter les câbles', 
 <p class="formula">S<sub>n</sub> = 1 + 2 + 3 + … + n = <b>n × (n + 1) / 2</b>, soit m × (m − 1) / 2.</p>
 <p>Voici trois façons de la démontrer.</p>
 
+<div class="plus">
 <h3>Preuve 1 : on ajoute les machines une à une</h3>
 <ul>
 <li>La 1<sup>re</sup> machine est seule : 0 câble.</li>
@@ -1262,6 +1265,7 @@ COURSE.push({ id: 'cables', t: 'Pourquoi un commutateur ? Compter les câbles', 
 <p class="formula">2 × C = m × (m − 1), donc C = m × (m − 1) / 2 = n × (n + 1) / 2.</p>
 <p>Pour 6 machines : C = 6 × 5 / 2 = 15. On retrouve la même formule, avec une preuve qui marche aussi pour tout autre réseau (un réseau où seulement certaines machines sont reliées).</p>
 <details class="defi"><summary>S’entraîner : une classe de 28 élèves où chacun serre la main de tous les autres</summary><p>28 × 27 / 2 = 378 poignées de main, ou avec n = 27 : 27 × 28 / 2 = 378.</p></details>
+</div>
 
 <h3>À partir de quand le commutateur gagne-t-il ?</h3>
 <p>Il faut comparer m (avec commutateur) et m(m − 1)/2 (sans). Le commutateur utilise moins de câbles quand m &lt; m(m − 1)/2, c’est-à-dire quand 2 &lt; m − 1, donc <b>m &gt; 3</b>. Pour 3 machines, c’est égal (3 câbles). Pour 4 machines, 6 câbles contre 4. Pour 6 machines : 15 contre 6.</p>
@@ -1276,7 +1280,9 @@ COURSE.push({ id: 'cables', t: 'Pourquoi un commutateur ? Compter les câbles', 
 <p>La page ne simule que le réseau avec commutateur. Un vrai réseau « tout relié à tout » demanderait une adresse différente pour chaque câble, ce qui est une autre raison de ne pas l’utiliser.</p>
 <div class="retain"><b>À retenir.</b> Sans commutateur : m machines → m(m − 1)/2 câbles = n(n + 1)/2 avec n = m − 1, et m − 1 cartes réseau par machine. Avec commutateur : m câbles et 1 carte par machine. Preuves : ajout une à une, astuce de Gauss, lemme des poignées de main (somme des degrés = 2 × nombre de câbles).</div>` });
 
-COURSE.push({ id: 'couches', t: 'Les couches et l’encapsulation', h: `
+COURSE.push({ id: 'couches', t: 'Les couches et l’encapsulation ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <p>Pour faire communiquer des machines très différentes, on découpe le travail en <b>couches</b>. Chaque couche rend un service à la couche du dessus et ajoute ses informations dans un <b>en-tête</b>. On retrouve ce découpage dans l’onglet « Échanges » : cliquez sur une ligne pour voir les en-têtes.</p>
 <table class="ctable"><thead><tr><th>Couche</th><th>Rôle</th><th>Protocoles vus</th><th>Information ajoutée</th><th>Nom du bloc</th></tr></thead><tbody>
 <tr><td><b>Application</b></td><td>Le service que veut l’utilisateur.</td><td>HTTP, DNS, DHCP, SMTP, POP3</td><td>Requête, réponse</td><td>Message</td></tr>
@@ -1297,7 +1303,9 @@ COURSE.push({ id: 'couches', t: 'Les couches et l’encapsulation', h: `
 <p>À l’arrivée, chaque couche lit son en-tête, le retire et remonte le reste. Un commutateur ne lit que la couche liaison, un routeur remonte jusqu’à la couche internet.</p>
 <div class="retain"><b>À retenir.</b> Application → Transport → Internet → Liaison. Chaque couche ajoute son en-tête : ports, adresses IP, adresses MAC.</div>` });
 
-COURSE.push({ id: 'mac', t: 'Adresse MAC', h: `
+COURSE.push({ id: 'mac', t: 'Adresse MAC ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <ul>
 <li>Une <b>adresse MAC</b> identifie une <b>carte réseau</b>. Elle est écrite sur 48 bits, soit 6 octets en hexadécimal : <code>9A:3C:1F:07:B2:44</code>.</li>
 <li>Elle est attribuée à la fabrication de la carte et ne dépend pas du réseau où l’on branche la machine.</li>
@@ -1323,6 +1331,7 @@ COURSE.push({ id: 'ip', t: 'Adresse IP', h: `
 <h3>Passer du décimal au binaire</h3>
 <p>Un octet a 8 bits. Chaque bit vaut une puissance de 2 : 128, 64, 32, 16, 8, 4, 2, 1. Pour écrire 77 : 64 + 8 + 4 + 1, donc <code>01001101</code>. Essayez avec l’outil :</p>
 <div class="widget" data-w="octet"></div>
+<div class="plus">
 <h3>Adresses privées et adresses spéciales</h3>
 <table class="ctable"><thead><tr><th>Adresse ou plage</th><th>Signification</th></tr></thead><tbody>
 <tr><td><code>10.0.0.0</code> à <code>10.255.255.255</code></td><td rowspan="3">Adresses <b>privées</b> : utilisables dans les réseaux locaux, non routées sur Internet. Les exemples de la page utilisent 192.168.x.x et 10.0.0.x.</td></tr>
@@ -1332,6 +1341,7 @@ COURSE.push({ id: 'ip', t: 'Adresse IP', h: `
 <tr><td><code>0.0.0.0</code></td><td>« Aucune adresse » : celle d’une machine qui n’a pas encore d’adresse (par exemple au début du DHCP).</td></tr>
 <tr><td><code>255.255.255.255</code></td><td>Diffusion vers tout le réseau local.</td></tr>
 </tbody></table>
+</div>
 <h3>Statique ou dynamique</h3>
 <ul>
 <li><b>Statique</b> : on saisit l’adresse à la main (comme dans l’onglet de conception). Les serveurs ont une adresse fixe pour être toujours trouvés.</li>
@@ -1339,7 +1349,9 @@ COURSE.push({ id: 'ip', t: 'Adresse IP', h: `
 </ul>
 <div class="retain"><b>À retenir.</b> IPv4 = 4 octets (32 bits). Une adresse = réseau + machine. 192.168.x.x, 10.x.x.x et 172.16 à 172.31 sont privées.</div>` });
 
-COURSE.push({ id: 'masque', t: 'Le masque de sous-réseau', h: `
+COURSE.push({ id: 'masque', t: 'Le masque de sous-réseau ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <h3>1. À quoi sert un masque ?</h3>
 <p>Une adresse IP contient deux informations collées l’une à l’autre : <b>le réseau</b> et <b>la machine</b>. Comme dans une adresse postale : « rue des Lilas » (le réseau) et « n° 12 » (la machine). Mais dans l’adresse IP, rien n’indique où finit le nom de la rue et où commence le numéro. C’est le <b>masque</b> qui le dit.</p>
 <p>Le masque ne se transmet pas à part avec les paquets : chaque machine connaît <b>son propre masque</b> et s’en sert pour décider si la destination est dans son réseau ou non.</p>
@@ -1453,6 +1465,7 @@ COURSE.push({ id: 'routage', t: 'Passerelle et routage', h: `
 <li>La <b>passerelle par défaut</b> d’une machine est l’adresse IP du routeur de son réseau. C’est vers elle que partent tous les paquets destinés à un autre réseau.</li>
 <li>Un <b>routeur</b> reçoit un paquet, regarde l’adresse IP de destination et consulte sa <b>table de routage</b> pour savoir par quelle interface et vers quel routeur suivant (« prochain saut ») l’envoyer.</li>
 </ul>
+<div class="plus">
 <h3>La table de routage</h3>
 <table class="ctable"><thead><tr><th>Réseau</th><th>Masque</th><th>Passerelle</th><th>Signification</th></tr></thead><tbody>
 <tr><td>192.168.1.0</td><td>255.255.255.0</td><td>direct</td><td>Réseau relié directement à une interface du routeur.</td></tr>
@@ -1465,13 +1478,16 @@ COURSE.push({ id: 'routage', t: 'Passerelle et routage', h: `
 <li>Si aucune route ne convient, le paquet est abandonné et le routeur renvoie une erreur ICMP « réseau inaccessible ».</li>
 <li>Dans l’Internet réel, les tables sont remplies automatiquement par des protocoles de routage. Dans la page, vous les remplissez à la main.</li>
 </ul>
+</div>
 <h3>Le TTL (<i>Time To Live</i>)</h3>
 <p>Chaque paquet IP porte un compteur, le <b>TTL</b>. Chaque routeur le diminue de 1. À 0, le paquet est détruit et le routeur prévient l’émetteur (ICMP « TTL expiré »). Cela évite qu’un paquet tourne indéfiniment dans une boucle. Quand la réponse à votre ping arrive avec TTL=63, c’est qu’elle a traversé un routeur depuis 64.</p>
 <h3>Traceroute</h3>
 <p><code>traceroute</code> envoie des paquets avec un TTL de 1, puis 2, puis 3… Chaque routeur qui détruit un paquet renvoie « TTL expiré » : on découvre ainsi les routeurs un par un, jusqu’à la destination.</p>
 <div class="retain"><b>À retenir.</b> Passerelle = porte de sortie du réseau local. Routeur = table de routage. Route par défaut = « tout le reste ». TTL = durée de vie, décrémentée à chaque routeur.</div>` });
 
-COURSE.push({ id: 'arp', t: 'ARP', h: `
+COURSE.push({ id: 'arp', t: 'ARP ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <p>Sur un réseau local, une trame est adressée avec des adresses <b>MAC</b>, mais on ne connaît au départ que l’adresse <b>IP</b> de la destination. Le protocole <b>ARP</b> fait le lien.</p>
 <ol>
 <li><b>Requête ARP</b> (diffusion, MAC de destination FF:FF:FF:FF:FF:FF) : « Qui a l’adresse IP 192.168.0.3 ? Répondez à 192.168.0.1. »</li>
@@ -1486,7 +1502,9 @@ COURSE.push({ id: 'arp', t: 'ARP', h: `
 </ul>
 <div class="retain"><b>À retenir.</b> ARP : de l’adresse IP à l’adresse MAC, sur le réseau local, par une question en diffusion.</div>` });
 
-COURSE.push({ id: 'icmp', t: 'ICMP : ping et messages d’erreur', h: `
+COURSE.push({ id: 'icmp', t: 'ICMP : ping et messages d’erreur ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <p><b>ICMP</b> est un protocole de diagnostic et de messages d’erreur, utilisé par les machines et les routeurs. Il appartient à la couche internet : ses messages sont portés directement par des paquets IP, sans ports.</p>
 <table class="ctable"><thead><tr><th>Type</th><th>Message</th><th>Quand ?</th></tr></thead><tbody>
 <tr><td>8</td><td>Demande d’écho</td><td>Envoyé par <code>ping</code>.</td></tr>
@@ -1503,7 +1521,9 @@ COURSE.push({ id: 'icmp', t: 'ICMP : ping et messages d’erreur', h: `
 <p>Attention : le « temps » affiché par la page est une <b>durée virtuelle</b> de la simulation (1 ms par câble traversé). Il sert à comparer des trajets, pas à mesurer une vraie durée.</p>
 <div class="retain"><b>À retenir.</b> Ping = demande d’écho (8) et réponse (0). ICMP signale aussi les erreurs : destination inaccessible (3), TTL expiré (11).</div>` });
 
-COURSE.push({ id: 'dhcp', t: 'DHCP', h: `
+COURSE.push({ id: 'dhcp', t: 'DHCP ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <p>Configurer à la main l’adresse, le masque, la passerelle et le DNS de chaque machine serait long et source d’erreurs. Le <b>DHCP</b> (<i>Dynamic Host Configuration Protocol</i>) fait ce travail automatiquement.</p>
 <h3>Les 4 messages (DORA)</h3>
 <ol>
@@ -1558,6 +1578,7 @@ COURSE.push({ id: 'transport', t: 'TCP, UDP et les ports', h: `
 <li>Un échange est donc identifié par <b>adresse IP + port</b> de chaque côté.</li>
 </ul>
 <h3>TCP : fiable, avec connexion</h3>
+<div class="plus">
 <p>Avant d’échanger, TCP établit une connexion en <b>3 temps</b> (<i>poignée de main</i>) :</p>
 <ol>
 <li><b>SYN</b> : le client propose une connexion (avec un numéro de séquence) ;</li>
@@ -1569,6 +1590,7 @@ COURSE.push({ id: 'transport', t: 'TCP, UDP et les ports', h: `
 <li>La fermeture se fait par <b>FIN</b>. <b>RST</b> signifie « refusé » : par exemple si aucun serveur n’écoute sur ce port (le navigateur affiche « connexion refusée »).</li>
 <li>Dans un vrai réseau, TCP renvoie les segments perdus. Dans la page, aucun paquet ne se perd, sauf panne que vous provoquez (modem coupé…).</li>
 </ul>
+</div>
 <h3>UDP : simple et rapide</h3>
 <p><b>UDP</b> envoie sans connexion et sans garantie de livraison. C’est suffisant pour une question courte comme le DNS ou le DHCP, et utile quand la vitesse prime sur la fiabilité (voix, vidéo en direct).</p>
 <div class="retain"><b>À retenir.</b> Port = programme visé. TCP : connexion en 3 temps (SYN, SYN-ACK, ACK), fiable. UDP : sans connexion, rapide. Web = TCP 80, DNS = UDP 53.</div>` });
@@ -1597,7 +1619,9 @@ COURSE.push({ id: 'web', t: 'Le Web : URL et HTTP', h: `
 </ul>
 <div class="retain"><b>À retenir.</b> URL = protocole + nom de domaine + chemin. Navigateur : DNS, TCP (port 80), HTTP GET, réponse 200 + HTML.</div>` });
 
-COURSE.push({ id: 'mail', t: 'Le courrier électronique', h: `
+COURSE.push({ id: 'mail', t: 'Le courrier électronique ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <ul>
 <li>Une adresse se lit <code>utilisateur@domaine</code> : <code>bob@exemple.fr</code> désigne le compte « bob » géré par le serveur de messagerie du domaine exemple.fr.</li>
 <li>Le <b>client de messagerie</b> (le logiciel du poste) et le <b>serveur de messagerie</b> (qui stocke les boîtes) se parlent avec deux protocoles.</li>
@@ -1638,7 +1662,9 @@ COURSE.push({ id: 'modem', t: 'Modem et box Internet', h: `
 </tbody></table>
 <p>Une box utilise aussi la <b>traduction d’adresses</b> (NAT) pour que plusieurs appareils aux adresses privées partagent une adresse publique. Ce n’est pas simulé.</p>` });
 
-COURSE.push({ id: 'cmd', t: 'Les commandes du terminal', h: `
+COURSE.push({ id: 'cmd', t: 'Les commandes du terminal ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <table class="ctable"><thead><tr><th>Commande</th><th>Ce qu’elle fait</th><th>Équivalent courant</th></tr></thead><tbody>
 <tr><td><code>ipconfig</code></td><td>Affiche l’adresse IP, le masque, la passerelle, le DNS et l’adresse MAC.</td><td>Windows : <code>ipconfig</code>. Linux : <code>ip a</code>, <code>ifconfig</code>.</td></tr>
 <tr><td><code>ping &lt;adresse ou nom&gt;</code></td><td>Teste si une machine répond (4 essais).</td><td>Identique.</td></tr>
@@ -1807,7 +1833,7 @@ const ACT = {
       'Complétez dans votre cahier : sans commutateur, 6 machines → … câbles ; avec commutateur, 6 machines → … câbles.',
       '<b>Simulation.</b> Ouvrez B1, onglet Terminal : ' + cm('ping 192.168.0.4') + '. Le réseau de droite fonctionne avec un seul câble par machine. (Le réseau de gauche est un schéma : il n’est pas simulé.)',
       'Cherchez une formule : combien de câbles pour <b>m</b> machines sans commutateur ? Avec <b>n = m − 1</b>, vérifiez qu’elle donne 15 pour m = 6.',
-      'Lisez la démonstration dans le cours (bouton ci-dessous) : trois preuves, dont celle du <b>lemme des poignées de main</b>.'
+      '<span class="star">★</span> Lisez la démonstration dans le cours (bouton ci-dessous) : trois preuves, dont celle du <b>lemme des poignées de main</b>.'
     ],
     defi: { q: 'Une salle informatique a 30 ordinateurs. Combien de câbles faudrait-il sans commutateur ? Et avec un commutateur ? Combien de cartes réseau dans chaque ordinateur sans commutateur ?',
       a: 'Sans commutateur : 30 × 29 / 2 = 435 câbles (avec n = 29 : 29 × 30 / 2 = 435), et 29 cartes réseau par ordinateur. Avec un commutateur : 30 câbles et 1 carte réseau par ordinateur. (En pratique, un commutateur a un nombre limité de prises, on en relie plusieurs entre eux.)' },
@@ -1818,7 +1844,7 @@ const ACT = {
       { q: 'Sans commutateur, combien de cartes réseau faut-il dans chacun des 6 ordinateurs ?', o: ['6', '1', '5', '15'], a: 2, w: 'Chaque ordinateur est relié aux 5 autres : il faut une carte réseau pour chaque câble.' },
       { q: 'Dans la formule S(n) = n × (n + 1) / 2 appliquée aux câbles, que vaut n ?', o: ['Le nombre de câbles', 'Le nombre de commutateurs', 'Le nombre de machines moins 1', 'Le nombre de machines'], a: 2, w: 'Avec m machines, n = m − 1. Pour 6 machines : n = 5 et S = 5 × 6 / 2 = 15.' },
       { q: 'À partir de combien d’ordinateurs le commutateur demande-t-il strictement moins de câbles que les liaisons deux à deux ?', o: ['3', '4', '5', '6'], a: 1, w: 'Pour 3 machines : 3 câbles dans les deux cas. Pour 4 machines : 6 câbles contre 4 avec un commutateur.' },
-      { q: '8 personnes se serrent la main, chacune une seule fois avec chaque autre. Combien de poignées de main ?', o: ['16', '56', '28', '64'], a: 2, w: 'Chacun serre 7 mains : 8 × 7 = 56, mais chaque poignée est comptée deux fois, donc 56 / 2 = 28. C’est le lemme des poignées de main.' }
+      { q: '★ 8 personnes se serrent la main, chacune une seule fois avec chaque autre. Combien de poignées de main ?', o: ['16', '56', '28', '64'], a: 2, w: 'Chacun serre 7 mains : 8 × 7 = 56, mais chaque poignée est comptée deux fois, donc 56 / 2 = 28. C’est le lemme des poignées de main.' }
     ]
   },
   lan: {
@@ -1829,18 +1855,18 @@ const ACT = {
       'Toutes les machines ont une adresse en <b>192.168.0.x</b> avec le masque <b>255.255.255.0</b> : elles sont dans le même réseau.',
       'Passez en <b>Simulation</b>, cliquez sur PC 1, onglet <b>Terminal</b>, puis tapez ' + cm('ipconfig') + '. Retrouvez-vous les mêmes valeurs ?',
       'Tapez ' + cm('ping 192.168.0.3') + ' et regardez les billes colorées qui circulent sur les câbles.',
-      'Ouvrez l’onglet <b>Échanges</b> de PC 1. La première ligne est un message <b>ARP</b> : PC 1 demande « qui a l’adresse 192.168.0.3 ? ». Cliquez sur la ligne pour voir les en-têtes des 4 couches.',
-      'Dans le terminal, tapez ' + cm('arp') + ' : la table associe une adresse IP à une adresse MAC. Relancez le ping : il n’y a plus de requête ARP.',
-      'Cliquez sur <b>Switch</b> : sa table de commutation a appris les adresses MAC des machines qui ont parlé.'
+      '<span class="star">★</span> Ouvrez l’onglet <b>Échanges</b> de PC 1. La première ligne est un message <b>ARP</b> : PC 1 demande « qui a l’adresse 192.168.0.3 ? ». Cliquez sur la ligne pour voir les en-têtes des 4 couches.',
+      '<span class="star">★</span> Dans le terminal, tapez ' + cm('arp') + ' : la table associe une adresse IP à une adresse MAC. Relancez le ping : il n’y a plus de requête ARP.',
+      '<span class="star">★</span> Cliquez sur <b>Switch</b> : sa table de commutation a appris les adresses MAC des machines qui ont parlé.'
     ],
     defi: { q: 'En Conception, changez l’adresse de PC 3 en <b>192.168.1.3</b>. En Simulation, faites un ping depuis PC 1 vers cette adresse. Que se passe-t-il et pourquoi ?',
       a: 'Le ping échoue (« réseau de destination inaccessible »). 192.168.1.3 n’est plus dans le même réseau que PC 1 (192.168.0.x) et PC 1 n’a pas de passerelle : il ne sait pas où envoyer le paquet. Il faudrait un routeur.' },
     qcm: [
       { q: 'Quel appareil relie les machines d’un même réseau local et transmet les trames grâce aux adresses MAC ?', o: ['Le routeur', 'Le commutateur (switch)', 'Le serveur DNS', 'Le navigateur'], a: 1, w: 'Le commutateur apprend quelle adresse MAC se trouve derrière chaque prise. Il ne lit pas les adresses IP.' },
       { q: 'À quoi sert la commande ping ?', o: ['À afficher une page web', 'À obtenir une adresse IP', 'À tester si une machine répond', 'À traduire un nom en adresse'], a: 2, w: 'Ping envoie un message ICMP (demande d’écho) et attend la réponse.' },
-      { q: 'Avec le masque 255.255.255.0, quelle machine est dans le même réseau que 192.168.0.1 ?', o: ['192.168.1.1', '10.0.0.1', '192.169.0.1', '192.168.0.200'], a: 3, w: 'Le masque 255.255.255.0 fixe les 3 premiers nombres : 192.168.0 doit être identique.' },
-      { q: 'Avant son premier ping vers 192.168.0.3, PC 1 envoie une requête ARP. Pourquoi ?', o: ['Pour connaître l’adresse MAC qui correspond à cette adresse IP', 'Pour demander une adresse IP à un serveur', 'Pour traduire un nom de domaine', 'Pour compter les routeurs traversés'], a: 0, w: 'Sur un réseau local, les trames sont adressées avec des adresses MAC. ARP fait le lien entre IP et MAC.' },
-      { q: 'Une adresse MAC est…', o: ['L’adresse d’un site web', 'Un mot de passe', 'L’identifiant de la carte réseau d’une machine', 'Une adresse attribuée par le fournisseur d’accès'], a: 2, w: 'Elle est écrite en hexadécimal (par exemple 9A:3C:…) et propre à chaque carte réseau.' }
+      { q: '★ Avec le masque 255.255.255.0, quelle machine est dans le même réseau que 192.168.0.1 ?', o: ['192.168.1.1', '10.0.0.1', '192.169.0.1', '192.168.0.200'], a: 3, w: 'Le masque 255.255.255.0 fixe les 3 premiers nombres : 192.168.0 doit être identique.' },
+      { q: '★ Avant son premier ping vers 192.168.0.3, PC 1 envoie une requête ARP. Pourquoi ?', o: ['Pour connaître l’adresse MAC qui correspond à cette adresse IP', 'Pour demander une adresse IP à un serveur', 'Pour traduire un nom de domaine', 'Pour compter les routeurs traversés'], a: 0, w: 'Sur un réseau local, les trames sont adressées avec des adresses MAC. ARP fait le lien entre IP et MAC.' },
+      { q: '★ Une adresse MAC est…', o: ['L’adresse d’un site web', 'Un mot de passe', 'L’identifiant de la carte réseau d’une machine', 'Une adresse attribuée par le fournisseur d’accès'], a: 2, w: 'Elle est écrite en hexadécimal (par exemple 9A:3C:…) et propre à chaque carte réseau.' }
     ]
   },
   router: {
@@ -1852,7 +1878,7 @@ const ACT = {
       '<b>Simulation.</b> Depuis le terminal de PC 1 : ' + cm('ping 192.168.1.2') + '. La réponse arrive avec TTL=64 : aucun routeur n’a été traversé.',
       'Tapez ' + cm('ping 192.168.2.1') + ' : la réponse arrive avec TTL=63. Le TTL a diminué de 1 : un routeur a été traversé.',
       'Tapez ' + cm('traceroute 192.168.2.1') + ' : la première ligne est le routeur, la deuxième la destination.',
-      'Dans l’onglet <b>Échanges</b> de PC 1, cliquez sur une ligne de ping vers 192.168.2.1 : l’adresse IP de destination est celle de PC 3, mais l’adresse <b>MAC</b> de destination est celle du routeur.',
+      '<span class="star">★</span> Dans l’onglet <b>Échanges</b> de PC 1, cliquez sur une ligne de ping vers 192.168.2.1 : l’adresse IP de destination est celle de PC 3, mais l’adresse <b>MAC</b> de destination est celle du routeur.',
       'Cliquez sur le <b>Routeur</b> (onglet Tables) : sa table de routage contient les deux réseaux directement reliés.'
     ],
     defi: { q: 'En Conception, effacez la passerelle de PC 1 (champ vide), puis refaites ' + '<code class="k">ping 192.168.2.1</code>' + ' en Simulation. Que se passe-t-il ?',
@@ -1860,7 +1886,7 @@ const ACT = {
     qcm: [
       { q: 'À quoi sert la passerelle par défaut d’une machine ?', o: ['À donner un nom aux machines', 'À envoyer les paquets destinés à un autre réseau', 'À attribuer les adresses IP', 'À stocker les pages web'], a: 1, w: 'La passerelle est l’adresse du routeur à qui on confie les paquets qui sortent du réseau local.' },
       { q: 'Dans cet exemple, quel appareil possède une adresse IP dans chacun des deux réseaux ?', o: ['Le routeur', 'PC 1', 'Un des deux commutateurs', 'Aucun'], a: 0, w: 'Le routeur a une interface (et donc une adresse) dans chaque réseau qu’il relie.' },
-      { q: 'PC 1 envoie un ping à 192.168.2.1. Quelle est l’adresse MAC de destination de la trame qui sort de PC 1 ?', o: ['Celle de PC 3', 'FF:FF:FF:FF:FF:FF dans tous les cas', 'Celle du routeur', 'Il n’y en a pas'], a: 2, w: 'PC 1 remet la trame au routeur (sa passerelle). L’adresse IP de destination, elle, reste celle de PC 3.' },
+      { q: '★ PC 1 envoie un ping à 192.168.2.1. Quelle est l’adresse MAC de destination de la trame qui sort de PC 1 ?', o: ['Celle de PC 3', 'FF:FF:FF:FF:FF:FF dans tous les cas', 'Celle du routeur', 'Il n’y en a pas'], a: 2, w: 'PC 1 remet la trame au routeur (sa passerelle). L’adresse IP de destination, elle, reste celle de PC 3.' },
       { q: 'Que montre la commande traceroute ?', o: ['Les routeurs traversés jusqu’à la destination', 'Le contenu de la page web', 'Les adresses MAC du réseau', 'Le nom du serveur DNS'], a: 0, w: 'Elle envoie des paquets avec un TTL de 1, puis 2, puis 3… et note qui répond à chaque saut.' },
       { q: 'Quel est le rôle du TTL dans un paquet IP ?', o: ['Indiquer la taille du paquet', 'Chiffrer le message', 'Éviter qu’un paquet circule indéfiniment', 'Choisir le port du serveur'], a: 2, w: 'Chaque routeur retire 1 au TTL. À 0, le paquet est détruit : cela évite les boucles infinies.' },
       { q: 'Sans passerelle, PC 1 peut-il joindre PC 3 ?', o: ['Oui, le commutateur s’en charge', 'Oui, grâce au masque', 'Non, il ne sait pas où envoyer un paquet destiné à un autre réseau', 'Oui, mais plus lentement'], a: 2, w: 'Le commutateur ne connaît que le réseau local. Il faut un routeur et une passerelle configurée.' }
@@ -1881,16 +1907,16 @@ internet: {
     defi: { q: 'En Conception, ouvrez le <b>Serveur DNS</b> et supprimez la ligne www.exemple.fr. En Simulation, tapez de nouveau http://www.exemple.fr dans le navigateur, puis essayez http://10.0.0.80. Que constatez-vous ?',
       a: 'Avec le nom, la page ne s’affiche pas : « nom de domaine introuvable ». Avec l’adresse IP 10.0.0.80, la page s’affiche : le serveur web fonctionne, seul le DNS manquait. Le DNS sert à traduire les noms en adresses IP.' },
     qcm: [
-      { q: 'À quoi sert le protocole DHCP ?', o: ['À traduire un nom en adresse IP', 'À attribuer automatiquement une adresse IP aux machines', 'À envoyer des courriels', 'À chiffrer les pages web'], a: 1, w: 'Un serveur DHCP propose une adresse de sa plage, ainsi que la passerelle et le serveur DNS.' },
+      { q: '★ À quoi sert le protocole DHCP ?', o: ['À traduire un nom en adresse IP', 'À attribuer automatiquement une adresse IP aux machines', 'À envoyer des courriels', 'À chiffrer les pages web'], a: 1, w: 'Un serveur DHCP propose une adresse de sa plage, ainsi que la passerelle et le serveur DNS.' },
       { q: 'À quoi sert le DNS ?', o: ['À relier deux réseaux', 'À attribuer les adresses MAC', 'À traduire un nom de domaine en adresse IP', 'À mesurer le temps de réponse'], a: 2, w: 'On retient plus facilement www.exemple.fr que 10.0.0.80 : le DNS fait la correspondance.' },
       { q: 'Dans quel ordre se déroulent les échanges quand on tape http://www.exemple.fr ?', o: ['Requête HTTP, DNS, connexion TCP', 'Connexion TCP, requête HTTP, DNS', 'DNS, connexion TCP, requête HTTP', 'DNS, requête HTTP, connexion TCP'], a: 2, w: 'Il faut d’abord l’adresse IP (DNS), puis ouvrir la connexion (TCP), puis demander la page (HTTP).' },
-      { q: 'Quels sont les 4 messages DHCP, dans l’ordre ?', o: ['Le client cherche un serveur, le serveur propose, le client accepte, le serveur confirme', 'Le serveur propose, le client cherche, le serveur confirme, le client accepte', 'Le client accepte, le serveur propose, le client cherche, le serveur confirme', 'Le serveur confirme, le client accepte, le serveur propose, le client cherche'], a: 0, w: 'DISCOVER, OFFER, REQUEST, ACK.' },
+      { q: '★ Quels sont les 4 messages DHCP, dans l’ordre ?', o: ['Le client cherche un serveur, le serveur propose, le client accepte, le serveur confirme', 'Le serveur propose, le client cherche, le serveur confirme, le client accepte', 'Le client accepte, le serveur propose, le client cherche, le serveur confirme', 'Le serveur confirme, le client accepte, le serveur propose, le client cherche'], a: 0, w: 'DISCOVER, OFFER, REQUEST, ACK.' },
       { q: 'Le serveur DNS est en panne, mais vous connaissez l’adresse IP du serveur web. Pouvez-vous afficher le site ?', o: ['Non, jamais', 'Oui, en tapant l’adresse IP dans le navigateur', 'Oui, en changeant le masque', 'Oui, en redémarrant le routeur'], a: 1, w: 'Le DNS ne sert qu’à trouver l’adresse IP. Si on la connaît, le serveur web répond quand même.' },
       { q: 'Quel protocole le navigateur utilise-t-il pour demander une page au serveur web ?', o: ['SMTP', 'HTTP', 'ARP', 'DHCP'], a: 1, w: 'HTTP (HyperText Transfer Protocol) : le navigateur envoie GET, le serveur répond avec le code 200 et la page.' }
     ]
   },
   mail: {
-    title: 'Courrier électronique', level: 'Niveau 3 · Les protocoles de messagerie', time: '20 min',
+    title: 'Courrier électronique ★', level: 'Niveau 3 · Les protocoles de messagerie', time: '20 min',
     goal: 'Comprendre comment un message passe de Alice à Bob : serveur de messagerie, SMTP pour l’envoi, POP3 pour la réception.',
     steps: [
       '<b>Conception.</b> Cliquez sur le <b>Serveur e-mail</b> : il gère le domaine <b>exemple.fr</b> avec deux comptes (alice et bob). Cliquez sur <b>Alice</b> : son client e-mail est configuré avec son adresse et l’adresse du serveur.',
@@ -1899,15 +1925,15 @@ internet: {
       'Ouvrez <b>Bob</b>, onglet <b>E-mail</b>, cliquez sur « Relever le courrier » : le message arrive. Dans Échanges, repérez les lignes <b>POP3</b> (port 110).',
       'Cliquez de nouveau sur « Relever le courrier » : plus de message, le serveur l’a déjà remis.'
     ],
-    defi: { q: 'Depuis Alice, envoyez un message à ' + '<code class="k">zoe@exemple.fr</code>' + '. Que répond le serveur ? Pourquoi ?',
+    defi: { q: '★ Depuis Alice, envoyez un message à ' + '<code class="k">zoe@exemple.fr</code>' + '. Que répond le serveur ? Pourquoi ?',
       a: 'Le serveur répond par une erreur 550 « utilisateur inconnu » : il n’existe pas de compte zoe sur le domaine exemple.fr. Le message n’est remis à personne.' },
     qcm: [
-      { q: 'Quel protocole sert à envoyer un message vers le serveur de messagerie ?', o: ['POP3', 'HTTP', 'SMTP', 'DNS'], a: 2, w: 'SMTP (Simple Mail Transfer Protocol), sur le port 25.' },
-      { q: 'Quel protocole sert à relever son courrier sur le serveur ?', o: ['POP3', 'SMTP', 'ARP', 'ICMP'], a: 0, w: 'POP3, sur le port 110 dans cette simulation.' },
-      { q: 'Dans l’adresse bob@exemple.fr, que désigne exemple.fr ?', o: ['Le nom de la machine de Bob', 'Le mot de passe de Bob', 'Le nom de domaine du serveur de messagerie', 'Le routeur'], a: 2, w: 'Avant @, le nom du compte. Après @, le domaine géré par le serveur de messagerie.' },
-      { q: 'Après l’envoi par Alice, où le message est-il conservé en attendant que Bob le relève ?', o: ['Sur le serveur e-mail', 'Sur l’ordinateur de Bob', 'Dans le commutateur', 'Dans le navigateur d’Alice'], a: 0, w: 'Bob n’a pas besoin d’être connecté au moment de l’envoi : le serveur garde le message dans sa boîte.' },
-      { q: 'Dans l’onglet Échanges, on peut lire le texte du message. Que peut-on en conclure ?', o: ['Le message est chiffré', 'Sans chiffrement, quelqu’un qui capte les trames peut lire le contenu', 'Seul le routeur peut le lire', 'C’est une erreur de la simulation'], a: 1, w: 'SMTP et POP3 de base ne chiffrent rien. En vrai, on utilise des versions chiffrées (TLS).' },
-      { q: 'Alice écrit à un compte qui n’existe pas. Que se passe-t-il ?', o: ['Le message arrive chez Bob', 'Le serveur refuse avec une erreur', 'Le message est perdu sans aucun avertissement', 'Le routeur le corrige'], a: 1, w: 'Le serveur SMTP répond 550 : utilisateur inconnu.' }
+      { q: '★ Quel protocole sert à envoyer un message vers le serveur de messagerie ?', o: ['POP3', 'HTTP', 'SMTP', 'DNS'], a: 2, w: 'SMTP (Simple Mail Transfer Protocol), sur le port 25.' },
+      { q: '★ Quel protocole sert à relever son courrier sur le serveur ?', o: ['POP3', 'SMTP', 'ARP', 'ICMP'], a: 0, w: 'POP3, sur le port 110 dans cette simulation.' },
+      { q: '★ Dans l’adresse bob@exemple.fr, que désigne exemple.fr ?', o: ['Le nom de la machine de Bob', 'Le mot de passe de Bob', 'Le nom de domaine du serveur de messagerie', 'Le routeur'], a: 2, w: 'Avant @, le nom du compte. Après @, le domaine géré par le serveur de messagerie.' },
+      { q: '★ Après l’envoi par Alice, où le message est-il conservé en attendant que Bob le relève ?', o: ['Sur le serveur e-mail', 'Sur l’ordinateur de Bob', 'Dans le commutateur', 'Dans le navigateur d’Alice'], a: 0, w: 'Bob n’a pas besoin d’être connecté au moment de l’envoi : le serveur garde le message dans sa boîte.' },
+      { q: '★ Dans l’onglet Échanges, on peut lire le texte du message. Que peut-on en conclure ?', o: ['Le message est chiffré', 'Sans chiffrement, quelqu’un qui capte les trames peut lire le contenu', 'Seul le routeur peut le lire', 'C’est une erreur de la simulation'], a: 1, w: 'SMTP et POP3 de base ne chiffrent rien. En vrai, on utilise des versions chiffrées (TLS).' },
+      { q: '★ Alice écrit à un compte qui n’existe pas. Que se passe-t-il ?', o: ['Le message arrive chez Bob', 'Le serveur refuse avec une erreur', 'Le message est perdu sans aucun avertissement', 'Le routeur le corrige'], a: 1, w: 'Le serveur SMTP répond 550 : utilisateur inconnu.' }
     ]
   },
   modem: {
@@ -2441,7 +2467,7 @@ $('#bHelp').addEventListener('click', () => {
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

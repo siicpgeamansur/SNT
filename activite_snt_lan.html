@@ -212,16 +212,16 @@ const COURSE=[
   <p><b>+</b> Fiable, anti-triche (le serveur vérifie tout). <b>−</b> Coûteux, et si le serveur tombe, plus personne ne joue.</p>
   <h3>Architecture pair-à-pair (P2P)</h3>
   <p>Les machines discutent <b>directement entre elles</b>, sans serveur central. Dans notre jeu, <b>un joueur crée une salle</b> (il devient l'hôte) et partage un <b>code</b> ; les autres le rejoignent et les données circulent directement, via le standard Web <b>WebRTC</b>.</p>
-  <div class="diagram"><span class="node you">💻 Toi (hôte)</span><span class="arrow">⇄</span><span class="node">💻 Camarade</span></div>
-  <p><b>+</b> Gratuit, aucun serveur à louer. <b>−</b> L'hôte a un petit avantage (latence nulle), et s'il quitte, la partie s'arrête.</p>
-  <details class="defi-d"><summary>Où est le serveur alors, dans notre jeu ? 🤔</summary>
+  <div class="diagram"><span class="node you">💻 Vous (hôte)</span><span class="arrow">⇄</span><span class="node">💻 Camarade</span></div>
+  <p><b>+</b> Gratuit, aucun serveur à louer. <b>−</b> L'hôte a un petit avantage (latence quasi nulle), et s'il quitte, la partie s'arrête.</p>
+  <details class="defi-d"><summary><span class="star">★</span> Pour aller plus loin : où est le serveur, dans notre jeu ? 🤔</summary>
   <p>Un mini-service appelé <b>serveur de signalisation</b> sert juste à mettre les joueurs en contact (c'est le rôle du code), puis il se retire : les échanges se font ensuite en direct, de pair à pair. C'est le principe de WebRTC, utilisé aussi par les visioconférences !</p></details>
   <div class="retain"><b>À retenir.</b> Client-serveur : une machine fait autorité. P2P : échange direct. Notre arène : un hôte + des pairs, WebRTC.</div>`},
  {id:'data',t:'Ce qui circule sur le réseau',h:`
-  <p>Quand tu avances d'un pas dans le jeu, ton ordinateur n'envoie pas une image (trop lourd !) mais un <b>petit message</b> :</p>
+  <p>Quand vous avancez d'un pas dans le jeu, votre ordinateur n'envoie pas une image (trop lourd !) mais un <b>petit message</b> :</p>
   <pre class="code">{"type":"state","x":2.5,"y":2.5,"a":0.8}</pre>
   <p>C'est du <b>JSON</b> : quelques dizaines d'octets seulement, envoyés environ 25 fois par seconde. Chaque joueur <b>reconstruit la scène localement</b>. Tous les jeux en ligne fonctionnent ainsi : on <b>envoie des états, pas des images</b>.</p>
-  <details class="defi-d"><summary>Et la sécurité ? 🔐</summary>
+  <details class="defi-d"><summary><span class="star">★</span> Pour aller plus loin : et la sécurité ? 🔐</summary>
   <p>WebRTC chiffre par défaut tous les échanges (DTLS) : personne ne peut espionner la partie sur le réseau. Mais rejoindre une salle inconnue, c'est accepter une connexion directe avec un inconnu : restez toujours entre camarades !</p></details>
   <div class="retain"><b>À retenir.</b> Le réseau transporte de petits messages d'état (JSON), et chaque machine recalcule l'image localement.</div>`}
 ];
@@ -266,7 +266,7 @@ $('#bCourse').addEventListener('click',()=>{st.course=st.course?null:COURSE[0].i
 function renderWs(){
   const ws=$('#ws');ws.innerHTML='';
   ws.append(h('h2',null,'Créer une LAN et jouer en ligne'),
-    h('p',null,'Cette activité t\'apprend comment des ordinateurs se connectent pour jouer ensemble. À droite, un quiz vérifie que tu as tout compris : un score parfait débloque l\'',h('b',null,'arène de combat en ligne'),' ! 🎮'));
+    h('p',null,'Cette activité vous apprend comment des ordinateurs se connectent pour jouer ensemble. À droite, un quiz vérifie que vous avez tout compris : un score parfait débloque l\'',h('b',null,'arène de combat en ligne'),' ! 🎮'));
   COURSE.forEach(c=>{
     ws.append(h('h3',null,c.t),h('div',{html:c.h}),
       h('p',null,h('button',{class:'btn sm',type:'button',onclick:()=>{st.course=c.id;save();renderCourse();}},'Lire le cours complet : '+c.t)));
@@ -276,8 +276,8 @@ function renderWs(){
   if(st.unlocked){
     gate.append(h('div',{class:'unlocked'},
       h('h3',null,'🏆 Arène débloquée !'),
-      h('p',null,'Tu as compris le fonctionnement d\'une LAN, du client-serveur et du P2P.'),
-      h('p',null,'Choisis ton arène, crée une salle, partage ton code à un camarade… et que le meilleur réseau gagne !'),
+      h('p',null,'Vous avez compris le fonctionnement d\'une LAN, du client-serveur et du P2P.'),
+      h('p',null,'Choisissez votre arène, créez une salle, partagez votre code à un camarade… et que le meilleur réseau gagne !'),
     h('div',{class:'gamerow'},
       h('a',{class:'gamebtn',href:'mini_lan_fps.html'},'🎯 Mini LAN FPS'),
       h('a',{class:'gamebtn gold',href:'treasure_rush.html'},'💰 Treasure Rush'),
@@ -431,7 +431,7 @@ renderCourse();renderAct();
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

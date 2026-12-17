@@ -771,7 +771,7 @@ function jeuTab(box) {
   box.append(h('p', null, 'Entraînez-vous : additions sur un octet, opposés et lecture de nombres négatifs.'));
   drill(box, [g1, g2, g3], W3.dr);
 }
-WORKSHOPS.push({ id: 'n3', title: 'Additions et négatifs', hint: 'Additionnez avec retenue, repérez le dépassement, écrivez des nombres négatifs en complément à 2.', mount: mountW3, reset: () => { Object.assign(W3, { tab: 'add', w: 8, a: 89, b: 37, s: 205, sa: 50, sb: 80, dr: newDrill() }); } });
+WORKSHOPS.push({ id: 'n3', title: 'Additions et négatifs ★', hint: 'Additionnez avec retenue, repérez le dépassement, écrivez des nombres négatifs en complément à 2.', mount: mountW3, reset: () => { Object.assign(W3, { tab: 'add', w: 8, a: 89, b: 37, s: 205, sa: 50, sb: 80, dr: newDrill() }); } });
 /*N3-END*/
 
 /*N4-START*/
@@ -858,7 +858,7 @@ function mountW4(root) {
     h('p', { class: 'small' }, 'Justification : x XOR 0 = x et x XOR 1 = inverse de x ; si on inverse deux fois un bit, il retrouve sa valeur.'));
   draw2();
 }
-WORKSHOPS.push({ id: 'n4', title: 'Logique et masques', hint: 'Combinez des octets avec AND, OR, XOR et NOT, utilisez un masque et chiffrez avec un XOR.', mount: mountW4, reset: () => { Object.assign(W4, { op: 'AND', a: 179, b: 106, ma: 181, mm: 15, mop: 'AND', col: '#FF8040', key: 200, msg: 'SNT', cin: '' }); } });
+WORKSHOPS.push({ id: 'n4', title: 'Logique et masques ★', hint: 'Combinez des octets avec AND, OR, XOR et NOT, utilisez un masque et chiffrez avec un XOR.', mount: mountW4, reset: () => { Object.assign(W4, { op: 'AND', a: 179, b: 106, ma: 181, mm: 15, mop: 'AND', col: '#FF8040', key: 200, msg: 'SNT', cin: '' }); } });
 /*N4-END*/
 
 /*N5-START*/
@@ -951,7 +951,7 @@ function mountW5(root) {
   root.append(h('h3', null, '4. Construire la liste : le miroir'), nbs, lst);
   drawL();
 }
-WORKSHOPS.push({ id: 'n5', title: 'Code Gray', hint: 'Comparez binaire et Gray, observez un codeur rotatif et convertissez dans les deux sens.', mount: mountW5, reset: () => { if (W5.auto) clearInterval(W5.auto); Object.assign(W5, { n: 5, prev: 4, auto: null, mode: 'gray', k: 3, v: 205, gin: '01110100', nb: 3 }); } });
+WORKSHOPS.push({ id: 'n5', title: 'Code Gray ★', hint: 'Comparez binaire et Gray, observez un codeur rotatif et convertissez dans les deux sens.', mount: mountW5, reset: () => { if (W5.auto) clearInterval(W5.auto); Object.assign(W5, { n: 5, prev: 4, auto: null, mode: 'gray', k: 3, v: 205, gin: '01110100', nb: 3 }); } });
 /*N5-END*/
 
 /*N6-START*/
@@ -1210,7 +1210,7 @@ const ACT = {
     ]
   },
   n3: {
-    title: 'Additions et négatifs', level: 'Niveau 2 · Comprendre', time: '25 min', course: 'addition',
+    title: 'Additions et négatifs ★', level: 'Niveau 2 · Comprendre', time: '25 min', course: 'addition',
     goal: 'Additionner en binaire avec retenue, comprendre le dépassement et écrire des nombres négatifs en complément à 2.',
     steps: [
       'Dans « Addition », laissez A = 89 et B = 37 : à quelle colonne apparaît la première retenue ? Vérifiez le résultat en décimal.',
@@ -1220,21 +1220,21 @@ const ACT = {
       'Dans « Soustraction », choisissez A = 50 et B = 80 : relevez l’inversion, le +1 et le résultat final.',
       'Réussissez trois questions d’affilée dans « À vous de jouer ».'
     ],
-    defi: { q: 'Calculez 1011 0011₂ + 0110 1010₂ sur un octet. Le résultat affiché est-il « correct » ? Quel octet représente −37 ?',
+    defi: { q: '★ Calculez 1011 0011₂ + 0110 1010₂ sur un octet. Le résultat affiché est-il « correct » ? Quel octet représente −37 ?',
       a: '1011 0011₂ = 179 et 0110 1010₂ = 106 ; la somme vaut 285. Un octet ne contient que 0 à 255 : la retenue finale est perdue et on lit 285 − 256 = 29 = <b>0001 1101₂</b>. C’est un <b>dépassement</b>. Pour −37 : 37 = 0010 0101 ; on inverse : 1101 1010 ; on ajoute 1 : <b>1101 1011</b>.' },
     qcm: [
-      { q: 'En binaire, 1 + 1 donne :', o: ['0', '1', '10 (écrire 0, retenir 1)', '11'], a: 2, w: '1 + 1 = 2 = 10₂.' },
-      { q: '1 + 1 + 1 (avec une retenue entrante de 1) donne :', o: ['1, retenue 0', '0, retenue 1', '1, retenue 1', '0, retenue 0'], a: 2, w: '3 = 11₂ : on écrit 1 et on retient 1.' },
-      { q: '200 + 100 sur un octet affiche 44. Pourquoi ?', o: ['Le calcul est faux', 'Dépassement : 300 − 256 = 44, la retenue finale est perdue', 'Le processeur arrondit', '44 est une moyenne'], a: 1, w: 'Sur un octet le calcul se fait modulo 256.' },
-      { q: 'Sur un octet, −37 s’écrit en complément à 2 :', o: ['1101 1011', '1010 0101', '1101 1010', '0010 0101'], a: 0, w: '37 = 0010 0101 ; inversé 1101 1010 ; +1 → 1101 1011.' },
-      { q: 'Que vaut 1111 1111 en complément à 2 sur un octet ?', o: ['255', '−127', '−1', '−128'], a: 2, w: '−128 + 127 = −1.' },
-      { q: 'Quelles valeurs un octet peut-il représenter en complément à 2 ?', o: ['0 à 255', '−127 à 127', '−128 à 127', '−255 à 255'], a: 2, w: 'Le bit de gauche vaut −128 ; l’octet va de −128 à 127.' },
-      { q: '50 − 80 donne 226 sur un octet. Que signifie 226 ?', o: ['Une erreur', '−30 (226 = 256 − 30)', '+226', '30'], a: 1, w: 'Le bit de gauche est à 1 : le nombre est négatif, 226 − 256 = −30.' },
-      { q: 'Pourquoi le complément à 2 est-il pratique pour un processeur ?', o: ['Un seul additionneur suffit pour additionner et soustraire', 'Il utilise moins de bits', 'Il supprime les retenues', 'Il est plus précis'], a: 0, w: 'A − B = A + (−B) : pas besoin d’un circuit de soustraction.' }
+      { q: '★ En binaire, 1 + 1 donne :', o: ['0', '1', '10 (écrire 0, retenir 1)', '11'], a: 2, w: '1 + 1 = 2 = 10₂.' },
+      { q: '★ 1 + 1 + 1 (avec une retenue entrante de 1) donne :', o: ['1, retenue 0', '0, retenue 1', '1, retenue 1', '0, retenue 0'], a: 2, w: '3 = 11₂ : on écrit 1 et on retient 1.' },
+      { q: '★ 200 + 100 sur un octet affiche 44. Pourquoi ?', o: ['Le calcul est faux', 'Dépassement : 300 − 256 = 44, la retenue finale est perdue', 'Le processeur arrondit', '44 est une moyenne'], a: 1, w: 'Sur un octet le calcul se fait modulo 256.' },
+      { q: '★ Sur un octet, −37 s’écrit en complément à 2 :', o: ['1101 1011', '1010 0101', '1101 1010', '0010 0101'], a: 0, w: '37 = 0010 0101 ; inversé 1101 1010 ; +1 → 1101 1011.' },
+      { q: '★ Que vaut 1111 1111 en complément à 2 sur un octet ?', o: ['255', '−127', '−1', '−128'], a: 2, w: '−128 + 127 = −1.' },
+      { q: '★ Quelles valeurs un octet peut-il représenter en complément à 2 ?', o: ['0 à 255', '−127 à 127', '−128 à 127', '−255 à 255'], a: 2, w: 'Le bit de gauche vaut −128 ; l’octet va de −128 à 127.' },
+      { q: '★ 50 − 80 donne 226 sur un octet. Que signifie 226 ?', o: ['Une erreur', '−30 (226 = 256 − 30)', '+226', '30'], a: 1, w: 'Le bit de gauche est à 1 : le nombre est négatif, 226 − 256 = −30.' },
+      { q: '★ Pourquoi le complément à 2 est-il pratique pour un processeur ?', o: ['Un seul additionneur suffit pour additionner et soustraire', 'Il utilise moins de bits', 'Il supprime les retenues', 'Il est plus précis'], a: 0, w: 'A − B = A + (−B) : pas besoin d’un circuit de soustraction.' }
     ]
   },
   n4: {
-    title: 'Logique et masques', level: 'Niveau 2 · Appliquer', time: '25 min', course: 'logique',
+    title: 'Logique et masques ★', level: 'Niveau 2 · Appliquer', time: '25 min', course: 'logique',
     goal: 'Appliquer AND, OR, XOR et NOT bit par bit, utiliser un masque et comprendre la réversibilité du XOR.',
     steps: [
       'Choisissez AND avec A = 179 et B = 106. Comparez chaque colonne à la table de vérité. Vérifiez que le résultat vaut 34.',
@@ -1244,21 +1244,21 @@ const ACT = {
       'Dans « Extraire un canal de couleur », saisissez #FF8040 : relevez la valeur du canal vert.',
       'Dans « Le XOR », déchiffrez « 9B 86 9C » avec la clé 200.'
     ],
-    defi: { q: 'Alice envoie à Bob le nombre 42 chiffré par XOR avec la clé 60. Quel nombre transmet-elle ? Que fait Bob pour retrouver 42 ? Pourquoi ce chiffrement est-il très fragile ?',
+    defi: { q: '★ Alice envoie à Bob le nombre 42 chiffré par XOR avec la clé 60. Quel nombre transmet-elle ? Que fait Bob pour retrouver 42 ? Pourquoi ce chiffrement est-il très fragile ?',
       a: 'Alice calcule 42 XOR 60 = <b>22</b> (0010 1010 XOR 0011 1100 = 0001 0110). Bob calcule 22 XOR 60 = 42 : appliquer deux fois la même clé annule l’effet. C’est fragile : une clé d’un seul octet réutilisée pour tout le message laisse des régularités, et celui qui connaît la clé déchiffre tout.' },
     qcm: [
-      { q: 'Avec AND, le bit du résultat vaut 1…', o: ['si au moins une entrée vaut 1', 'si les deux entrées valent 1', 'si les entrées sont différentes', 'jamais'], a: 1, w: 'ET : 1 seulement si A et B valent 1.' },
-      { q: '1100 AND 1010 = ?', o: ['1110', '1000', '1010', '0100'], a: 1, w: 'Seul le bit de gauche vaut 1 dans les deux nombres.' },
-      { q: 'XOR donne 1 quand :', o: ['les deux entrées valent 0', 'les deux entrées valent 1', 'les entrées sont différentes', 'toujours'], a: 2, w: 'Le OU exclusif détecte une différence.' },
-      { q: 'A XOR B XOR B = ?', o: ['0', 'B', 'A', '255'], a: 2, w: 'Le XOR est son propre inverse.' },
-      { q: '1011 0110 AND 0000 1111 = ?', o: ['0000 0110', '1011 0000', '0000 1001', '1111 1111'], a: 0, w: 'Le masque ne garde que les 4 bits de droite : 0110.' },
-      { q: 'Pour forcer un bit à 1 sans toucher aux autres, on utilise :', o: ['AND avec 1', 'OR avec 1', 'XOR avec 0', 'NOT'], a: 1, w: 'x OR 1 = 1 ; x OR 0 = x.' },
-      { q: '(0xFF8040 AND 0x00FF00) >> 8 vaut :', o: ['255', '128', '64', '0'], a: 1, w: 'Le masque garde 0x80 au milieu ; après décalage de 8 bits : 0x80 = 128.' },
-      { q: 'NOT 0000 1111 =', o: ['1111 0000', '0000 1111', '1111 1111', '0000 0000'], a: 0, w: 'Chaque bit est inversé.' }
+      { q: '★ Avec AND, le bit du résultat vaut 1…', o: ['si au moins une entrée vaut 1', 'si les deux entrées valent 1', 'si les entrées sont différentes', 'jamais'], a: 1, w: 'ET : 1 seulement si A et B valent 1.' },
+      { q: '★ 1100 AND 1010 = ?', o: ['1110', '1000', '1010', '0100'], a: 1, w: 'Seul le bit de gauche vaut 1 dans les deux nombres.' },
+      { q: '★ XOR donne 1 quand :', o: ['les deux entrées valent 0', 'les deux entrées valent 1', 'les entrées sont différentes', 'toujours'], a: 2, w: 'Le OU exclusif détecte une différence.' },
+      { q: '★ A XOR B XOR B = ?', o: ['0', 'B', 'A', '255'], a: 2, w: 'Le XOR est son propre inverse.' },
+      { q: '★ 1011 0110 AND 0000 1111 = ?', o: ['0000 0110', '1011 0000', '0000 1001', '1111 1111'], a: 0, w: 'Le masque ne garde que les 4 bits de droite : 0110.' },
+      { q: '★ Pour forcer un bit à 1 sans toucher aux autres, on utilise :', o: ['AND avec 1', 'OR avec 1', 'XOR avec 0', 'NOT'], a: 1, w: 'x OR 1 = 1 ; x OR 0 = x.' },
+      { q: '★ (0xFF8040 AND 0x00FF00) >> 8 vaut :', o: ['255', '128', '64', '0'], a: 1, w: 'Le masque garde 0x80 au milieu ; après décalage de 8 bits : 0x80 = 128.' },
+      { q: '★ NOT 0000 1111 =', o: ['1111 0000', '0000 1111', '1111 1111', '0000 0000'], a: 0, w: 'Chaque bit est inversé.' }
     ]
   },
   n5: {
-    title: 'Code Gray', level: 'Niveau 3 · Analyser', time: '25 min', course: 'gray',
+    title: 'Code Gray ★', level: 'Niveau 3 · Analyser', time: '25 min', course: 'gray',
     goal: 'Comprendre la propriété du code Gray (un seul bit change à la fois), son utilité et convertir dans les deux sens.',
     steps: [
       'Faites défiler le compteur : combien de bits changent entre 7 et 8 en binaire ? Entre 3 et 4 ? Et en Gray ?',
@@ -1268,16 +1268,16 @@ const ACT = {
       'Dans « Convertir », vérifiez que Gray(5) = 0111, puis décodez 01110100.',
       'Dans « Le miroir », construisez la liste sur 3 bits et vérifiez qu’un seul bit change à chaque ligne.'
     ],
-    defi: { q: 'Un codeur à 3 bits passe de la position 3 à la position 4. En binaire (011 → 100), quelles lectures sont possibles pendant le passage, et quelle erreur maximale ? Et en code Gray ?',
+    defi: { q: '★ Un codeur à 3 bits passe de la position 3 à la position 4. En binaire (011 → 100), quelles lectures sont possibles pendant le passage, et quelle erreur maximale ? Et en code Gray ?',
       a: 'En binaire, les 3 bits changent : chacun peut être lu avant ou après, soit 2³ = <b>8 lectures</b> possibles (de 000 à 111), dont 0 ou 7 : jusqu’à <b>3 pas d’erreur</b>. En Gray, 3 = 010 et 4 = 110 : un seul bit change, donc <b>2 lectures</b> possibles (010 ou 110), qui sont exactement les positions 3 ou 4 : erreur nulle.' },
     qcm: [
-      { q: 'La propriété essentielle du code Gray :', o: ['il utilise moins de bits', 'un seul bit change entre deux nombres consécutifs', 'il se calcule plus vite', 'il est chiffré'], a: 1, w: 'C’est sa définition et sa raison d’être.' },
-      { q: 'Le code Gray de 5 (sur 4 bits) est :', o: ['0101', '0110', '0111', '1010'], a: 2, w: '0101 XOR 0010 = 0111.' },
-      { q: 'Le code Gray 0111 correspond au nombre :', o: ['7', '6', '5', '3'], a: 2, w: 'Décodage de gauche à droite : 0, 1, 0, 1 → 0101 = 5.' },
-      { q: 'En binaire, de 0111 à 1000, combien de bits changent ?', o: ['1', '2', '3', '4'], a: 3, w: 'Les 4 bits changent.' },
-      { q: 'En Gray sur 3 bits, quel code suit 011 ?', o: ['100', '010', '110', '111'], a: 1, w: 'La liste : 000, 001, 011, 010, 110, 111, 101, 100.' },
-      { q: 'Pourquoi un codeur rotatif utilise-t-il le code Gray ?', o: ['Il est plus compact', 'Pendant un passage, la lecture donne toujours une position voisine', 'Il est plus facile à mémoriser', 'Il évite les retenues'], a: 1, w: 'Un seul bit incertain : l’erreur est au pire d’un pas.' },
-      { q: 'Comment calcule-t-on le Gray d’un nombre n ?', o: ['n + 1', 'n XOR (n décalé d’un bit à droite)', 'NOT n', 'n × 2'], a: 1, w: 'Chaque bit Gray est le XOR d’un bit et de son voisin de gauche.' }
+      { q: '★ La propriété essentielle du code Gray :', o: ['il utilise moins de bits', 'un seul bit change entre deux nombres consécutifs', 'il se calcule plus vite', 'il est chiffré'], a: 1, w: 'C’est sa définition et sa raison d’être.' },
+      { q: '★ Le code Gray de 5 (sur 4 bits) est :', o: ['0101', '0110', '0111', '1010'], a: 2, w: '0101 XOR 0010 = 0111.' },
+      { q: '★ Le code Gray 0111 correspond au nombre :', o: ['7', '6', '5', '3'], a: 2, w: 'Décodage de gauche à droite : 0, 1, 0, 1 → 0101 = 5.' },
+      { q: '★ En binaire, de 0111 à 1000, combien de bits changent ?', o: ['1', '2', '3', '4'], a: 3, w: 'Les 4 bits changent.' },
+      { q: '★ En Gray sur 3 bits, quel code suit 011 ?', o: ['100', '010', '110', '111'], a: 1, w: 'La liste : 000, 001, 011, 010, 110, 111, 101, 100.' },
+      { q: '★ Pourquoi un codeur rotatif utilise-t-il le code Gray ?', o: ['Il est plus compact', 'Pendant un passage, la lecture donne toujours une position voisine', 'Il est plus facile à mémoriser', 'Il évite les retenues'], a: 1, w: 'Un seul bit incertain : l’erreur est au pire d’un pas.' },
+      { q: '★ Comment calcule-t-on le Gray d’un nombre n ?', o: ['n + 1', 'n XOR (n décalé d’un bit à droite)', 'NOT n', 'n × 2'], a: 1, w: 'Chaque bit Gray est le XOR d’un bit et de son voisin de gauche.' }
     ]
   },
   n6: {
@@ -1379,7 +1379,9 @@ COURSE.push({ id: 'roulettes', t: 'Les roulettes', after: art => mountAnim(art.q
 </ul>
 <div class="retain"><b>À retenir.</b> Une roulette a autant de positions que la base (10, 2 ou 16). Après le dernier chiffre, elle revient à 0 et la roulette de gauche avance de 1 : c’est la retenue, dans toutes les bases.</div>` });
 
-COURSE.push({ id: 'addition', t: 'Addition, dépassement et nombres négatifs', h: `
+COURSE.push({ id: 'addition', t: 'Addition, dépassement et nombres négatifs ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <h3>Additionner</h3>
 <p>On additionne colonne par colonne, de droite à gauche :</p>
 <table class="ctable narrow"><tbody><tr><td>0 + 0</td><td>0</td></tr><tr><td>0 + 1</td><td>1</td></tr><tr><td>1 + 1</td><td>10₂ : on écrit 0, on retient 1</td></tr><tr><td>1 + 1 + 1</td><td>11₂ : on écrit 1, on retient 1</td></tr></tbody></table>
@@ -1392,7 +1394,9 @@ COURSE.push({ id: 'addition', t: 'Addition, dépassement et nombres négatifs', 
 <p>A − B se calcule comme A + (−B). Exemple : 50 − 80 = 50 + 176 = 226 ; comme 226 commence par un 1, c’est −30 (226 − 256). Un seul circuit additionneur suffit au processeur.</p>
 <div class="retain"><b>À retenir.</b> 1 + 1 = 10₂. Sur n bits, la retenue finale est perdue (dépassement). Le complément à 2 écrit −x : on inverse les bits puis on ajoute 1.</div>` });
 
-COURSE.push({ id: 'logique', t: 'Opérations logiques et masques', h: `
+COURSE.push({ id: 'logique', t: 'Opérations logiques et masques ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <p>Les opérations ET (AND), OU (OR), OU exclusif (XOR) et NON (NOT) s’appliquent <b>bit par bit</b>.</p>
 <table class="ctable narrow"><thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table>
 <ul><li><b>AND</b> : x AND 1 = x, x AND 0 = 0 → <i>garder</i> certains bits.</li><li><b>OR</b> : x OR 1 = 1, x OR 0 = x → <i>forcer</i> des bits à 1.</li><li><b>XOR</b> : x XOR 1 = inverse de x → <i>inverser</i> des bits, ou détecter des différences.</li><li><b>NOT</b> : inverse tous les bits.</li></ul>
@@ -1404,7 +1408,9 @@ COURSE.push({ id: 'logique', t: 'Opérations logiques et masques', h: `
 <p>Les adresses IP utilisent aussi des masques : un ET entre l’adresse et le masque du réseau donne l’adresse du réseau.</p>
 <div class="retain"><b>À retenir.</b> AND garde, OR force à 1, XOR inverse (et est réversible), NOT inverse tout. Un masque désigne les bits concernés.</div>` });
 
-COURSE.push({ id: 'gray', t: 'Le code Gray', h: `
+COURSE.push({ id: 'gray', t: 'Le code Gray ★', h: `
+<p class="plus-note">★ <b>Pour aller plus loin.</b> Cette section n’est pas exigible en seconde : elle prépare à ce qui sera vu plus tard, en spécialité NSI. Lisez-la si le sujet vous intéresse.</p>
+
 <p>En binaire, plusieurs bits peuvent changer en même temps d’un nombre au suivant : 0111 → 1000 fait changer les 4 bits. Le <b>code Gray</b> est une autre écriture des nombres où <b>un seul bit change</b> entre deux nombres consécutifs.</p>
 <table class="ctable narrow"><thead><tr><th>Nombre</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr></thead><tbody><tr><th>Binaire</th><td>000</td><td>001</td><td>010</td><td>011</td><td>100</td><td>101</td><td>110</td><td>111</td></tr><tr><th>Gray</th><td>000</td><td>001</td><td>011</td><td>010</td><td>110</td><td>111</td><td>101</td><td>100</td></tr></tbody></table>
 <h3>À quoi sert-il ?</h3>
@@ -1648,7 +1654,7 @@ $('#bHelp').addEventListener('click', () => {
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

@@ -914,8 +914,8 @@ const ACT = {
     goal: 'Comprendre la rétroaction (mesurer, comparer à la consigne, agir) et l’effet de l’hystérésis et de l’isolation sur la température et l’énergie.',
     steps: [
       'Avec les réglages par défaut (consigne 20 °C, hystérésis 1 °C, isolation moyenne), observez la courbe. Que se passe-t-il quand la température atteint la consigne ?',
-      'Mettez l’hystérésis à 0 : combien de mises en marche ? Pourquoi est-ce mauvais pour le matériel ?',
-      'Mettez l’hystérésis à 4 : comparez le nombre de mises en marche et la variation de température.',
+      '<span class="star">★</span> Mettez l’hystérésis à 0 : combien de mises en marche ? Pourquoi est-ce mauvais pour le matériel ?',
+      '<span class="star">★</span> Mettez l’hystérésis à 4 : comparez le nombre de mises en marche et la variation de température.',
       'Changez l’isolation (bonne, moyenne, faible) : comparez l’énergie consommée.',
       'Isolation faible : que remarquez-vous sur le chauffage ? Pourquoi ?',
       'Revenez aux réglages par défaut et cochez « consigne abaissée la nuit » : quelle économie ?'
@@ -925,9 +925,9 @@ const ACT = {
     qcm: [
       { q: 'Qu’est-ce que la consigne d’un thermostat ?', o: ['La température mesurée', 'La température souhaitée', 'La puissance du radiateur', 'La température extérieure'], a: 1, w: 'C’est l’objectif que le système cherche à atteindre.' },
       { q: 'Pourquoi parle-t-on de boucle de régulation ?', o: ['Parce que le programme est écrit en cercle', 'Parce que la mesure agit sur la commande qui agit sur la mesure', 'Parce que le chauffage tourne', 'Parce que la température reste constante'], a: 1, w: 'On mesure, on compare à la consigne, on agit, puis on mesure à nouveau : c’est une rétroaction.' },
-      { q: 'À quoi sert l’hystérésis ?', o: ['À augmenter la température', 'À éviter que le chauffage s’allume et s’éteigne sans cesse autour de la consigne', 'À mesurer la température', 'À réduire la consigne'], a: 1, w: 'Elle crée une zone morte autour de la consigne.' },
-      { q: 'Avec une hystérésis de 0 °C…', o: ['Le chauffage ne s’allume jamais', 'Le chauffage change d’état un très grand nombre de fois', 'La consommation devient nulle', 'La température devient exacte'], a: 1, w: 'Dès que la température dépasse la consigne il s’éteint, dès qu’elle repasse dessous il se rallume : plus de 500 mises en marche en 24 h.' },
-      { q: 'Si l’hystérésis augmente, la température varie…', o: ['Moins', 'Autant', 'Davantage autour de la consigne', 'Jamais'], a: 2, w: 'On tolère un écart plus grand : le confort est un peu moins précis.' },
+      { q: '★ À quoi sert l’hystérésis ?', o: ['À augmenter la température', 'À éviter que le chauffage s’allume et s’éteigne sans cesse autour de la consigne', 'À mesurer la température', 'À réduire la consigne'], a: 1, w: 'Elle crée une zone morte autour de la consigne.' },
+      { q: '★ Avec une hystérésis de 0 °C…', o: ['Le chauffage ne s’allume jamais', 'Le chauffage change d’état un très grand nombre de fois', 'La consommation devient nulle', 'La température devient exacte'], a: 1, w: 'Dès que la température dépasse la consigne il s’éteint, dès qu’elle repasse dessous il se rallume : plus de 500 mises en marche en 24 h.' },
+      { q: '★ Si l’hystérésis augmente, la température varie…', o: ['Moins', 'Autant', 'Davantage autour de la consigne', 'Jamais'], a: 2, w: 'On tolère un écart plus grand : le confort est un peu moins précis.' },
       { q: 'Avec une isolation faible, le chauffage…', o: ['S’éteint plus souvent', 'Fonctionne en continu sans atteindre un écart confortable', 'Ne fonctionne jamais', 'Consomme moins'], a: 1, w: 'La maison perd la chaleur aussi vite qu’elle en reçoit.' },
       { q: 'Abaisser la consigne la nuit permet…', o: ['De consommer moins d’énergie', 'De consommer plus', 'De supprimer le capteur', 'De chauffer plus vite'], a: 0, w: 'Les pertes de chaleur diminuent quand l’écart avec l’extérieur est plus faible.' }
     ]
@@ -939,9 +939,9 @@ const ACT = {
       'Dans « Le chemin d’une donnée », parcourez les 6 étapes. Quels éléments sont dans la maison ? lesquels sont hors de la maison ?',
       'Cochez « Simuler une coupure d’Internet ». Quelles fonctions ne marchent plus ? Lesquelles peuvent continuer ?',
       'Dans « Choisir un réseau », lisez le tableau puis classez les 7 situations.',
-      'Dans « Autonomie », choisissez Wi-Fi, 2 piles AA et 1 mesure toutes les 5 minutes. Notez l’autonomie.',
-      'Gardez la même fréquence et choisissez LoRa : comparez.',
-      'Avec LoRa, passez à 1 mesure toutes les 10 secondes. Que se passe-t-il ?'
+      '<span class="star">★</span> Dans « Autonomie », choisissez Wi-Fi, 2 piles AA et 1 mesure toutes les 5 minutes. Notez l’autonomie.',
+      '<span class="star">★</span> Gardez la même fréquence et choisissez LoRa : comparez.',
+      '<span class="star">★</span> Avec LoRa, passez à 1 mesure toutes les 10 secondes. Que se passe-t-il ?'
     ],
     defi: { q: 'Avec 2 piles AA (2 500 mAh) et une mesure toutes les 5 minutes, quelle est l’autonomie d’un objet Wi-Fi ? et d’un objet LoRa ? Combien de fois plus longue ?',
       a: 'Wi-Fi : courant moyen ≈ 2,28 mA, autonomie ≈ 46 jours. LoRa : courant moyen ≈ 0,14 mA, autonomie ≈ 2,1 ans (753 jours). LoRa dure environ 16 fois plus longtemps, parce qu’il consomme beaucoup moins à chaque envoi.' },
@@ -1036,7 +1036,7 @@ COURSE.push({ id: 'regulation', t: 'Régulation et rétroaction', h: `
 <li>L’actionneur modifie la température, que le capteur mesure à nouveau.</li>
 </ol>
 <ul>
-<li>L’<b>hystérésis</b> est la zone autour de la consigne où l’on ne change pas d’état. Sans elle, le chauffage oscillerait sans cesse (usure, bruit). Avec une trop grande, la température varie davantage.</li>
+<li><span class="star">★</span> <i>Pour aller plus loin :</i> l’<b>hystérésis</b> est la zone autour de la consigne où l’on ne change pas d’état. Sans elle, le chauffage oscillerait sans cesse (usure, bruit). Avec une trop grande, la température varie davantage.</li>
 <li>Une meilleure <b>isolation</b> réduit les pertes : le chauffage reste moins longtemps allumé.</li>
 <li>Programmer l’abaissement de la consigne la nuit ou en cas d’absence économise de l’énergie.</li>
 </ul>
@@ -1066,8 +1066,10 @@ COURSE.push({ id: 'reseaux', t: 'Réseaux sans fil et énergie', h: `
 <tr><td>4G / 5G</td><td>Antennes mobiles</td><td>Élevé</td><td>Élevée</td></tr>
 <tr><td>NFC</td><td>≈ 4 cm</td><td>≈ 0,4 Mbit/s</td><td>Sans pile côté carte</td></tr>
 </tbody></table>
+<div class="plus">
 <h3>Autonomie</h3>
-<p>Une pile contient une quantité d’énergie, la <b>capacité</b> (en mAh). L’autonomie est la capacité divisée par le courant moyen absorbé. Un objet passe presque tout son temps en veille et se réveille pour mesurer et émettre : émettre moins souvent allonge fortement l’autonomie.</p>
+<p>Une pile contient une quantité de charge électrique, la <b>capacité</b> (en mAh). L’autonomie est la capacité divisée par le courant moyen absorbé. Un objet passe presque tout son temps en veille et se réveille pour mesurer et émettre : émettre moins souvent allonge fortement l’autonomie.</p>
+</div>
 <div class="retain"><b>À retenir.</b> Pas de protocole idéal : le bon choix dépend de la distance, du volume de données et de la source d’énergie. Débit élevé = énergie élevée.</div>` });
 
 COURSE.push({ id: 'donnees', t: 'Données et vie privée', h: `
@@ -1345,7 +1347,7 @@ $('#bHelp').addEventListener('click', () => {
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

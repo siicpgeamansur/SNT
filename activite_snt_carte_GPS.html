@@ -832,7 +832,7 @@ const ACT = {
       { q: 'Dans le plan, une seule distance à une balise place l’utilisateur…', o: ['À un point précis', 'Quelque part sur un cercle autour de la balise', 'À l’intérieur de la balise', 'Nulle part'], a: 1, w: 'Tous les points à la même distance de la balise forment un cercle.' },
       { q: 'Combien de satellites faut-il au minimum pour un calcul de position en 3D, horloge du récepteur comprise ?', o: ['1', '2', '3', '4'], a: 3, w: 'Quatre inconnues (x, y, z et l’erreur d’horloge) demandent quatre mesures.' },
       { q: 'Le signal d’un satellite voyage à la vitesse de…', o: ['Le son (340 m/s)', 'La lumière (environ 300 000 km/s)', 'Un avion de ligne', 'Une voiture'], a: 1, w: 'C’est une onde radio : elle va à la vitesse de la lumière.' },
-      { q: 'Une erreur d’horloge de 1 microseconde donne une erreur de distance d’environ…', o: ['3 mm', '30 cm', '300 m', '300 km'], a: 2, w: '300 000 km/s × 0,000001 s = 0,3 km = 300 m.' },
+      { q: '★ Une erreur d’horloge de 1 microseconde donne une erreur de distance d’environ…', o: ['3 mm', '30 cm', '300 m', '300 km'], a: 2, w: '300 000 km/s × 0,000001 s = 0,3 km = 300 m.' },
       { q: 'Que sont Galileo, GLONASS et BeiDou ?', o: ['Des applications de cartes', 'D’autres systèmes de positionnement par satellites (européen, russe et chinois)', 'Des marques de téléphone', 'Des protocoles Internet'], a: 1, w: 'Ce sont des GNSS, comme le GPS américain. Un téléphone peut en utiliser plusieurs.' },
       { q: 'Pourquoi une trame GPS contient-elle une somme de contrôle ?', o: ['Pour la chiffrer', 'Pour détecter une erreur de transmission', 'Pour compter les satellites', 'Pour indiquer l’heure'], a: 1, w: 'Si un caractère est modifié, la somme calculée ne correspond plus à celle écrite.' }
     ]
@@ -888,14 +888,14 @@ const ACT = {
       'Passez à « Le plus court » : l’itinéraire change-t-il ? Comparez la distance et la durée.',
       'Revenez au plus rapide et cochez « Heure de pointe ». Que devient le trajet ?',
       'Choisissez Université → Port de plaisance. Cochez « Éviter la rocade » : combien de minutes perdez-vous ?',
-      'Utilisez « Étape suivante » dans le tableau de Dijkstra. À chaque étape, quel sommet est fixé ? Comment évoluent les distances des voisins ?'
+      '<span class="star">★</span> Utilisez « Étape suivante » dans le tableau de Dijkstra. À chaque étape, quel sommet est fixé ? Comment évoluent les distances des voisins ?'
     ],
     defi: { q: 'Gare → Hôpital : comparez le trajet le plus rapide et le plus court (durée et distance). Que se passe-t-il à l’heure de pointe ?',
       a: 'Le plus rapide passe par l’Université et le Carrefour Nord : 8,6 min pour 7,2 km. Le plus court passe par le Marché couvert et la Mairie : 5,85 km, mais 9,8 min, car il emprunte des rues plus lentes. À l’heure de pointe, les routes autour du Carrefour Nord sont ralenties ×3 : le meilleur trajet passe alors par la Médiathèque, le Parc et le Stade (11,7 min). Le meilleur itinéraire dépend du critère et du trafic.' },
     qcm: [
       { q: 'Comment représente-t-on un réseau routier pour calculer un itinéraire ?', o: ['Par un tableau de nombres sans lien', 'Par un graphe : carrefours = sommets, routes = arêtes avec un poids', 'Par une image', 'Par une liste de couleurs'], a: 1, w: 'Les arêtes portent une distance ou une durée : c’est un graphe pondéré.' },
       { q: 'Que cherche l’algorithme de Dijkstra ?', o: ['Le chemin de poids total minimal entre deux sommets', 'Le chemin le plus joli', 'Le chemin avec le plus d’arêtes', 'Le sommet le plus connecté'], a: 0, w: 'Il calcule les plus courts chemins depuis un sommet de départ.' },
-      { q: 'À chaque étape, Dijkstra fixe…', o: ['Un sommet au hasard', 'Le sommet non fixé le plus proche du départ', 'Le dernier sommet visité', 'Le sommet le plus éloigné'], a: 1, w: 'Il choisit le sommet de plus petite distance provisoire, puis met à jour ses voisins.' },
+      { q: '★ À chaque étape, Dijkstra fixe…', o: ['Un sommet au hasard', 'Le sommet non fixé le plus proche du départ', 'Le dernier sommet visité', 'Le sommet le plus éloigné'], a: 1, w: 'Il choisit le sommet de plus petite distance provisoire, puis met à jour ses voisins.' },
       { q: 'Le trajet le plus court en kilomètres est-il toujours le plus rapide ?', o: ['Oui, toujours', 'Non : les vitesses et le trafic comptent', 'Oui, sur autoroute seulement', 'Non, il est toujours plus long'], a: 1, w: 'Dans l’atelier : 5,85 km en 9,8 min contre 7,2 km en 8,6 min.' },
       { q: 'Pourquoi un itinéraire peut-il changer à l’heure de pointe ?', o: ['Les routes changent de place', 'Les poids (durées) de certaines arêtes augmentent', 'La carte est mise à jour', 'Le GPS se trompe'], a: 1, w: 'Si une route ralentit, son poids augmente et un autre chemin devient meilleur.' },
       { q: 'Comment une application connaît-elle le trafic en temps réel ?', o: ['Elle devine', 'Grâce aux vitesses envoyées par les téléphones des usagers et à des capteurs', 'Grâce à la météo', 'Grâce aux satellites de télévision'], a: 1, w: 'Les données de localisation et de vitesse des usagers sont agrégées.' },
@@ -1005,6 +1005,7 @@ COURSE.push({ id: 'cartes', t: 'Les cartes : échelle et représentation', h: `
 <li>Grand dénominateur (1/1 000 000) : <b>petite échelle</b>, grand territoire, peu de détails.</li>
 <li>Sur écran, l’échelle change quand on zoome : on affiche une barre d’échelle (« 500 m »).</li>
 </ul>
+<div class="plus">
 <h3>Projeter la Terre à plat</h3>
 <p>La Terre est (presque) une sphère : la représenter sur un plan <b>déforme</b> forcément les surfaces, les distances ou les angles. Une <b>projection</b> est une méthode pour passer de la sphère au plan. Beaucoup de cartes en ligne utilisent une même projection (Web Mercator), qui conserve les angles et donc la forme locale des lieux, mais exagère les surfaces vers les pôles.</p>
 <h3>Deux façons de représenter l’espace</h3>
@@ -1012,6 +1013,7 @@ COURSE.push({ id: 'cartes', t: 'Les cartes : échelle et représentation', h: `
 <li><b>Image (raster)</b> : une grille de pixels, comme une photo aérienne ou satellite.</li>
 <li><b>Vecteur</b> : des objets géométriques (points, lignes, polygones) avec des attributs. Le dessin des routes se redessine à toute échelle et on peut interroger chaque objet.</li>
 </ul>
+</div>
 <h3>Lire une carte</h3>
 <ul>
 <li>Légende : signification des couleurs et symboles.</li>
@@ -1049,6 +1051,7 @@ COURSE.push({ id: 'itineraire', t: 'Calculer un itinéraire', h: `
 <li>Le <b>poids</b> d’une arête : sa longueur (km), ou mieux, sa <b>durée</b> estimée (longueur ÷ vitesse, plus le trafic).</li>
 </ul>
 <p>Chercher un itinéraire, c’est trouver, entre le départ et l’arrivée, le <b>chemin dont la somme des poids est minimale</b>.</p>
+<div class="plus">
 <h3>L’algorithme de Dijkstra</h3>
 <p>Inventé en 1956 par le Néerlandais Edsger Dijkstra, il calcule les plus courts chemins depuis un sommet de départ.</p>
 <ol>
@@ -1058,6 +1061,7 @@ COURSE.push({ id: 'itineraire', t: 'Calculer un itinéraire', h: `
 <li>Répéter jusqu’à avoir fixé l’arrivée. On remonte ensuite les « vient de » pour reconstituer l’itinéraire.</li>
 </ol>
 <p>L’algorithme suppose que les poids sont positifs. Les applications utilisent des variantes plus rapides (comme A*) pour des cartes qui contiennent des millions de carrefours.</p>
+</div>
 <h3>Plusieurs critères</h3>
 <ul>
 <li>Le plus court en distance n’est pas toujours le plus rapide.</li>
@@ -1384,7 +1388,7 @@ $('#bHelp').addEventListener('click', () => {
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

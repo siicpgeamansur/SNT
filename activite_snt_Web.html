@@ -604,11 +604,11 @@ const HTML0 =
 const CSS0 =
 `/* COMMENTAIRE CSS : commence par /* et finit par */
    Le navigateur ignore tout ce qui est entre /* et */.
-   Attention : si tu ouvres /* sans fermer */, tout le reste du CSS sera ignoré ! */
+   Attention : si vous ouvrez /* sans fermer */, tout le reste du CSS sera ignoré ! */
 
 body {
   font-family: sans-serif;
-  /* Défi 6 : change la couleur de fond ci-dessous (ex: lightyellow ou aliceblue) */
+  /* Défi 6 : changez la couleur de fond ci-dessous (ex: lightyellow ou aliceblue) */
   background-color: white;
 }
 
@@ -618,7 +618,7 @@ h1 {
 `;
 
 const HTML_CREATION_START =
-`<!-- Défi "Créer sa page web" : invente ta propre page (passion, club, jeu, projet...) -->
+`<!-- Défi "Créer sa page web" : inventez votre propre page (passion, club, jeu, projet...) -->
 <h1 style="color: darkblue;">Mon Club de Robotique — SNT</h1>
 <p>Bienvenue sur ma page ! Nous construisons des robots et nous apprenons à coder.</p>
 
@@ -633,7 +633,7 @@ const HTML_CREATION_START =
 <img src="planete.svg" alt="Illustration spatiale du club">`;
 
 const CSS_CREATION_START =
-`/* Personnalise ta mise en page : modifie les couleurs, polices, marges ou bordures */
+`/* Personnalisez votre mise en page : modifiez les couleurs, polices, marges ou bordures */
 body {
   font-family: sans-serif;
   background-color: #f4f8fc;
@@ -740,7 +740,7 @@ function mountW3(root) {
     h('div', { class: 'warn-strip' },
       h('b', null, 'Attention aux commentaires /* ... */ en CSS : '),
       'Tout ce qui est placé entre ', h('code', { class: 'k' }, '/*'), ' et ', h('code', { class: 'k' }, '*/'),
-      ' est une note ignorée par le navigateur. Si tu ouvres ', h('code', { class: 'k' }, '/*'),
+      ' est une note ignorée par le navigateur. Si vous ouvrez ', h('code', { class: 'k' }, '/*'),
       ' sans écrire ', h('code', { class: 'k' }, '*/'),
       ' à la fin, toute la suite du CSS est désactivée ! Et si une ligne commence par ', h('code', { class: 'k' }, '/*'),
       ', enlève ', h('code', { class: 'k' }, '/*'), ' et ', h('code', { class: 'k' }, '*/'),
@@ -844,7 +844,7 @@ function mountW3(root) {
 
   /* Zone d'enregistrement des mises en page des élèves */
   const saveBox = h('div', { class: 'save-panel' });
-  const nameInp = h('input', { type: 'text', placeholder: 'Nom de ta mise en page (ex. Club robotique, Ma page SNT...)', 'aria-label': 'Nom de la mise en page' });
+  const nameInp = h('input', { type: 'text', placeholder: 'Nom de votre mise en page (ex. Club robotique, Ma page SNT...)', 'aria-label': 'Nom de la mise en page' });
   const savedList = h('div', { class: 'saved-list' });
 
   const drawSaved = () => {
@@ -902,8 +902,8 @@ function mountW3(root) {
   } }, 'Exporter en fichier .html');
 
   saveBox.append(
-    h('h3', null, '💾 Enregistrer et retrouver tes mises en page'),
-    h('p', { class: 'small' }, 'Ton travail est sauvegardé automatiquement dans ce navigateur. Tu peux aussi enregistrer plusieurs versions (ex. brouillon, version finale, autre thème) et les exporter en fichier HTML.'),
+    h('h3', null, '💾 Enregistrer et retrouver vos mises en page'),
+    h('p', { class: 'small' }, 'Votre travail est sauvegardé automatiquement dans ce navigateur. Vous pouvez aussi enregistrer plusieurs versions (ex. brouillon, version finale, autre thème) et les exporter en fichier HTML.'),
     h('div', { class: 'save-form' }, nameInp, saveBtn, exportCurBtn),
     savedList
   );
@@ -913,7 +913,7 @@ function mountW3(root) {
   drawTabs();
   refresh();
 }
-WORKSHOPS.push({ id: 'w3', title: 'HTML et CSS', hint: 'Suis le guide CSS/commentaires, relève les défis, puis crée et enregistre ta propre page web.', mount: mountW3, reset: () => { W3.html = HTML0; W3.css = CSS0; persistW3(); W3.tabIn = 'html'; W3.tabOut = 'view'; } });
+WORKSHOPS.push({ id: 'w3', title: 'HTML et CSS', hint: 'Suivez le guide CSS/commentaires, relevez les défis, puis créez et enregistrez votre propre page web.', mount: mountW3, reset: () => { W3.html = HTML0; W3.css = CSS0; persistW3(); W3.tabIn = 'html'; W3.tabOut = 'view'; } });
 /*W3-END*/
 
 /*W4-START*/
@@ -1195,9 +1195,9 @@ const ACT = {
       { q: 'Dans http://www.lycee-exemple.fr/snt?page=2, quel est le nom de domaine ?', o: ['http', 'www.lycee-exemple.fr', '/snt', 'page=2'], a: 1, w: 'http est le protocole, /snt le chemin, page=2 un paramètre.' },
       { q: 'Dans quel ordre le navigateur procède-t-il pour afficher une page ?', o: ['TCP, DNS, HTTP', 'HTTP, DNS, TCP', 'DNS, TCP, HTTP', 'DNS, HTTP, TCP'], a: 2, w: 'Il lui faut l’adresse IP (DNS), puis une connexion (TCP), puis il demande la page (HTTP).' },
       { q: 'Que signifie le code 404 ?', o: ['Accès interdit', 'Page introuvable', 'Erreur du serveur', 'La page a changé d’adresse'], a: 1, w: '404 Not Found : le serveur n’a pas cette page.' },
-      { q: 'Que signifie le code 301 ?', o: ['Le serveur est en panne', 'Accès refusé', 'Succès', 'La page a changé d’adresse : le navigateur suit la redirection'], a: 3, w: '301 Moved Permanently : l’en-tête Location donne la nouvelle adresse.' },
+      { q: '★ Que signifie le code 301 ?', o: ['Le serveur est en panne', 'Accès refusé', 'Succès', 'La page a changé d’adresse : le navigateur suit la redirection'], a: 3, w: '301 Moved Permanently : l’en-tête Location donne la nouvelle adresse.' },
       { q: 'Qu’ajoute https:// par rapport à http:// ?', o: ['Une connexion chiffrée (TLS)', 'Un accès plus rapide', 'Une page plus jolie', 'Un moteur de recherche'], a: 0, w: 'HTTPS = HTTP dans une connexion chiffrée par TLS.' },
-      { q: 'Un code 500 signifie…', o: ['La page n’existe pas', 'Vous n’avez pas le droit d’y accéder', 'Le serveur a rencontré une erreur interne', 'Tout s’est bien passé'], a: 2, w: 'Les codes 5xx sont des erreurs côté serveur, les 4xx des erreurs côté client.' },
+      { q: '★ Un code 500 signifie…', o: ['La page n’existe pas', 'Vous n’avez pas le droit d’y accéder', 'Le serveur a rencontré une erreur interne', 'Tout s’est bien passé'], a: 2, w: 'Les codes 5xx sont des erreurs côté serveur, les 4xx des erreurs côté client.' },
       { q: 'À quoi sert la requête DNS ?', o: ['À chiffrer la page', 'À obtenir l’adresse IP qui correspond au nom de domaine', 'À demander la page au serveur web', 'À afficher la page'], a: 1, w: 'Le DNS traduit un nom de domaine en adresse IP.' }
     ]
   },
@@ -1214,12 +1214,12 @@ const ACT = {
     ],
     creation: {
       title: 'Défi « Créer sa page web »',
-      desc: 'Clique sur le bouton vert <b>« Défi « Créer sa page web » »</b> (ou écris directement ton propre code) pour fabriquer une page sur un thème de ton choix : ton club, un sport, un jeu, un voyage, un métier ou un projet de classe.',
+      desc: 'Cliquez sur le bouton vert <b>« Défi « Créer sa page web » »</b> (ou écrivez directement votre propre code) pour fabriquer une page sur un thème de votre choix : votre club, un sport, un jeu, un voyage, un métier ou un projet de classe.',
       checklist: [
         'Un titre principal (<code class="k">&lt;h1&gt;</code>) et au moins un paragraphe (<code class="k">&lt;p&gt;</code>).',
         'Une mise en forme avec <code class="k">style="color: darkblue;"</code> ou une règle CSS personnalisée.',
         'Au moins une liste (<code class="k">&lt;ul&gt;</code>), un lien (<code class="k">&lt;a&gt;</code>) ou une image (<code class="k">&lt;img&gt;</code>).',
-        'Enregistre ta mise en page dans la zone <b>« Enregistrer et retrouver tes mises en page »</b>.'
+        'Enregistrez votre mise en page dans la zone <b>« Enregistrer et retrouver vos mises en page »</b>.'
       ]
     },
     defi: { q: 'Sans modifier le HTML, utilisez seulement l’onglet <b>2. Style CSS</b> pour centrer le titre, mettre en gras les éléments de la liste et encadrer les images. Quelles propriétés avez-vous utilisées ?',
@@ -1344,7 +1344,7 @@ h1 {
 body {
   background-color: lightyellow;
 }</pre>
-<p><b>Piège à éviter :</b> si tu écris <code>/*</code> sans mettre <code>*/</code> pour le fermer, le navigateur considère que tout le reste du CSS est un commentaire.</p>
+<p><b>Piège à éviter :</b> si vous écrivez <code>/*</code> sans mettre <code>*/</code> pour le fermer, le navigateur considère que tout le reste du CSS est un commentaire.</p>
 <div class="retain"><b>À retenir.</b> Une règle CSS s’écrit <code>sélecteur { propriété: valeur; }</code>. Les commentaires <code>/* ... */</code> doivent toujours être refermés par <code>*/</code>.</div>` });
 
 COURSE.push({ id: 'moteurs', t: 'Les moteurs de recherche', h: `
@@ -1356,7 +1356,7 @@ COURSE.push({ id: 'cookies', t: 'Cookies et traces', h: `
 <div class="retain"><b>À retenir.</b> Le RGPD et la CNIL encadrent les cookies non essentiels et exigent un refus aussi simple que l’acceptation.</div>` });
 
 COURSE.push({ id: 'secu', t: 'Sécurité : HTTPS et hameçonnage', h: `
-<p><b>HTTPS</b> chiffre les échanges HTTP grâce à <b>TLS</b>. Contre l’hameçonnage, vérifie toujours le <b>domaine principal</b> (juste avant l’extension) et méfie-toi des messages urgents.</p>
+<p><b>HTTPS</b> chiffre les échanges HTTP grâce à <b>TLS</b>. Contre l’hameçonnage, vérifiez toujours le <b>domaine principal</b> (juste avant l’extension) et méfiez-vous des messages urgents.</p>
 <div class="retain"><b>À retenir.</b> Le cadenas indique une connexion chiffrée, pas que le site est digne de confiance.</div>` });
 
 COURSE.push({ id: 'glossaire', t: 'Glossaire', h: `
@@ -1578,7 +1578,7 @@ $('#bHelp').addEventListener('click', () => {
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

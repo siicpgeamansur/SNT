@@ -838,8 +838,8 @@ const ACT = {
       'Avec « Luminosité », déplacez le curseur vers la droite puis vers la gauche : dans quel sens se déplace l’histogramme ?',
       'Avec « Contraste », augmentez le facteur : l’histogramme s’étale ou se resserre ?',
       'Avec « Seuillage », déplacez le seuil : combien de valeurs de gris reste-t-il dans l’image ?',
-      'Comparez « Flou », « Contours » et « Netteté ». Chacun regarde le pixel et ses voisins.',
-      'Dans « Matrice libre », choisissez « Flou », puis mettez le diviseur à 1 : que se passe-t-il ? Pourquoi ?'
+      '<span class="star">★</span> Comparez « Flou », « Contours » et « Netteté ». Chacun regarde le pixel et ses voisins.',
+      '<span class="star">★</span> Dans « Matrice libre », choisissez « Flou », puis mettez le diviseur à 1 : que se passe-t-il ? Pourquoi ?'
     ],
     defi: { q: 'Quelle matrice 3 × 3 de convolution produit un flou ? Pourquoi divise-t-on le résultat par 9 ?',
       a: 'Une matrice de neuf coefficients 1 : chaque pixel devient la somme de lui-même et de ses 8 voisins. En divisant par 9, on obtient la moyenne et on garde la même luminosité. Sans le diviseur, l’image serait environ 9 fois plus claire et presque entièrement blanche.' },
@@ -848,8 +848,8 @@ const ACT = {
       { q: 'Le négatif d’une composante v est…', o: ['v + 255', '255 − v', 'v ÷ 2', '0'], a: 1, w: 'Le noir (0) devient blanc (255) et inversement.' },
       { q: 'Un histogramme dont presque tous les pixels sont à gauche correspond à une image…', o: ['Très claire', 'Très sombre', 'Contrastée', 'En couleurs'], a: 1, w: 'À gauche : niveaux proches de 0 (noir).' },
       { q: 'Le seuillage donne une image…', o: ['Avec deux valeurs seulement (noir et blanc)', 'Plus floue', 'Avec plus de couleurs', 'Inchangée'], a: 0, w: 'Chaque pixel devient noir ou blanc selon qu’il dépasse le seuil ou non.' },
-      { q: 'Que fait un filtre de flou 3 × 3 ?', o: ['Il remplace chaque pixel par la moyenne de lui-même et de ses voisins', 'Il supprime des pixels', 'Il augmente la taille', 'Il change le format'], a: 0, w: 'Les détails fins sont lissés.' },
-      { q: 'Un filtre de détection de contours laisse clair…', o: ['Les zones uniformes', 'Les pixels très différents de leurs voisins', 'Tous les pixels', 'Les pixels rouges'], a: 1, w: 'Aux contours, la valeur change brusquement ; ailleurs, le calcul donne presque 0.' },
+      { q: '★ Que fait un filtre de flou 3 × 3 ?', o: ['Il remplace chaque pixel par la moyenne de lui-même et de ses voisins', 'Il supprime des pixels', 'Il augmente la taille', 'Il change le format'], a: 0, w: 'Les détails fins sont lissés.' },
+      { q: '★ Un filtre de détection de contours laisse clair…', o: ['Les zones uniformes', 'Les pixels très différents de leurs voisins', 'Tous les pixels', 'Les pixels rouges'], a: 1, w: 'Aux contours, la valeur change brusquement ; ailleurs, le calcul donne presque 0.' },
       { q: 'Pour calculer le pixel (x ; y) avec un noyau 3 × 3, on utilise…', o: ['Ce pixel seul', 'Ce pixel et ses 8 voisins', 'L’image entière', 'La ligne suivante'], a: 1, w: 'On parle de convolution : produit de chaque voisin par un coefficient, puis somme.' }
     ]
   },
@@ -915,7 +915,7 @@ COURSE.push({ id: 'photo', t: 'De l’argentique au numérique', h: `
 <div class="retain"><b>À retenir.</b> Une photo numérique est un fichier de nombres : on peut la copier sans perte, la traiter par calcul, la compresser et l’envoyer sur Internet.</div>` });
 
 COURSE.push({ id: 'capteur', t: 'Du capteur au fichier', h: `
-<p>La lumière traverse l’objectif et tombe sur un <b>capteur</b> (CCD ou CMOS) formé de millions de cellules sensibles à la lumière. Chaque cellule mesure une quantité de lumière et la convertit en tension, puis en nombre.</p>
+<p>La lumière traverse l’objectif et tombe sur un <b>capteur</b> (CCD ou CMOS) formé de millions de cellules sensibles à la lumière, les <b>photosites</b>. Chaque cellule mesure une quantité de lumière et la convertit en tension, puis en nombre.</p>
 <ul>
 <li>Chaque cellule ne « voit » qu’une couleur grâce à un filtre rouge, vert ou bleu (<b>filtre de Bayer</b>, avec deux fois plus de vert).</li>
 <li>Le processeur de l’appareil reconstitue la couleur complète de chaque pixel à partir des voisins (<i>dématriçage</i>).</li>
@@ -962,6 +962,7 @@ COURSE.push({ id: 'traitement', t: 'Traiter une image', h: `
 </ul>
 <h3>L’histogramme</h3>
 <p>Il compte combien de pixels ont chaque niveau de gris. Tassé à gauche : image sombre. À droite : image claire. Étroit : image peu contrastée.</p>
+<div class="plus">
 <h3>La convolution</h3>
 <p>Pour chaque pixel, on multiplie lui et ses 8 voisins par les coefficients d’une matrice 3 × 3, on additionne, puis on divise (souvent par la somme des coefficients).</p>
 <ul>
@@ -969,6 +970,7 @@ COURSE.push({ id: 'traitement', t: 'Traiter une image', h: `
 <li><b>Contours</b> : les zones uniformes donnent 0, les changements brusques ressortent.</li>
 <li><b>Netteté</b> : renforce le pixel central par rapport à ses voisins.</li>
 </ul>
+</div>
 <div class="retain"><b>À retenir.</b> Un filtre est un calcul sur les nombres de l’image. L’histogramme résume la répartition des luminosités.</div>` });
 
 COURSE.push({ id: 'compression', t: 'Compresser une image', h: `
@@ -976,7 +978,9 @@ COURSE.push({ id: 'compression', t: 'Compresser une image', h: `
 <h3>Sans perte</h3>
 <p>On peut retrouver exactement l’image d’origine. Exemple : le <b>codage par plages</b> (RLE), qui note « 12 pixels blancs, 3 noirs… » au lieu de chaque pixel. Efficace sur les aplats, inefficace sur le bruit. Formats : PNG, GIF.</p>
 <h3>Avec perte</h3>
-<p>On supprime des détails peu visibles. Le <b>JPEG</b> découpe l’image en blocs de 8 × 8, convertit chaque bloc en fréquences (transformée en cosinus discrète), arrondit les fréquences fines (quantification) puis code le résultat. Plus la qualité est basse, plus on arrondit : fichier petit, mais blocs visibles et contours dégradés.</p>
+<p>On supprime des détails peu visibles.</p>
+<div class="plus"><p>Le <b>JPEG</b> découpe l’image en blocs de 8 × 8, convertit chaque bloc en fréquences (transformée en cosinus discrète), arrondit les fréquences fines (quantification) puis code le résultat. Plus la qualité est basse, plus on arrondit : fichier petit, mais blocs visibles et contours dégradés.</p>
+</div>
 <table class="ctable"><thead><tr><th>Format</th><th>Compression</th><th>Usage</th></tr></thead><tbody>
 <tr><td>JPEG</td><td>avec perte</td><td>Photos</td></tr>
 <tr><td>PNG</td><td>sans perte</td><td>Schémas, logos, captures</td></tr>
@@ -1001,7 +1005,7 @@ COURSE.push({ id: 'retouche', t: 'Retouche, IA et fiabilité', h: `
 <ul>
 <li><b>Photo retouchée ou montée</b> : éléments ajoutés, retirés ou déplacés.</li>
 <li><b>Image hors contexte</b> : une vraie photo présentée avec une fausse date ou un faux lieu.</li>
-<li><b>Image générée par IA</b> : créée sans appareil photo ; hameçonnage de ressemblance : l’<i>hypertrucage</i> (<i>deepfake</i>) imite un visage ou une voix.</li>
+<li><b>Image générée par IA</b> : créée sans appareil photo. L’<i>hypertrucage</i> (<i>deepfake</i>) imite le visage ou la voix d’une personne réelle.</li>
 </ul>
 <h3>Vérifier</h3>
 <ul>
@@ -1259,7 +1263,7 @@ $('#bHelp').addEventListener('click', () => {
   ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
   /* --- légende des étoiles dans l’aide --- */
   const bH = q$('#bHelp');
-  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+  if (bH) bH.addEventListener('click', () => { if (!anyPlus) return; const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
     '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
   /* --- légende des étoiles dans le bandeau du cours --- */
   const cBox = q$('#course');

@@ -1,16 +1,21 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-  <title>Internet : fonctionnement, protocoles, IP — Activité SNT seconde interactive (Filius en ligne)</title>
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('sii-theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<title>Internet : fonctionnement, protocoles, IP — Activité SNT seconde interactive (Filius en ligne)</title>
 <meta name="description" content="Découvrir le fonctionnement d'Internet : protocoles, adresses IP, routage des paquets. Activité interactive de SNT pour les élèves de seconde.">
 <link rel="canonical" href="https://siicpgeamansur.github.io/SNT/activite_snt_internet.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Internet — Activité SNT seconde interactive">
 <meta property="og:description" content="Protocoles, adresses IP, routage : découvre les dessous d'Internet avec cette activité interactive de SNT en seconde.">
-<meta property="og:url" href="https://siicpgeamansur.github.io/SNT/activite_snt_internet.html">
+<meta property="og:url" content="https://siicpgeamansur.github.io/SNT/activite_snt_internet.html">
 <meta property="og:locale" content="fr_FR">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 /* Mise en page : barre d'outils en haut, palette à gauche, zone de travail blanche, panneau de l'appareil à droite (feuille basse sur téléphone). */
 *{box-sizing:border-box}
@@ -215,17 +220,78 @@ input[type=range]{width:100%;padding:0}
 }
 @media (prefers-reduced-motion:no-preference){.tool,.btn{transition:border-color .12s,background .12s}}
 </style>
+<style>
+/* --- thème sombre (variables communes SNT) --- */
+:root{--plus:#6b3fb5;--plus-soft:rgba(107,63,181,.07);--plus-line:rgba(107,63,181,.45);--plus-ink:#55308f}
+:root[data-theme="dark"]{
+  --bg:#14181d;--bar:#1d232a;--panel:#191e24;--panel2:#212830;--field:#14181d;--line:#3b4551;
+  --fg:#e8ecf0;--muted:#9ba6b2;--accent:#5b9bd5;--accent-fg:#0b1620;--accent-soft:#203449;--accent-ink:#b3d4f2;--run:#62c673;
+  --canvas:#161b21;--grid:#161b21;--cable:#e8ebee;--node-fill:#22344a;--node-stroke:#a7b8c9;--screen:#2c5c80;
+  --note-bg:#3a3214;--note-line:#8a7428;--note-fg:#f0e2a8;--page-bg:#1b2026;--page-fg:#e8ecf0;
+  --term-bg:#0b1016;--term-fg:#d5e0ea;
+  --ok:#62c673;--warn:#e3a94f;--bad:#f2766d;
+  --c-arp:#e3ae4a;--c-icmp:#a98be0;--c-dns:#5fb0e6;--c-dhcp:#e07ab0;--c-tcp:#a8c94a;--c-http:#4cc9a2;--c-mail:#f08a55;
+  --plus:#b49cf0;--plus-soft:rgba(180,156,240,.10);--plus-line:rgba(180,156,240,.45);--plus-ink:#cdbcf5;
+  color-scheme:dark}
+/* --- charte commune SII : lien catalogue, vue Quiz, bouton de thème --- */
+.spacer{flex:1}
+a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.btn.icon{padding:5px 8px;line-height:0}
+.btn.icon svg{width:16px;height:16px}
+#quiz{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+#quiz .ctop{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--bar)}
+.qwrap{flex:1;min-height:0;overflow:auto;padding:14px max(16px,env(safe-area-inset-left,0px)) 30px}
+.qbody{max-width:860px}
+.qbody h2{font-size:24px;margin:2px 0 6px}
+.qbody .ckick{color:var(--muted);font-size:12.5px;margin:0}
+.qtag{font:500 11.5px var(--font-mono,monospace);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+#quiz fieldset.q{border:1px solid var(--line);border-radius:8px;padding:8px 10px 6px;margin:0 0 10px;min-width:0}
+#quiz fieldset.q legend{font-weight:600;padding:0 4px;max-width:100%}
+#quiz .opt{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer}
+#quiz .opt input{margin-top:3px;width:auto;flex:none}
+#quiz .opt.good{background:rgba(30,122,46,.15)}#quiz .opt.bad{background:rgba(192,40,31,.15)}
+#quiz .why{font-size:12.5px;color:var(--muted);margin:6px 4px 2px}
+#quiz .score{font-weight:600;font-size:15px;margin:4px 0 8px}
+@media (max-width:820px){.files .btn{padding:5px 8px}}
+/* --- thème sombre : encadrés dont la couleur claire est écrite en dur --- */
+:root[data-theme="dark"] .defi{background:var(--panel2)}
+:root[data-theme="dark"] .defi-crea{background:rgba(98,198,115,.10)}
+:root[data-theme="dark"] .memo-box,:root[data-theme="dark"] .regle{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
+:root[data-theme="dark"] .memo-card,:root[data-theme="dark"] .saved-item{background:var(--panel2);border-color:var(--line)}
+:root[data-theme="dark"] .warn-strip{background:var(--warn-soft);border-color:var(--warn);color:var(--fg)}
+:root[data-theme="dark"] .ad{background:var(--panel2);color:var(--fg)}
+:root[data-theme="dark"] .ed{background:var(--panel2);border-color:var(--line)}
+:root[data-theme="dark"] .kern input,:root[data-theme="dark"] input[type=number]{background:var(--field);color:var(--fg);border-color:var(--line)}
+:root[data-theme="dark"] .bit{background:var(--field);color:var(--fg)}
+:root[data-theme="dark"] .encap .e4{background:#4a2626}
+/* --- SNT : notions pour aller plus loin (★), non exigibles en seconde --- */
+.star{color:var(--plus);font-weight:600}
+.plus,.plus-note{border:1px dashed var(--plus-line);border-left:4px solid var(--plus);background:var(--plus-soft);border-radius:6px;padding:8px 12px;margin:12px 0}
+.plus::before{content:'★ Pour aller plus loin · non exigible en seconde';display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--plus-ink);margin-bottom:4px}
+.plus>:first-child{margin-top:0}.plus>:last-child{margin-bottom:0}
+.plus-note{font-size:13.5px}.plus-note b{color:var(--plus-ink)}
+.star-leg{font-size:12px;color:var(--plus-ink);border:1px dashed var(--plus-line);border-radius:5px;padding:1px 7px;margin-right:auto;margin-left:10px;white-space:nowrap}
+#quiz fieldset.q.plusq{border-style:dashed;border-color:var(--plus-line)}
+.qess{display:flex;gap:8px;align-items:flex-start;margin:8px 0 14px;padding:8px 10px;border-radius:6px;background:var(--plus-soft);font-size:13.5px;cursor:pointer}
+.qess input{margin-top:3px;width:auto;flex:none}
+</style>
+</head>
+<body>
 <div id="app">
   <header class="band"><div class="inner row">
     <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="5" r="3.2" fill="var(--accent)"/><circle cx="5" cy="20" r="3.2" fill="var(--accent)"/><circle cx="21" cy="20" r="3.2" fill="var(--accent)"/><path d="M13 8v5M13 13L6.5 18M13 13l6.5 5" stroke="var(--fg)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>Filius <small>en ligne</small></span></div>
+    <span class="spacer"></span>
     <div class="files">
+      <a class="btn" href="https://siicpgeamansur.github.io/" title="Toutes les pages du site">← Catalogue</a>
       <button class="btn" id="bNew" type="button">Nouveau</button>
       <button class="btn" id="bOpen" type="button">Ouvrir</button>
       <button class="btn" id="bSave" type="button">Enregistrer</button>
       <select id="ex" aria-label="Exemples" style="width:auto"><option value="">Exemples…</option><option value="cables">Pourquoi un commutateur ?</option><option value="lan">Réseau local</option><option value="router">Deux réseaux et un routeur</option><option value="internet">DHCP, DNS et site web</option><option value="mail">Courrier électronique</option><option value="modem">Liaison par modems</option></select>
       <button class="btn" id="bAct" type="button" aria-pressed="false">Activité</button>
       <button class="btn" id="bCourse" type="button" aria-pressed="false">Cours</button>
+      <button class="btn" id="bQuiz" type="button" aria-pressed="false">Quiz</button>
       <button class="btn" id="bHelp" type="button">Aide</button>
+      <button class="btn icon" id="bThemeC" type="button" aria-pressed="false" aria-label="Thème sombre" title="Passer en thème sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </div></header>
   <div class="band" id="modes"><div class="inner row">
@@ -251,6 +317,7 @@ input[type=range]{width:100%;padding:0}
     <aside id="panel" hidden></aside>
   </main>
   <section id="course" hidden aria-label="Cours"></section>
+  <section id="quiz" hidden aria-label="Quiz"></section>
 </div>
 <div id="dlg" hidden></div>
 <div id="toast" hidden></div>
@@ -2300,6 +2367,100 @@ $('#bHelp').addEventListener('click', () => {
   if (!ok) exampleCables();
   syncChrome(); renderCanvas(); renderPanel(); requestAnimationFrame(loop);
   actSet(ok ? null : 'cables', !ok && !isSmall());
+})();
+</script>
+
+
+<script>
+/* ===== Charte commune SII : vue Quiz (QCM de synthèse des ateliers) et thème commun ===== */
+/* Variante SNT : les questions marquées ★ (pour aller plus loin) peuvent être masquées. */
+(function () {
+  const q$ = s => document.querySelector(s);
+  const mk = (tag, attrs, ...kids) => { const e = document.createElement(tag); if (attrs) for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue;
+    if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'class') e.className = v; else if (v === true) e.setAttribute(k, ''); else e.setAttribute(k, v); }
+    kids.flat().forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c))); }); return e; };
+  /* --- banque de questions : tous les QCM des activités --- */
+  const QUIZ = [];
+  const A_ = typeof ACT !== 'undefined' ? ACT : window.ACT;
+  const remount = () => { const f = typeof mountWs === 'function' ? mountWs : window.mountWs; if (typeof f === 'function') { try { f(); } catch (e) { /* atelier non redessiné */ } } };
+  try { for (const k in A_) (A_[k].qcm || []).forEach(x => QUIZ.push({ q: x.q, o: x.o, a: x.a, w: x.w || x.x || x.e || '', c: A_[k].title || '' })); } catch (e) { /* pas d’activités */ }
+  const KEY = 'sii-quiz-' + location.pathname;
+  let st; try { st = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { st = null; }
+  if (!st || !st.a) st = { a: {}, checked: false, shown: false };
+  const isPlus = q => /^\s*★/.test(q.q);
+  const nPlus = QUIZ.filter(isPlus).length;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* stockage indisponible */ } };
+  const QS = { open: false };
+  const bQ = q$('#bQuiz'), box = q$('#quiz');
+  if (!QUIZ.length && bQ) bQ.hidden = true;
+  function setFull(on) { const w = q$('#work'), m = q$('#modes'); if (w) w.hidden = on; if (m) m.hidden = on; }
+  function render() {
+    if (!box) return;
+    bQ.setAttribute('aria-pressed', QS.open ? 'true' : 'false'); bQ.classList.toggle('pri', QS.open);
+    box.hidden = !QS.open;
+    if (!QS.open) { box.innerHTML = ''; return; }
+    const keep = box.querySelector('.qwrap') ? box.querySelector('.qwrap').scrollTop : 0;
+    box.innerHTML = '';
+    const show = st.checked || st.shown, sel = QUIZ.map((q, i) => i).filter(i => !(st.ess && isPlus(QUIZ[i]))), n = sel.length;
+    const body = mk('div', { class: 'qbody' }, mk('p', { class: 'ckick' }, 'Quiz de synthèse · ' + n + ' questions'), mk('h2', null, 'Quiz'),
+      mk('p', { class: 'small' }, 'Toutes les questions des activités de la page, avec correction. L’atelier d’origine est indiqué à côté de chaque question.'));
+    if (nPlus) {
+      const cb = mk('input', { type: 'checkbox' }); cb.checked = !!st.ess;
+      cb.addEventListener('change', () => { st.ess = cb.checked; save(); render(); });
+      body.append(mk('label', { class: 'qess' }, cb, mk('span', { html: 'Seulement l’essentiel du programme de seconde : masquer les ' + nPlus + ' questions <span class="star">★</span> pour aller plus loin' })));
+    }
+    sel.forEach((i, k) => { const q = QUIZ[i];
+      const fs = mk('fieldset', { class: 'q' + (isPlus(q) ? ' plusq' : '') }, mk('legend', null, (k + 1) + '. ', mk('span', { html: q.q }), q.c ? mk('span', { class: 'qtag' }, q.c) : null));
+      q.o.forEach((o, j) => {
+        const good = show && j === q.a, bad = st.checked && !st.shown && st.a[i] === j && j !== q.a;
+        const inp = mk('input', { type: 'radio', name: 'qz' + i, disabled: show });
+        inp.checked = show && st.shown ? j === q.a : st.a[i] === j;
+        inp.addEventListener('change', () => { st.a[i] = j; save(); render(); });
+        fs.append(mk('label', { class: 'opt' + (good ? ' good' : '') + (bad ? ' bad' : '') }, inp, mk('span', { html: o + (good ? '  ✓' : '') + (bad ? '  ✗' : '') })));
+      });
+      if (show) fs.append(mk('p', { class: 'why', html: (st.a[i] == null && !st.shown ? 'Sans réponse. ' : '') + q.w }));
+      body.append(fs);
+    });
+    const score = sel.filter(i => st.a[i] === QUIZ[i].a).length;
+    body.append(mk('p', { class: 'small' }, st.shown ? 'Réponses affichées.' : st.checked ? '' : sel.filter(i => st.a[i] != null).length + ' réponse(s) sur ' + n + '.'));
+    if (st.checked && !st.shown) body.append(mk('p', { class: 'score' }, 'Score : ' + score + ' / ' + n));
+    const row = mk('div', { class: 'files' });
+    if (!show) row.append(mk('button', { class: 'btn pri', type: 'button', onclick: () => { st.checked = true; save(); render(); } }, 'Corriger'));
+    row.append(mk('button', { class: 'btn', type: 'button', onclick: () => { st.shown = true; save(); render(); } }, 'Afficher les réponses'));
+    if (show) row.append(mk('button', { class: 'btn', type: 'button', onclick: () => { st = { a: {}, checked: false, shown: false, ess: st.ess }; save(); render(); } }, 'Recommencer'));
+    body.append(row);
+    const wrap = mk('div', { class: 'qwrap' }, body);
+    box.append(mk('div', { class: 'ctop' }, mk('b', null, 'Quiz'), mk('button', { class: 'btn pri sm', type: 'button', onclick: () => close() }, 'Retour à l’atelier')), wrap);
+    wrap.scrollTop = keep;
+  }
+  function courseOpen() { const c = q$('#course'); return c && !c.hidden; }
+  function open() { if (courseOpen()) q$('#bCourse').click(); QS.open = true; setFull(true); render(); }
+  function close() { if (!QS.open) return; QS.open = false; render(); if (!courseOpen()) setFull(false); remount(); }
+  if (bQ) bQ.addEventListener('click', () => QS.open ? close() : open());
+  const bC = q$('#bCourse'); if (bC) bC.addEventListener('click', () => { if (QS.open) { QS.open = false; render(); } }, true);
+  ['#wsSeg', '#tabs', '#bAct'].forEach(s => { const e = q$(s); if (e) e.addEventListener('click', () => { if (QS.open) close(); }, true); });
+  /* --- légende des étoiles dans l’aide --- */
+  const bH = q$('#bHelp');
+  if (bH) bH.addEventListener('click', () => { const d = q$('#dlg .dbody'); if (d && !d.querySelector('.plus-help')) d.append(mk('div', { class: 'plus-help', html:
+    '<h3>Les étoiles <span class="star">★</span></h3><p>Ce qui porte une étoile <span class="star">★</span> (section du cours, encadré, atelier, consigne ou question) va <b>au-delà du programme de seconde</b> : ce sont des notions qui seront vues plus tard, en spécialité NSI. Elles ne sont pas exigées en SNT, ni en évaluation. Lisez-les seulement si le sujet vous intéresse.</p><p>Tout ce qui n’a pas d’étoile est l’essentiel à maîtriser.</p>' })); });
+  /* --- légende des étoiles dans le bandeau du cours --- */
+  const cBox = q$('#course');
+  let anyPlus = nPlus > 0; try { const C_ = typeof COURSE !== 'undefined' ? COURSE : window.COURSE; anyPlus = anyPlus || C_.some(c => /★|class="plus/.test(c.t + c.h)); } catch (e) { /* pas de cours */ }
+  if (cBox && anyPlus) new MutationObserver(() => { const t = cBox.querySelector('.ctop'); if (t && !t.querySelector('.star-leg')) { const b = t.firstElementChild; if (b) b.after(mk('span', { class: 'star-leg', title: 'Notions non exigibles en seconde, vues plus tard en NSI' }, '★ = pour aller plus loin')); } }).observe(cBox, { childList: true });
+  /* --- thème commun --- */
+  const bT = q$('#bThemeC'), native = q$('#bTheme');
+  const cur = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  function sync() { if (!bT) return; const d = cur() === 'dark'; bT.setAttribute('aria-pressed', d ? 'true' : 'false'); bT.title = d ? 'Passer en thème clair' : 'Passer en thème sombre'; }
+  function setTheme(t) {
+    if (native) { if (cur() !== t) native.click(); }
+    else { document.documentElement.setAttribute('data-theme', t); remount(); }
+    try { localStorage.setItem('sii-theme', t); } catch (e) { /* stockage indisponible */ }
+    window.dispatchEvent(new Event('themechange')); sync();
+  }
+  if (bT) bT.addEventListener('click', () => setTheme(cur() === 'dark' ? 'light' : 'dark'));
+  let pref = null; try { pref = localStorage.getItem('sii-theme'); } catch (e) { /* stockage indisponible */ }
+  if (!pref && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) pref = 'dark';
+  if (pref && pref !== cur()) setTheme(pref); else sync();
 })();
 </script>
 

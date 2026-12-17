@@ -1996,6 +1996,9 @@ print(commande)`, ans: '80', e: 'Régulation proportionnelle : l’écart vaut 2
 /*QUI-START*/
 /* ---------- données dérivées ---------- */
 (() => { const c = {}; Q.forEach(q => { const k = q.s + q.l; c[k] = (c[k] || 0) + 1; q.id = q.s + '-' + q.l + '-' + c[k]; }); })();
+/* ★ pour aller plus loin : questions qui utilisent des notions de NSI (dictionnaires, listes en compréhension, opérations bit à bit, lambda, récursivité…), non exigibles en seconde */
+const PLUS = new Set(["py-3-3", "py-3-5", "nb-3-1", "nb-2-2", "nb-3-2", "nb-3-4", "nb-3-5", "inet-1-3", "inet-2-1", "inet-2-2", "inet-2-4", "inet-3-1", "inet-3-2", "web-2-2", "web-2-3", "web-3-2", "web-3-4", "web-3-5", "soc-1-1", "soc-1-3", "soc-2-1", "soc-2-2", "soc-2-4", "soc-3-2", "soc-3-3", "soc-3-4", "soc-3-5", "data-1-3", "data-2-1", "data-2-2", "data-2-3", "data-2-4", "data-3-1", "data-3-2", "data-3-3", "geo-1-2", "geo-2-3", "geo-3-3", "geo-3-6", "photo-2-2", "photo-2-3", "photo-3-1", "photo-3-3", "photo-3-4", "emb-2-1", "emb-2-2", "emb-2-3", "emb-3-3", "emb-3-4", "nb-2-7", "nb-3-6", "nb-3-8", "inet-2-5", "inet-2-6", "inet-2-7", "inet-2-8", "inet-3-5", "inet-3-8", "web-2-5", "web-2-6", "web-2-7", "web-3-9", "soc-1-4", "soc-1-5", "soc-2-5", "soc-2-6", "soc-2-7", "soc-2-8", "soc-3-7", "soc-3-8", "data-1-6", "data-1-7", "data-2-5", "data-2-6", "data-2-8", "data-3-5", "data-3-6", "data-3-7", "data-3-8", "geo-2-7", "geo-3-10", "photo-2-5", "photo-2-6", "photo-2-7", "photo-3-6", "photo-3-7", "emb-2-5", "emb-2-7", "emb-3-7", "emb-3-8"]);
+Q.forEach(q => { q.plus = PLUS.has(q.id); });
 const SEC = Object.fromEntries(SECS.map(s => [s.id, s]));
 const STAR = { 1: '●', 2: '●●', 3: '●●●' }, LVN = { 1: 'Niveau 1 ● · facile', 2: 'Niveau 2 ●● · intermédiaire', 3: 'Niveau 3 ●●● · difficile' }, PTS = { 1: 1, 2: 2, 3: 3 };
 const store = () => { const d = lsGet(KEYS.act, null); return d && d.res ? d : { res: {}, exams: [] }; };
@@ -3504,7 +3507,7 @@ const qLabel = q => { const p = parseAsk(q); const first = (q.code || '').split(
 function qView(i, o) {
   o = o || {}; const q = i.q, pa = parseAsk(q);
   const card = h('div', { class: 'qcard' }), fb = h('div', { class: 'qfb' });
-  card.append(h('div', { class: 'qh' }, o.num ? h('b', null, 'Question ' + o.num) : null, h('span', { class: 'lv l' + q.l, title: LVN[q.l] }, STAR[q.l]), h('span', { class: 'sc' }, SEC[q.s].c), h('span', { class: 'kd' }, KIND[q.k]), h('span', { class: 'pts' }, PTS[q.l] + (PTS[q.l] > 1 ? ' points' : ' point'))));
+  card.append(h('div', { class: 'qh' }, o.num ? h('b', null, 'Question ' + o.num) : null, h('span', { class: 'lv l' + q.l, title: LVN[q.l] }, STAR[q.l]), q.plus ? h('span', { class: 'star', title: 'Pour aller plus loin : notion de NSI, non exigible en seconde' }, '★ plus loin') : null, h('span', { class: 'sc' }, SEC[q.s].c), h('span', { class: 'kd' }, KIND[q.k]), h('span', { class: 'pts' }, PTS[q.l] + (PTS[q.l] > 1 ? ' points' : ' point'))));
   if (pa.ctx) card.append(h('div', { class: 'qctx', html: '<b>Contexte :</b> ' + pa.ctx }));
   card.append(h('p', { class: 'qask', html: pa.task }));
   card.append(h('p', { class: 'qhow' }, HOW[q.k]));
@@ -3551,18 +3554,20 @@ function qView(i, o) {
 }
 
 /* ---------- configuration (entraînement / examen) ---------- */
-const CFG = Object.assign({ secs: SECS.map(s => s.id), lvs: [1, 2, 3], shuffle: true, onlyNew: false, n: 15, dur: 'auto' }, lsGet(KEYS.code, {}));
+const CFG = Object.assign({ secs: SECS.map(s => s.id), lvs: [1, 2, 3], ess: false, shuffle: true, onlyNew: false, n: 15, dur: 'auto' }, lsGet(KEYS.code, {}));
 const saveCfg = () => lsSet(KEYS.code, CFG);
-function pool() { const d = store().res; return Q.filter(q => CFG.secs.includes(q.s) && CFG.lvs.includes(q.l)); }
+function pool() { const d = store().res; return Q.filter(q => CFG.secs.includes(q.s) && CFG.lvs.includes(q.l) && !(CFG.ess && q.plus)); }
 function cfgBlock(root, redraw, o) {
   const tog = (arr, v) => { const k = arr.indexOf(v); if (k >= 0) arr.splice(k, 1); else arr.push(v); saveCfg(); redraw(); };
   root.append(h('h3', null, 'Thématiques'),
     h('div', { class: 'chips', role: 'group', 'aria-label': 'Thématiques' }, SECS.map(s => h('button', { type: 'button', class: 'chip' + (CFG.secs.includes(s.id) ? ' on' : ''), 'aria-pressed': CFG.secs.includes(s.id) ? 'true' : 'false', onclick: () => tog(CFG.secs, s.id) }, s.t))),
     h('div', { class: 'opts' }, h('button', { class: 'btn sm', type: 'button', onclick: () => { CFG.secs = SECS.map(s => s.id); saveCfg(); redraw(); } }, 'Tout cocher'), h('button', { class: 'btn sm', type: 'button', onclick: () => { CFG.secs = []; saveCfg(); redraw(); } }, 'Tout décocher'), h('button', { class: 'btn sm', type: 'button', onclick: () => { CFG.secs = ['py', 'nb']; saveCfg(); redraw(); } }, 'Bases seulement')),
+    h('h3', null, 'Programme de seconde'),
+    h('label', { class: 'opt' }, h('input', { type: 'checkbox', checked: CFG.ess ? 'checked' : null, onchange: e => { CFG.ess = e.target.checked; saveCfg(); redraw(); } }), h('span', { html: 'Seulement l’essentiel : sans les ' + Q.filter(q => q.plus).length + ' questions <span class="star">★</span> « pour aller plus loin » (notions de NSI)' })),
     h('h3', null, 'Niveaux'),
     h('div', { class: 'chips', role: 'group', 'aria-label': 'Niveaux' }, [1, 2, 3].map(l => h('button', { type: 'button', class: 'chip' + (CFG.lvs.includes(l) ? ' on' : ''), 'aria-pressed': CFG.lvs.includes(l) ? 'true' : 'false', onclick: () => tog(CFG.lvs, l) }, STAR[l] + ' ' + ['facile', 'intermédiaire', 'difficile'][l - 1]))));
 }
-const LEGEND = h('p', { class: 'small' }, '● : lire un petit programme et en prédire le résultat · ●● : combiner plusieurs notions · ●●● : raisonner sur un programme plus long ou écrire une fonction.');
+const LEGEND = h('p', { class: 'small', html: '● : lire un petit programme et en prédire le résultat · ●● : combiner plusieurs notions · ●●● : raisonner sur un programme plus long ou écrire une fonction.<br><span class="star">★</span> pour aller plus loin : la question utilise une notion de NSI (dictionnaires, listes en compréhension, opérations bit à bit…), non exigible en seconde.' });
 
 /* ---------- ENTRAÎNEMENT ---------- */
 const T = { sess: null };

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('sii-theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<title>Atelier Rubik's Cube : mouvements, algorithmes et réversibilité (SNT bonus)</title>
+<meta name="description" content="Atelier bonus de SNT (seconde) : manipulez un Rubik's Cube en 3D, apprenez la notation des mouvements, testez des séquences et découvrez la notion d'algorithme et de réversibilité.">
+<meta name="keywords" content="SNT, seconde, Rubik's Cube, algorithme, notation, réversibilité, séquence, bonus">
+<meta name="robots" content="index, follow">
+<meta http-equiv="content-language" content="fr">
+<meta name="theme-color" content="#2e6da4">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="SNT en seconde">
+<meta property="og:title" content="Atelier Rubik's Cube — bonus SNT seconde">
+<meta property="og:description" content="Un Rubik's Cube en 3D pour comprendre ce qu'est un algorithme : notation, séquences, mouvement inverse et ordre d'une séquence.">
+<meta property="og:url" content="https://siicpgeamansur.github.io/SNT/atelier_rubiks_cube.html">
+<link rel="canonical" href="https://siicpgeamansur.github.io/SNT/atelier_rubiks_cube.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='5' fill='%2315181c'/%3E%3Cg fill='%23f5f3e8'%3E%3Crect x='2' y='2' width='8' height='8' rx='1.5'/%3E%3Crect x='11' y='2' width='8' height='8' rx='1.5' fill='%23c92828'/%3E%3Crect x='20' y='2' width='8' height='8' rx='1.5'/%3E%3Crect x='2' y='11' width='8' height='8' rx='1.5' fill='%23159447'/%3E%3Crect x='11' y='11' width='8' height='8' rx='1.5'/%3E%3Crect x='20' y='11' width='8' height='8' rx='1.5' fill='%23f0d51c'/%3E%3Crect x='2' y='20' width='8' height='8' rx='1.5'/%3E%3Crect x='11' y='20' width='8' height='8' rx='1.5' fill='%232459c5'/%3E%3Crect x='20' y='20' width='8' height='8' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Atelier Rubik's Cube","description":"Atelier interactif en 3D pour découvrir la notation des mouvements du Rubik's Cube, la notion d'algorithme, la réversibilité et l'ordre d'une séquence.","inLanguage":"fr","educationalLevel":"Seconde","learningResourceType":["Simulation","Exercice"],"teaches":["Algorithme","Séquence d'instructions","Réversibilité"],"isAccessibleForFree":true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--font-ui:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',monospace;--bg:#fff;--bar:#eee;--panel:#fff;--panel2:#f1f3f6;--field:#fff;--line:#b9bfc7;--fg:#111;--muted:#5a6068;--accent:#2e6da4;--accent-fg:#fff;--accent-soft:#dcebf8;--accent-ink:#1b4a76;--ok:#1e7a2e;--bad:#c0281f;--plus:#6a3fb5;--plus-soft:#efe8fa;color-scheme:light}
+:root[data-theme=dark]{--bg:#14181d;--bar:#1d232a;--panel:#191e24;--panel2:#212830;--field:#14181d;--line:#3b4551;--fg:#e8ecf0;--muted:#9ba6b2;--accent:#5b9bd5;--accent-fg:#0b1620;--accent-soft:#203449;--accent-ink:#b3d4f2;--ok:#62c673;--bad:#f2766d;--plus:#b99cf0;--plus-soft:#2a2340;color-scheme:dark}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--font-ui)}button,input{font:inherit;color:inherit}.inner{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+#app{height:100%;display:flex;flex-direction:column;min-height:0}.band{background:var(--bar);border-bottom:1px solid var(--line);flex:none}.row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-block:7px}.spacer{flex:1}
+.brand{font-weight:600;font-size:16px;display:flex;gap:9px;align-items:center}.brand small{font-weight:400;color:var(--muted);font-size:13px}
+.files{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font-size:13px;font-weight:500;padding:6px 11px;border:1px solid var(--line);background:var(--panel);border-radius:7px;cursor:pointer;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:var(--accent)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.btn.icon{padding:6px 8px}.btn.icon svg{width:17px;height:17px}.btn[aria-pressed=true]{border-color:var(--accent)}
+.seg{display:flex;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-y:hidden;background:var(--panel);-webkit-overflow-scrolling:touch}.seg button{flex:0 0 auto;border:0;border-right:1px solid var(--line);background:transparent;padding:7px 14px;font-size:13px;white-space:nowrap;cursor:pointer}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.work{flex:1;min-height:0;display:flex;gap:10px;padding-block:10px}#stage{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}#hint{padding:6px 12px;background:var(--bar);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}#scroller{overflow:auto;min-height:0;flex:1}#ws{padding:16px;max-width:1200px;margin:auto}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;margin-bottom:10px}.panel h3{margin:0 0 7px;font-size:15px}.small{font-size:12.5px;color:var(--muted)}
+.goal,.infob{background:var(--accent-soft);color:var(--accent-ink);padding:9px 12px;border-radius:8px;margin:9px 0}.infob.ok{color:var(--ok)}
+.plus{background:var(--plus-soft);border-left:3px solid var(--plus);padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}.plus>b:first-child{color:var(--plus)}
+.canvas3d{position:relative;height:470px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);overflow:hidden;touch-action:none;cursor:grab}.canvas3d:active{cursor:grabbing}.canvas3d canvas{display:block}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;align-items:center}
+.moves{display:grid;grid-template-columns:repeat(6,minmax(42px,1fr));gap:6px}.moves button{padding:8px 4px;font-family:var(--font-mono);font-weight:500;justify-content:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:9px 0}.stat{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel)}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{font:500 13px var(--font-mono)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:12px}
+.fld{display:block;font-size:12.5px;color:var(--muted);margin:7px 0}.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.txt{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field);font-family:var(--font-mono)}
+kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+#act{width:clamp(280px,26vw,360px);border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;min-height:0}#act .head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}#act .body{padding:12px;overflow:auto}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:5px 8px;gap:5px}.tabs button{border:0;background:transparent;padding:6px 9px;color:var(--muted);cursor:pointer}.tabs button[aria-selected=true]{color:var(--fg);border-bottom:2px solid var(--accent)}
+.q{border:1px solid var(--line);border-radius:8px;padding:9px;margin:8px 0}.q p{margin:0 0 4px}.q label{display:block;padding:4px;border-radius:5px;cursor:pointer}.q input{margin-right:7px}.good{background:rgba(30,122,46,.16)}.bad{background:rgba(192,40,31,.16)}.q .expl{font-size:12.5px;margin-top:5px}
+.course{padding:18px;max-width:900px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}.course p,.course li{max-width:78ch}.course .toolbar{align-items:flex-start}.course h2{font-size:25px;margin:4px 0 10px}.course h3{margin-top:24px}
+.formula{font:14px var(--font-mono);padding:10px 12px;background:var(--panel2);border-left:3px solid var(--accent);overflow:auto;margin:12px 0}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:12.5px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:13px;height:13px;border-radius:3px;border:1px solid #0005;flex:none}
+.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
+@media(max-width:820px){.inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.work{flex-direction:column}#act{position:fixed;z-index:5;bottom:0;left:0;right:0;width:auto;height:68%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0003}.canvas3d{height:340px}.layout{grid-template-columns:1fr}.moves{grid-template-columns:repeat(6,1fr)}}
+</style></head>
+<body><div id="app">
+<header class="band"><div class="inner row">
+ <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" rx="3" fill="none" stroke="var(--fg)" stroke-width="1.6"/><path d="M9.3 2v22M16.7 2v22M2 9.3h22M2 16.7h22" stroke="var(--fg)" stroke-width="1.3"/><rect x="10.3" y="10.3" width="5.4" height="5.4" rx="1" fill="var(--accent)"/></svg><span>Atelier Rubik's Cube <small>SNT · seconde · bonus</small></span></div>
+ <span class="spacer"></span>
+ <div class="files">
+  <a class="btn" href="https://siicpgeamansur.github.io/" title="Toutes les pages du site">← Catalogue</a>
+  <button class="btn" id="bAct" type="button" aria-pressed="false">Activité</button>
+  <button class="btn" id="bCourse" type="button" aria-pressed="false">Cours</button>
+  <button class="btn" id="bHelp" type="button">Aide</button>
+  <button class="btn icon" id="bThemeC" type="button" aria-pressed="false" aria-label="Thème sombre" title="Passer en thème sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ </div>
+</div></header>
+<div class="band"><div class="inner row"><div class="seg" role="group" aria-label="Parties"><button id="tabHome" aria-pressed="true" type="button">1. Manipuler</button><button id="tabMethod" type="button" aria-pressed="false">2. Méthode de résolution</button><button id="tabAlgo" type="button" aria-pressed="false">3. Algorithmes</button></div></div></div>
+<main class="inner work" id="work"><section id="stage"><div id="hint">Faites tourner la vue avec la souris ou le doigt, puis appliquez des mouvements avec les boutons ou le clavier.</div><div id="scroller"><div id="ws">
+<div class="layout"><div>
+ <div class="panel"><h3>Visualisation 3D interactive</h3>
+  <div id="cube" class="canvas3d" aria-label="Rubik's Cube en 3D"></div>
+  <div class="toolbar"><button class="btn pri" id="scramble" type="button">Mélanger le cube</button><button class="btn" id="solve" type="button">Résoudre (suite inverse)</button><button class="btn" id="undo" type="button">Annuler le dernier mouvement</button><button class="btn" id="reset" type="button">Réinitialiser</button><button class="btn" id="view" type="button">Vue initiale</button></div>
+  <label class="fld">Vitesse d'animation <input type="range" id="speed" min="1" max="5" value="3" aria-label="Vitesse d'animation"></label>
+  <div class="small">Glisser pour faire pivoter la vue · molette ou pincement à deux doigts pour zoomer · clavier : <kbd>R</kbd> <kbd>L</kbd> <kbd>U</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>B</kbd>, avec <kbd>Maj</kbd> pour le sens inverse.</div>
+ </div>
+ <div class="panel"><h3>Commandes de mouvements</h3><div class="moves" id="moves"></div>
+  <p class="small">Notation : R = quart de tour de la face droite dans le sens horaire <b>quand on regarde cette face</b> ; R′ = sens inverse ; R2 = demi-tour. Même convention pour U, D, L, F et B.</p></div>
+ <div class="panel"><h3>Tester une séquence (un petit algorithme)</h3>
+  <label class="fld" for="seq">Séquence de mouvements séparés par des espaces</label>
+  <input class="txt" id="seq" value="R U R' U'" autocomplete="off" spellcheck="false" aria-describedby="seqMsg">
+  <div class="toolbar"><button class="btn pri" id="seqRun" type="button">Appliquer une fois</button><button class="btn" id="seqInv" type="button">Appliquer l'inverse</button><button class="btn" id="seqOrder" type="button">Répéter jusqu'au retour au départ</button></div>
+  <div class="small" id="seqMsg">Exemples : <code>R U R' U'</code> · <code>R U</code> · <code>R2 U2</code> · <code>F R U R' U' F'</code></div>
+ </div>
+</div>
+<div>
+ <div class="panel"><h3>État du cube</h3><div class="stats"><div class="stat"><span>Mouvements</span><b id="count">0</b></div><div class="stat"><span>État</span><b id="state">Résolu</b></div><div class="stat"><span>Faces complètes</span><b id="faces">6 / 6</b></div><div class="stat"><span>Dernier mouvement</span><b id="last">—</b></div></div><div class="infob ok" id="message" role="status">Le cube est résolu. Mélangez-le pour commencer.</div></div>
+ <div class="panel"><h3>Un premier défi</h3><ol style="margin:0;padding-left:20px"><li>Mélangez le cube.</li><li>Repérez les centres : ils ne bougent jamais et fixent la couleur de chaque face.</li><li>Essayez de reconstituer une face complète (le compteur « Faces complètes » vous aide).</li><li>Lancez la résolution automatique et observez la suite inverse.</li></ol></div>
+ <div class="panel"><h3>Repères de couleur</h3><div class="legend"><span><i style="background:#f5f3e8"></i>Blanc : haut (U)</span><span><i style="background:#f0d51c"></i>Jaune : bas (D)</span><span><i style="background:#159447"></i>Vert : avant (F)</span><span><i style="background:#2459c5"></i>Bleu : arrière (B)</span><span><i style="background:#c92828"></i>Rouge : droite (R)</span><span><i style="background:#f28c18"></i>Orange : gauche (L)</span></div><p class="small" style="margin-bottom:0">Couleurs opposées : blanc/jaune, vert/bleu, rouge/orange. C'est l'orientation utilisée dans la plupart des tutoriels.</p></div>
+</div></div>
+</div></div></section><aside id="act" hidden aria-label="Activité"></aside></main>
+<section id="course" hidden class="course" aria-live="polite"></section></div>
+<div id="toast" class="toast" hidden role="status"></div>
+<noscript><div style="padding:16px;background:#fff0d8;color:#654500">JavaScript doit être activé pour utiliser cet atelier. Ouvrez cette page dans un navigateur récent.</div></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), cubeBox=$('#cube');
+/* Orientation standard : blanc en haut, vert devant, rouge à droite. */
+const COL={W:0xf5f3e8,Y:0xf0d51c,G:0x159447,B:0x2459c5,R:0xc92828,O:0xf28c18};
+const FACE={R:{axis:'x',layer:1,angle:-Math.PI/2},L:{axis:'x',layer:-1,angle:Math.PI/2},U:{axis:'y',layer:1,angle:-Math.PI/2},D:{axis:'y',layer:-1,angle:Math.PI/2},F:{axis:'z',layer:1,angle:-Math.PI/2},B:{axis:'z',layer:-1,angle:Math.PI/2}};
+let scene,camera,renderer,root,cubies=[],moveLog=[],movesCount=0,ready=false,locked=false,pending=0,queue=Promise.resolve(),needRender=true;
+
+/* ---------- Construction du cube ---------- */
+function makeCube(){
+ if(root){scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
+ root=new THREE.Group();scene.add(root);cubies=[];
+ const body=new THREE.BoxGeometry(.98,.98,.98),sticker=new THREE.PlaneGeometry(.84,.84),dark=new THREE.MeshLambertMaterial({color:0x15181c});
+ const faces=[['x',1,'R',[0,Math.PI/2,0]],['x',-1,'O',[0,-Math.PI/2,0]],['y',1,'W',[-Math.PI/2,0,0]],['y',-1,'Y',[Math.PI/2,0,0]],['z',1,'G',[0,0,0]],['z',-1,'B',[0,Math.PI,0]]];
+ for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
+  if(!x&&!y&&!z)continue;
+  const m=new THREE.Mesh(body,dark);m.position.set(x,y,z);const p={x,y,z};
+  for(const[ax,s,c,rot]of faces){if(p[ax]!==s)continue;const st=new THREE.Mesh(sticker,new THREE.MeshLambertMaterial({color:COL[c]}));st.position[ax]=s*.492;st.rotation.set(...rot);st.userData.c=c;m.add(st)}
+  root.add(m);cubies.push(m);
+ }
+ needRender=true;
+}
+
+/* ---------- Lecture de l'état (couleurs visibles sur chaque face) ---------- */
+let _v=null;
+function readState(){
+ _v=_v||new THREE.Vector3();root.updateMatrixWorld(true);const faces={U:[],D:[],R:[],L:[],F:[],B:[]},all=[];
+ for(const c of cubies)for(const s of c.children){
+  s.getWorldPosition(_v);const x=Math.round(_v.x*10)/10,y=Math.round(_v.y*10)/10,z=Math.round(_v.z*10)/10;
+  const k=Math.abs(x)>1.3?(x>0?'R':'L'):Math.abs(y)>1.3?(y>0?'U':'D'):(z>0?'F':'B');
+  faces[k].push(s.userData.c);all.push(x+','+y+','+z+':'+s.userData.c);
+ }
+ const complete=Object.values(faces).filter(a=>a.every(c=>c===a[0])).length;
+ return{complete,solved:complete===6,key:all.sort().join('|')};
+}
+
+/* ---------- Mouvements (file d'attente : un seul mouvement animé à la fois) ---------- */
+function duration(turns,fast){const sp=+$('#speed').value;let d=[520,380,250,160,90][sp-1];if(fast)d=Math.min(d,70);return turns===2?d*1.5:d}
+function turn(token,fast){
+ const spec=FACE[token[0]];if(!spec)return Promise.resolve();
+ const turns=token.endsWith('2')?2:1,sign=token.endsWith("'")?-1:1,angle=spec.angle*sign*turns;
+ const layer=cubies.filter(c=>Math.round(c.position[spec.axis])===spec.layer);
+ const pivot=new THREE.Group();root.add(pivot);layer.forEach(c=>pivot.attach(c));
+ const start=performance.now(),dur=duration(turns,fast);
+ return new Promise(resolve=>{
+  function step(now){const t=Math.min(1,(now-start)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;pivot.rotation[spec.axis]=angle*e;needRender=true;
+   if(t<1)requestAnimationFrame(step);else{layer.forEach(c=>{root.attach(c);c.position.set(Math.round(c.position.x),Math.round(c.position.y),Math.round(c.position.z));c.quaternion.normalize()});root.remove(pivot);resolve()}}
+  requestAnimationFrame(step);
+ });
+}
+function enqueue(fn){pending++;refresh();const p=queue.then(fn).catch(err=>console.error(err)).finally(()=>{pending--;refresh()});queue=p;return p}
+function inverse(m){return m.endsWith('2')?m:(m.endsWith("'")?m[0]:m+"'")}
+function invSeq(seq){return seq.slice().reverse().map(inverse)}
+async function play(seq,{record=true,fast=false}={}){for(const m of seq){await turn(m,fast);if(record){moveLog.push(m);movesCount++;$('#last').textContent=pretty(m)}}update()}
+function userMove(m){
+ if(!ready){toast('La visualisation 3D n’est pas disponible.');return}
+ if(locked)return toast('Patientez : une séquence est en cours.');
+ if(pending>6)return;
+ enqueue(()=>play([m]));
+}
+function runLocked(fn){if(!ready||locked)return;locked=true;refresh();return enqueue(fn).finally(()=>{locked=false;refresh()})}
+function refresh(){document.querySelectorAll('.lockable').forEach(b=>b.disabled=locked||!ready);$('#solve').disabled=locked||!ready||!moveLog.length;$('#undo').disabled=locked||!ready||!moveLog.length}
+
+const allMoves=['R',"R'",'R2','L',"L'",'L2','U',"U'",'U2','D',"D'",'D2','F',"F'",'F2','B',"B'",'B2'];
+allMoves.forEach(m=>{const b=document.createElement('button');b.type='button';b.className='btn lockable';b.textContent=m.replace("'",'′');b.setAttribute('aria-label','Mouvement '+m.replace("'",' prime'));b.onclick=()=>userMove(m);$('#moves').append(b)});
+['scramble','reset','seqRun','seqInv','seqOrder'].forEach(id=>$('#'+id).classList.add('lockable'));
+
+const pretty=t=>String(t).replace(/'/g,'′');
+function setMsg(t,ok){const m=$('#message');m.textContent=t;m.classList.toggle('ok',!!ok)}
+function update(){
+ const s=readState();$('#count').textContent=movesCount;$('#state').textContent=s.solved?'Résolu':'Mélangé';$('#faces').textContent=s.complete+' / 6';
+ if(!locked)setMsg(s.solved?'Toutes les faces sont complètes : le cube est résolu.':'Le cube est mélangé. Observez les centres pour savoir quelle couleur va sur quelle face.',s.solved);
+ refresh();return s;
+}
+function resetNow(){makeCube();moveLog=[];movesCount=0;$('#last').textContent='—';update();setMsg('Le cube est résolu. Mélangez-le pour commencer.',true)}
+
+function randomScramble(n=20){
+ const opp={R:'L',L:'R',U:'D',D:'U',F:'B',B:'F'},seq=[];let p1='',p2='';
+ while(seq.length<n){const f='RLUDFB'[Math.floor(Math.random()*6)];
+  if(f===p1||(f===p2&&opp[f]===p1))continue; /* évite R R et R L R */
+  seq.push(f+['',"'",'2'][Math.floor(Math.random()*3)]);p2=p1;p1=f}
+ return seq;
+}
+$('#reset').onclick=()=>runLocked(async()=>resetNow());
+$('#scramble').onclick=()=>runLocked(async()=>{resetNow();const seq=randomScramble();setMsg('Mélange en cours : '+seq.join(' ').replace(/'/g,'′'));await play(seq,{fast:true});locked=false;update();setMsg('Cube mélangé avec 20 mouvements aléatoires. À vous de jouer !')});
+$('#solve').onclick=()=>runLocked(async()=>{if(!moveLog.length)return;const seq=invSeq(moveLog);setMsg('Résolution : application de la suite inverse ('+seq.length+' mouvements)…');await play(seq,{record:false,fast:seq.length>12});moveLog=[];$('#last').textContent='résolution';locked=false;update();setMsg('Résolution terminée : la suite inverse annule exactement tous les mouvements effectués.',true)});
+$('#undo').onclick=()=>{if(locked||!moveLog.length)return;enqueue(async()=>{const m=moveLog.pop();if(!m)return;await turn(inverse(m));movesCount=Math.max(0,movesCount-1);$('#last').textContent=pretty(inverse(m))+' (annulation)';update()})};
+
+/* ---------- Séquences ---------- */
+function parseSeq(txt){
+ const toks=txt.replace(/[’′`´]/g,"'").trim().split(/\s+/).filter(Boolean),out=[],bad=[];
+ for(const t of toks){const m=/^([RLUDFBrludfb])(2'?|'2?|)$/.exec(t);if(!m){bad.push(t);continue}const s=m[2].includes('2')?'2':m[2];out.push(m[1].toUpperCase()+s)}
+ return{seq:out,bad};
+}
+function getSeq(){const r=parseSeq($('#seq').value);if(r.bad.length){$('#seqMsg').textContent='Mouvement(s) non reconnu(s) : '+r.bad.join(', ')+'. Utilisez R, L, U, D, F, B suivis éventuellement de ′ ou 2.';return null}if(!r.seq.length){$('#seqMsg').textContent='Saisissez au moins un mouvement.';return null}return r.seq}
+$('#seqRun').onclick=()=>{const s=getSeq();if(s)runLocked(async()=>{await play(s);$('#seqMsg').textContent='Séquence appliquée : '+s.join(' ').replace(/'/g,'′')})};
+$('#seqInv').onclick=()=>{const s=getSeq();if(s)runLocked(async()=>{const i=invSeq(s);await play(i);$('#seqMsg').textContent='Inverse appliqué : '+i.join(' ').replace(/'/g,'′')+' (ordre renversé et sens opposé).'})};
+$('#seqOrder').onclick=()=>{const s=getSeq();if(s)runLocked(async()=>{
+ const start=readState().key,max=120;let n=0;
+ do{await play(s,{fast:true});n++;$('#seqMsg').textContent='Répétition n° '+n+'…'}while(n<max&&readState().key!==start);
+ $('#seqMsg').innerHTML=readState().key===start?'Retour à l’état de départ après <b>'+n+'</b> répétition'+(n>1?'s':'')+' de <code>'+s.join(' ').replace(/'/g,'′')+'</code>, soit '+n*s.length+' mouvements. On dit que l’<b>ordre</b> de cette séquence est '+n+'.':'Pas de retour au départ après '+max+' répétitions : arrêt.';
+})};
+
+/* ---------- Scène 3D ---------- */
+function bg(){return new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--panel2').trim()||'#f1f3f6')}
+function init3d(){
+ const w=cubeBox.clientWidth,h=cubeBox.clientHeight;
+ scene=new THREE.Scene();scene.background=bg();
+ camera=new THREE.PerspectiveCamera(42,w/h,.1,100);
+ renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h);cubeBox.appendChild(renderer.domElement);
+ scene.add(new THREE.AmbientLight(0xffffff,.75));const l1=new THREE.DirectionalLight(0xffffff,.6);l1.position.set(4,7,5);scene.add(l1);const l2=new THREE.DirectionalLight(0xffffff,.25);l2.position.set(-5,-3,-4);scene.add(l2);
+ makeCube();
+ let rx=.5,ry=.62,dist=8.5;const pts=new Map();let pinch0=0,dist0=dist;
+ function cam(){camera.position.set(dist*Math.sin(ry)*Math.cos(rx),dist*Math.sin(rx),dist*Math.cos(ry)*Math.cos(rx));camera.lookAt(0,0,0);needRender=true}
+ cam();const cv=renderer.domElement;
+ const gap=()=>{const[a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+ cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.setPointerCapture(e.pointerId);if(pts.size===2){pinch0=gap();dist0=dist}});
+ cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;
+  if(pts.size===1){ry-=(e.clientX-p.x)*.008;rx=Math.max(-1.4,Math.min(1.4,rx+(e.clientY-p.y)*.008));p.x=e.clientX;p.y=e.clientY;cam()}
+  else{p.x=e.clientX;p.y=e.clientY;if(pinch0>0){dist=Math.max(4.5,Math.min(14,dist0*pinch0/gap()));cam()}}});
+ const up=e=>{pts.delete(e.pointerId);pinch0=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(4.5,Math.min(14,dist+e.deltaY*.008));cam()},{passive:false});
+ $('#view').onclick=()=>{rx=.5;ry=.62;dist=8.5;cam()};
+ (function loop(){if(needRender){renderer.render(scene,camera);needRender=false}requestAnimationFrame(loop)})();
+ new ResizeObserver(()=>{const w=cubeBox.clientWidth,h=cubeBox.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);needRender=true}).observe(cubeBox);
+ ready=true;update();
+}
+function show3dError(){
+ cubeBox.innerHTML='<div style="padding:16px"><b>La visualisation 3D ne peut pas être chargée.</b><p>Vérifiez votre connexion Internet, puis rechargez la page dans un navigateur récent. Le cours et l’activité restent accessibles.</p></div>';
+ ready=false;refresh();
+}
+function start3d(){
+ const go=()=>{try{cubeBox.innerHTML='';init3d()}catch(err){console.error(err);show3dError()}};
+ if(window.THREE)return go();
+ cubeBox.innerHTML='<div style="padding:16px">Chargement du moteur 3D…</div>';
+ const s=document.createElement('script');s.src='https://unpkg.com/three@0.128.0/build/three.min.js';
+ s.onload=go;s.onerror=show3dError;document.head.appendChild(s);
+}
+
+/* ---------- Clavier ---------- */
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ const k=e.key.toUpperCase();if(!'RLUDFB'.includes(k)||k.length!==1)return;
+ e.preventDefault();userMove(k+(e.shiftKey?"'":''));
+});
+
+/* ---------- Cours ---------- */
+const COURSE=[
+ {t:'Principe',h:`<p>Un Rubik’s Cube 3×3×3 est formé de <b>26 petits cubes visibles</b> : 8 <b>coins</b> (3 couleurs), 12 <b>arêtes</b> (2 couleurs) et 6 <b>centres</b> (1 couleur). Les centres ne bougent jamais les uns par rapport aux autres : ce sont eux qui fixent la couleur de chaque face.</p><p>Le but est de retrouver six faces unies. On ne déplace pas les pièces une par une : chaque mouvement fait tourner toute une <b>couche</b> de 9 petits cubes.</p>`,f:'6 faces × 9 autocollants = 54 autocollants · 8 coins + 12 arêtes + 6 centres = 26 pièces visibles'},
+ {t:'Notation des mouvements',h:`<p>On désigne les faces par l’initiale de leur nom anglais : <b>R</b> (<i>right</i>, droite), <b>L</b> (<i>left</i>, gauche), <b>U</b> (<i>up</i>, haut), <b>D</b> (<i>down</i>, bas), <b>F</b> (<i>front</i>, avant) et <b>B</b> (<i>back</i>, arrière).</p><p>Une lettre seule désigne un <b>quart de tour dans le sens des aiguilles d’une montre, en regardant la face concernée</b>. L’apostrophe (R′, « R prime ») indique le sens inverse ; le chiffre 2 indique un demi-tour.</p><p>Attention : comme on regarde chaque face de face, U et D tournent en sens opposés vus du dessus. C’est une <b>convention</b> : tout le monde l’applique de la même façon, ce qui permet d’échanger des méthodes écrites.</p>`,f:'R puis R′ → rien n’a changé · R2 = R R · R R R = R′ · R⁴ = rien n’a changé'},
+ {t:'Une méthode de résolution',h:`<p>La méthode « débutant » procède par étapes, chacune ayant un objectif précis :</p><ol><li>la <b>croix</b> blanche (4 arêtes autour du centre blanc) ;</li><li>les <b>coins</b> blancs : la première couche est terminée ;</li><li>les <b>arêtes</b> de la deuxième couche ;</li><li>la <b>croix jaune</b> sur la dernière face ;</li><li>l’<b>orientation</b> de la face jaune ;</li><li>la <b>permutation</b> des dernières pièces.</li></ol><p>Décomposer un grand problème en sous-problèmes plus simples est une démarche fondamentale en informatique. Pour chaque étape, on utilise une courte séquence de mouvements qui déplace certaines pièces <b>sans défaire</b> le travail déjà fait.</p>`,f:'Algorithme = suite finie et ordonnée d’instructions permettant de résoudre un problème'},
+ {t:'Algorithmes et réversibilité',h:`<p>Chaque mouvement possède un mouvement <b>inverse</b> : R′ annule R. Pour annuler une séquence entière, il faut annuler le <b>dernier</b> mouvement en premier, puis remonter jusqu’au premier, comme quand on retire ses chaussures puis ses chaussettes.</p><p>Dans l’atelier, « Résoudre » applique exactement cette suite inverse. Ce n’est pas un solveur général : il ne sait résoudre que les mélanges dont il connaît l’historique.</p><p>Autre propriété surprenante : si on <b>répète</b> une séquence, on finit toujours par revenir au départ. Le nombre de répétitions nécessaires s’appelle l’<b>ordre</b> de la séquence. Testez-le avec le bouton « Répéter jusqu’au retour au départ ».</p>`,f:'Inverse de (A B C) = C′ B′ A′ · exemple : inverse de (R U) = U′ R′ et non R′ U′'},
+ {t:'★ Pour aller plus loin',h:`<div class="plus"><b>★ Non exigible en seconde.</b> Notions de dénombrement et d’algorithmique vues plus tard (NSI, mathématiques).</div><h3>Combien de mélanges possibles ?</h3><p>On peut placer les 8 coins de 8! façons et les orienter de 3<sup>7</sup> façons (le dernier coin est imposé) ; les 12 arêtes de 12! façons et les orienter de 2<sup>11</sup> façons. Enfin, une contrainte de parité divise le tout par 2.</p><h3>Le « nombre de Dieu »</h3><p>En 2010, une équipe de chercheurs a montré, après des calculs sur des milliers d’ordinateurs, que <b>tout</b> mélange peut être résolu en <b>20 mouvements au plus</b> (en comptant un demi-tour comme un mouvement). Les programmes de résolution rapide représentent l’état du cube par une liste de nombres et explorent les séquences possibles.</p>`,f:'8! × 3⁷ × 12! × 2¹¹ / 2 = 43 252 003 274 489 856 000 ≈ 4,3 × 10¹⁹ états'}
+];
+function setMainTab(active){['tabHome','tabMethod','tabAlgo'].forEach(id=>$('#'+id).setAttribute('aria-pressed',id===active?'true':'false'))}
+function showHome(){$('#course').hidden=true;$('#work').hidden=false;$('#bCourse').setAttribute('aria-pressed','false');setMainTab('tabHome')}
+function showCourse(idx=0){
+ idx=Math.max(0,Math.min(COURSE.length-1,idx));
+ $('#work').hidden=true;$('#course').hidden=false;$('#bCourse').setAttribute('aria-pressed','true');
+ setMainTab(idx===2?'tabMethod':idx>=3?'tabAlgo':null);
+ const c=COURSE[idx];
+ $('#course').innerHTML=`<p class="small">COURS · SECTION ${idx+1}/${COURSE.length}</p><h2>${c.t}</h2>${c.h}<div class="formula">${c.f}</div><div class="toolbar">${COURSE.map((x,i)=>`<button type="button" class="btn ${i===idx?'pri':''}" data-c="${i}">${i+1}. ${x.t}</button>`).join('')}</div><button type="button" class="btn" id="back">← Retour à l'atelier</button>`;
+ $('#course').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>showCourse(+b.dataset.c));
+ $('#back').onclick=showHome;$('#course').scrollTop=0;
+}
+$('#bCourse').onclick=()=>$('#course').hidden?showCourse(0):showHome();
+$('#tabHome').onclick=showHome;$('#tabMethod').onclick=()=>showCourse(2);$('#tabAlgo').onclick=()=>showCourse(3);
+
+/* ---------- Activité, quiz et aide ---------- */
+const QUIZ=[
+ {q:'Que signifie R′ ?',a:['Un demi-tour de la face droite','Un quart de tour de la face droite, dans le sens inverse de R','Un quart de tour de la face du haut'],ok:1,e:'L’apostrophe indique le sens inverse : R′ annule R.'},
+ {q:'U2 correspond à :',a:['deux quarts de tour de la face du haut','un quart de tour de U puis un de D','deux faces qui tournent en même temps'],ok:0,e:'U2 = U U, un demi-tour.'},
+ {q:'Quel est l’inverse de la séquence R U ?',a:['R′ U′','U′ R′','U R'],ok:1,e:'On annule d’abord le dernier mouvement (U), puis le premier (R) : U′ R′. Vérifiez-le avec l’outil « Tester une séquence ».'},
+ {q:'Combien de petits cubes sont visibles sur un Rubik’s Cube 3×3×3 ?',a:['27','26','54'],ok:1,e:'8 coins + 12 arêtes + 6 centres = 26 (le cube central est caché, 54 est le nombre d’autocollants).'},
+ {q:'Combien de fois faut-il répéter R U R′ U′ pour revenir au cube de départ ?',a:['4 fois','6 fois','Jamais'],ok:1,e:'Son ordre est 6 : testez-le avec le bouton « Répéter jusqu’au retour au départ ».'}
+];
+let actTab='cons';
+function renderAct(){
+ const a=$('#act');
+ const tab=(id,l)=>`<button type="button" role="tab" aria-selected="${actTab===id}" data-t="${id}">${l}</button>`;
+ let body='';
+ if(actTab==='cons')body=`<p class="small">Niveau découverte · 20 à 30 min</p><div class="goal"><b>Objectif.</b> Comprendre ce qu’est un algorithme à travers les mouvements du cube : notation, inverse d’une séquence, répétition.</div><ol><li>Faites <b>R</b> puis <b>R′</b>. Que constatez-vous ?</li><li>Faites <b>U2</b>. Combien de quarts de tour cela représente-t-il ?</li><li>Appliquez la séquence <code>R U</code>, puis essayez de revenir au départ avec <code>R′ U′</code>. Est-ce que ça marche ? Et avec <code>U′ R′</code> ?</li><li>Avec « Répéter jusqu’au retour au départ », trouvez l’ordre de <code>R U R′ U′</code>, puis de <code>R U</code>.</li><li>Mélangez, puis utilisez la résolution automatique : expliquez ce qu’elle fait.</li></ol><div class="panel"><b>Défi</b><p>Pourquoi la suite inverse d’une séquence ramène-t-elle à l’état initial ?</p><details><summary>Voir une réponse</summary><p>Chaque mouvement est une rotation réversible. En appliquant les mouvements inverses dans l’ordre opposé, on annule d’abord le dernier, puis l’avant-dernier, etc., jusqu’au premier.</p></details></div><button type="button" class="btn pri" data-go="quiz">Passer au quiz →</button>`;
+ else if(actTab==='quiz')body=QUIZ.map((x,i)=>`<div class="q" id="q${i}"><p><b>${i+1}.</b> ${x.q}</p>${x.a.map((r,j)=>`<label><input type="radio" name="q${i}" value="${j}">${r}</label>`).join('')}<div class="expl" hidden></div></div>`).join('')+`<div class="toolbar"><button type="button" class="btn pri" id="check">Corriger</button><button type="button" class="btn" id="redo">Recommencer</button></div><p id="score" role="status"></p>`;
+ else body=`<p><b>Faire tourner la vue</b> : glisser sur le cube (souris ou doigt). Zoom : molette ou pincement à deux doigts. « Vue initiale » recentre.</p><p><b>Faire un mouvement</b> : boutons R, R′, R2… ou clavier (<kbd>R</kbd>, <kbd>Maj</kbd>+<kbd>R</kbd> pour R′…).</p><p><b>Mélanger</b> : 20 mouvements aléatoires. <b>Résoudre</b> : applique l’inverse de tous les mouvements effectués depuis le dernier mélange ou la dernière réinitialisation. <b>Annuler</b> : défait le dernier mouvement.</p><p><b>Tester une séquence</b> : écrivez des mouvements séparés par des espaces (par exemple <code>R U R' U'</code>). L’apostrophe peut s’écrire ' ou ′.</p><p class="small">Le moteur 3D est chargé depuis Internet : une connexion est nécessaire.</p>`;
+ a.innerHTML=`<div class="head"><b>Activité guidée</b><button type="button" class="btn" id="closeAct">Fermer</button></div><div class="tabs" role="tablist">${tab('cons','Consignes')}${tab('quiz','Quiz')}${tab('aide','Aide')}</div><div class="body">${body}</div>`;
+ a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{actTab=b.dataset.t;renderAct()});
+ a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actTab=b.dataset.go;renderAct()});
+ $('#closeAct').onclick=()=>toggleAct(false);
+ if(actTab==='quiz'){
+  $('#check').onclick=()=>{let n=0,ans=0;QUIZ.forEach((x,i)=>{const box=$('#q'+i),v=box.querySelector('input:checked'),ex=box.querySelector('.expl');box.querySelectorAll('label').forEach(l=>l.className='');if(!v){ex.hidden=true;return}ans++;const good=+v.value===x.ok;if(good)n++;v.parentElement.className=good?'good':'bad';ex.hidden=false;ex.textContent=(good?'Exact. ':'Pas tout à fait. ')+x.e});$('#score').textContent=ans<QUIZ.length?`Score : ${n} / ${QUIZ.length} (${QUIZ.length-ans} question(s) sans réponse).`:`Score : ${n} / ${QUIZ.length}${n===QUIZ.length?' : bravo !':''}`};
+  $('#redo').onclick=renderAct;
+ }
+}
+function toggleAct(open){const a=$('#act');a.hidden=!open;$('#bAct').setAttribute('aria-pressed',open?'true':'false');if(open)renderAct()}
+$('#bAct').onclick=()=>{if($('#act').hidden){actTab='cons';toggleAct(true)}else toggleAct(false)};
+$('#bHelp').onclick=()=>{actTab='aide';toggleAct(true);showHome()};
+
+function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>x.hidden=true,2400)}
+
+/* ---------- Thème commun au site ---------- */
+(function(){
+ const bT=$('#bThemeC'),cur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+ function sync(){const d=cur()==='dark';bT.setAttribute('aria-pressed',d?'true':'false');bT.title=d?'Passer en thème clair':'Passer en thème sombre';bT.setAttribute('aria-label',bT.title);if(scene){scene.background=bg();needRender=true}}
+ bT.onclick=()=>{const t=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('sii-theme',t)}catch(e){/* stockage indisponible */}sync()};
+ window.addEventListener('storage',e=>{if(e.key==='sii-theme'&&e.newValue){document.documentElement.setAttribute('data-theme',e.newValue);sync()}});
+ sync();
+})();
+
+refresh();start3d();
+</script></body></html>

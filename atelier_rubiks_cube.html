@@ -58,6 +58,7 @@ kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);
 .steps{display:flex;flex-direction:column;gap:5px;margin:9px 0}.steps .btn{justify-content:flex-start;font-size:12.5px}.steps .btn.done{color:var(--ok);border-color:var(--ok)}.steps .btn.cur{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
 .seglist{padding-left:20px;margin:8px 0;font-size:13px;color:var(--fg)}.seglist li{padding:4px 6px;border-radius:6px;margin-bottom:3px}.seglist li.on{background:var(--accent-soft)}
 select.txt{font-family:var(--font-ui)}
+.memo .src{display:block;font-size:12px;margin-top:4px;opacity:.85}.memo .src a{color:inherit}
 .gray-chip{display:inline-block;width:11px;height:11px;border-radius:2px;background:#aeb4bc;vertical-align:-1px}
 .ctable{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}.ctable th,.ctable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ctable th{background:var(--panel2)}
 .toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
@@ -95,7 +96,7 @@ select.txt{font-family:var(--font-ui)}
 </div>
 <div>
  <div class="panel" id="asst"><h3>Assistant de résolution</h3>
-  <label class="fld" for="aMeth">Méthode</label><select id="aMeth" class="txt"><option value="deb">Méthode débutant (couches)</option><option value="bel">Méthode du belge (notation H, D, G, A)</option></select>
+  <label class="fld" for="aMeth">Méthode</label><select id="aMeth" class="txt"><option value="deb">Méthode débutant (couches)</option><option value="bel">Méthode du belge (moyens mnémotechniques)</option></select>
   <div class="steps" id="aSteps"></div>
   <button class="btn pri lockable" id="aNext" type="button" style="width:100%;justify-content:center">Calculer l’étape suivante</button>
   <div id="aOut" class="small" style="margin-top:8px">Mélangez le cube (ou faites vos propres mouvements), puis demandez l’étape suivante : l’assistant calcule les mouvements à partir de <b>l’état actuel</b> du cube et les anime.</div>
@@ -436,13 +437,15 @@ function tryCase(c){
 /* ---------- Méthode du belge (notation française H, D, G, A) ---------- */
 const FRN={U:'H',R:'D',L:'G',F:'A'};
 const toFr=s=>parseSeq(s).seq.map(m=>(FRN[m[0]]||m[0])+m.slice(1)).join(' ');
-const AF=s=>`<code class="alg">${toFr(s).replace(/'/g,'′')}</code> <span class="small">(${s.replace(/'/g,'′')})</span>`;
+const AF=s=>`<code class="alg">${s.replace(/'/g,'′')}</code> <span class="small" title="Notation française">(${toFr(s).replace(/'/g,'′')})</span>`;
 const CHD="R U R' U R U2 R'",CHG="L' U' L U' L' U2 L",CURD="L' U R U' L U R' U'",CURG="R U' L' U R' U' L U",DBL=CHD+' '+CHG,DBL2=CHG+' '+CHD;
 const SRC='<a href="https://pi.ac3j.fr/resoudre-le-rubiks-cube/" target="_blank" rel="noopener">pi.ac3j.fr</a>';
+const MEMOS=t=>MEMO(t+` <span class="src">Source : ${SRC}, « Résoudre le Rubik’s Cube ».</span>`);
 const METHOD_B=[
- {t:'Présentation',h:()=>`<p>Cette méthode suit le même plan que la méthode débutant (couche par couche) mais avec d’autres séquences et d’autres moyens mnémotechniques : le <b>belge</b>, <b>Adèle H fait des achats</b>, la <b>chaise</b>, le <b>petit curieux</b> et la <b>double chaise</b>. Méthode et images mnémotechniques d’après ${SRC}.</p>
- <h3>Notation française</h3><table class="ctable"><thead><tr><th>Lettre</th><th>Face</th><th>Notation internationale</th></tr></thead><tbody><tr><td><b>H</b></td><td>haut</td><td>U</td></tr><tr><td><b>D</b></td><td>droite</td><td>R</td></tr><tr><td><b>G</b></td><td>gauche</td><td>L</td></tr><tr><td><b>A</b></td><td>avant</td><td>F</td></tr></tbody></table>
- <p>Comme en notation internationale, une lettre seule est un quart de tour dans le sens horaire en regardant la face, ′ le sens inverse et 2 un demi-tour. Attention : en notation française, <b>D veut dire droite</b> (et non <i>down</i>). Chaque séquence est donnée dans les deux notations.</p>
+ {t:'Présentation',h:()=>`<p>Cette méthode suit le même plan que la méthode débutant (couche par couche), avec d’autres séquences et surtout des <b>petites histoires</b> pour les retenir : <b>le belge</b>, <b>Adèle H fait des achats</b>, <b>la chaise</b>, <b>le petit curieux</b> et <b>la double chaise</b>. Moyens mnémotechniques d’après ${SRC}.</p>
+ <h3>Deux notations</h3><p>On écrit les séquences en <b>notation internationale</b> (initiales anglaises), suivie entre parenthèses de la <b>notation française</b> utilisée sur le site source.</p>
+ <table class="ctable"><thead><tr><th>Face</th><th>Notation internationale</th><th>Notation française</th></tr></thead><tbody><tr><td>haut</td><td><b>U</b> (<i>up</i>)</td><td><b>H</b></td></tr><tr><td>droite</td><td><b>R</b> (<i>right</i>)</td><td><b>D</b></td></tr><tr><td>gauche</td><td><b>L</b> (<i>left</i>)</td><td><b>G</b></td></tr><tr><td>avant</td><td><b>F</b> (<i>front</i>)</td><td><b>A</b></td></tr></tbody></table>
+ <p>Dans les deux notations, une lettre seule est un quart de tour dans le sens horaire en regardant la face, ′ le sens inverse et 2 un demi-tour. Attention au piège : en français, <b>D veut dire droite</b>, alors qu’en notation internationale D (<i>down</i>) est la face du bas. Exemple : R U R′ U′ s’écrit D H D′ H′.</p>
  <table class="ctable"><thead><tr><th>Étape</th><th>Séquence</th><th>Image à retenir</th></tr></thead><tbody>
  <tr><td>1. Croix blanche</td><td>intuitive (marguerite)</td><td>On cueille la marguerite.</td></tr>
  <tr><td>2. Coins blancs</td><td>${AF("R U R'")}, ${AF("F' U' F")}</td><td>On fait monter (descendre) le coin.</td></tr>
@@ -452,37 +455,37 @@ const METHOD_B=[
  <tr><td>6. Placer les coins</td><td>${AF(CURD)}</td><td>Le petit curieux.</td></tr>
  <tr><td>7. Retourner les coins</td><td>chaise à droite + chaise à gauche</td><td>La double chaise.</td></tr></tbody></table>`},
  {t:'1. Croix blanche',h:()=>`<div class="goal"><b>Objectif.</b> Une croix blanche dont chaque branche est de la couleur du centre voisin.</div><p>La croix se fait de façon intuitive. La technique de la <b>marguerite</b> (détaillée dans la méthode débutant) marche à tous les coups : on place les 4 arêtes blanches autour du centre jaune, puis on les « cueille » une à une avec un demi-tour.</p><div class="figs">${fig(DAISY+' U',{view:'top',mask:'cross',cap:'La marguerite'})}${fig('',{view:'below',mask:'cross',cap:'La croix blanche, vue de dessous'})}</div><div class="toolbar">${TRY(DAISY+' U',"U' L2 B2 R2 F2",'Cueillir une marguerite')}</div><p>Ensuite : <b>blanc en bas, jaune en haut</b> jusqu’à la fin.</p>`},
- {t:'2. Coins blancs',h:()=>`<div class="goal"><b>Objectif.</b> Finir la face blanche : on fait « descendre » chaque coin blanc depuis la couronne du haut.</div><p>Tournez H pour amener le coin <b>au-dessus de sa place</b>, tenez-le <b>en haut, devant, à droite</b>, puis regardez où est son blanc.</p>
+ {t:'2. Coins blancs',h:()=>`<div class="goal"><b>Objectif.</b> Finir la face blanche : on fait « descendre » chaque coin blanc depuis la couronne du haut.</div><p>Tournez U pour amener le coin <b>au-dessus de sa place</b>, tenez-le <b>en haut, devant, à droite</b>, puis regardez où est son blanc.</p>
  <div class="figs">${fig(inv(SX),{mask:'L1',cap:'Blanc sur le côté droit'})}${fig(inv(rep(SX,5)),{mask:'L1',cap:'Blanc sur le côté avant'})}${fig(inv(rep(SX,3)),{mask:'L1',cap:'Blanc sur le dessus'})}</div>
  <ul><li>Blanc sur le côté droit : ${AF("R U R'")}</li><li>Blanc sur le côté avant : ${AF("F' U' F")}</li><li>Blanc sur le dessus : ${AF("R U2 R' U' R U R'")} (on le met sur le côté, puis cas précédent)</li><li>Coin blanc en bas mais mal placé ou mal tourné : tenez-le en bas devant à droite et faites ${AF("R U R'")} pour le faire remonter.</li></ul>
  <div class="toolbar">${TRY(inv(SX),"R U R'",'Blanc à droite')}${TRY(inv(rep(SX,5)),"F' U' F",'Blanc devant')}${TRY(inv(rep(SX,3)),"R U2 R' U' R U R'",'Blanc dessus')}</div>
- ${MEMO('Le coin <b>descend du côté où regarde son blanc</b> : blanc à droite, on ouvre la droite (D H D′) ; blanc devant, on ouvre l’avant (A′ H′ A).')}`},
- {t:'3. Le belge',h:()=>`<div class="goal"><b>Objectif.</b> Placer les 4 arêtes de la deuxième couronne.</div><p>Le <b>belge</b>, c’est l’arête du haut (sans jaune) qu’on veut faire descendre. Tournez H pour former le T à l’envers : sa couleur de face avant au-dessus du centre de même couleur. Sa couleur du dessus dit où le belge doit partir.</p>
+ ${MEMOS('Le coin <b>descend du côté où regarde son blanc</b> : blanc à droite, on ouvre la droite (R U R′) ; blanc devant, on ouvre l’avant (F′ U′ F).')}`},
+ {t:'3. Le belge',h:()=>`<div class="goal"><b>Objectif.</b> Placer les 4 arêtes de la deuxième couronne.</div><p>Le <b>belge</b>, c’est l’arête du haut (sans jaune) qui doit descendre dans la deuxième couronne. Tournez U pour former le T à l’envers : sa couleur de face avant au-dessus du centre de même couleur. Sa couleur du dessus dit où le belge doit partir.</p>
  <div class="figs">${fig(inv(ALGB.right),{mask:'L2',cap:'Le belge part à droite'})}${fig(inv(ALGB.left),{mask:'L2',cap:'Le belge part à gauche'})}</div>
  <p>Belge à droite : ${AF(ALGB.right)}<br>Belge à gauche : ${AF(ALGB.left)}</p>
  <div class="toolbar">${TRY(inv(ALGB.right),ALGB.right,'Belge à droite')}${TRY(inv(ALGB.left),ALGB.left,'Belge à gauche')}</div>
- ${MEMO('<b>Le belge s’en va</b> : il s’éloigne d’abord (H du côté opposé), ouvre la porte, la referme, puis repasse par l’avant. Sur le site source, le « belge » peut être remplacé par un français, un suisse, un écossais… : l’important est l’image d’un voyageur qui part à droite ou à gauche.')}
+ ${MEMOS('<b>Le belge.</b> Il doit aller à droite… donc il va à gauche ! Le premier mouvement U fait partir l’arête vers la gauche, puis on ouvre et on referme la droite (R U′ R′). Mais, emporté par son élan, le belge continue à tourner (U′), et on termine par l’avant (F′ U F). Pour le belge qui doit aller à gauche, c’est le miroir : il va d’abord à droite (U′).')}
  ${TIP('Plus de belge en haut, mais une arête mal placée dans la 2<sup>e</sup> couronne ? Faites partir n’importe quelle arête du haut (avec du jaune) à sa place : elle est éjectée et devient un belge.')}`},
  {t:'4. Adèle H fait des achats',h:()=>`<div class="goal"><b>Objectif.</b> La croix jaune sur le dessus.</div><p>Une seule séquence : ${AF(FRU)}.</p>
  <div class="figs">${fig(`${inv(FRU)} ${inv(FRU)} U2 ${inv(FRU)}`,{view:'top',mask:'yEdges',cap:'Rien ne va : 1 fois, puis L ou barre'})}${fig(`${inv(FRU)} ${inv(FRU)}`,{view:'top',mask:'yEdges',cap:'Le L, en haut à gauche : 2 fois'})}${fig(inv(FRU),{view:'top',mask:'yEdges',cap:'La barre horizontale : 1 fois'})}${fig('',{view:'top',mask:'yEdges',cap:'La croix'})}</div>
  <div class="toolbar">${TRY(`${inv(FRU)} ${inv(FRU)}`,FRU+' '+FRU,'Le L (2 fois)')}${TRY(inv(FRU),FRU,'La barre')}</div>
- ${MEMO('<b>« ADèle H fait Des acHAts »</b> : on entend A, D, H… puis on défait : D′ H′ A′. La séquence complète est A D H D′ H′ A′.')}`},
- {t:'5. La chaise',h:()=>`<div class="goal"><b>Objectif.</b> Ranger la croix : chaque arête jaune au-dessus du centre de sa couleur.</div><p>Tournez H jusqu’à ce qu’<b>une</b> arête soit bien placée et mettez-la <b>devant</b>. La chaise fait tourner les trois autres entre elles.</p>
+ ${MEMOS('<b>« ADèle H fait Des acHAts »</b> : en notation française, on entend <b>A</b>, <b>D</b>, <b>H</b> (A D H = F R U), puis on défait dans l’autre sens : D′ H′ A′ (R′ U′ F′). Séquence complète : F R U R′ U′ F′ (A D H D′ H′ A′).')}`},
+ {t:'5. La chaise',h:()=>`<div class="goal"><b>Objectif.</b> Ranger la croix : chaque arête jaune au-dessus du centre de sa couleur.</div><p>Tournez U jusqu’à ce qu’<b>une</b> arête soit bien placée et mettez-la <b>devant</b>. La chaise fait tourner les trois autres entre elles.</p>
  <div class="figs">${fig(inv(CHD),{view:'top',mask:'edges',cap:'Une arête bonne devant : chaise à droite'})}${fig(inv(CHG),{view:'top',mask:'edges',cap:'Les trois autres dans l’autre sens : chaise à gauche'})}</div>
  <p>Chaise à droite : ${AF(CHD)}<br>Chaise à gauche : ${AF(CHG)}</p>
  <div class="toolbar">${TRY(inv(CHD),CHD,'Chaise à droite')}${TRY(inv(CHG),CHG,'Chaise à gauche')}</div>
- ${MEMO('<b>La chaise</b> : quelqu’un s’assoit, se lève, fait <b>le grand tour</b> (H2) et se rassoit. Rythme à retenir : D H D′ H, puis D H2 D′, soit deux fois « monter, tourner, descendre », la seconde avec le grand tour. La chaise à gauche est le miroir de la chaise à droite ; sur les arêtes, elle fait le même effet que deux chaises à droite.')}
+ ${MEMOS('<b>La chaise</b>, racontée mouvement par mouvement : je relève ma chaise (R : la droite monte), je tourne (U), ma chaise tombe (R′ : la droite descend) ; je tourne encore (U), je relève ma chaise (R), je fais <b>le grand tour</b> (U2), ma chaise tombe (R′)… et je me rassieds. La chaise à gauche raconte la même histoire avec la face gauche (L′ U′ L U′ L′ U2 L) ; sur les arêtes, elle fait le même effet que deux chaises à droite.')}
  ${TIP('Deux arêtes bonnes et deux à échanger ? Faites d’abord une chaise : vous retombez sur le cas d’une seule arête bonne. C’est la même séquence que le « poisson » de la méthode débutant.')}`},
  {t:'6. Le petit curieux',h:()=>`<div class="goal"><b>Objectif.</b> Mettre chaque coin jaune à sa place (même mal tourné).</div><p>Cherchez un coin bien placé (ses 3 couleurs sont celles des 3 centres voisins) et tenez-le <b>devant à droite</b>, puis faites le petit curieux, une ou deux fois. Aucun coin bien placé : faites-le une fois depuis n’importe où.</p>
  <div class="figs">${fig(inv(CURD),{view:'top',mask:'all',cap:'Coin bon devant à droite : petit curieux à droite'})}${fig(inv(CURG),{view:'top',mask:'all',cap:'Coin bon devant à gauche : petit curieux à gauche'})}</div>
  <p>Petit curieux à droite : ${AF(CURD)}<br>Petit curieux à gauche : ${AF(CURG)}</p>
  <div class="toolbar">${TRY(inv(CURD),CURD,'Petit curieux à droite')}${TRY(inv(CURG),CURG,'Petit curieux à gauche')}</div>
- ${MEMO('<b>Le petit curieux</b> sort la tête pour dire bonjour à ses voisins, puis au revoir, et rentre chez lui : chaque moitié est un aller-retour (G′ H D H′, puis G H D′ H′).')}
- <p class="small">Remarque : la page source termine le petit curieux à gauche par H′. Nous avons vérifié par simulation que c’est H qui convient.</p>`},
+ ${MEMOS('<b>Le petit curieux</b> : un coin est bien placé, devant à droite, c’est le petit curieux. Il va dire <b>bonjour</b> aux autres coins (L′ U R U′), puis il va leur dire <b>au revoir</b> (L U R′ U′). Les deux moitiés se ressemblent : seuls les sens de L et R changent. À gauche, c’est la même histoire en miroir.')}
+ <p class="small">Remarque : sur la page source, le petit curieux à gauche se termine par H′ ; la simulation montre que c’est H (U) qui ramène le cube.</p>`},
  {t:'7. La double chaise',h:()=>`<div class="goal"><b>Objectif.</b> Retourner les coins jaunes. Le cube est alors résolu.</div><p>Une <b>chaise à droite suivie d’une chaise à gauche</b>, sans tourner le cube entre les deux, retourne les <b>deux coins de gauche</b> sans rien abîmer. Dans l’autre ordre (gauche puis droite), elle retourne les <b>deux coins de droite</b>.</p>
  <div class="figs">${fig(inv(DBL),{view:'top',mask:'yAll',cap:'Deux coins à gauche : chaise droite + chaise gauche'})}${fig(inv(DBL2),{view:'top',mask:'yAll',cap:'Deux coins à droite : chaise gauche + chaise droite'})}${fig('',{mask:'all',cap:'Cube résolu !'})}</div>
  <div class="toolbar">${TRY(inv(DBL),DBL,'Coins de gauche')}${TRY(inv(DBL2),DBL2,'Coins de droite')}</div>
- ${MEMO('<b>La double chaise</b> : on s’assoit à droite, puis à gauche. Les deux coins du côté de la seconde chaise tournent sur eux-mêmes.')}
+ ${MEMOS('<b>La double chaise</b> : on fait la chaise à droite, puis la chaise à gauche, <b>en gardant le cube dans la même position</b>. Les deux coins du côté de la seconde chaise se retournent ; tout le reste revient à sa place.')}
  ${TIP('Les coins à retourner ne sont pas voisins, ou ils tournent dans le mauvais sens ? Faites une double chaise, puis regardez à nouveau : on se ramène toujours en une à trois doubles chaises. L’assistant de la page « Manipuler » calcule la bonne combinaison pour votre cube.')}`}
 ];
 const ALGB={right:"U R U' R' U' F' U F",left:"U' L' U L U F U' F'"};
@@ -630,8 +633,8 @@ const SOLVER=(()=>{
     /* chaise : une arête bien placée devant ; on teste chaise à droite / à gauche */
     let done=false;
     for(let k=0;k<4&&!done;k++){const m=match(k);if(m.length!==1)continue;const f=m[0];
-     for(const [a,nm] of [[A.chaiseD,'Chaise à droite'],[A.chaiseG,'Chaise à gauche']]){const T=ctx(C.S);mvs(T.S,U_(k));mvs(T.S,rel(parse(a),f).join(' '));if(EDGES_U.every(p=>ok(T,p))){if(k)C.apply(U_(k),'F','Tourner H : une seule arête bien placée');C.apply(a,f,nm+' (arête bien placée devant)');done=true;break}}}
-    if(!done){if(best)C.apply(U_(best),'F','Tourner H');C.apply(A.chaiseD,'F','Chaise à droite pour se ramener au cas d’une seule arête bien placée')}
+     for(const [a,nm] of [[A.chaiseD,'Chaise à droite'],[A.chaiseG,'Chaise à gauche']]){const T=ctx(C.S);mvs(T.S,U_(k));mvs(T.S,rel(parse(a),f).join(' '));if(EDGES_U.every(p=>ok(T,p))){if(k)C.apply(U_(k),'F','Tourner U : une seule arête bien placée');C.apply(a,f,nm+' (arête bien placée devant)');done=true;break}}}
+    if(!done){if(best)C.apply(U_(best),'F','Tourner U');C.apply(A.chaiseD,'F','Chaise à droite pour se ramener au cas d’une seule arête bien placée')}
    }
   }
  }

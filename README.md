@@ -54,7 +54,7 @@
 |---|---|
 | 🎓 [Créer une LAN et jouer en ligne](https://siicpgeamansur.github.io/SNT/activite_snt_lan.html) | Comprendre le fonctionnement d'un réseau local, du client-serveur et du P2P, puis réussir le quiz pour débloquer l'arène |
 | 🕵️ [Escape game : Opération Cyclope](https://siicpgeamansur.github.io/SNT/escape_game_snt.html) | Pirate un ordinateur espion à travers 8 salles, une par thème du programme (nombres, Internet, Web, réseaux sociaux, données, localisation, photographie, objets connectés), puis démasque la taupe. Dossiers sur des événements réels en France (Ariane 501, TV5Monde, OVH…) |
-| 🧩 [Atelier Rubik's Cube](https://siicpgeamansur.github.io/SNT/atelier_rubiks_cube.html) | Manipuler un Rubik's Cube en 3D pour comprendre la notion d'algorithme : notation des mouvements, séquences, suite inverse et ordre d'une séquence. **Méthode de résolution complète** en 7 étapes, avec figures, moyens mnémotechniques et cas à essayer dans le cube 3D. Cours, quiz et un volet ★ pour les curieux |
+| 🧩 [Atelier Rubik's Cube](https://siicpgeamansur.github.io/SNT/atelier_rubiks_cube.html) | Manipuler un Rubik's Cube en 3D pour comprendre la notion d'algorithme : notation des mouvements, séquences, suite inverse et ordre d'une séquence. **Deux méthodes de résolution** (débutant et méthode du belge) en 7 étapes, avec figures, animations et moyens mnémotechniques, et un **assistant** qui calcule et anime chaque étape à partir de l'état réel du cube. Cours, quiz et un volet ★ pour les curieux |
 
 ---
 

@@ -55,6 +55,9 @@ kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);
 .memo{background:#fff6d6;color:#5b4300;border-left:3px solid #e0a800;padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}:root[data-theme=dark] .memo{background:#3a3018;color:#f5e2a8}
 .alg{font-weight:500;white-space:nowrap;padding:1px 6px}.try{font-size:12.5px}.trypair{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:5px 7px;background:var(--panel)}.trypair b{font-size:12.5px;margin-right:2px}
 .player{border:1px solid var(--accent);border-radius:10px;padding:10px;margin:10px 0;background:var(--panel);max-width:560px}.phead{display:flex;align-items:center;gap:10px}.phead .small{flex:1}.pview{height:300px;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0;touch-action:none;cursor:grab;background:var(--panel2)}.pview canvas{display:block}.ptoks{font:500 15px var(--font-mono);line-height:1.9;word-spacing:4px}.ptoks span{padding:1px 4px;border-radius:4px;color:var(--muted)}.ptoks span.done{color:var(--fg)}.ptoks span.cur{background:var(--accent);color:var(--accent-fg)}
+.steps{display:flex;flex-direction:column;gap:5px;margin:9px 0}.steps .btn{justify-content:flex-start;font-size:12.5px}.steps .btn.done{color:var(--ok);border-color:var(--ok)}.steps .btn.cur{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.seglist{padding-left:20px;margin:8px 0;font-size:13px;color:var(--fg)}.seglist li{padding:4px 6px;border-radius:6px;margin-bottom:3px}.seglist li.on{background:var(--accent-soft)}
+select.txt{font-family:var(--font-ui)}
 .gray-chip{display:inline-block;width:11px;height:11px;border-radius:2px;background:#aeb4bc;vertical-align:-1px}
 .ctable{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}.ctable th,.ctable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ctable th{background:var(--panel2)}
 .toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
@@ -91,6 +94,12 @@ kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);
  </div>
 </div>
 <div>
+ <div class="panel" id="asst"><h3>Assistant de résolution</h3>
+  <label class="fld" for="aMeth">Méthode</label><select id="aMeth" class="txt"><option value="deb">Méthode débutant (couches)</option><option value="bel">Méthode du belge (notation H, D, G, A)</option></select>
+  <div class="steps" id="aSteps"></div>
+  <button class="btn pri lockable" id="aNext" type="button" style="width:100%;justify-content:center">Calculer l’étape suivante</button>
+  <div id="aOut" class="small" style="margin-top:8px">Mélangez le cube (ou faites vos propres mouvements), puis demandez l’étape suivante : l’assistant calcule les mouvements à partir de <b>l’état actuel</b> du cube et les anime.</div>
+ </div>
  <div class="panel"><h3>État du cube</h3><div class="stats"><div class="stat"><span>Mouvements</span><b id="count">0</b></div><div class="stat"><span>État</span><b id="state">Résolu</b></div><div class="stat"><span>Faces complètes</span><b id="faces">6 / 6</b></div><div class="stat"><span>Dernier mouvement</span><b id="last">—</b></div></div><div class="infob ok" id="message" role="status">Le cube est résolu. Mélangez-le pour commencer.</div></div>
  <div class="panel"><h3>Un premier défi</h3><ol style="margin:0;padding-left:20px"><li>Mélangez le cube.</li><li>Repérez les centres : ils ne bougent jamais et fixent la couleur de chaque face.</li><li>Essayez de reconstituer une face complète (le compteur « Faces complètes » vous aide).</li><li>Lancez la résolution automatique et observez la suite inverse.</li></ol></div>
  <div class="panel"><h3>Repères de couleur</h3><div class="legend" id="legend"></div><p class="small" style="margin-bottom:0">Couleurs opposées : blanc/jaune, vert/bleu, rouge/orange. Blanc en haut et vert devant : l'orientation des tutoriels. La méthode de résolution se fait ensuite jaune en haut.</p><button class="btn lockable" id="flip" type="button">Retourner le cube : jaune en haut</button></div>
@@ -172,7 +181,7 @@ allMoves.forEach(m=>{const b=document.createElement('button');b.type='button';b.
 const pretty=t=>String(t).replace(/'/g,'′');
 function setMsg(t,ok){const m=$('#message');m.textContent=t;m.classList.toggle('ok',!!ok)}
 function update(){
- const s=readState();$('#count').textContent=movesCount;$('#state').textContent=s.solved?'Résolu':'Mélangé';$('#faces').textContent=s.complete+' / 6';
+ const s=readState();if(typeof renderSteps==='function')try{renderSteps()}catch(e){console.error(e)}$('#count').textContent=movesCount;$('#state').textContent=s.solved?'Résolu':'Mélangé';$('#faces').textContent=s.complete+' / 6';
  if(!locked)setMsg(s.solved?'Toutes les faces sont complètes : le cube est résolu.':'Le cube est mélangé. Observez les centres pour savoir quelle couleur va sur quelle face.',s.solved);
  refresh();return s;
 }
@@ -187,7 +196,8 @@ function randomScramble(n=20){
  return seq;
 }
 $('#reset').onclick=()=>runLocked(async()=>resetNow());
-$('#flip').onclick=()=>runLocked(async()=>{topColor=topColor==='W'?'Y':'W';resetNow();setMsg(topColor==='Y'?'Cube retourné et résolu : jaune en haut, blanc en bas, vert devant.':'Cube remis blanc en haut, vert devant.',true)});
+$('#flip').onclick=()=>runLocked(async()=>{await flipCube()});
+const _unusedFlip=()=>runLocked(async()=>{topColor=topColor==='W'?'Y':'W';resetNow();setMsg(topColor==='Y'?'Cube retourné et résolu : jaune en haut, blanc en bas, vert devant.':'Cube remis blanc en haut, vert devant.',true)});
 $('#scramble').onclick=()=>runLocked(async()=>{resetNow();const seq=randomScramble();setMsg('Mélange en cours : '+seq.join(' ').replace(/'/g,'′'));await play(seq,{fast:true});locked=false;update();setMsg('Cube mélangé avec 20 mouvements aléatoires. À vous de jouer !')});
 $('#solve').onclick=()=>runLocked(async()=>{if(!moveLog.length)return;const seq=invSeq(moveLog);setMsg('Résolution : application de la suite inverse ('+seq.length+' mouvements)…');await play(seq,{record:false,fast:seq.length>12});moveLog=[];$('#last').textContent='résolution';locked=false;update();setMsg('Résolution terminée : la suite inverse annule exactement tous les mouvements effectués.',true)});
 $('#undo').onclick=()=>{if(locked||!moveLog.length)return;enqueue(async()=>{const m=moveLog.pop();if(!m)return;await turn(inverse(m));movesCount=Math.max(0,movesCount-1);$('#last').textContent=pretty(inverse(m))+' (annulation)';update()})};
@@ -333,7 +343,7 @@ const rep=(s,n)=>Array(n).fill(s).join(' ');
 const T7=`${rep(DR,2)} U ${rep(DR,4)} U'`;
 const DAISY='F2 R2 B2 L2';
 
-const METHOD=[
+const METHOD_D=[
  {t:'Vue d’ensemble',h:()=>`<p>La méthode « débutant » résout le cube <b>couche par couche</b>, en 7 étapes. Chaque étape a un objectif clair et ne détruit pas ce qui a été fait avant. Il suffit de retenir <b>6 courtes séquences</b>.</p>
  <div class="figs">${fig(DAISY+' U',{view:'top',mask:'cross',cap:'1a. La marguerite'})}${fig('',{view:'below',mask:'cross',cap:'1b. La croix blanche'})}${fig('',{view:'below',mask:'L1',cap:'2. La première couronne'})}${fig('',{mask:'L2',cap:'3. Deux couronnes'})}${fig(inv(SUNE+' U'),{view:'top',mask:'yEdges',cap:'4. La croix jaune'})}${fig(inv(NIK),{view:'top',mask:'edges',cap:'5. Les arêtes jaunes placées'})}${fig(inv(T7),{view:'top',mask:'all',cap:'6. Les coins jaunes placés'})}${fig('',{mask:'all',cap:'7. Cube résolu !'})}</div>
  <h3>Comment tenir le cube</h3><ul><li>Pendant l’étape 1, le centre <b>jaune est en haut</b> (la marguerite se forme autour de lui).</li><li>Dès la fin de l’étape 1 et jusqu’à la fin : <b>blanc en bas, jaune en haut</b>. On tourne le cube entier seulement pour choisir quelle face est devant soi (F).</li><li>Les <b>centres ne bougent jamais</b> : le centre rouge indique la face rouge, etc.</li><li>Une séquence se lit <b>sans changer de prise en cours de route</b> : on choisit la face avant, puis on exécute tous les mouvements.</li></ul>
@@ -402,13 +412,15 @@ const METHOD=[
  <div class="toolbar">${TRY(inv(T7),T7,"Deux coins à orienter")}</div>
  ${MEMO('<b>Ne lâche jamais le cube !</b> Entre deux coins, seul U tourne, jamais le cube entier. R′ D′ R D, c’est <b>la manivelle du bas</b> : recule, descends, remonte, reviens. Toujours <b>2 ou 4</b> fois, jamais 3. Les couches du bas se mélangent pendant l’étape, puis se remettent toutes seules à la fin.')}`}
 ];
-let methodIdx=0;
-function showMethod(idx=0){
+let methodIdx=0,methodSet='deb';
+function showMethod(idx=0,set){
+ if(set)methodSet=set;const METHOD=methodSet==='bel'?METHOD_B:METHOD_D;
  methodIdx=Math.max(0,Math.min(METHOD.length-1,idx));TRIES.length=0;
  $('#work').hidden=true;$('#course').hidden=true;$('#method').hidden=false;$('#bCourse').setAttribute('aria-pressed','false');setMainTab('tabMethod');
  const m=METHOD[methodIdx],nav=METHOD.map((x,i)=>`<button type="button" class="btn ${i===methodIdx?'pri':''}" data-m="${i}">${x.t}</button>`).join('');
- $('#method').innerHTML=`<p class="small">MÉTHODE DÉBUTANT · ${methodIdx?'ÉTAPE '+methodIdx+'/7':'INTRODUCTION'}</p><div class="toolbar">${nav}</div><h2>${m.t}</h2>${m.h()}<div class="toolbar" style="margin-top:18px">${methodIdx?`<button type="button" class="btn" data-m="${methodIdx-1}">← Étape précédente</button>`:''}${methodIdx<METHOD.length-1?`<button type="button" class="btn pri" data-m="${methodIdx+1}">Étape suivante →</button>`:''}<button type="button" class="btn" id="mBack">Retour à l'atelier</button></div>`;
+ $('#method').innerHTML=`<div class="seg" role="group" aria-label="Méthode" style="display:inline-flex;margin-bottom:10px"><button type="button" aria-pressed="${methodSet==='deb'}" data-set="deb">Méthode débutant</button><button type="button" aria-pressed="${methodSet==='bel'}" data-set="bel">Méthode du belge</button></div><p class="small">${methodSet==='bel'?'MÉTHODE DU BELGE':'MÉTHODE DÉBUTANT'} · ${methodIdx?'ÉTAPE '+methodIdx+'/7':'INTRODUCTION'}</p><div class="toolbar">${nav}</div><h2>${m.t}</h2>${m.h()}<div class="toolbar" style="margin-top:18px">${methodIdx?`<button type="button" class="btn" data-m="${methodIdx-1}">← Étape précédente</button>`:''}${methodIdx<METHOD.length-1?`<button type="button" class="btn pri" data-m="${methodIdx+1}">Étape suivante →</button>`:''}<button type="button" class="btn" id="mBack">Retour à l'atelier</button></div>`;
  $('#method').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>showMethod(+b.dataset.m));
+ $('#method').querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{Player.close();showMethod(0,b.dataset.set)});
  $('#method').querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{Player.close();tryCase(TRIES[+b.dataset.try])});
  $('#method').querySelectorAll('[data-anim]').forEach(b=>b.onclick=()=>{const c=TRIES[+b.dataset.anim];Player.open(b.closest('.toolbar')||b.closest('.trypair'),c,c.label)});
  $('#mBack').onclick=showHome;$('#method').scrollTop=0;
@@ -419,6 +431,300 @@ function tryCase(c){
  runLocked(async()=>{topColor='Y';resetNow();await play(parseSeq(c.setup).seq,{fast:true});locked=false;update();
   setMsg('Cas préparé (jaune en haut, vert devant). Appliquez la séquence proposée dans « Tester une séquence », ou essayez à la main.');
   $('#seqMsg').innerHTML='Séquence à appliquer : <code>'+c.alg.replace(/'/g,'′')+'</code>';cubeBox.scrollIntoView({behavior:'smooth',block:'center'})});
+}
+
+/* ---------- Méthode du belge (notation française H, D, G, A) ---------- */
+const FRN={U:'H',R:'D',L:'G',F:'A'};
+const toFr=s=>parseSeq(s).seq.map(m=>(FRN[m[0]]||m[0])+m.slice(1)).join(' ');
+const AF=s=>`<code class="alg">${toFr(s).replace(/'/g,'′')}</code> <span class="small">(${s.replace(/'/g,'′')})</span>`;
+const CHD="R U R' U R U2 R'",CHG="L' U' L U' L' U2 L",CURD="L' U R U' L U R' U'",CURG="R U' L' U R' U' L U",DBL=CHD+' '+CHG,DBL2=CHG+' '+CHD;
+const SRC='<a href="https://pi.ac3j.fr/resoudre-le-rubiks-cube/" target="_blank" rel="noopener">pi.ac3j.fr</a>';
+const METHOD_B=[
+ {t:'Présentation',h:()=>`<p>Cette méthode suit le même plan que la méthode débutant (couche par couche) mais avec d’autres séquences et d’autres moyens mnémotechniques : le <b>belge</b>, <b>Adèle H fait des achats</b>, la <b>chaise</b>, le <b>petit curieux</b> et la <b>double chaise</b>. Méthode et images mnémotechniques d’après ${SRC}.</p>
+ <h3>Notation française</h3><table class="ctable"><thead><tr><th>Lettre</th><th>Face</th><th>Notation internationale</th></tr></thead><tbody><tr><td><b>H</b></td><td>haut</td><td>U</td></tr><tr><td><b>D</b></td><td>droite</td><td>R</td></tr><tr><td><b>G</b></td><td>gauche</td><td>L</td></tr><tr><td><b>A</b></td><td>avant</td><td>F</td></tr></tbody></table>
+ <p>Comme en notation internationale, une lettre seule est un quart de tour dans le sens horaire en regardant la face, ′ le sens inverse et 2 un demi-tour. Attention : en notation française, <b>D veut dire droite</b> (et non <i>down</i>). Chaque séquence est donnée dans les deux notations.</p>
+ <table class="ctable"><thead><tr><th>Étape</th><th>Séquence</th><th>Image à retenir</th></tr></thead><tbody>
+ <tr><td>1. Croix blanche</td><td>intuitive (marguerite)</td><td>On cueille la marguerite.</td></tr>
+ <tr><td>2. Coins blancs</td><td>${AF("R U R'")}, ${AF("F' U' F")}</td><td>On fait monter (descendre) le coin.</td></tr>
+ <tr><td>3. Le belge</td><td>${AF(ALGB.right)}<br>${AF(ALGB.left)}</td><td>Le belge part à droite ou à gauche.</td></tr>
+ <tr><td>4. Croix jaune</td><td>${AF(FRU)}</td><td>Adèle H fait des achats.</td></tr>
+ <tr><td>5. Ranger la croix</td><td>${AF(CHD)}</td><td>La chaise.</td></tr>
+ <tr><td>6. Placer les coins</td><td>${AF(CURD)}</td><td>Le petit curieux.</td></tr>
+ <tr><td>7. Retourner les coins</td><td>chaise à droite + chaise à gauche</td><td>La double chaise.</td></tr></tbody></table>`},
+ {t:'1. Croix blanche',h:()=>`<div class="goal"><b>Objectif.</b> Une croix blanche dont chaque branche est de la couleur du centre voisin.</div><p>La croix se fait de façon intuitive. La technique de la <b>marguerite</b> (détaillée dans la méthode débutant) marche à tous les coups : on place les 4 arêtes blanches autour du centre jaune, puis on les « cueille » une à une avec un demi-tour.</p><div class="figs">${fig(DAISY+' U',{view:'top',mask:'cross',cap:'La marguerite'})}${fig('',{view:'below',mask:'cross',cap:'La croix blanche, vue de dessous'})}</div><div class="toolbar">${TRY(DAISY+' U',"U' L2 B2 R2 F2",'Cueillir une marguerite')}</div><p>Ensuite : <b>blanc en bas, jaune en haut</b> jusqu’à la fin.</p>`},
+ {t:'2. Coins blancs',h:()=>`<div class="goal"><b>Objectif.</b> Finir la face blanche : on fait « descendre » chaque coin blanc depuis la couronne du haut.</div><p>Tournez H pour amener le coin <b>au-dessus de sa place</b>, tenez-le <b>en haut, devant, à droite</b>, puis regardez où est son blanc.</p>
+ <div class="figs">${fig(inv(SX),{mask:'L1',cap:'Blanc sur le côté droit'})}${fig(inv(rep(SX,5)),{mask:'L1',cap:'Blanc sur le côté avant'})}${fig(inv(rep(SX,3)),{mask:'L1',cap:'Blanc sur le dessus'})}</div>
+ <ul><li>Blanc sur le côté droit : ${AF("R U R'")}</li><li>Blanc sur le côté avant : ${AF("F' U' F")}</li><li>Blanc sur le dessus : ${AF("R U2 R' U' R U R'")} (on le met sur le côté, puis cas précédent)</li><li>Coin blanc en bas mais mal placé ou mal tourné : tenez-le en bas devant à droite et faites ${AF("R U R'")} pour le faire remonter.</li></ul>
+ <div class="toolbar">${TRY(inv(SX),"R U R'",'Blanc à droite')}${TRY(inv(rep(SX,5)),"F' U' F",'Blanc devant')}${TRY(inv(rep(SX,3)),"R U2 R' U' R U R'",'Blanc dessus')}</div>
+ ${MEMO('Le coin <b>descend du côté où regarde son blanc</b> : blanc à droite, on ouvre la droite (D H D′) ; blanc devant, on ouvre l’avant (A′ H′ A).')}`},
+ {t:'3. Le belge',h:()=>`<div class="goal"><b>Objectif.</b> Placer les 4 arêtes de la deuxième couronne.</div><p>Le <b>belge</b>, c’est l’arête du haut (sans jaune) qu’on veut faire descendre. Tournez H pour former le T à l’envers : sa couleur de face avant au-dessus du centre de même couleur. Sa couleur du dessus dit où le belge doit partir.</p>
+ <div class="figs">${fig(inv(ALGB.right),{mask:'L2',cap:'Le belge part à droite'})}${fig(inv(ALGB.left),{mask:'L2',cap:'Le belge part à gauche'})}</div>
+ <p>Belge à droite : ${AF(ALGB.right)}<br>Belge à gauche : ${AF(ALGB.left)}</p>
+ <div class="toolbar">${TRY(inv(ALGB.right),ALGB.right,'Belge à droite')}${TRY(inv(ALGB.left),ALGB.left,'Belge à gauche')}</div>
+ ${MEMO('<b>Le belge s’en va</b> : il s’éloigne d’abord (H du côté opposé), ouvre la porte, la referme, puis repasse par l’avant. Sur le site source, le « belge » peut être remplacé par un français, un suisse, un écossais… : l’important est l’image d’un voyageur qui part à droite ou à gauche.')}
+ ${TIP('Plus de belge en haut, mais une arête mal placée dans la 2<sup>e</sup> couronne ? Faites partir n’importe quelle arête du haut (avec du jaune) à sa place : elle est éjectée et devient un belge.')}`},
+ {t:'4. Adèle H fait des achats',h:()=>`<div class="goal"><b>Objectif.</b> La croix jaune sur le dessus.</div><p>Une seule séquence : ${AF(FRU)}.</p>
+ <div class="figs">${fig(`${inv(FRU)} ${inv(FRU)} U2 ${inv(FRU)}`,{view:'top',mask:'yEdges',cap:'Rien ne va : 1 fois, puis L ou barre'})}${fig(`${inv(FRU)} ${inv(FRU)}`,{view:'top',mask:'yEdges',cap:'Le L, en haut à gauche : 2 fois'})}${fig(inv(FRU),{view:'top',mask:'yEdges',cap:'La barre horizontale : 1 fois'})}${fig('',{view:'top',mask:'yEdges',cap:'La croix'})}</div>
+ <div class="toolbar">${TRY(`${inv(FRU)} ${inv(FRU)}`,FRU+' '+FRU,'Le L (2 fois)')}${TRY(inv(FRU),FRU,'La barre')}</div>
+ ${MEMO('<b>« ADèle H fait Des acHAts »</b> : on entend A, D, H… puis on défait : D′ H′ A′. La séquence complète est A D H D′ H′ A′.')}`},
+ {t:'5. La chaise',h:()=>`<div class="goal"><b>Objectif.</b> Ranger la croix : chaque arête jaune au-dessus du centre de sa couleur.</div><p>Tournez H jusqu’à ce qu’<b>une</b> arête soit bien placée et mettez-la <b>devant</b>. La chaise fait tourner les trois autres entre elles.</p>
+ <div class="figs">${fig(inv(CHD),{view:'top',mask:'edges',cap:'Une arête bonne devant : chaise à droite'})}${fig(inv(CHG),{view:'top',mask:'edges',cap:'Les trois autres dans l’autre sens : chaise à gauche'})}</div>
+ <p>Chaise à droite : ${AF(CHD)}<br>Chaise à gauche : ${AF(CHG)}</p>
+ <div class="toolbar">${TRY(inv(CHD),CHD,'Chaise à droite')}${TRY(inv(CHG),CHG,'Chaise à gauche')}</div>
+ ${MEMO('<b>La chaise</b> : quelqu’un s’assoit, se lève, fait <b>le grand tour</b> (H2) et se rassoit. Rythme à retenir : D H D′ H, puis D H2 D′, soit deux fois « monter, tourner, descendre », la seconde avec le grand tour. La chaise à gauche est le miroir de la chaise à droite ; sur les arêtes, elle fait le même effet que deux chaises à droite.')}
+ ${TIP('Deux arêtes bonnes et deux à échanger ? Faites d’abord une chaise : vous retombez sur le cas d’une seule arête bonne. C’est la même séquence que le « poisson » de la méthode débutant.')}`},
+ {t:'6. Le petit curieux',h:()=>`<div class="goal"><b>Objectif.</b> Mettre chaque coin jaune à sa place (même mal tourné).</div><p>Cherchez un coin bien placé (ses 3 couleurs sont celles des 3 centres voisins) et tenez-le <b>devant à droite</b>, puis faites le petit curieux, une ou deux fois. Aucun coin bien placé : faites-le une fois depuis n’importe où.</p>
+ <div class="figs">${fig(inv(CURD),{view:'top',mask:'all',cap:'Coin bon devant à droite : petit curieux à droite'})}${fig(inv(CURG),{view:'top',mask:'all',cap:'Coin bon devant à gauche : petit curieux à gauche'})}</div>
+ <p>Petit curieux à droite : ${AF(CURD)}<br>Petit curieux à gauche : ${AF(CURG)}</p>
+ <div class="toolbar">${TRY(inv(CURD),CURD,'Petit curieux à droite')}${TRY(inv(CURG),CURG,'Petit curieux à gauche')}</div>
+ ${MEMO('<b>Le petit curieux</b> sort la tête pour dire bonjour à ses voisins, puis au revoir, et rentre chez lui : chaque moitié est un aller-retour (G′ H D H′, puis G H D′ H′).')}
+ <p class="small">Remarque : la page source termine le petit curieux à gauche par H′. Nous avons vérifié par simulation que c’est H qui convient.</p>`},
+ {t:'7. La double chaise',h:()=>`<div class="goal"><b>Objectif.</b> Retourner les coins jaunes. Le cube est alors résolu.</div><p>Une <b>chaise à droite suivie d’une chaise à gauche</b>, sans tourner le cube entre les deux, retourne les <b>deux coins de gauche</b> sans rien abîmer. Dans l’autre ordre (gauche puis droite), elle retourne les <b>deux coins de droite</b>.</p>
+ <div class="figs">${fig(inv(DBL),{view:'top',mask:'yAll',cap:'Deux coins à gauche : chaise droite + chaise gauche'})}${fig(inv(DBL2),{view:'top',mask:'yAll',cap:'Deux coins à droite : chaise gauche + chaise droite'})}${fig('',{mask:'all',cap:'Cube résolu !'})}</div>
+ <div class="toolbar">${TRY(inv(DBL),DBL,'Coins de gauche')}${TRY(inv(DBL2),DBL2,'Coins de droite')}</div>
+ ${MEMO('<b>La double chaise</b> : on s’assoit à droite, puis à gauche. Les deux coins du côté de la seconde chaise tournent sur eux-mêmes.')}
+ ${TIP('Les coins à retourner ne sont pas voisins, ou ils tournent dans le mauvais sens ? Faites une double chaise, puis regardez à nouveau : on se ramène toujours en une à trois doubles chaises. L’assistant de la page « Manipuler » calcule la bonne combinaison pour votre cube.')}`}
+];
+const ALGB={right:"U R U' R' U' F' U F",left:"U' L' U L U F U' F'"};
+
+/* ---------- Solveur étape par étape (repère virtuel : jaune en haut) ---------- */
+const SOLVER=(()=>{
+ const AX={x:0,y:1,z:2},TURN={R:['x',1,-1],L:['x',-1,1],U:['y',1,-1],D:['y',-1,1],F:['z',1,-1],B:['z',-1,1]};
+ const NF=n=>n[0]===1?'R':n[0]===-1?'L':n[1]===1?'U':n[1]===-1?'D':n[2]===1?'F':'B';
+ const VEC={R:[1,0,0],L:[-1,0,0],U:[0,1,0],D:[0,-1,0],F:[0,0,1],B:[0,0,-1]};
+ const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
+ function r90(v,a){const[x,y,z]=v;return a==='x'?[x,-z,y]:a==='y'?[z,y,-x]:[-y,x,z]}
+ function mv(S,tok){const[a,l,s]=TURN[tok[0]];const turns=tok.endsWith('2')?2:1,sg=tok.endsWith("'")?-1:1,k=((s*sg*turns)%4+4)%4,i=AX[a];
+  for(const st of S)if(st.p[i]===l)for(let j=0;j<k;j++){st.p=r90(st.p,a);st.n=r90(st.n,a)}}
+ const parse=s=>s.replace(/[’′]/g,"'").trim().split(/\s+/).filter(Boolean);
+ const invm=m=>m.endsWith('2')?m:m.endsWith("'")?m[0]:m+"'";
+ /* Tenir le cube avec la face f devant (rotation autour de la verticale) */
+ const FRAME={F:{F:'F',R:'R',B:'B',L:'L'},R:{F:'R',R:'B',B:'L',L:'F'},B:{F:'B',R:'L',B:'F',L:'R'},L:{F:'L',R:'F',B:'R',L:'B'}};
+ const rel=(seq,f)=>seq.map(m=>(FRAME[f][m[0]]||m[0])+m.slice(1));
+ const RIGHT={F:'R',R:'B',B:'L',L:'F'},BACK={F:'B',R:'L',B:'F',L:'R'},LEFT={F:'L',R:'F',B:'R',L:'B'};
+ const FRONT_RIGHT=(x,z)=>x===1&&z===1?'F':x===1&&z===-1?'R':x===-1&&z===-1?'B':'L';
+ const FRONT_LEFT=(x,z)=>FRONT_RIGHT(z,-x); /* coin avant gauche pour la face devant */
+ const kind=p=>p.filter(v=>v===0).length;
+ function ctx(S0){
+  const S=S0.map(s=>({p:s.p.slice(),n:s.n.slice(),c:s.c})),segs=[],CEN={};
+  for(const s of S)if(kind(s.p)===2)CEN[NF(s.n)]=s.c;
+  const C={S,segs,CEN,
+   apply(seq,front,why,alg){const real=rel(parse(seq),front||'F');for(const m of real)mv(S,m);if(real.length)segs.push({why,front:front||'F',alg:alg||seq,moves:real})},
+   piece:p=>S.filter(s=>eq(s.p,p)),
+   faceOfColor:c=>Object.keys(CEN).find(f=>CEN[f]===c),
+   find(test){const seen={};for(const s of S){const k=s.p.join();(seen[k]=seen[k]||[]).push(s)}return Object.values(seen).filter(test)},
+  };
+  return C;
+ }
+ /* ---- tests d'état ---- */
+ const ok=(C,p)=>C.piece(p).every(s=>C.CEN[NF(s.n)]===s.c);
+ const EDGES_D=[[0,-1,1],[1,-1,0],[0,-1,-1],[-1,-1,0]],CORN_D=[[1,-1,1],[1,-1,-1],[-1,-1,-1],[-1,-1,1]];
+ const EDGES_M=[[1,0,1],[1,0,-1],[-1,0,-1],[-1,0,1]],EDGES_U=[[0,1,1],[1,1,0],[0,1,-1],[-1,1,0]],CORN_U=[[1,1,1],[1,1,-1],[-1,1,-1],[-1,1,1]];
+ const yUp=(C,p)=>C.piece(p).some(s=>s.n[1]===1&&s.c===C.CEN.U);
+ const cornerPlaced=(C,p)=>{const cols=C.piece(p).map(s=>s.c).sort().join(),need=[C.CEN.U,C.CEN[p[0]>0?'R':'L'],C.CEN[p[2]>0?'F':'B']].sort().join();return cols===need};
+ const DONE=[
+  C=>EDGES_D.every(p=>ok(C,p)),
+  C=>DONE[0](C)&&CORN_D.every(p=>ok(C,p)),
+  C=>DONE[1](C)&&EDGES_M.every(p=>ok(C,p)),
+  C=>DONE[2](C)&&EDGES_U.every(p=>yUp(C,p)),
+  C=>DONE[3](C)&&EDGES_U.every(p=>ok(C,p)),
+  C=>DONE[4](C)&&CORN_U.every(p=>cornerPlaced(C,p)),
+  C=>C.S.every(s=>C.CEN[NF(s.n)]===s.c)
+ ];
+ const ALG={
+  deb:{right:"U R U' R' U' F' U F",left:"U' L' U L U F U' F'",cross:"F R U R' U' F'",edges:"R U R' U R U2 R' U",corners:"U R U' L' U R' U' L",twist:"R' D' R D"},
+  bel:{right:"U R U' R' U' F' U F",left:"U' L' U L U F U' F'",cross:"F R U R' U' F'",chaiseD:"R U R' U R U2 R'",chaiseG:"L' U' L U' L' U2 L",curD:"L' U R U' L U R' U'",dbl:"R U R' U R U2 R' L' U' L U' L' U2 L"}
+ };
+ const U_=k=>['','U','U2',"U'"][((k%4)+4)%4];
+ const colorName={W:'blanc',Y:'jaune',G:'vert',B:'bleu',R:'rouge',O:'orange'};
+ const fn=(C,f)=>'face '+colorName[C.CEN[f]]+' devant';
+ /* ---- étape 1 : croix blanche (marguerite) ---- */
+ function stage1(C){
+  const W=C.CEN.D,isWE=g=>kind(g[0].p)===1&&g.some(s=>s.c===W);
+  const npet=()=>{let n=0;for(const s of C.S)if(s.c===W&&s.n[1]===1&&s.p[1]===1&&kind(s.p)===1)n++;return n};
+  const all=['F','R','B','L','U','D'].flatMap(f=>[f,f+"'",f+'2']);
+  for(let guard=0;guard<4&&npet()<4;guard++){
+   const target=npet()+1;let found=null;
+   const dfs=(d,path,last)=>{if(npet()>=target){found=path.slice();return true}if(!d)return false;
+    for(const m of all){if(m[0]===last)continue;mv(C.S,m);path.push(m);if(dfs(d-1,path,m[0]))return true;path.pop();mv(C.S,invm(m))}return false};
+   for(let d=1;d<=5&&!found;d++)dfs(d,[],'');
+   if(!found)break;
+   for(const m of found.slice().reverse())mv(C.S,invm(m)); /* on rejoue proprement pour l'historique */
+   C.apply(found.join(' '),'F','Pétale n° '+target+' de la marguerite');
+  }
+  /* cueillir */
+  for(let guard=0;guard<4;guard++){
+   const g=C.find(g=>isWE(g)&&g.some(s=>s.c===W&&s.n[1]===1))[0];if(!g)break;
+   const side=g.find(s=>s.c!==W);let k=0;
+   for(;k<4;k++){const f=NF(r90k(side.n,k));if(C.CEN[f]===side.c)break}
+   const f=NF(r90k(side.n,k));
+   C.apply((U_(k)+' '+f+'2').trim(),'F','Cueillir le pétale '+colorName[W]+'-'+colorName[side.c]);
+  }
+ }
+ function r90k(n,k){let v=n.slice();for(let i=0;i<k;i++)v=[-v[2],v[1],v[0]];return v} /* effet de U sur un vecteur */
+ /* ---- étape 2 : coins blancs ---- */
+ function stage2(C,meth){
+  const W=C.CEN.D;
+  for(let guard=0;guard<12&&!DONE[1](C);guard++){
+   const top=C.find(g=>kind(g[0].p)===0&&g[0].p[1]===1&&g.some(s=>s.c===W))[0];
+   if(top){
+    const cols=top.filter(s=>s.c!==W).map(s=>s.c),fx=C.faceOfColor(cols[0]),fz=C.faceOfColor(cols[1]);
+    const tx=[fx,fz].includes('R')?1:-1,tz=[fx,fz].includes('F')?1:-1;let k=0,p=top[0].p;
+    while(k<4){const q=rotU(top[0].p,k);if(q[0]===tx&&q[2]===tz)break;k++}
+    if(k)C.apply(U_(k),'F','Amener le coin '+cols.map(c=>colorName[c]).join('-')+' au-dessus de sa place');
+    const f=FRONT_RIGHT(tx,tz),cp=[tx,1,tz],w=C.piece(cp).find(s=>s.c===W).n;
+    const dir=eq(w,[0,1,0])?'up':eq(w,VEC[RIGHT[f]])?'right':'front';
+    if(meth==='bel'){const a={right:"R U R'",front:"F' U' F",up:"R U2 R' U' R U R'"}[dir];C.apply(a,f,'Faire descendre le coin (blanc '+{right:'à droite',front:'devant',up:'dessus'}[dir]+')',a)}
+    else{const n={right:1,up:3,front:5}[dir];C.apply(Array(n).fill("R U R' U'").join(' '),f,'R U R′ U′ × '+n+' (blanc '+{right:'à droite',front:'devant',up:'dessus'}[dir]+')',"(R U R' U') ×"+n)}
+   }else{
+    const bad=CORN_D.find(p=>!ok(C,p));const f=FRONT_RIGHT(bad[0],bad[2]);
+    const a=meth==='bel'?"R U R'":"R U R' U'";C.apply(a,f,'Faire remonter un coin blanc mal placé',a);
+   }
+  }
+ }
+ function rotU(p,k){let v=p.slice();for(let i=0;i<k;i++)v=[-v[2],v[1],v[0]];return v}
+ /* ---- étape 3 : deuxième couronne ---- */
+ function stage3(C,meth){
+  const Y=C.CEN.U,A=ALG[meth];
+  for(let guard=0;guard<14&&!DONE[2](C);guard++){
+   const top=EDGES_U.map(p=>C.piece(p)).find(g=>g.every(s=>s.c!==Y));
+   if(top){
+    const side=top.find(s=>s.n[1]===0),up=top.find(s=>s.n[1]===1);let k=0;
+    while(k<4&&C.CEN[NF(rotU(side.n,k))]!==side.c)k++;
+    const f=NF(rotU(side.n,k));
+    if(k)C.apply(U_(k),'F','Former le T à l’envers : arête '+colorName[side.c]+'-'+colorName[up.c]+' au-dessus du centre '+colorName[side.c]);
+    const toRight=C.CEN[RIGHT[f]]===up.c;
+    C.apply(toRight?A.right:A.left,f,(meth==='bel'?'Belge à ':'Arête vers la ')+(toRight?'droite':'gauche'));
+   }else{
+    const bad=EDGES_M.find(p=>!ok(C,p));C.apply(A.right,FRONT_RIGHT(bad[0],bad[2]),'Éjecter une arête mal placée de la 2e couronne');
+   }
+  }
+ }
+ /* ---- étape 4 : croix jaune ---- */
+ function stage4(C,meth){
+  const A=ALG[meth];
+  for(let guard=0;guard<4&&!DONE[3](C);guard++){
+   const up=EDGES_U.filter(p=>yUp(C,p)).map(p=>NF([p[0],0,p[2]]));
+   let f='F',why;
+   if(up.length===0)why='Point : aucune arête jaune';
+   else if(up.includes('L')&&up.includes('R')){f='F';why='Ligne horizontale'}
+   else if(up.includes('F')&&up.includes('B')){f='R';why='Ligne horizontale'}
+   else{f=['F','R','B','L'].find(x=>up.includes(BACK[x])&&up.includes(LEFT[x]));why='L en haut à gauche'}
+   C.apply(A.cross,f,why+(meth==='bel'?' : Adèle H fait des achats':''));
+  }
+ }
+ /* ---- étape 5 : arêtes jaunes à leur place ---- */
+ function stage5(C,meth){
+  const A=ALG[meth];
+  for(let guard=0;guard<8&&!DONE[4](C);guard++){
+   const match=k=>{const T=ctx(C.S);mvs(T.S,U_(k));return EDGES_U.filter(p=>ok(T,p)).map(p=>NF([p[0],0,p[2]]))};
+   let best=0,bm=[];for(let k=0;k<4;k++){const m=match(k);if(m.length>bm.length){best=k;bm=m}}
+   if(bm.length===4){C.apply(U_(best),'F','Aligner la croix');break}
+   if(meth==='deb'){
+    if(best&&bm.length>=2)C.apply(U_(best),'F','Tourner U : deux arêtes bien placées');
+    let f='F',why='Arêtes opposées bien placées';
+    if(bm.length>=2){const g=['F','R','B','L'].find(x=>bm.includes(BACK[x])&&bm.includes(RIGHT[x]));if(g){f=g;why='Arêtes voisines bien placées derrière et à droite'}}
+    else why='Moins de deux arêtes placées';
+    C.apply(A.edges,f,why);
+   }else{
+    /* chaise : une arête bien placée devant ; on teste chaise à droite / à gauche */
+    let done=false;
+    for(let k=0;k<4&&!done;k++){const m=match(k);if(m.length!==1)continue;const f=m[0];
+     for(const [a,nm] of [[A.chaiseD,'Chaise à droite'],[A.chaiseG,'Chaise à gauche']]){const T=ctx(C.S);mvs(T.S,U_(k));mvs(T.S,rel(parse(a),f).join(' '));if(EDGES_U.every(p=>ok(T,p))){if(k)C.apply(U_(k),'F','Tourner H : une seule arête bien placée');C.apply(a,f,nm+' (arête bien placée devant)');done=true;break}}}
+    if(!done){if(best)C.apply(U_(best),'F','Tourner H');C.apply(A.chaiseD,'F','Chaise à droite pour se ramener au cas d’une seule arête bien placée')}
+   }
+  }
+ }
+ function mvs(S,seq){for(const m of parse(seq))mv(S,m)}
+ /* ---- étape 6 : coins jaunes à leur place ---- */
+ function stage6(C,meth){
+  const A=ALG[meth],alg=meth==='bel'?A.curD:A.corners,nm=meth==='bel'?'Petit curieux à droite':'Permutation des coins';
+  for(let guard=0;guard<4&&!DONE[5](C);guard++){
+   const pl=CORN_U.find(p=>cornerPlaced(C,p));
+   if(pl)C.apply(alg,FRONT_RIGHT(pl[0],pl[2]),nm+' (coin bien placé devant à droite)');
+   else C.apply(alg,'F',nm+' (aucun coin bien placé)');
+  }
+ }
+ /* ---- étape 7 : orienter les coins jaunes ---- */
+ function stage7(C,meth){
+  const Y=C.CEN.U;
+  if(meth==='deb'){
+   for(let i=0;i<4;i++){let n=0;while(n<6&&!C.piece([1,1,1]).some(s=>s.c===Y&&s.n[1]===1)){mvs(C.S,"R' D' R D");n++}
+    if(n){mvs(C.S,inv("R' D' R D",n));C.apply(Array(n).fill("R' D' R D").join(' '),'F','Coin devant à droite : R′ D′ R D × '+n,"(R' D' R D) ×"+n)}
+    if(i<3)C.apply('U','F','Tourner seulement U : coin suivant')}
+   for(let k=0;k<4&&!DONE[6](C);k++){const T=ctx(C.S);mvs(T.S,U_(k));if(DONE[6](T)){C.apply(U_(k),'F','Réaligner la face jaune');break}}
+  }else{
+   const ops=[];for(const f of['F','R','B','L'])ops.push([f,ALG.bel.dbl,'Double chaise (droite puis gauche)'],[f,"L' U' L U' L' U2 L R U R' U R U2 R'",'Double chaise (gauche puis droite)']);
+   let found=null;const bfs=(d,path)=>{if(DONE[6](C)){found=path.slice();return true}if(!d)return false;for(const o of ops){const seq=rel(parse(o[1]),o[0]);seq.forEach(m=>mv(C.S,m));path.push(o);if(bfs(d-1,path))return true;path.pop();seq.slice().reverse().forEach(m=>mv(C.S,invm(m)))}return false};
+   for(let d=0;d<=4&&!found;d++)bfs(d,[]);
+   if(found){for(const o of found.slice().reverse())rel(parse(o[1]),o[0]).reverse().forEach(m=>mv(C.S,invm(m)));for(const o of found)C.apply(o[1],o[0],o[2])}
+  }
+ }
+ const inv=(s,n)=>{const q=parse(Array(n).fill(s).join(' '));return q.reverse().map(invm).join(' ')};
+ const STAGES=[stage1,stage2,stage3,stage4,stage5,stage6,stage7];
+ function progress(S){const C=ctx(S);let i=0;while(i<7&&DONE[i](C))i++;return i} /* nombre d'étapes terminées */
+ function solveStage(S,i,meth){const C=ctx(S);STAGES[i](C,meth);return{segs:C.segs,ok:DONE[i](C),state:C.S}}
+ return{progress,solveStage,parse,rel,mv};
+})();
+
+/* ---------- Assistant de résolution (calcul depuis l'état réel du cube) ---------- */
+const STAGE_NAMES={deb:['Croix blanche','Coins blancs','Deuxième couronne','Croix jaune','Arêtes jaunes placées','Coins jaunes placés','Coins jaunes orientés'],
+ bel:['Croix blanche','Coins blancs','Le belge','Adèle H fait des achats','La chaise','Le petit curieux','La double chaise']};
+const Z2={U:'D',D:'U',R:'L',L:'R',F:'F',B:'B'};
+const CNAME={W:'blanche',Y:'jaune',G:'verte',B:'bleue',R:'rouge',O:'orange'};
+function realStickers(){root.updateMatrixWorld(true);const v=new THREE.Vector3(),S=[];
+ for(const c of cubies){const p=[Math.round(c.position.x),Math.round(c.position.y),Math.round(c.position.z)];
+  for(const s of c.children){s.getWorldPosition(v);S.push({p,n:[Math.round((v.x-p[0])/.49),Math.round((v.y-p[1])/.49),Math.round((v.z-p[2])/.49)],c:s.userData.c})}}
+ return S}
+function virtualState(){let S=realStickers();const flip=!S.some(s=>s.c==='Y'&&s.p.join()==='0,1,0'&&s.n[1]===1);
+ if(flip)S=S.map(s=>({p:[-s.p[0],-s.p[1],s.p[2]],n:[-s.n[0],-s.n[1],s.n[2]],c:s.c}));return{S,flip}}
+const AS={meth:'deb',stage:-1,segs:[],moves:[],starts:[],pos:0,key:'',playing:false};
+function asstProgress(){if(!ready)return 0;return SOLVER.progress(virtualState().S)}
+function renderSteps(){
+ const p=asstProgress(),N=STAGE_NAMES[AS.meth];
+ $('#aSteps').innerHTML=N.map((n,i)=>`<button type="button" class="btn st${i<p?' done':i===p?' cur':''}" data-s="${i}" ${i>p?'disabled title="Terminez d’abord les étapes précédentes"':''}>${i<p?'✓ ':''}${i+1}. ${n}</button>`).join('');
+ $('#aSteps').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>computeStage(+b.dataset.s));
+ $('#aNext').disabled=locked||!ready||p>=7;$('#aNext').textContent=p>=7?'Cube résolu ✓':'Calculer l’étape suivante : '+(p+1)+'. '+N[p];
+}
+function computeStage(i){
+ if(!ready)return;const {S,flip}=virtualState(),p=SOLVER.progress(S);
+ if(i>p){toast('Terminez d’abord l’étape '+(p+1)+'.');return}
+ AS.stage=i;AS.pos=0;AS.playing=false;
+ const N=STAGE_NAMES[AS.meth],cen={};for(const s of S)if(s.p.filter(v=>v===0).length===2)cen[['R','L','U','D','F','B'][s.n[0]===1?0:s.n[0]===-1?1:s.n[1]===1?2:s.n[1]===-1?3:s.n[2]===1?4:5]]=s.c;
+ if(i<p){AS.segs=[];AS.moves=[];$('#aOut').innerHTML=`<p><b>Étape ${i+1} : ${N[i]}</b> est déjà terminée.</p>`;renderSteps();return}
+ const r=SOLVER.solveStage(S,i,AS.meth);
+ AS.segs=r.segs;AS.moves=[];AS.starts=[];
+ for(const g of r.segs){AS.starts.push(AS.moves.length);for(const m of g.moves)AS.moves.push(flip?Z2[m[0]]+m.slice(1):m)}
+ AS.key=readState().key;
+ const disp=a=>AS.meth==='bel'?AF(a):A(a);
+ const note=flip?`<div class="infob">Le cube est affiché <b>blanc en haut</b>. La méthode se fait <b>jaune en haut</b> : les consignes ci-dessous sont écrites pour un cube jaune en haut, les mouvements animés sont ceux du cube affiché. <button type="button" class="btn" id="aFlip">Retourner le cube (jaune en haut)</button></div>`:'';
+ $('#aOut').innerHTML=`<p><b>Étape ${i+1} : ${N[i]}</b> · ${AS.moves.length} mouvement${AS.moves.length>1?'s':''}${r.ok?'':' (calcul incomplet)'}</p>${note}
+ ${AS.moves.length?`<ol class="seglist">${AS.segs.map((g,k)=>`<li data-k="${k}"><b>${g.why}</b><br><span class="small">${g.moves.every(m=>m[0]==='U')?'':'Face '+CNAME[cen[g.front]]+' devant · '}</span>${disp(g.alg)}</li>`).join('')}</ol>
+ <div class="ptoks" id="aMoves">${AS.moves.map((m,k)=>`<span>${pretty(m)}</span>`).join(' ')}</div>
+ <div class="toolbar"><button type="button" class="btn pri" id="aPlay">▶ Animer l’étape</button><button type="button" class="btn" id="aStep">Pas ▶</button></div>`:'<p>Rien à faire pour cette étape.</p>'}`;
+ if($('#aFlip'))$('#aFlip').onclick=()=>runLocked(async()=>{await flipCube();locked=false;computeStage(i)});
+ if($('#aPlay')){$('#aPlay').onclick=asstPlay;$('#aStep').onclick=asstStep}
+ paintAsst();renderSteps();
+}
+function paintAsst(){const sp=document.querySelectorAll('#aMoves span');sp.forEach((s,k)=>s.className=k<AS.pos?'done':k===AS.pos&&AS.playing?'cur':'');
+ let cur=-1;AS.starts.forEach((s,k)=>{if(AS.pos>=s)cur=k});document.querySelectorAll('.seglist li').forEach((li,k)=>li.classList.toggle('on',k===cur&&AS.pos<AS.moves.length));
+ const b=$('#aPlay');if(b)b.textContent=AS.playing?'⏸ Pause':AS.pos>=AS.moves.length?'✓ Étape terminée':AS.pos?'▶ Continuer':'▶ Animer l’étape';if(b)b.disabled=AS.pos>=AS.moves.length;const s=$('#aStep');if(s)s.disabled=AS.playing||AS.pos>=AS.moves.length}
+function stale(){if(readState().key!==AS.key){toast('Le cube a changé : étape recalculée.');computeStage(AS.stage);return true}return false}
+async function asstOne(){const m=AS.moves[AS.pos];paintAsst();await turn(m);moveLog.push(m);movesCount++;$('#last').textContent=pretty(m);AS.pos++;AS.key=readState().key;paintAsst()}
+function asstStep(){if(locked||AS.playing||stale())return;enqueue(async()=>{await asstOne();update();if(AS.pos>=AS.moves.length)asstDone()})}
+function asstPlay(){
+ if(AS.playing){AS.playing=false;paintAsst();return}
+ if(locked||stale())return;AS.playing=true;
+ runLocked(async()=>{while(AS.playing&&AS.pos<AS.moves.length){await asstOne();await new Promise(r=>setTimeout(r,80))}AS.playing=false;locked=false;update();paintAsst();if(AS.pos>=AS.moves.length)asstDone()});
+ $('#aPlay').disabled=false;
+}
+function asstDone(){renderSteps();const p=asstProgress();setMsg(p>=7?'Cube résolu avec l’assistant !':'Étape '+(AS.stage+1)+' terminée. Étape suivante : '+(p+1)+'. '+STAGE_NAMES[AS.meth][p]+'.',p>=7)}
+async function flipCube(){
+ const pivot=new THREE.Group();root.add(pivot);cubies.forEach(c=>pivot.attach(c));const t0=performance.now(),dur=700;
+ await new Promise(res=>{(function st(now){const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;pivot.rotation.z=Math.PI*e;needRender=true;if(t<1)requestAnimationFrame(st);else res()})(t0)});
+ cubies.forEach(c=>{root.attach(c);c.position.set(Math.round(c.position.x),Math.round(c.position.y),Math.round(c.position.z))});root.remove(pivot);
+ topColor=topColor==='W'?'Y':'W';moveLog=moveLog.map(m=>Z2[m[0]]+m.slice(1));renderLegend();update();
+ setMsg(topColor==='Y'?'Cube retourné : jaune en haut, blanc en bas, vert toujours devant.':'Cube retourné : blanc en haut, jaune en bas.',readState().solved);
 }
 
 /* ---------- Lecteur animé des séquences de la méthode ---------- */
@@ -495,7 +801,7 @@ function renderAct(){
  let body='';
  if(actTab==='cons')body=`<p class="small">Niveau découverte · 20 à 30 min</p><div class="goal"><b>Objectif.</b> Comprendre ce qu’est un algorithme à travers les mouvements du cube : notation, inverse d’une séquence, répétition.</div><ol><li>Faites <b>R</b> puis <b>R′</b>. Que constatez-vous ?</li><li>Faites <b>U2</b>. Combien de quarts de tour cela représente-t-il ?</li><li>Appliquez la séquence <code>R U</code>, puis essayez de revenir au départ avec <code>R′ U′</code>. Est-ce que ça marche ? Et avec <code>U′ R′</code> ?</li><li>Avec « Répéter jusqu’au retour au départ », trouvez l’ordre de <code>R U R′ U′</code>, puis de <code>R U</code>.</li><li>Mélangez, puis utilisez la résolution automatique : expliquez ce qu’elle fait.</li></ol><div class="panel"><b>Défi</b><p>Pourquoi la suite inverse d’une séquence ramène-t-elle à l’état initial ?</p><details><summary>Voir une réponse</summary><p>Chaque mouvement est une rotation réversible. En appliquant les mouvements inverses dans l’ordre opposé, on annule d’abord le dernier, puis l’avant-dernier, etc., jusqu’au premier.</p></details></div><button type="button" class="btn pri" data-go="quiz">Passer au quiz →</button>`;
  else if(actTab==='quiz')body=QUIZ.map((x,i)=>`<div class="q" id="q${i}"><p><b>${i+1}.</b> ${x.q}</p>${x.a.map((r,j)=>`<label><input type="radio" name="q${i}" value="${j}">${r}</label>`).join('')}<div class="expl" hidden></div></div>`).join('')+`<div class="toolbar"><button type="button" class="btn pri" id="check">Corriger</button><button type="button" class="btn" id="redo">Recommencer</button></div><p id="score" role="status"></p>`;
- else body=`<p><b>Faire tourner la vue</b> : glisser sur le cube (souris ou doigt). Zoom : molette ou pincement à deux doigts. « Vue initiale » recentre.</p><p><b>Faire un mouvement</b> : boutons R, R′, R2… ou clavier (<kbd>R</kbd>, <kbd>Maj</kbd>+<kbd>R</kbd> pour R′…).</p><p><b>Mélanger</b> : 20 mouvements aléatoires. <b>Résoudre</b> : applique l’inverse de tous les mouvements effectués depuis le dernier mélange ou la dernière réinitialisation. <b>Annuler</b> : défait le dernier mouvement.</p><p><b>Tester une séquence</b> : écrivez des mouvements séparés par des espaces (par exemple <code>R U R' U'</code>). L’apostrophe peut s’écrire ' ou ′.</p><p class="small">Le moteur 3D est chargé depuis Internet : une connexion est nécessaire.</p>`;
+ else body=`<p><b>Faire tourner la vue</b> : glisser sur le cube (souris ou doigt). Zoom : molette ou pincement à deux doigts. « Vue initiale » recentre.</p><p><b>Faire un mouvement</b> : boutons R, R′, R2… ou clavier (<kbd>R</kbd>, <kbd>Maj</kbd>+<kbd>R</kbd> pour R′…).</p><p><b>Mélanger</b> : 20 mouvements aléatoires. <b>Résoudre</b> : applique l’inverse de tous les mouvements effectués depuis le dernier mélange ou la dernière réinitialisation. <b>Annuler</b> : défait le dernier mouvement.</p><p><b>Assistant de résolution</b> : choisissez une méthode (débutant ou méthode du belge), puis « Calculer l’étape suivante ». Les mouvements sont calculés à partir de l’état actuel du cube, expliqués étape par étape, puis animés (lecture, pause ou pas à pas). « Retourner le cube » le met jaune en haut sans le résoudre.</p><p><b>Tester une séquence</b> : écrivez des mouvements séparés par des espaces (par exemple <code>R U R' U'</code>). L’apostrophe peut s’écrire ' ou ′.</p><p class="small">Le moteur 3D est chargé depuis Internet : une connexion est nécessaire.</p>`;
  a.innerHTML=`<div class="head"><b>Activité guidée</b><button type="button" class="btn" id="closeAct">Fermer</button></div><div class="tabs" role="tablist">${tab('cons','Consignes')}${tab('quiz','Quiz')}${tab('aide','Aide')}</div><div class="body">${body}</div>`;
  a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{actTab=b.dataset.t;renderAct()});
  a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actTab=b.dataset.go;renderAct()});
@@ -521,4 +827,6 @@ function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeou
 })();
 
 renderLegend();refresh();start3d();
+$('#aMeth').onchange=e=>{AS.meth=e.target.value;AS.playing=false;AS.moves=[];$('#aOut').innerHTML='Méthode choisie : <b>'+e.target.selectedOptions[0].textContent+'</b>. Demandez l’étape suivante.';renderSteps();if(!$('#method').hidden)showMethod(0,AS.meth)};
+$('#aNext').onclick=()=>computeStage(asstProgress());
 </script></body></html>

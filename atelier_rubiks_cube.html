@@ -53,7 +53,9 @@ kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);
 .course,#method{padding:18px;max-width:960px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}#method h2{font-size:25px;margin:4px 0 10px}#method h3{margin-top:22px}#method p,#method li{max-width:80ch}
 .figs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.fig{margin:0;width:150px;text-align:center;font-size:12px;color:var(--muted)}.fig svg{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px}.fig figcaption{margin-top:4px;line-height:1.3}
 .memo{background:#fff6d6;color:#5b4300;border-left:3px solid #e0a800;padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}:root[data-theme=dark] .memo{background:#3a3018;color:#f5e2a8}
-.alg{font-weight:500;white-space:nowrap;padding:1px 6px}.try{font-size:12.5px}.gray-chip{display:inline-block;width:11px;height:11px;border-radius:2px;background:#aeb4bc;vertical-align:-1px}
+.alg{font-weight:500;white-space:nowrap;padding:1px 6px}.try{font-size:12.5px}.trypair{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:5px 7px;background:var(--panel)}.trypair b{font-size:12.5px;margin-right:2px}
+.player{border:1px solid var(--accent);border-radius:10px;padding:10px;margin:10px 0;background:var(--panel);max-width:560px}.phead{display:flex;align-items:center;gap:10px}.phead .small{flex:1}.pview{height:300px;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0;touch-action:none;cursor:grab;background:var(--panel2)}.pview canvas{display:block}.ptoks{font:500 15px var(--font-mono);line-height:1.9;word-spacing:4px}.ptoks span{padding:1px 4px;border-radius:4px;color:var(--muted)}.ptoks span.done{color:var(--fg)}.ptoks span.cur{background:var(--accent);color:var(--accent-fg)}
+.gray-chip{display:inline-block;width:11px;height:11px;border-radius:2px;background:#aeb4bc;vertical-align:-1px}
 .ctable{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}.ctable th,.ctable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ctable th{background:var(--panel2)}
 .toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
 @media(max-width:820px){.fig{width:calc(50% - 5px)}.alg{white-space:normal}.inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.work{flex-direction:column}#act{position:fixed;z-index:5;bottom:0;left:0;right:0;width:auto;height:68%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0003}.canvas3d{height:340px}.layout{grid-template-columns:1fr}.moves{grid-template-columns:repeat(6,1fr)}}
@@ -322,7 +324,7 @@ function fig(setup,{view='iso',mask='all',top='Y',cap=''}={}){
 }
 const A=s=>`<code class="alg">${s.replace(/'/g,'′')}</code>`;
 const TRIES=[];
-function TRY(setup,alg,label){TRIES.push({setup,alg});return`<button type="button" class="btn try" data-try="${TRIES.length-1}">▶ ${label||'Essayer ce cas dans le cube 3D'}</button>`}
+function TRY(setup,alg,label){TRIES.push({setup,alg,label:label||''});const i=TRIES.length-1;return`<span class="trypair">${label?`<b>${label}</b>`:''}<button type="button" class="btn pri try" data-anim="${i}">🎬 Voir l’animation</button><button type="button" class="btn try" data-try="${i}">Essayer dans le cube 3D</button></span>`}
 const MEMO=t=>`<div class="memo"><b>Moyen mnémotechnique.</b> ${t}</div>`;
 const TIP=t=>`<div class="infob"><b>Astuce.</b> ${t}</div>`;
 const SX="R U R' U'",FRU="F R U R' U' F'",SUNE="R U R' U R U2 R'",NIK="U R U' L' U R' U' L",DR="R' D' R D";
@@ -353,7 +355,7 @@ const METHOD=[
  ${TIP('Avant de faire monter un pétale, tournez U pour que la place visée soit libre : sinon vous faites redescendre un pétale déjà posé. <b>« On libère la place avant de monter. »</b>')}
  <h3>b) On cueille les pétales</h3><p>Pour chaque pétale : tournez U jusqu’à ce que la couleur latérale du pétale soit au-dessus du centre de même couleur, puis faites un demi-tour de cette face (par exemple ${A('F2')} si c’est la face avant). Le pétale descend : blanc en dessous, bien aligné.</p>
  <div class="figs">${fig(DAISY+' U',{view:'top',mask:'cross',cap:'Les pétales ne sont pas alignés : il faut d’abord tourner U'})}${fig(DAISY,{view:'top',mask:'cross',cap:'Après U′, chaque pétale est au-dessus de son centre'})}${fig('',{view:'below',mask:'cross',cap:'Vue de dessous : croix blanche alignée sur les centres'})}</div>
- ${TRY(DAISY+' U',"U' L2 B2 R2 F2",'Essayer : une marguerite à cueillir')}
+ <div class="toolbar">${TRY(DAISY+' U',"U' L2 B2 R2 F2",'Cueillir une marguerite')}</div>
  ${MEMO('<b>La marguerite</b> : 4 pétales blancs autour du cœur jaune. Pour la cueillir, on aligne la tige (couleur du pétale = couleur du centre), puis on couche la fleur avec un demi-tour (F2).')}
  <p>À partir de maintenant, retournez le cube : <b>blanc en bas, jaune en haut</b>.</p>`},
 
@@ -390,14 +392,14 @@ const METHOD=[
  {t:'6. Les coins jaunes à leur place',h:()=>`<div class="goal"><b>Objectif.</b> Chaque coin jaune doit être entre ses trois bons centres, <b>même s’il est mal tourné</b>.</div>
  <p>Un coin est bien placé si ses trois couleurs sont celles des trois centres qui l’entourent, dans n’importe quel ordre. Cherchez-en un et tenez-le <b>en haut, devant, à droite</b>, puis appliquez ${A(NIK)}, une ou deux fois. Les trois autres coins tournent entre eux.</p>
  <div class="figs">${fig(inv(NIK),{view:'top',mask:'all',cap:'Le coin devant à droite est bien placé : les trois autres tournent'})}${fig(inv(T7),{view:'top',mask:'all',cap:'Étape terminée : les coins sont placés, certains sont mal tournés'})}</div>
- <div class="toolbar">${TRY(inv(NIK),NIK)}</div>
+ <div class="toolbar">${TRY(inv(NIK),NIK,"Trois coins à permuter")}</div>
  <p>Aucun coin n’est bien placé ? Appliquez la séquence une fois depuis n’importe quelle position : un coin se retrouve à sa place.</p>
  ${MEMO('<b>Deux moitiés en miroir</b> : <b>U R U′ L′</b> | <b>U R′ U′ L</b>. Même rythme « U, ?, U′, ? » dans les deux moitiés ; on change seulement le sens de R et de L. Le coin bien placé reste sous votre pouce droit.')}`},
 
  {t:'7. Orienter les coins jaunes',h:()=>`<div class="goal"><b>Objectif.</b> Tourner chaque coin jaune sur lui-même pour que le jaune soit en haut. Le cube est alors résolu.</div>
  <p>Tenez le cube jaune en haut, avec un coin mal tourné <b>en haut, devant, à droite</b>. Répétez ${A(DR)} jusqu’à ce que son jaune soit en haut : <b>2 fois</b> si le jaune regarde à droite, <b>4 fois</b> s’il regarde devant vous. Ensuite, tournez <b>seulement U</b> pour amener le coin suivant devant à droite, et recommencez. À la fin, tournez U pour réaligner.</p>
  <div class="figs">${fig(inv(T7),{view:'top',mask:'yAll',cap:'Deux coins à tourner'})}${fig(`${inv(T7)} ${rep(DR,2)}`,{mask:'all',cap:'En cours : le bas semble cassé, c’est normal !'})}${fig(`${inv(T7)} ${rep(DR,2)} U`,{view:'top',mask:'yAll',cap:'Premier coin bon, on tourne U : au suivant'})}${fig('',{mask:'all',cap:'Cube résolu !'})}</div>
- <div class="toolbar">${TRY(inv(T7),T7)}</div>
+ <div class="toolbar">${TRY(inv(T7),T7,"Deux coins à orienter")}</div>
  ${MEMO('<b>Ne lâche jamais le cube !</b> Entre deux coins, seul U tourne, jamais le cube entier. R′ D′ R D, c’est <b>la manivelle du bas</b> : recule, descends, remonte, reviens. Toujours <b>2 ou 4</b> fois, jamais 3. Les couches du bas se mélangent pendant l’étape, puis se remettent toutes seules à la fin.')}`}
 ];
 let methodIdx=0;
@@ -407,7 +409,8 @@ function showMethod(idx=0){
  const m=METHOD[methodIdx],nav=METHOD.map((x,i)=>`<button type="button" class="btn ${i===methodIdx?'pri':''}" data-m="${i}">${x.t}</button>`).join('');
  $('#method').innerHTML=`<p class="small">MÉTHODE DÉBUTANT · ${methodIdx?'ÉTAPE '+methodIdx+'/7':'INTRODUCTION'}</p><div class="toolbar">${nav}</div><h2>${m.t}</h2>${m.h()}<div class="toolbar" style="margin-top:18px">${methodIdx?`<button type="button" class="btn" data-m="${methodIdx-1}">← Étape précédente</button>`:''}${methodIdx<METHOD.length-1?`<button type="button" class="btn pri" data-m="${methodIdx+1}">Étape suivante →</button>`:''}<button type="button" class="btn" id="mBack">Retour à l'atelier</button></div>`;
  $('#method').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>showMethod(+b.dataset.m));
- $('#method').querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>tryCase(TRIES[+b.dataset.try]));
+ $('#method').querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{Player.close();tryCase(TRIES[+b.dataset.try])});
+ $('#method').querySelectorAll('[data-anim]').forEach(b=>b.onclick=()=>{const c=TRIES[+b.dataset.anim];Player.open(b.closest('.toolbar')||b.closest('.trypair'),c,c.label)});
  $('#mBack').onclick=showHome;$('#method').scrollTop=0;
 }
 function tryCase(c){
@@ -417,6 +420,65 @@ function tryCase(c){
   setMsg('Cas préparé (jaune en haut, vert devant). Appliquez la séquence proposée dans « Tester une séquence », ou essayez à la main.');
   $('#seqMsg').innerHTML='Séquence à appliquer : <code>'+c.alg.replace(/'/g,'′')+'</code>';cubeBox.scrollIntoView({behavior:'smooth',block:'center'})});
 }
+
+/* ---------- Lecteur animé des séquences de la méthode ---------- */
+const Player=(()=>{
+ let box,view,toks,stat,btnPlay,scene,cam,ren,root,cubies=[],seq=[],setup='',pos=0,playing=false,busyP=false,need=true,ok3d=false,rx=.5,ry=.62,dist=8.5;
+ const FACE3=FACE;
+ function build(){
+  if(root){scene.remove(root);root.traverse(o=>{if(o.material&&o.material!==dark)o.material.dispose()})}
+  root=new THREE.Group();scene.add(root);cubies=[];const o=ORIENT.Y;
+  const faces=[['x',1,o.R,[0,Math.PI/2,0]],['x',-1,o.L,[0,-Math.PI/2,0]],['y',1,o.U,[-Math.PI/2,0,0]],['y',-1,o.D,[Math.PI/2,0,0]],['z',1,o.F,[0,0,0]],['z',-1,o.B,[0,Math.PI,0]]];
+  for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){if(!x&&!y&&!z)continue;const m=new THREE.Mesh(body,dark);m.position.set(x,y,z);const p={x,y,z};
+   for(const[ax,s,c,rot]of faces){if(p[ax]!==s)continue;const st=new THREE.Mesh(stick,new THREE.MeshLambertMaterial({color:COL[c]}));st.position[ax]=s*.492;st.rotation.set(...rot);m.add(st)}
+   root.add(m);cubies.push(m)}
+  need=true;
+ }
+ let body,stick,dark;
+ function turnP(token,dur){
+  const spec=FACE3[token[0]];if(!spec)return Promise.resolve();
+  const turns=token.endsWith('2')?2:1,sign=token.endsWith("'")?-1:1,angle=spec.angle*sign*turns;
+  const layer=cubies.filter(c=>Math.round(c.position[spec.axis])===spec.layer),pivot=new THREE.Group();root.add(pivot);layer.forEach(c=>pivot.attach(c));
+  const done=()=>{layer.forEach(c=>{root.attach(c);c.position.set(Math.round(c.position.x),Math.round(c.position.y),Math.round(c.position.z))});root.remove(pivot);need=true};
+  if(!dur){pivot.rotation[spec.axis]=angle;pivot.updateMatrixWorld(true);done();return Promise.resolve()}
+  const t0=performance.now();
+  return new Promise(res=>{(function step(now){const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;pivot.rotation[spec.axis]=angle*e;need=true;if(t<1)requestAnimationFrame(step);else{done();res()}})(t0)});
+ }
+ function cam3(){cam.position.set(dist*Math.sin(ry)*Math.cos(rx),dist*Math.sin(rx),dist*Math.cos(ry)*Math.cos(rx));cam.lookAt(0,0,0);need=true}
+ function init(){
+  box=document.createElement('div');box.className='player';
+  box.innerHTML=`<div class="phead"><b>Animation</b><span class="small" id="pTitle"></span><button type="button" class="btn" data-a="close" aria-label="Fermer l'animation">✕</button></div><div class="pview"></div><div class="ptoks" aria-live="polite"></div><div class="toolbar"><button type="button" class="btn" data-a="restart">⏮ Recommencer</button><button type="button" class="btn" data-a="back">◀ Pas</button><button type="button" class="btn pri" data-a="play">▶ Lecture</button><button type="button" class="btn" data-a="step">Pas ▶</button><label class="small">Vitesse <input type="range" min="1" max="4" value="2" data-a="speed"></label></div><div class="small pstat"></div>`;
+  view=box.querySelector('.pview');toks=box.querySelector('.ptoks');stat=box.querySelector('.pstat');btnPlay=box.querySelector('[data-a=play]');
+  box.querySelector('[data-a=close]').onclick=close;box.querySelector('[data-a=restart]').onclick=()=>load();box.querySelector('[data-a=back]').onclick=back;box.querySelector('[data-a=step]').onclick=()=>{playing=false;fwd()};btnPlay.onclick=toggle;
+  if(!window.THREE){view.innerHTML='<p style="padding:12px">La 3D nécessite une connexion Internet.</p>';return}
+  try{
+   scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(42,1,.1,100);ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));view.appendChild(ren.domElement);
+   scene.add(new THREE.AmbientLight(0xffffff,.75));const l1=new THREE.DirectionalLight(0xffffff,.6);l1.position.set(4,7,5);scene.add(l1);const l2=new THREE.DirectionalLight(0xffffff,.25);l2.position.set(-5,-3,-4);scene.add(l2);
+   body=new THREE.BoxGeometry(.98,.98,.98);stick=new THREE.PlaneGeometry(.84,.84);dark=new THREE.MeshLambertMaterial({color:0x15181c});
+   cam3();const cv=ren.domElement;let drag=null;
+   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
+   cv.addEventListener('pointermove',e=>{if(!drag)return;ry-=(e.clientX-drag.x)*.008;rx=Math.max(-1.4,Math.min(1.4,rx+(e.clientY-drag.y)*.008));drag={x:e.clientX,y:e.clientY};cam3()});
+   const up=()=>drag=null;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+   new ResizeObserver(size).observe(view);
+   (function loop(){if(need&&box.isConnected){scene.background=bg();ren.render(scene,cam);need=false}requestAnimationFrame(loop)})();
+   ok3d=true;
+  }catch(err){console.error(err);view.innerHTML='<p style="padding:12px">La 3D n’est pas disponible sur cet appareil.</p>'}
+ }
+ function size(){if(!ok3d)return;const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;cam.aspect=w/h;cam.updateProjectionMatrix();ren.setSize(w,h);need=true}
+ const dur=()=>[650,420,260,140][+box.querySelector('[data-a=speed]').value-1];
+ function paint(){toks.innerHTML=seq.map((m,i)=>`<span class="${i<pos?'done':i===pos?'cur':''}">${m.replace("'",'′')}</span>`).join(' ');
+  stat.textContent=pos>=seq.length?'Séquence terminée : '+seq.length+' mouvements.':pos?'Mouvement '+pos+' / '+seq.length:'Position de départ. Lancez la lecture ou avancez pas à pas.';
+  btnPlay.textContent=playing?'⏸ Pause':pos>=seq.length?'↻ Rejouer':'▶ Lecture'}
+ async function fwd(){if(busyP||pos>=seq.length)return paint();busyP=true;const m=seq[pos];toks.querySelectorAll('span')[pos]?.classList.add('cur');await turnP(m,dur());pos++;busyP=false;paint()}
+ async function back(){playing=false;if(busyP||!pos)return paint();busyP=true;pos--;paint();await turnP(inverse(seq[pos]),dur());busyP=false;paint()}
+ async function toggle(){if(playing){playing=false;paint();return}if(pos>=seq.length)load();playing=true;paint();
+  while(playing&&pos<seq.length){await fwd();await new Promise(r=>setTimeout(r,120))}playing=false;paint()}
+ function load(){playing=false;pos=0;if(ok3d){build();for(const m of parseSeq(setup).seq)turnP(m,0)}paint()}
+ function open(host,c,title){if(!box)init();playing=false;const wait=()=>new Promise(r=>{(function w(){busyP?setTimeout(w,30):r()})()});
+  wait().then(()=>{setup=c.setup;seq=parseSeq(c.alg).seq;box.querySelector('#pTitle').textContent=title||'';host.insertAdjacentElement('afterend',box);size();load();box.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(toggle,500)})}
+ function close(){playing=false;box.remove()}
+ return{open,close};
+})();
 
 /* ---------- Activité, quiz et aide ---------- */
 const QUIZ=[

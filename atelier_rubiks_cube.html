@@ -50,8 +50,13 @@ kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);
 .course{padding:18px;max-width:900px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}.course p,.course li{max-width:78ch}.course .toolbar{align-items:flex-start}.course h2{font-size:25px;margin:4px 0 10px}.course h3{margin-top:24px}
 .formula{font:14px var(--font-mono);padding:10px 12px;background:var(--panel2);border-left:3px solid var(--accent);overflow:auto;margin:12px 0}
 .legend{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:12.5px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:13px;height:13px;border-radius:3px;border:1px solid #0005;flex:none}
+.course,#method{padding:18px;max-width:960px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}#method h2{font-size:25px;margin:4px 0 10px}#method h3{margin-top:22px}#method p,#method li{max-width:80ch}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.fig{margin:0;width:150px;text-align:center;font-size:12px;color:var(--muted)}.fig svg{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px}.fig figcaption{margin-top:4px;line-height:1.3}
+.memo{background:#fff6d6;color:#5b4300;border-left:3px solid #e0a800;padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}:root[data-theme=dark] .memo{background:#3a3018;color:#f5e2a8}
+.alg{font-weight:500;white-space:nowrap;padding:1px 6px}.try{font-size:12.5px}.gray-chip{display:inline-block;width:11px;height:11px;border-radius:2px;background:#aeb4bc;vertical-align:-1px}
+.ctable{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}.ctable th,.ctable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ctable th{background:var(--panel2)}
 .toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
-@media(max-width:820px){.inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.work{flex-direction:column}#act{position:fixed;z-index:5;bottom:0;left:0;right:0;width:auto;height:68%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0003}.canvas3d{height:340px}.layout{grid-template-columns:1fr}.moves{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:820px){.fig{width:calc(50% - 5px)}.alg{white-space:normal}.inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.work{flex-direction:column}#act{position:fixed;z-index:5;bottom:0;left:0;right:0;width:auto;height:68%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0003}.canvas3d{height:340px}.layout{grid-template-columns:1fr}.moves{grid-template-columns:repeat(6,1fr)}}
 </style></head>
 <body><div id="app">
 <header class="band"><div class="inner row">
@@ -86,10 +91,10 @@ kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);
 <div>
  <div class="panel"><h3>État du cube</h3><div class="stats"><div class="stat"><span>Mouvements</span><b id="count">0</b></div><div class="stat"><span>État</span><b id="state">Résolu</b></div><div class="stat"><span>Faces complètes</span><b id="faces">6 / 6</b></div><div class="stat"><span>Dernier mouvement</span><b id="last">—</b></div></div><div class="infob ok" id="message" role="status">Le cube est résolu. Mélangez-le pour commencer.</div></div>
  <div class="panel"><h3>Un premier défi</h3><ol style="margin:0;padding-left:20px"><li>Mélangez le cube.</li><li>Repérez les centres : ils ne bougent jamais et fixent la couleur de chaque face.</li><li>Essayez de reconstituer une face complète (le compteur « Faces complètes » vous aide).</li><li>Lancez la résolution automatique et observez la suite inverse.</li></ol></div>
- <div class="panel"><h3>Repères de couleur</h3><div class="legend"><span><i style="background:#f5f3e8"></i>Blanc : haut (U)</span><span><i style="background:#f0d51c"></i>Jaune : bas (D)</span><span><i style="background:#159447"></i>Vert : avant (F)</span><span><i style="background:#2459c5"></i>Bleu : arrière (B)</span><span><i style="background:#c92828"></i>Rouge : droite (R)</span><span><i style="background:#f28c18"></i>Orange : gauche (L)</span></div><p class="small" style="margin-bottom:0">Couleurs opposées : blanc/jaune, vert/bleu, rouge/orange. C'est l'orientation utilisée dans la plupart des tutoriels.</p></div>
+ <div class="panel"><h3>Repères de couleur</h3><div class="legend" id="legend"></div><p class="small" style="margin-bottom:0">Couleurs opposées : blanc/jaune, vert/bleu, rouge/orange. Blanc en haut et vert devant : l'orientation des tutoriels. La méthode de résolution se fait ensuite jaune en haut.</p><button class="btn lockable" id="flip" type="button">Retourner le cube : jaune en haut</button></div>
 </div></div>
 </div></div></section><aside id="act" hidden aria-label="Activité"></aside></main>
-<section id="course" hidden class="course" aria-live="polite"></section></div>
+<section id="course" hidden class="course" aria-live="polite"></section><section id="method" hidden aria-live="polite"></section></div>
 <div id="toast" class="toast" hidden role="status"></div>
 <noscript><div style="padding:16px;background:#fff0d8;color:#654500">JavaScript doit être activé pour utiliser cet atelier. Ouvrez cette page dans un navigateur récent.</div></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -98,6 +103,8 @@ kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);
 const $=s=>document.querySelector(s), cubeBox=$('#cube');
 /* Orientation standard : blanc en haut, vert devant, rouge à droite. */
 const COL={W:0xf5f3e8,Y:0xf0d51c,G:0x159447,B:0x2459c5,R:0xc92828,O:0xf28c18};
+/* Couleur de chaque face selon l'orientation : W = blanc en haut, Y = jaune en haut (cube retourné, vert toujours devant). */
+const ORIENT={W:{R:'R',L:'O',U:'W',D:'Y',F:'G',B:'B'},Y:{R:'O',L:'R',U:'Y',D:'W',F:'G',B:'B'}};let topColor='W';
 const FACE={R:{axis:'x',layer:1,angle:-Math.PI/2},L:{axis:'x',layer:-1,angle:Math.PI/2},U:{axis:'y',layer:1,angle:-Math.PI/2},D:{axis:'y',layer:-1,angle:Math.PI/2},F:{axis:'z',layer:1,angle:-Math.PI/2},B:{axis:'z',layer:-1,angle:Math.PI/2}};
 let scene,camera,renderer,root,cubies=[],moveLog=[],movesCount=0,ready=false,locked=false,pending=0,queue=Promise.resolve(),needRender=true;
 
@@ -106,7 +113,7 @@ function makeCube(){
  if(root){scene.remove(root);root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()})}
  root=new THREE.Group();scene.add(root);cubies=[];
  const body=new THREE.BoxGeometry(.98,.98,.98),sticker=new THREE.PlaneGeometry(.84,.84),dark=new THREE.MeshLambertMaterial({color:0x15181c});
- const faces=[['x',1,'R',[0,Math.PI/2,0]],['x',-1,'O',[0,-Math.PI/2,0]],['y',1,'W',[-Math.PI/2,0,0]],['y',-1,'Y',[Math.PI/2,0,0]],['z',1,'G',[0,0,0]],['z',-1,'B',[0,Math.PI,0]]];
+ const o=ORIENT[topColor],faces=[['x',1,o.R,[0,Math.PI/2,0]],['x',-1,o.L,[0,-Math.PI/2,0]],['y',1,o.U,[-Math.PI/2,0,0]],['y',-1,o.D,[Math.PI/2,0,0]],['z',1,o.F,[0,0,0]],['z',-1,o.B,[0,Math.PI,0]]];
  for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
   if(!x&&!y&&!z)continue;
   const m=new THREE.Mesh(body,dark);m.position.set(x,y,z);const p={x,y,z};
@@ -167,7 +174,8 @@ function update(){
  if(!locked)setMsg(s.solved?'Toutes les faces sont complètes : le cube est résolu.':'Le cube est mélangé. Observez les centres pour savoir quelle couleur va sur quelle face.',s.solved);
  refresh();return s;
 }
-function resetNow(){makeCube();moveLog=[];movesCount=0;$('#last').textContent='—';update();setMsg('Le cube est résolu. Mélangez-le pour commencer.',true)}
+function renderLegend(){const o=ORIENT[topColor],N={W:'Blanc',Y:'Jaune',G:'Vert',B:'Bleu',R:'Rouge',O:'Orange'},H={W:'#f5f3e8',Y:'#f0d51c',G:'#159447',B:'#2459c5',R:'#c92828',O:'#f28c18'},F=[['U','haut'],['D','bas'],['F','avant'],['B','arrière'],['R','droite'],['L','gauche']];$('#legend').innerHTML=F.map(([f,l])=>`<span><i style="background:${H[o[f]]}"></i>${N[o[f]]} : ${l} (${f})</span>`).join('');$('#flip').textContent=topColor==='W'?'Retourner le cube : jaune en haut':'Retourner le cube : blanc en haut'}
+function resetNow(){renderLegend();makeCube();moveLog=[];movesCount=0;$('#last').textContent='—';update();setMsg('Le cube est résolu. Mélangez-le pour commencer.',true)}
 
 function randomScramble(n=20){
  const opp={R:'L',L:'R',U:'D',D:'U',F:'B',B:'F'},seq=[];let p1='',p2='';
@@ -177,6 +185,7 @@ function randomScramble(n=20){
  return seq;
 }
 $('#reset').onclick=()=>runLocked(async()=>resetNow());
+$('#flip').onclick=()=>runLocked(async()=>{topColor=topColor==='W'?'Y':'W';resetNow();setMsg(topColor==='Y'?'Cube retourné et résolu : jaune en haut, blanc en bas, vert devant.':'Cube remis blanc en haut, vert devant.',true)});
 $('#scramble').onclick=()=>runLocked(async()=>{resetNow();const seq=randomScramble();setMsg('Mélange en cours : '+seq.join(' ').replace(/'/g,'′'));await play(seq,{fast:true});locked=false;update();setMsg('Cube mélangé avec 20 mouvements aléatoires. À vous de jouer !')});
 $('#solve').onclick=()=>runLocked(async()=>{if(!moveLog.length)return;const seq=invSeq(moveLog);setMsg('Résolution : application de la suite inverse ('+seq.length+' mouvements)…');await play(seq,{record:false,fast:seq.length>12});moveLog=[];$('#last').textContent='résolution';locked=false;update();setMsg('Résolution terminée : la suite inverse annule exactement tous les mouvements effectués.',true)});
 $('#undo').onclick=()=>{if(locked||!moveLog.length)return;enqueue(async()=>{const m=moveLog.pop();if(!m)return;await turn(inverse(m));movesCount=Math.max(0,movesCount-1);$('#last').textContent=pretty(inverse(m))+' (annulation)';update()})};
@@ -243,23 +252,171 @@ document.addEventListener('keydown',e=>{
 const COURSE=[
  {t:'Principe',h:`<p>Un Rubik’s Cube 3×3×3 est formé de <b>26 petits cubes visibles</b> : 8 <b>coins</b> (3 couleurs), 12 <b>arêtes</b> (2 couleurs) et 6 <b>centres</b> (1 couleur). Les centres ne bougent jamais les uns par rapport aux autres : ce sont eux qui fixent la couleur de chaque face.</p><p>Le but est de retrouver six faces unies. On ne déplace pas les pièces une par une : chaque mouvement fait tourner toute une <b>couche</b> de 9 petits cubes.</p>`,f:'6 faces × 9 autocollants = 54 autocollants · 8 coins + 12 arêtes + 6 centres = 26 pièces visibles'},
  {t:'Notation des mouvements',h:`<p>On désigne les faces par l’initiale de leur nom anglais : <b>R</b> (<i>right</i>, droite), <b>L</b> (<i>left</i>, gauche), <b>U</b> (<i>up</i>, haut), <b>D</b> (<i>down</i>, bas), <b>F</b> (<i>front</i>, avant) et <b>B</b> (<i>back</i>, arrière).</p><p>Une lettre seule désigne un <b>quart de tour dans le sens des aiguilles d’une montre, en regardant la face concernée</b>. L’apostrophe (R′, « R prime ») indique le sens inverse ; le chiffre 2 indique un demi-tour.</p><p>Attention : comme on regarde chaque face de face, U et D tournent en sens opposés vus du dessus. C’est une <b>convention</b> : tout le monde l’applique de la même façon, ce qui permet d’échanger des méthodes écrites.</p>`,f:'R puis R′ → rien n’a changé · R2 = R R · R R R = R′ · R⁴ = rien n’a changé'},
- {t:'Une méthode de résolution',h:`<p>La méthode « débutant » procède par étapes, chacune ayant un objectif précis :</p><ol><li>la <b>croix</b> blanche (4 arêtes autour du centre blanc) ;</li><li>les <b>coins</b> blancs : la première couche est terminée ;</li><li>les <b>arêtes</b> de la deuxième couche ;</li><li>la <b>croix jaune</b> sur la dernière face ;</li><li>l’<b>orientation</b> de la face jaune ;</li><li>la <b>permutation</b> des dernières pièces.</li></ol><p>Décomposer un grand problème en sous-problèmes plus simples est une démarche fondamentale en informatique. Pour chaque étape, on utilise une courte séquence de mouvements qui déplace certaines pièces <b>sans défaire</b> le travail déjà fait.</p>`,f:'Algorithme = suite finie et ordonnée d’instructions permettant de résoudre un problème'},
+ {t:'Une méthode de résolution',h:`<p>La méthode « débutant » procède par étapes, chacune ayant un objectif précis :</p><ol><li>la <b>croix</b> blanche (4 arêtes autour du centre blanc) ;</li><li>les <b>coins</b> blancs : la première couche est terminée ;</li><li>les <b>arêtes</b> de la deuxième couche ;</li><li>la <b>croix jaune</b> sur la dernière face ;</li><li>l’<b>orientation</b> de la face jaune ;</li><li>la <b>permutation</b> des dernières pièces.</li></ol><p>Décomposer un grand problème en sous-problèmes plus simples est une démarche fondamentale en informatique. Pour chaque étape, on utilise une courte séquence de mouvements qui déplace certaines pièces <b>sans défaire</b> le travail déjà fait.</p><p><button type="button" class="btn pri" data-goto-method>Voir la méthode complète, étape par étape, avec figures →</button></p>`,f:'Algorithme = suite finie et ordonnée d’instructions permettant de résoudre un problème'},
  {t:'Algorithmes et réversibilité',h:`<p>Chaque mouvement possède un mouvement <b>inverse</b> : R′ annule R. Pour annuler une séquence entière, il faut annuler le <b>dernier</b> mouvement en premier, puis remonter jusqu’au premier, comme quand on retire ses chaussures puis ses chaussettes.</p><p>Dans l’atelier, « Résoudre » applique exactement cette suite inverse. Ce n’est pas un solveur général : il ne sait résoudre que les mélanges dont il connaît l’historique.</p><p>Autre propriété surprenante : si on <b>répète</b> une séquence, on finit toujours par revenir au départ. Le nombre de répétitions nécessaires s’appelle l’<b>ordre</b> de la séquence. Testez-le avec le bouton « Répéter jusqu’au retour au départ ».</p>`,f:'Inverse de (A B C) = C′ B′ A′ · exemple : inverse de (R U) = U′ R′ et non R′ U′'},
  {t:'★ Pour aller plus loin',h:`<div class="plus"><b>★ Non exigible en seconde.</b> Notions de dénombrement et d’algorithmique vues plus tard (NSI, mathématiques).</div><h3>Combien de mélanges possibles ?</h3><p>On peut placer les 8 coins de 8! façons et les orienter de 3<sup>7</sup> façons (le dernier coin est imposé) ; les 12 arêtes de 12! façons et les orienter de 2<sup>11</sup> façons. Enfin, une contrainte de parité divise le tout par 2.</p><h3>Le « nombre de Dieu »</h3><p>En 2010, une équipe de chercheurs a montré, après des calculs sur des milliers d’ordinateurs, que <b>tout</b> mélange peut être résolu en <b>20 mouvements au plus</b> (en comptant un demi-tour comme un mouvement). Les programmes de résolution rapide représentent l’état du cube par une liste de nombres et explorent les séquences possibles.</p>`,f:'8! × 3⁷ × 12! × 2¹¹ / 2 = 43 252 003 274 489 856 000 ≈ 4,3 × 10¹⁹ états'}
 ];
 function setMainTab(active){['tabHome','tabMethod','tabAlgo'].forEach(id=>$('#'+id).setAttribute('aria-pressed',id===active?'true':'false'))}
-function showHome(){$('#course').hidden=true;$('#work').hidden=false;$('#bCourse').setAttribute('aria-pressed','false');setMainTab('tabHome')}
+function showHome(){$('#course').hidden=true;$('#method').hidden=true;$('#work').hidden=false;$('#bCourse').setAttribute('aria-pressed','false');setMainTab('tabHome')}
 function showCourse(idx=0){
  idx=Math.max(0,Math.min(COURSE.length-1,idx));
- $('#work').hidden=true;$('#course').hidden=false;$('#bCourse').setAttribute('aria-pressed','true');
- setMainTab(idx===2?'tabMethod':idx>=3?'tabAlgo':null);
+ $('#work').hidden=true;$('#method').hidden=true;$('#course').hidden=false;$('#bCourse').setAttribute('aria-pressed','true');
+ setMainTab(idx>=3?'tabAlgo':null);
  const c=COURSE[idx];
  $('#course').innerHTML=`<p class="small">COURS · SECTION ${idx+1}/${COURSE.length}</p><h2>${c.t}</h2>${c.h}<div class="formula">${c.f}</div><div class="toolbar">${COURSE.map((x,i)=>`<button type="button" class="btn ${i===idx?'pri':''}" data-c="${i}">${i+1}. ${x.t}</button>`).join('')}</div><button type="button" class="btn" id="back">← Retour à l'atelier</button>`;
  $('#course').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>showCourse(+b.dataset.c));
- $('#back').onclick=showHome;$('#course').scrollTop=0;
+ $('#back').onclick=showHome;const gm=$('#course').querySelector('[data-goto-method]');if(gm)gm.onclick=()=>showMethod(0);$('#course').scrollTop=0;
 }
 $('#bCourse').onclick=()=>$('#course').hidden?showCourse(0):showHome();
-$('#tabHome').onclick=showHome;$('#tabMethod').onclick=()=>showCourse(2);$('#tabAlgo').onclick=()=>showCourse(3);
+$('#tabHome').onclick=showHome;$('#tabMethod').onclick=()=>showMethod(0);$('#tabAlgo').onclick=()=>showCourse(3);
+
+/* ---------- Simulateur par autocollants (figures de la méthode) ---------- */
+const SIM=(()=>{
+ const FACE={R:['x',1,-1],L:['x',-1,1],U:['y',1,-1],D:['y',-1,1],F:['z',1,-1],B:['z',-1,1]},IDX={x:0,y:1,z:2};
+ const NRM={R:[1,0,0],L:[-1,0,0],U:[0,1,0],D:[0,-1,0],F:[0,0,1],B:[0,0,-1]};
+ function solved(top){const o=ORIENT[top||'Y'],S=[];
+  for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){const p=[x,y,z];if(!x&&!y&&!z)continue;
+   for(const f in NRM){const n=NRM[f],a=n.findIndex(v=>v);if(p[a]===n[a])S.push({p:p.slice(),n:n.slice(),c:o[f],h:p.slice()})}}
+  return S}
+ function r90(v,a){const[x,y,z]=v;return a==='x'?[x,-z,y]:a==='y'?[z,y,-x]:[-y,x,z]}
+ function move(S,tok){const[a,l,s]=FACE[tok[0]];const turns=tok.endsWith('2')?2:1,sg=tok.endsWith("'")?-1:1,k=((s*sg*turns)%4+4)%4;
+  for(const st of S)if(st.p[IDX[a]]===l)for(let i=0;i<k;i++){st.p=r90(st.p,a);st.n=r90(st.n,a)}}
+ function state(setup,top){const S=solved(top);for(const t of parseSeq(setup||'').seq)move(S,t);return S}
+ return{state};
+})();
+const HEX={W:'#f5f3e8',Y:'#f0d51c',G:'#159447',B:'#2459c5',R:'#c92828',O:'#f28c18'},GRAY='#aeb4bc';
+const kind=h=>h.filter(v=>v===0).length; /* 2 = centre, 1 = arête, 0 = coin */
+const MASK={
+ all:()=>true,
+ cross:s=>kind(s.h)===2||(kind(s.h)===1&&s.h[1]===-1),
+ L1:s=>kind(s.h)===2||s.h[1]===-1,
+ L2:s=>kind(s.h)===2||s.h[1]<=0,
+ yEdges:s=>s.c==='Y'&&kind(s.h)>0,
+ yAll:s=>s.c==='Y',
+ edges:s=>kind(s.h)>0||s.h[1]<=0
+};
+const same=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
+function svgIso(S,mask,below){
+ const P=v=>[((v[0]-v[2])*.866).toFixed(3),((below?-(v[0]+v[2])*.5:(v[0]+v[2])*.5)-v[1]).toFixed(3)].join(',');
+ const vis=below?[[0,-1,0],[0,0,1],[1,0,0]]:[[0,1,0],[0,0,1],[1,0,0]];
+ const quad=(c,n,r)=>{const a=n.findIndex(v=>v),t=[0,1,2].filter(i=>i!==a),pts=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,w])=>{const q=c.slice();q[t[0]]+=u*r;q[t[1]]+=w*r;return P(q)});return pts.join(' ')};
+ let out='';
+ for(const n of vis)out+=`<polygon points="${quad(n.map(v=>v*1.5),n,1.5)}" fill="#15181c" stroke="#15181c" stroke-width=".08" stroke-linejoin="round"/>`;
+ for(const s of S){if(!vis.some(n=>same(n,s.n)))continue;const c=s.p.map((v,i)=>v+s.n[i]*.5);out+=`<polygon points="${quad(c,s.n,.42)}" fill="${mask(s)?HEX[s.c]:GRAY}"/>`}
+ return`<svg viewBox="-2.75 -3.15 5.5 6.3" role="img">${out}</svg>`;
+}
+function svgTop(S,mask){
+ let out='<rect x="-.06" y="-.06" width="3.12" height="3.12" rx=".12" fill="#15181c"/>';
+ const cell=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx=".08" fill="${f}" stroke="#15181c" stroke-width=".05"/>`;
+ for(const s of S){if(s.p[1]!==1)continue;const f=mask(s)?HEX[s.c]:GRAY,[x,,z]=s.p,[nx,ny,nz]=s.n;
+  if(ny===1)out+=cell(x+1.05,z+1.05,.9,.9,f);
+  else if(nz===1)out+=cell(x+1.08,3.12,.84,.38,f);else if(nz===-1)out+=cell(x+1.08,-.5,.84,.38,f);
+  else if(nx===1)out+=cell(3.12,z+1.08,.38,.84,f);else if(nx===-1)out+=cell(-.5,z+1.08,.38,.84,f)}
+ for(const s of S){if(kind(s.h)!==2||s.p[1]!==0)continue;const[x,,z]=s.p;const cx=1.5+x*2.2,cy=1.5+z*2.2;out+=`<circle cx="${cx}" cy="${cy}" r=".2" fill="${HEX[s.c]}" stroke="#15181c" stroke-width=".05"/>`}
+ return`<svg viewBox="-.95 -.95 4.9 4.9" role="img">${out}</svg>`;
+}
+function fig(setup,{view='iso',mask='all',top='Y',cap=''}={}){
+ const S=SIM.state(setup,top),m=MASK[mask];
+ const svg=view==='top'?svgTop(S,m):svgIso(S,m,view==='below');
+ return`<figure class="fig">${svg.replace('role="img"',`role="img" aria-label="${cap.replace(/<[^>]+>/g,'').replace(/"/g,'')}"`)}<figcaption>${cap}</figcaption></figure>`;
+}
+const A=s=>`<code class="alg">${s.replace(/'/g,'′')}</code>`;
+const TRIES=[];
+function TRY(setup,alg,label){TRIES.push({setup,alg});return`<button type="button" class="btn try" data-try="${TRIES.length-1}">▶ ${label||'Essayer ce cas dans le cube 3D'}</button>`}
+const MEMO=t=>`<div class="memo"><b>Moyen mnémotechnique.</b> ${t}</div>`;
+const TIP=t=>`<div class="infob"><b>Astuce.</b> ${t}</div>`;
+const SX="R U R' U'",FRU="F R U R' U' F'",SUNE="R U R' U R U2 R'",NIK="U R U' L' U R' U' L",DR="R' D' R D";
+const inv=s=>invSeq(parseSeq(s).seq).join(' ');
+const rep=(s,n)=>Array(n).fill(s).join(' ');
+const T7=`${rep(DR,2)} U ${rep(DR,4)} U'`;
+const DAISY='F2 R2 B2 L2';
+
+const METHOD=[
+ {t:'Vue d’ensemble',h:()=>`<p>La méthode « débutant » résout le cube <b>couche par couche</b>, en 7 étapes. Chaque étape a un objectif clair et ne détruit pas ce qui a été fait avant. Il suffit de retenir <b>6 courtes séquences</b>.</p>
+ <div class="figs">${fig(DAISY+' U',{view:'top',mask:'cross',cap:'1a. La marguerite'})}${fig('',{view:'below',mask:'cross',cap:'1b. La croix blanche'})}${fig('',{view:'below',mask:'L1',cap:'2. La première couronne'})}${fig('',{mask:'L2',cap:'3. Deux couronnes'})}${fig(inv(SUNE+' U'),{view:'top',mask:'yEdges',cap:'4. La croix jaune'})}${fig(inv(NIK),{view:'top',mask:'edges',cap:'5. Les arêtes jaunes placées'})}${fig(inv(T7),{view:'top',mask:'all',cap:'6. Les coins jaunes placés'})}${fig('',{mask:'all',cap:'7. Cube résolu !'})}</div>
+ <h3>Comment tenir le cube</h3><ul><li>Pendant l’étape 1, le centre <b>jaune est en haut</b> (la marguerite se forme autour de lui).</li><li>Dès la fin de l’étape 1 et jusqu’à la fin : <b>blanc en bas, jaune en haut</b>. On tourne le cube entier seulement pour choisir quelle face est devant soi (F).</li><li>Les <b>centres ne bougent jamais</b> : le centre rouge indique la face rouge, etc.</li><li>Une séquence se lit <b>sans changer de prise en cours de route</b> : on choisit la face avant, puis on exécute tous les mouvements.</li></ul>
+ <h3>Les figures</h3><p>Les figures montrent le cube vu en perspective (face du haut, face avant F et face droite R), vu par en dessous, ou vu du dessus (face du haut au centre, bordée de la rangée haute des quatre faces latérales). Les pastilles rondes indiquent la couleur des centres latéraux. Les cases <span class="gray-chip"></span> grises ne comptent pas à cette étape.</p>
+ <table class="ctable"><thead><tr><th>Étape</th><th>Séquence</th><th>Moyen mnémotechnique</th></tr></thead><tbody>
+ <tr><td>1. Croix blanche</td><td>${A('F2')} (une fois par pétale)</td><td>On cueille la marguerite.</td></tr>
+ <tr><td>2. Coins blancs</td><td>${A(SX)} × 1, 3 ou 5</td><td>La manivelle : monte, pousse, descends, reviens.</td></tr>
+ <tr><td>3. 2<sup>e</sup> couronne</td><td>${A("U R U' R' U' F' U F")}<br>${A("U' L' U L U F U' F'")}</td><td>Éloigner, ouvrir, fermer.</td></tr>
+ <tr><td>4. Croix jaune</td><td>${A(FRU)}</td><td>F, la manivelle, F′.</td></tr>
+ <tr><td>5. Arêtes jaunes</td><td>${A(SUNE+' U')}</td><td>Le poisson.</td></tr>
+ <tr><td>6. Coins jaunes placés</td><td>${A(NIK)}</td><td>Deux moitiés en miroir.</td></tr>
+ <tr><td>7. Coins jaunes orientés</td><td>${A(DR)} × 2 ou 4</td><td>Ne lâche jamais le cube, seul U tourne.</td></tr>
+ </tbody></table>`},
+
+ {t:'1. La croix blanche',h:()=>`<div class="goal"><b>Objectif.</b> Former une croix blanche dont chaque branche a la même couleur que le centre latéral voisin.</div>
+ <h3>a) La marguerite</h3><p>Tenez le cube <b>jaune en haut</b>. Amenez les 4 arêtes blanches autour du centre jaune, blanc vers le haut : elles forment les pétales d’une fleur.</p>
+ <div class="figs">${fig(DAISY+' U',{view:'top',mask:'cross',cap:'La marguerite : 4 pétales blancs autour du cœur jaune'})}</div>
+ <ul><li>Arête blanche dans la couronne du milieu : tournez la face latérale qui la contient pour la faire monter en haut.</li><li>Arête blanche en bas, blanc vers le bas : faites un demi-tour de cette face latérale.</li><li>Arête blanche en haut mais blanc sur le côté : tournez cette face d’un quart de tour (l’arête descend au milieu), puis voir le premier cas.</li></ul>
+ ${TIP('Avant de faire monter un pétale, tournez U pour que la place visée soit libre : sinon vous faites redescendre un pétale déjà posé. <b>« On libère la place avant de monter. »</b>')}
+ <h3>b) On cueille les pétales</h3><p>Pour chaque pétale : tournez U jusqu’à ce que la couleur latérale du pétale soit au-dessus du centre de même couleur, puis faites un demi-tour de cette face (par exemple ${A('F2')} si c’est la face avant). Le pétale descend : blanc en dessous, bien aligné.</p>
+ <div class="figs">${fig(DAISY+' U',{view:'top',mask:'cross',cap:'Les pétales ne sont pas alignés : il faut d’abord tourner U'})}${fig(DAISY,{view:'top',mask:'cross',cap:'Après U′, chaque pétale est au-dessus de son centre'})}${fig('',{view:'below',mask:'cross',cap:'Vue de dessous : croix blanche alignée sur les centres'})}</div>
+ ${TRY(DAISY+' U',"U' L2 B2 R2 F2",'Essayer : une marguerite à cueillir')}
+ ${MEMO('<b>La marguerite</b> : 4 pétales blancs autour du cœur jaune. Pour la cueillir, on aligne la tige (couleur du pétale = couleur du centre), puis on couche la fleur avec un demi-tour (F2).')}
+ <p>À partir de maintenant, retournez le cube : <b>blanc en bas, jaune en haut</b>.</p>`},
+
+ {t:'2. Les coins blancs',h:()=>`<div class="goal"><b>Objectif.</b> Terminer la face blanche et la première couronne : chaque coin blanc entre ses deux centres de couleur.</div>
+ <div class="figs">${fig('',{view:'below',mask:'L1',cap:'Objectif, vu de dessous : face blanche terminée'})}${fig('',{mask:'L1',cap:'Objectif, vu de dessus : première couronne'})}</div>
+ <p>Cherchez un coin blanc dans la couronne du haut. Lisez ses deux autres couleurs : il doit aller entre ces deux centres. Tournez U jusqu’à ce qu’il soit <b>juste au-dessus de sa place</b>, puis tenez le cube pour que ce coin soit <b>en haut, devant, à droite</b>. Répétez ${A(SX)} jusqu’à ce qu’il soit en place.</p>
+ <div class="figs">${fig(inv(SX),{mask:'L1',cap:'Blanc à droite : 1 fois'})}${fig(inv(rep(SX,3)),{mask:'L1',cap:'Blanc en haut : 3 fois'})}${fig(inv(rep(SX,5)),{mask:'L1',cap:'Blanc devant : 5 fois'})}</div>
+ <div class="toolbar">${TRY(inv(SX),SX,'Cas 1 fois')}${TRY(inv(rep(SX,3)),rep(SX,3),'Cas 3 fois')}${TRY(inv(rep(SX,5)),rep(SX,5),'Cas 5 fois')}</div>
+ ${MEMO('<b>La manivelle</b> (en anglais le « sexy move ») : main droite, <b>monte</b> (R), <b>pousse</b> (U), <b>descends</b> (R′), <b>reviens</b> (U′). Le nombre de répétitions est toujours impair : <b>1, 3 ou 5</b>. Au bout de 6, on est revenu au départ : inutile d’insister.')}
+ ${TIP('Un coin blanc est en bas mais mal placé ou mal tourné ? Mettez-le en bas devant à droite et faites une fois R U R′ U′ : il remonte, et on se retrouve dans un des cas ci-dessus.')}`},
+
+ {t:'3. La deuxième couronne',h:()=>`<div class="goal"><b>Objectif.</b> Placer les 4 arêtes de la couronne du milieu (les arêtes sans jaune).</div>
+ <div class="figs">${fig('',{mask:'L2',cap:'Objectif : deux couronnes terminées'})}</div>
+ <p>Cherchez en haut une arête <b>sans jaune</b>. Tournez U jusqu’à ce que sa couleur de face avant soit au-dessus du centre de même couleur : on voit un <b>T à l’envers</b> sur la face avant. Regardez ensuite la couleur de l’arête sur le dessus : elle indique si l’arête doit partir à droite ou à gauche.</p>
+ <div class="figs">${fig(inv("U R U' R' U' F' U F"),{mask:'L2',cap:'Vers la droite'})}${fig(inv("U' L' U L U F U' F'"),{mask:'L2',cap:'Vers la gauche'})}</div>
+ <p>Vers la droite : ${A("U R U' R' U' F' U F")}<br>Vers la gauche : ${A("U' L' U L U F U' F'")}</p>
+ <div class="toolbar">${TRY(inv("U R U' R' U' F' U F"),"U R U' R' U' F' U F",'Cas vers la droite')}${TRY(inv("U' L' U L U F U' F'"),"U' L' U L U F U' F'",'Cas vers la gauche')}</div>
+ ${MEMO('<b>Éloigner, ouvrir, fermer.</b> On <b>éloigne</b> d’abord l’arête du côté opposé (U pour aller à droite), on <b>ouvre</b> la porte et on la referme (R U′ R′), puis on recommence de l’autre côté avec la face avant (U′ F′ U F). Les deux séquences sont <b>symétriques</b> : on échange droite et gauche, et tous les sens s’inversent.')}
+ ${TIP('Une arête est déjà dans la couronne du milieu, mais à l’envers ou au mauvais endroit ? Insérez n’importe quelle arête du haut à sa place : elle est éjectée vers le haut, puis on la replace correctement.')}`},
+
+ {t:'4. La croix jaune',h:()=>`<div class="goal"><b>Objectif.</b> Former une croix jaune sur la face du haut (on ne s’occupe pas encore des coins).</div>
+ <p>Regardez seulement les arêtes jaunes du dessus. Il n’y a que 4 cas possibles, et une seule séquence : ${A(FRU)}.</p>
+ <div class="figs">${fig(`${inv(FRU)} ${inv(FRU)} U2 ${inv(FRU)}`,{view:'top',mask:'yEdges',cap:'Le point : appliquer la séquence, on obtient un L'})}${fig(`${inv(FRU)} ${inv(FRU)}`,{view:'top',mask:'yEdges',cap:'Le L, tenu en haut à gauche : on obtient une ligne'})}${fig(inv(FRU),{view:'top',mask:'yEdges',cap:'La ligne, tenue horizontale : on obtient la croix'})}${fig('',{view:'top',mask:'yEdges',cap:'La croix : étape terminée'})}</div>
+ <div class="toolbar">${TRY(`${inv(FRU)} ${inv(FRU)}`,FRU+' '+FRU,'Cas du L (2 fois)')}${TRY(inv(FRU),FRU,'Cas de la ligne')}</div>
+ ${MEMO('<b>F, la manivelle, F′</b> : on ouvre avec F, on fait la manivelle de l’étape 2 (R U R′ U′), on referme avec F′. Le chemin est toujours le même : <b>point → L → ligne → croix</b>. Le L se tient « à 9 h et midi » (en haut à gauche), la ligne comme l’horizon.')}`},
+
+ {t:'5. Les arêtes jaunes à leur place',h:()=>`<div class="goal"><b>Objectif.</b> Chaque arête jaune doit avoir sa couleur latérale identique au centre en dessous.</div>
+ <p>Tournez U jusqu’à ce qu’au moins <b>2 arêtes</b> soient bien placées (comparez avec les pastilles des centres).</p>
+ <ul><li><b>Deux arêtes voisines</b> bien placées : tenez-les <b>derrière et à droite</b>, puis appliquez ${A(SUNE+' U')}. Les deux autres s’échangent.</li><li><b>Deux arêtes opposées</b> bien placées : appliquez la séquence une fois, vous retombez sur le cas des arêtes voisines.</li><li>Les 4 sont bonnes : étape terminée.</li></ul>
+ <div class="figs">${fig(inv(SUNE+' U'),{view:'top',mask:'edges',cap:'Arêtes voisines correctes derrière et à droite : devant et gauche à échanger'})}${fig("U2 R U2 R' U' R U' R' U R U2 R' U' R U' R'",{view:'top',mask:'edges',cap:'Arêtes opposées correctes : appliquer une fois'})}${fig(inv(NIK),{view:'top',mask:'edges',cap:'Étape terminée'})}</div>
+ <div class="toolbar">${TRY(inv(SUNE+' U'),SUNE+' U','Cas des arêtes voisines')}</div>
+ ${MEMO('<b>Le poisson</b> (son nom anglais est « Sune ») : R U R′ U R U2 R′, main droite uniquement. On répète deux fois le même geste <b>monte (R), tourne (U), descends (R′)</b>, la deuxième fois avec un <b>double</b> tour (U2), puis un U final pour réaligner. Sur la face jaune, il dessine un petit poisson.')}`},
+
+ {t:'6. Les coins jaunes à leur place',h:()=>`<div class="goal"><b>Objectif.</b> Chaque coin jaune doit être entre ses trois bons centres, <b>même s’il est mal tourné</b>.</div>
+ <p>Un coin est bien placé si ses trois couleurs sont celles des trois centres qui l’entourent, dans n’importe quel ordre. Cherchez-en un et tenez-le <b>en haut, devant, à droite</b>, puis appliquez ${A(NIK)}, une ou deux fois. Les trois autres coins tournent entre eux.</p>
+ <div class="figs">${fig(inv(NIK),{view:'top',mask:'all',cap:'Le coin devant à droite est bien placé : les trois autres tournent'})}${fig(inv(T7),{view:'top',mask:'all',cap:'Étape terminée : les coins sont placés, certains sont mal tournés'})}</div>
+ <div class="toolbar">${TRY(inv(NIK),NIK)}</div>
+ <p>Aucun coin n’est bien placé ? Appliquez la séquence une fois depuis n’importe quelle position : un coin se retrouve à sa place.</p>
+ ${MEMO('<b>Deux moitiés en miroir</b> : <b>U R U′ L′</b> | <b>U R′ U′ L</b>. Même rythme « U, ?, U′, ? » dans les deux moitiés ; on change seulement le sens de R et de L. Le coin bien placé reste sous votre pouce droit.')}`},
+
+ {t:'7. Orienter les coins jaunes',h:()=>`<div class="goal"><b>Objectif.</b> Tourner chaque coin jaune sur lui-même pour que le jaune soit en haut. Le cube est alors résolu.</div>
+ <p>Tenez le cube jaune en haut, avec un coin mal tourné <b>en haut, devant, à droite</b>. Répétez ${A(DR)} jusqu’à ce que son jaune soit en haut : <b>2 fois</b> si le jaune regarde à droite, <b>4 fois</b> s’il regarde devant vous. Ensuite, tournez <b>seulement U</b> pour amener le coin suivant devant à droite, et recommencez. À la fin, tournez U pour réaligner.</p>
+ <div class="figs">${fig(inv(T7),{view:'top',mask:'yAll',cap:'Deux coins à tourner'})}${fig(`${inv(T7)} ${rep(DR,2)}`,{mask:'all',cap:'En cours : le bas semble cassé, c’est normal !'})}${fig(`${inv(T7)} ${rep(DR,2)} U`,{view:'top',mask:'yAll',cap:'Premier coin bon, on tourne U : au suivant'})}${fig('',{mask:'all',cap:'Cube résolu !'})}</div>
+ <div class="toolbar">${TRY(inv(T7),T7)}</div>
+ ${MEMO('<b>Ne lâche jamais le cube !</b> Entre deux coins, seul U tourne, jamais le cube entier. R′ D′ R D, c’est <b>la manivelle du bas</b> : recule, descends, remonte, reviens. Toujours <b>2 ou 4</b> fois, jamais 3. Les couches du bas se mélangent pendant l’étape, puis se remettent toutes seules à la fin.')}`}
+];
+let methodIdx=0;
+function showMethod(idx=0){
+ methodIdx=Math.max(0,Math.min(METHOD.length-1,idx));TRIES.length=0;
+ $('#work').hidden=true;$('#course').hidden=true;$('#method').hidden=false;$('#bCourse').setAttribute('aria-pressed','false');setMainTab('tabMethod');
+ const m=METHOD[methodIdx],nav=METHOD.map((x,i)=>`<button type="button" class="btn ${i===methodIdx?'pri':''}" data-m="${i}">${x.t}</button>`).join('');
+ $('#method').innerHTML=`<p class="small">MÉTHODE DÉBUTANT · ${methodIdx?'ÉTAPE '+methodIdx+'/7':'INTRODUCTION'}</p><div class="toolbar">${nav}</div><h2>${m.t}</h2>${m.h()}<div class="toolbar" style="margin-top:18px">${methodIdx?`<button type="button" class="btn" data-m="${methodIdx-1}">← Étape précédente</button>`:''}${methodIdx<METHOD.length-1?`<button type="button" class="btn pri" data-m="${methodIdx+1}">Étape suivante →</button>`:''}<button type="button" class="btn" id="mBack">Retour à l'atelier</button></div>`;
+ $('#method').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>showMethod(+b.dataset.m));
+ $('#method').querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>tryCase(TRIES[+b.dataset.try]));
+ $('#mBack').onclick=showHome;$('#method').scrollTop=0;
+}
+function tryCase(c){
+ if(!ready){toast('La visualisation 3D n’est pas disponible.');return}
+ showHome();$('#seq').value=c.alg.replace(/'/g,'′');
+ runLocked(async()=>{topColor='Y';resetNow();await play(parseSeq(c.setup).seq,{fast:true});locked=false;update();
+  setMsg('Cas préparé (jaune en haut, vert devant). Appliquez la séquence proposée dans « Tester une séquence », ou essayez à la main.');
+  $('#seqMsg').innerHTML='Séquence à appliquer : <code>'+c.alg.replace(/'/g,'′')+'</code>';cubeBox.scrollIntoView({behavior:'smooth',block:'center'})});
+}
 
 /* ---------- Activité, quiz et aide ---------- */
 const QUIZ=[
@@ -301,5 +458,5 @@ function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeou
  sync();
 })();
 
-refresh();start3d();
+renderLegend();refresh();start3d();
 </script></body></html>

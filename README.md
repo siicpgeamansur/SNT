@@ -153,7 +153,7 @@ Ne pas modifier `index.html` à la main : il serait écrasé à la prochaine gé
 
 ## 🧪 Modifier un TP Python
 
-Le contenu de chaque TP est dans `outils/tp/tp_*.py`, la page commune dans `outils/tp/gabarit.html`. Lancer `python3 outils/tp/construire_tp.py` (ou avec le nom d'un seul TP) : le script exécute chaque corrigé pour les 36 postes, en déduit les réponses attendues, puis écrit les pages `tp_*.html`. Lancer ensuite `python3 outils/construire.py` pour la recherche.
+Le contenu de chaque TP est dans `outils/tp/tp_*.py`, la page commune dans `outils/tp/gabarit.html`. Les curseurs de souris (un par univers) sont dans `outils/tp/curseurs.json`, dessinés par `outils/tp/curseurs.js`. Lancer `python3 outils/tp/construire_tp.py` (ou avec le nom d'un seul TP) : le script exécute chaque corrigé pour les 36 postes, en déduit les réponses attendues, puis écrit les pages `tp_*.html`. Lancer ensuite `python3 outils/construire.py` pour la recherche.
 
 ---
 

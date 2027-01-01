@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>(function(){try{var t=localStorage.getItem('sii-theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('sii-theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');document.documentElement.classList.toggle('cu',localStorage.getItem('snt-curseur')!=='0');}catch(e){}})();</script>
 <title><!--TITRE--></title>
 <meta name="description" content="<!--DESC-->">
 <link rel="canonical" href="https://siicpgeamansur.github.io/SNT/<!--FICHIER-->">
@@ -106,6 +106,8 @@ legend{font-weight:600;padding:0 4px;max-width:100%}
 .why{font-size:12.5px!important;color:var(--muted)}
 .score{font-weight:600;font-size:15px!important}
 .qess{display:flex;gap:8px;margin:8px 0 14px;padding:8px 10px;border-radius:6px;background:var(--plus-soft);font-size:13.5px;cursor:pointer}
+#bCur{display:none}
+/*CURSEUR*/
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;z-index:60;max-width:90vw}
 #dlg{position:fixed;inset:0;background:rgba(10,16,22,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
 .dlgbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;width:min(640px,100%);max-height:88%;display:flex;flex-direction:column}
@@ -127,6 +129,7 @@ legend{font-weight:600;padding:0 4px;max-width:100%}
       <button class="btn" data-vue="cours" type="button">Cours</button>
       <button class="btn" data-vue="quiz" type="button">Quiz</button>
       <button class="btn" id="bHelp" type="button">Aide</button>
+      <button class="btn icon" id="bCur" type="button" aria-label="Curseur de l’univers" title="Curseur de l’univers / curseur normal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 8.500-6.300 1.300L9.500 19z"/></svg></button>
       <button class="btn icon" id="bTheme" type="button" aria-label="Changer de thème" title="Thème clair / sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     </div>
   </div></header>
@@ -347,11 +350,14 @@ legend{font-weight:600;padding:0 4px;max-width:100%}
       '<h3>Saisir une réponse</h3><p>Recopiez ce que le programme affiche. Les majuscules, les guillemets et les espaces en trop ne comptent pas. Si le programme affiche plusieurs lignes, donnez la dernière.</p>' +
       '<h3>Indices et solution</h3><p>Chaque erreur fait apparaître un indice, trois au maximum. Après un nouvel essai raté, la solution devient visible : la question suivante s’ouvre, mais celle-ci est notée « non réussie » dans le bilan.</p>' +
       '<h3>Vos données</h3><p>Vos réponses sont enregistrées dans ce navigateur, sur cet appareil. Rien n’est envoyé.</p>' +
+      '<h3>Le curseur de la souris</h3><p>Il change selon l’univers du TP. Le bouton en forme de flèche, en haut à droite, permet de revenir au curseur normal ; ce choix est gardé pour les autres TP.</p>' +
       '<h3>Les étoiles ★</h3><p>Ce qui porte une étoile n’est pas exigible en seconde.</p>' })));
     x.focus();
   });
   $('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) fermer(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); });
+  const cur = $('#bCur'), etatCur = () => cur.setAttribute('aria-pressed', document.documentElement.classList.contains('cu')); etatCur();
+  cur.addEventListener('click', () => { const o = document.documentElement.classList.toggle('cu'); try { localStorage.setItem('snt-curseur', o ? '1' : '0'); } catch (e) { /* stockage indisponible */ } etatCur(); });
   $('#bTheme').addEventListener('click', () => { const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('sii-theme', t); } catch (e) { /* stockage indisponible */ } });
   if (S.p) { const q = QS.find(x => !fini(x)); if (Object.keys(S.q).length) part = q ? q.partie : 'bilan'; }
   montrer('tp');

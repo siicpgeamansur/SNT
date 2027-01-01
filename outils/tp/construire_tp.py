@@ -60,6 +60,16 @@ def sortie(code, v, cas):
     return ' '.join(res)
 
 
+def curseur(univers):
+    """Curseur de souris de l'univers (curseurs.json, dessiné par curseurs.js) : normal, et entouré de doré sur ce qui se clique."""
+    c = json.load(open(os.path.join(ICI, 'curseurs.json'), encoding='utf-8'))[univers]
+    def r(v):
+        u = [f'url(data:image/png;base64,{c[v + n]})' for n in '12']
+        return f'cursor:{u[0]} {c["x"]} {c["y"]},auto;cursor:image-set({u[0]} 1x,{u[1]} 2x) {c["x"]} {c["y"]},auto'
+    return ('@media (hover:hover) and (pointer:fine) and (prefers-contrast:no-preference){#bCur{display:inline-flex}.cu,.cu body{' + r('n') + '}'
+            '.cu :is(a,button:not(:disabled),summary,label,select,input[type=radio],input[type=checkbox],.opt,.qess){' + r('l') + '}}')
+
+
 def construire(nom):
     spec = importlib.util.spec_from_file_location(nom, os.path.join(ICI, nom + '.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
@@ -112,7 +122,7 @@ def construire(nom):
     data.update(id=nom, label=label, postes=POSTES, parties=parties)
     html = open(os.path.join(ICI, 'gabarit.html'), encoding='utf-8').read()
     html = (html.replace('<!--TITRE-->', f'{label} : {tp["titre"]} ({tp["univers"]}) — SNT seconde').replace('<!--DESC-->', tp['desc']).replace('<!--FICHIER-->', nom + '.html')
-            .replace('<!--COURT-->', label).replace('<!--DESSIN-->', tp['dessin']).replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
+            .replace('<!--COURT-->', label).replace('/*CURSEUR*/', curseur(tp['univers'])).replace('<!--DESSIN-->', tp['dessin']).replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
     open(os.path.join(RACINE, nom + '.html'), 'w', encoding='utf-8').write(html)
     print(f'{nom}.html : {nq} questions, {len(html) // 1024} Ko')
     for a in avert: print('   à vérifier —', a)

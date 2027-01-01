@@ -6,6 +6,10 @@
 
 ---
 
+🏠 **Page d'accueil des élèves** : [siicpgeamansur.github.io/SNT](https://siicpgeamansur.github.io/SNT/) — toutes les activités, avec recherche, favoris et suivi. Ce site est indépendant de celui de la CPGE.
+
+---
+
 ## 📚 Les activités
 
 > ⭐ **Repère pour les élèves** : dans les pages, ce qui porte une étoile **★** (section du cours, encadré violet « Pour aller plus loin », atelier, consigne ou question) **n'est pas exigible en seconde**. Ce sont des notions vues plus tard en spécialité NSI, pour les curieux. Tout ce qui n'a pas d'étoile est l'essentiel à maîtriser. Dans la vue **Quiz**, une case permet de n'afficher que les questions essentielles.
@@ -44,7 +48,7 @@
 
 | Activité | Description |
 |---|---|
-| ✅ [Entraînement et interro SNT en Python](https://siicpgeamansur.github.io/SNT/entrainement_snt_interro_ds.html) | 216 questions Python qui illustrent les notions de chaque thème, sur 3 niveaux (●, ●●, ●●●), les questions ★ (notions de NSI) pouvant être masquées, les questions ★ (notions de NSI) pouvant être masquées. **Mode entraînement** avec corrigés et explications détaillées, **mode examen** chronométré avec correction finale et note sur 20, et **bilan** de progression |
+| ✅ [Entraînement et interro SNT en Python](https://siicpgeamansur.github.io/SNT/entrainement_snt_interro_ds.html) | 216 questions Python qui illustrent les notions de chaque thème, sur 3 niveaux (●, ●●, ●●●), les questions ★ (notions de NSI) pouvant être masquées. **Mode entraînement** avec corrigés et explications détaillées, **mode examen** chronométré avec correction finale et note sur 20, et **bilan** de progression |
 | [Lien évaluation TP](https://siicpgeamansur.github.io/SNT/evaluation_snt_python.html) | Evaluation notée de TP : le code de session vous sera donné par le professeur |
 
 
@@ -82,6 +86,18 @@
 
 🔗 Gestion professeur des TP notés : [Gestion Eval TP Professeur](https://siicpgeamansur.github.io/SNT/admin_evaluation.html)
 
+
+---
+
+## 🛠️ Modifier la page d'accueil
+
+La liste des activités n'est écrite qu'à un seul endroit : `catalogue.json` (rubriques → pages).
+
+1. Modifier `catalogue.json`. Le champ `motif` choisit le dessin en filigrane, parmi les `<symbol id="m-…">` de `outils/modele.html`.
+2. Lancer `python3 outils/construire.py`, qui régénère `index.html` et `search-index.json`.
+3. Publier ces trois fichiers.
+
+Ne pas modifier `index.html` à la main : il serait écrasé à la prochaine génération. Après une modification du contenu d'une page, relancer aussi le script pour mettre la recherche à jour.
 
 ---
 

@@ -92,6 +92,7 @@ def replie(s):
     return ''.join(c for c in s if unicodedata.category(c) != 'Mn').lower()
 
 def texte_page(source):
+    source = re.sub(r'<script type="application/ld\+json">.*?</script>', '', source, flags=re.S)      # données pour Google, pas du texte de cours
     p = Texte(); p.feed(source)
     brut = html.unescape(''.join(p.parts))
     vus, lignes = set(), []

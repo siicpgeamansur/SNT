@@ -14,76 +14,89 @@
 
 > ⭐ **Repère pour les élèves** : dans les pages, ce qui porte une étoile **★** (section du cours, encadré violet « Pour aller plus loin », atelier, consigne ou question) **n'est pas exigible en seconde**. Ce sont des notions vues plus tard en spécialité NSI, pour les curieux. Tout ce qui n'a pas d'étoile est l'essentiel à maîtriser. Dans la vue **Quiz**, une case permet de n'afficher que les questions essentielles.
 
-### 🧠 Fondamentaux
+### 🧪 Apprendre Python
 
-| Activité | Description |
+| Page | Contenu |
 |---|---|
-| 🐍 [Python](https://siicpgeamansur.github.io/SNT/activite_snt_python.html) | Les notions de Python utiles toute l'année |
-| 🔢 [Représentation des nombres](https://siicpgeamansur.github.io/SNT/activite_snt_representation_nombres.html) | Comment un ordinateur représente les nombres (binaire, hexadécimal, code Gray…) |
-
-### 🧪 Apprendre Python : six TP en ligne
-
-| TP | Notions |
-|---|---|
-| 🪄 [TP 1 : Harry Potter : la rentrée à Poudlard](https://siicpgeamansur.github.io/SNT/tp_python_1_harry_potter.html) | Variables, calculs et textes : vos premiers programmes. |
-| ⚡ [TP 2 : Pokémon : le carnet du dresseur](https://siicpgeamansur.github.io/SNT/tp_python_2_pokemon.html) | Conditions : if, elif, else, and, or. |
-| 🐗 [TP 3 : Astérix et Obélix : le banquet du village](https://siicpgeamansur.github.io/SNT/tp_python_3_asterix.html) | Boucles for et while, totaux et compteurs. |
-| 🥷 [TP 4 : Naruto : l’examen des ninjas](https://siicpgeamansur.github.io/SNT/tp_python_4_naruto.html) | Fonctions : def, paramètres et return. |
-| 🏴‍☠️ [TP 5 : One Piece : la carte au trésor](https://siicpgeamansur.github.io/SNT/tp_python_5_one_piece.html) | Listes et textes : parcourir, filtrer, chercher. |
-| 🧟 [TP 6 : Attaque de zombies : survivre jusqu’à l’aube](https://siicpgeamansur.github.io/SNT/tp_python_6_zombies.html) | TP bilan : toutes les notions des cinq premiers TP. |
+| 🐍 [Atelier · Python](https://siicpgeamansur.github.io/SNT/activite_snt_python.html) | Les notions de Python utiles toute l'année. |
+| 🪄 [TP 1 · Harry Potter : la rentrée à Poudlard](https://siicpgeamansur.github.io/SNT/tp_python_1_harry_potter.html) | Variables, calculs et textes : vos premiers programmes. |
+| ⚡ [TP 2 · Pokémon : le carnet du dresseur](https://siicpgeamansur.github.io/SNT/tp_python_2_pokemon.html) | Conditions : if, elif, else, and, or. |
+| 🐗 [TP 3 · Astérix et Obélix : le banquet du village](https://siicpgeamansur.github.io/SNT/tp_python_3_asterix.html) | Boucles for et while, totaux et compteurs. |
+| 🥷 [TP 4 · Naruto : l’examen des ninjas](https://siicpgeamansur.github.io/SNT/tp_python_4_naruto.html) | Fonctions : def, paramètres et return. |
+| 🏴‍☠️ [TP 5 · One Piece : la carte au trésor](https://siicpgeamansur.github.io/SNT/tp_python_5_one_piece.html) | Listes et textes : parcourir, filtrer, chercher. |
+| 🧟 [TP 6 · Attaque de zombies : survivre jusqu’à l’aube](https://siicpgeamansur.github.io/SNT/tp_python_6_zombies.html) | TP bilan : toutes les notions des cinq premiers TP. |
 
 Chaque TP dure 1 h, plus 30 min ★ pour aller plus loin. L'élève programme sur [Basthon](https://console.basthon.fr/), puis saisit le résultat dans la page. Une bonne réponse ouvre la question suivante, une erreur donne un indice (trois au maximum, puis la solution). Les valeurs dépendent du **numéro de poste** (1 à 36) distribué par le professeur. Rien n'est envoyé : l'élève montre ou imprime son bilan.
 
-### 🧭 Coder les thèmes de SNT : un TP Python par notion
+### 🔢 Représentation des nombres
 
-| TP | Contenu |
+| Page | Contenu |
 |---|---|
+| 🔢 [Atelier · Représentation des nombres](https://siicpgeamansur.github.io/SNT/activite_snt_representation_nombres.html) | Binaire, hexadécimal, code Gray : comment un ordinateur représente les nombres. |
 | 🚀 [TP Nombres 1 · Tintin : le calculateur de la fusée](https://siicpgeamansur.github.io/SNT/tp_nombres_1_tintin.html) | Binaire, octets et conversions, par divisions successives. |
 | 📜 [TP Nombres 2 · Tintin : le secret des trois parchemins](https://siicpgeamansur.github.io/SNT/tp_nombres_2_tintin.html) | Coder les lettres et les couleurs, découper un texte. |
+
+### 🌍 Internet
+
+| Page | Contenu |
+|---|---|
+| 🌍 [Atelier · Internet](https://siicpgeamansur.github.io/SNT/activite_snt_internet.html) | Découvrir le fonctionnement d'Internet : paquets, adresses IP, routage. |
 | 🍾 [TP Internet 1 · One Piece : bouteilles à la mer](https://siicpgeamansur.github.io/SNT/tp_internet_1_one_piece.html) | Adresses IP et paquets, avec split et join. |
 | 🧭 [TP Internet 2 · One Piece : sur la route de Grand Line](https://siicpgeamansur.github.io/SNT/tp_internet_2_one_piece.html) | DNS et routage, avec les dictionnaires. |
+
+### 🕸️ Le Web
+
+| Page | Contenu |
+|---|---|
+| 🕸️ [Atelier · Web](https://siicpgeamansur.github.io/SNT/activite_snt_Web.html) | Les dessous du Web : HTML, CSS, HTTP. |
 | 🦉 [TP Web 1 · Harry Potter : la bibliothèque enchantée](https://siicpgeamansur.github.io/SNT/tp_web_1_harry_potter.html) | URL, HTML et faux sites : chercher dans un texte. |
 | 📰 [TP Web 2 · Harry Potter : la Gazette du sorcier](https://siicpgeamansur.github.io/SNT/tp_web_2_harry_potter.html) | Fabriquer une page, un serveur et un moteur de recherche. |
+
+### 📊 Les données structurées
+
+| Page | Contenu |
+|---|---|
+| 📊 [Atelier · Données structurées](https://siicpgeamansur.github.io/SNT/activite_snt_donnees_structurees.html) | Comprendre la structuration des données : tables, descripteurs, formats. |
 | 📕 [TP Données 1 · Pokémon : le Pokédex en fichier](https://siicpgeamansur.github.io/SNT/tp_donnees_1_pokemon.html) | Lire un fichier CSV, filtrer, calculer, nettoyer. |
 | 🏆 [TP Données 2 · Pokémon : le tournoi de la Ligue](https://siicpgeamansur.github.io/SNT/tp_donnees_2_pokemon.html) | Trier, croiser deux tables, établir un classement. |
+
+### 💬 Les réseaux sociaux
+
+| Page | Contenu |
+|---|---|
+| 💬 [Atelier · Réseaux sociaux](https://siicpgeamansur.github.io/SNT/activite_snt_reseaux_sociaux.html) | Comprendre le fonctionnement des réseaux sociaux. |
 | 🍥 [TP Réseaux sociaux 1 · Naruto : les liens du village](https://siicpgeamansur.github.io/SNT/tp_reseaux_1_naruto.html) | Le graphe des amis et des abonnés. |
 | 📢 [TP Réseaux sociaux 2 · Naruto : la rumeur du village](https://siicpgeamansur.github.io/SNT/tp_reseaux_2_naruto.html) | Recommandations, rumeur, fil d’actualité, publicité. |
+
+### 🗺️ Localisation et cartographie
+
+| Page | Contenu |
+|---|---|
+| 🗺️ [Atelier · Cartographie et GPS](https://siicpgeamansur.github.io/SNT/activite_snt_carte_GPS.html) | Comprendre le fonctionnement des cartes et du GPS. |
 | 🗺️ [TP GPS 1 · Le Seigneur des Anneaux : la carte de Gandalf](https://siicpgeamansur.github.io/SNT/tp_gps_1_seigneur_des_anneaux.html) | Coordonnées, distances, échelle et satellites. |
 | 🌋 [TP GPS 2 · Le Seigneur des Anneaux : la route du Mordor](https://siicpgeamansur.github.io/SNT/tp_gps_2_seigneur_des_anneaux.html) | Itinéraires, trajet le plus court et trace GPS. |
+
+### 📸 La photographie numérique
+
+| Page | Contenu |
+|---|---|
+| 📸 [Atelier · Photographie numérique](https://siicpgeamansur.github.io/SNT/activite_snt_photographie_numerique.html) | Capteur, pixels, traitement : comprendre la photographie numérique. |
 | 🪨 [TP Photo 1 · Astérix : le menhir en pixels](https://siicpgeamansur.github.io/SNT/tp_photo_1_asterix.html) | Une image est une grille : lire et transformer ses pixels. |
 | 🔍 [TP Photo 2 · Astérix : l’image truquée](https://siicpgeamansur.github.io/SNT/tp_photo_2_asterix.html) | Compression, métadonnées, flou et contours. |
+
+### 📡 Les objets connectés
+
+| Page | Contenu |
+|---|---|
+| 📡 [Atelier · Objets connectés](https://siicpgeamansur.github.io/SNT/activite_snt_objets_connectes.html) | Capteurs, actionneurs et communication : comprendre l'Internet des objets. |
 | 🚨 [TP Objets connectés 1 · Zombies : le refuge automatique](https://siicpgeamansur.github.io/SNT/tp_objets_1_zombies.html) | Capteurs, alarme, thermostat et autonomie. |
 | 📡 [TP Objets connectés 2 · Zombies : le réseau des survivants](https://siicpgeamansur.github.io/SNT/tp_objets_2_zombies.html) | Messages, réseaux sans fil, vie privée et sécurité. |
-| 🌀 [TP 7 · Le portail des mondes : le grand bilan](https://siicpgeamansur.github.io/SNT/tp_python_7_multivers.html) | Un défi par thème de l’année, avec les héros de tous les univers. |
-
-Même fonctionnement que les TP d'initiation, à faire ensuite et dans cet ordre.
-
-### 🌐 Le Web et Internet
-
-| Activité | Description |
-|---|---|
-| 🌍 [Internet](https://siicpgeamansur.github.io/SNT/activite_snt_internet.html) | Découvrir le fonctionnement d'Internet |
-| 🕸️ [Web](https://siicpgeamansur.github.io/SNT/activite_snt_Web.html) | Comprendre les dessous du Web (HTML, CSS, HTTP…) |
-| 🗺️ [Cartographie et GPS](https://siicpgeamansur.github.io/SNT/activite_snt_carte_GPS.html) | Comprendre le fonctionnement des cartes et du GPS |
-
-### 👥 Données et société
-
-| Activité | Description |
-|---|---|
-| 💬 [Réseaux sociaux](https://siicpgeamansur.github.io/SNT/activite_snt_reseaux_sociaux.html) | Comprendre le fonctionnement des réseaux sociaux |
-| 📊 [Données structurées](https://siicpgeamansur.github.io/SNT/activite_snt_donnees_structurees.html) | Comprendre la structuration des données |
-
-### 📱 Objets et images numériques
-
-| Activité | Description |
-|---|---|
-| 📸 [Photographie numérique](https://siicpgeamansur.github.io/SNT/activite_snt_photographie_numerique.html) | Comprendre le fonctionnement de la photographie numérique |
-| 📡 [IoT / Objets connectés](https://siicpgeamansur.github.io/SNT/activite_snt_objets_connectes.html) | Comprendre le fonctionnement des objets connectés |
 
 ### 📝 Entraînement et évaluation
 
 | Activité | Description |
 |---|---|
+| 🌀 [TP 7 · Le portail des mondes : le grand bilan](https://siicpgeamansur.github.io/SNT/tp_python_7_multivers.html) | Le TP bilan de fin d’année : un défi par thème, avec les héros de tous les univers. |
 | ✅ [Entraînement et interro SNT en Python](https://siicpgeamansur.github.io/SNT/entrainement_snt_interro_ds.html) | 216 questions Python qui illustrent les notions de chaque thème, sur 3 niveaux (●, ●●, ●●●), les questions ★ (notions de NSI) pouvant être masquées. **Mode entraînement** avec corrigés et explications détaillées, **mode examen** chronométré avec correction finale et note sur 20, et **bilan** de progression |
 | [Lien évaluation TP](https://siicpgeamansur.github.io/SNT/evaluation_snt_python.html) | Evaluation notée de TP : le code de session vous sera donné par le professeur |
 

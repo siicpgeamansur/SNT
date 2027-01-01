@@ -1,10 +1,10 @@
 {
  "rubriques": [
   {
-   "id": "fondamentaux",
-   "titre": "Fondamentaux",
-   "couleur": "#2E7D32",
-   "desc": "Python et les nombres, utiles toute l’année.",
+   "id": "python",
+   "titre": "Apprendre Python",
+   "couleur": "#00796B",
+   "desc": "Les notions de base, puis six TP à faire dans l’ordre, avant les thèmes.",
    "pages": [
     {
      "t": "Python",
@@ -12,29 +12,10 @@
      "d": "Les notions de Python utiles toute l'année.",
      "motif": "accolades",
      "icone": "🐍",
-     "type": "Python",
-     "repere": "Toute l’année",
-     "action": "Ouvrir l’activité"
+     "type": "Découverte",
+     "repere": "Pour commencer",
+     "action": "Ouvrir l’atelier"
     },
-    {
-     "t": "Représentation des nombres",
-     "u": "activite_snt_representation_nombres.html",
-     "d": "Binaire, hexadécimal, code Gray : comment un ordinateur représente les nombres.",
-     "motif": "binaire",
-     "icone": "🔢",
-     "type": "Nombres",
-     "repere": "Toute l’année",
-     "action": "Ouvrir l’activité"
-    }
-   ],
-   "court": "Fondamentaux"
-  },
-  {
-   "id": "tp-python",
-   "titre": "Apprendre Python",
-   "couleur": "#00796B",
-   "desc": "Six TP en ligne, à faire dans l’ordre, avec Basthon. Rien à installer.",
-   "pages": [
     {
      "t": "Harry Potter : la rentrée à Poudlard",
      "u": "tp_python_1_harry_potter.html",
@@ -96,14 +77,24 @@
      "action": "Commencer le TP"
     }
    ],
-   "court": "TP Python"
+   "court": "Python"
   },
   {
-   "id": "tp-themes",
-   "titre": "Coder les thèmes de SNT",
-   "couleur": "#5D4037",
-   "desc": "Deux TP Python pour chacun des sept thèmes du programme, puis un grand bilan.",
+   "id": "nombres",
+   "titre": "Représentation des nombres",
+   "couleur": "#2E7D32",
+   "desc": "L’atelier pour découvrir, puis deux TP pour coder en Python.",
    "pages": [
+    {
+     "t": "Représentation des nombres",
+     "u": "activite_snt_representation_nombres.html",
+     "d": "Binaire, hexadécimal, code Gray : comment un ordinateur représente les nombres.",
+     "motif": "binaire",
+     "icone": "🔢",
+     "type": "Découverte",
+     "repere": "Pour commencer",
+     "action": "Ouvrir l’atelier"
+    },
     {
      "t": "Tintin : le calculateur de la fusée",
      "u": "tp_nombres_1_tintin.html",
@@ -123,6 +114,25 @@
      "type": "TP Nombres 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
+    }
+   ],
+   "court": "Nombres"
+  },
+  {
+   "id": "internet",
+   "titre": "Internet",
+   "couleur": "#0070B8",
+   "desc": "L’atelier pour découvrir, puis deux TP pour coder en Python.",
+   "pages": [
+    {
+     "t": "Internet",
+     "u": "activite_snt_internet.html",
+     "d": "Découvrir le fonctionnement d'Internet : paquets, adresses IP, routage.",
+     "motif": "globe",
+     "icone": "🌍",
+     "type": "Découverte",
+     "repere": "Pour commencer",
+     "action": "Ouvrir l’atelier"
     },
     {
      "t": "One Piece : bouteilles à la mer",
@@ -143,6 +153,25 @@
      "type": "TP Internet 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
+    }
+   ],
+   "court": "Internet"
+  },
+  {
+   "id": "web",
+   "titre": "Le Web",
+   "couleur": "#3949AB",
+   "desc": "L’atelier pour découvrir, puis deux TP pour coder en Python.",
+   "pages": [
+    {
+     "t": "Web",
+     "u": "activite_snt_Web.html",
+     "d": "Les dessous du Web : HTML, CSS, HTTP.",
+     "motif": "balises",
+     "icone": "🕸️",
+     "type": "Découverte",
+     "repere": "Pour commencer",
+     "action": "Ouvrir l’atelier"
     },
     {
      "t": "Harry Potter : la bibliothèque enchantée",
@@ -163,6 +192,25 @@
      "type": "TP Web 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
+    }
+   ],
+   "court": "Web"
+  },
+  {
+   "id": "donnees",
+   "titre": "Les données structurées",
+   "couleur": "#C2185B",
+   "desc": "L’atelier pour découvrir, puis deux TP pour coder en Python.",
+   "pages": [
+    {
+     "t": "Données structurées",
+     "u": "activite_snt_donnees_structurees.html",
+     "d": "Comprendre la structuration des données : tables, descripteurs, formats.",
+     "motif": "grille",
+     "icone": "📊",
+     "type": "Découverte",
+     "repere": "Pour commencer",
+     "action": "Ouvrir l’atelier"
     },
     {
      "t": "Pokémon : le Pokédex en fichier",
@@ -183,6 +231,25 @@
      "type": "TP Données 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
+    }
+   ],
+   "court": "Données"
+  },
+  {
+   "id": "reseaux",
+   "titre": "Les réseaux sociaux",
+   "couleur": "#8E24AA",
+   "desc": "L’atelier pour découvrir, puis deux TP pour coder en Python.",
+   "pages": [
+    {
+     "t": "Réseaux sociaux",
+     "u": "activite_snt_reseaux_sociaux.html",
+     "d": "Comprendre le fonctionnement des réseaux sociaux.",
+     "motif": "graphe",
+     "icone": "💬",
+     "type": "Découverte",
+     "repere": "Pour commencer",
+     "action": "Ouvrir l’atelier"
     },
     {
      "t": "Naruto : les liens du village",
@@ -203,6 +270,25 @@
      "type": "TP Réseaux sociaux 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
+    }
+   ],
+   "court": "Réseaux sociaux"
+  },
+  {
+   "id": "gps",
+   "titre": "Localisation et cartographie",
+   "couleur": "#5D4037",
+   "desc": "L’atelier pour découvrir, puis deux TP pour coder en Python.",
+   "pages": [
+    {
+     "t": "Cartographie et GPS",
+     "u": "activite_snt_carte_GPS.html",
+     "d": "Comprendre le fonctionnement des cartes et du GPS.",
+     "motif": "repere",
+     "icone": "🗺️",
+     "type": "Découverte",
+     "repere": "Pour commencer",
+     "action": "Ouvrir l’atelier"
     },
     {
      "t": "Le Seigneur des Anneaux : la carte de Gandalf",
@@ -223,6 +309,25 @@
      "type": "TP GPS 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
+    }
+   ],
+   "court": "GPS"
+  },
+  {
+   "id": "photo",
+   "titre": "La photographie numérique",
+   "couleur": "#E65100",
+   "desc": "L’atelier pour découvrir, puis deux TP pour coder en Python.",
+   "pages": [
+    {
+     "t": "Photographie numérique",
+     "u": "activite_snt_photographie_numerique.html",
+     "d": "Capteur, pixels, traitement : comprendre la photographie numérique.",
+     "motif": "appareil",
+     "icone": "📸",
+     "type": "Découverte",
+     "repere": "Pour commencer",
+     "action": "Ouvrir l’atelier"
     },
     {
      "t": "Astérix : le menhir en pixels",
@@ -243,6 +348,25 @@
      "type": "TP Photo 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
+    }
+   ],
+   "court": "Photo"
+  },
+  {
+   "id": "objets",
+   "titre": "Les objets connectés",
+   "couleur": "#B3261E",
+   "desc": "L’atelier pour découvrir, puis deux TP pour coder en Python.",
+   "pages": [
+    {
+     "t": "Objets connectés",
+     "u": "activite_snt_objets_connectes.html",
+     "d": "Capteurs, actionneurs et communication : comprendre l'Internet des objets.",
+     "motif": "ondes",
+     "icone": "📡",
+     "type": "Découverte",
+     "repere": "Pour commencer",
+     "action": "Ouvrir l’atelier"
     },
     {
      "t": "Zombies : le refuge automatique",
@@ -263,116 +387,9 @@
      "type": "TP Objets connectés 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
-    },
-    {
-     "t": "Le portail des mondes : le grand bilan",
-     "u": "tp_python_7_multivers.html",
-     "d": "Un défi par thème de l’année, avec les héros de tous les univers.",
-     "motif": "portail",
-     "icone": "🌀",
-     "type": "TP 7",
-     "repere": "1 h + 30 min ★",
-     "action": "Commencer le TP"
     }
    ],
-   "court": "TP par thème"
-  },
-  {
-   "id": "web",
-   "titre": "Le Web et Internet",
-   "couleur": "#0070B8",
-   "desc": "Le réseau, les pages et la localisation.",
-   "pages": [
-    {
-     "t": "Internet",
-     "u": "activite_snt_internet.html",
-     "d": "Découvrir le fonctionnement d'Internet : paquets, adresses IP, routage.",
-     "motif": "globe",
-     "icone": "🌍",
-     "type": "Internet",
-     "repere": "Programme",
-     "action": "Ouvrir l’activité"
-    },
-    {
-     "t": "Web",
-     "u": "activite_snt_Web.html",
-     "d": "Les dessous du Web : HTML, CSS, HTTP.",
-     "motif": "balises",
-     "icone": "🕸️",
-     "type": "Web",
-     "repere": "Programme",
-     "action": "Ouvrir l’activité"
-    },
-    {
-     "t": "Cartographie et GPS",
-     "u": "activite_snt_carte_GPS.html",
-     "d": "Comprendre le fonctionnement des cartes et du GPS.",
-     "motif": "repere",
-     "icone": "🗺️",
-     "type": "Localisation",
-     "repere": "Programme",
-     "action": "Ouvrir l’activité"
-    }
-   ],
-   "court": "Web et Internet"
-  },
-  {
-   "id": "donnees",
-   "titre": "Données et société",
-   "couleur": "#C2185B",
-   "desc": "Ce que l’on partage et comment c’est rangé.",
-   "pages": [
-    {
-     "t": "Réseaux sociaux",
-     "u": "activite_snt_reseaux_sociaux.html",
-     "d": "Comprendre le fonctionnement des réseaux sociaux.",
-     "motif": "graphe",
-     "icone": "💬",
-     "type": "Réseaux sociaux",
-     "repere": "Programme",
-     "action": "Ouvrir l’activité"
-    },
-    {
-     "t": "Données structurées",
-     "u": "activite_snt_donnees_structurees.html",
-     "d": "Comprendre la structuration des données : tables, descripteurs, formats.",
-     "motif": "grille",
-     "icone": "📊",
-     "type": "Données",
-     "repere": "Programme",
-     "action": "Ouvrir l’activité"
-    }
-   ],
-   "court": "Données"
-  },
-  {
-   "id": "objets",
-   "titre": "Objets et images",
-   "couleur": "#E65100",
-   "desc": "Capteurs, pixels et objets du quotidien.",
-   "pages": [
-    {
-     "t": "Photographie numérique",
-     "u": "activite_snt_photographie_numerique.html",
-     "d": "Capteur, pixels, traitement : comprendre la photographie numérique.",
-     "motif": "appareil",
-     "icone": "📸",
-     "type": "Photo",
-     "repere": "Programme",
-     "action": "Ouvrir l’activité"
-    },
-    {
-     "t": "Objets connectés",
-     "u": "activite_snt_objets_connectes.html",
-     "d": "Capteurs, actionneurs et communication : comprendre l'Internet des objets.",
-     "motif": "ondes",
-     "icone": "📡",
-     "type": "Objets connectés",
-     "repere": "Programme",
-     "action": "Ouvrir l’activité"
-    }
-   ],
-   "court": "Objets et images"
+   "court": "Objets"
   },
   {
    "id": "jeux",
@@ -389,6 +406,16 @@
      "type": "Quiz et examen",
      "repere": "Entraînement",
      "action": "S’entraîner"
+    },
+    {
+     "t": "Le portail des mondes : le grand bilan",
+     "u": "tp_python_7_multivers.html",
+     "d": "Le TP bilan de fin d’année : un défi par thème, avec les héros de tous les univers.",
+     "motif": "portail",
+     "icone": "🌀",
+     "type": "TP 7",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
     },
     {
      "t": "Créer une LAN et jouer en ligne",
@@ -440,34 +467,6 @@
     "tp_python_4_naruto.html",
     "tp_python_5_one_piece.html",
     "tp_python_6_zombies.html"
-   ]
-  },
-  {
-   "id": "coder-les-themes",
-   "t": "Coder les thèmes de SNT",
-   "d": "À faire après « Apprendre Python » : les nombres, deux TP pour chacun des sept thèmes du programme, puis le grand bilan.",
-   "icone": "🧭",
-   "nom": "TP par thème",
-   "couleur": "#5D4037",
-   "motif": "boussole",
-   "etapes": [
-    "tp_nombres_1_tintin.html",
-    "tp_nombres_2_tintin.html",
-    "tp_internet_1_one_piece.html",
-    "tp_internet_2_one_piece.html",
-    "tp_web_1_harry_potter.html",
-    "tp_web_2_harry_potter.html",
-    "tp_donnees_1_pokemon.html",
-    "tp_donnees_2_pokemon.html",
-    "tp_reseaux_1_naruto.html",
-    "tp_reseaux_2_naruto.html",
-    "tp_gps_1_seigneur_des_anneaux.html",
-    "tp_gps_2_seigneur_des_anneaux.html",
-    "tp_photo_1_asterix.html",
-    "tp_photo_2_asterix.html",
-    "tp_objets_1_zombies.html",
-    "tp_objets_2_zombies.html",
-    "tp_python_7_multivers.html"
    ]
   },
   {

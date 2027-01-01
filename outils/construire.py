@@ -119,8 +119,8 @@ def finaliser(lignes, communes):
 def e(s): return html.escape(s or '', quote=True)
 
 STATUT = '<button class="st" type="button" data-s="" aria-label="Marquer comme faite"></button>'
-ETOILE = ('<button class="fav" type="button" aria-pressed="false" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" aria-hidden="true">'
-          '<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></button>')
+COEUR = ('<button class="fav" type="button" aria-pressed="false" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" aria-hidden="true">'
+          '<path d="M12 20.3C6.2 16 3 12.700 3 8.900A4.900 4.900 0 0 1 12 6.200 4.900 4.900 0 0 1 21 8.900c0 3.800-3.200 7.100-9 11.400z"/></svg></button>')
 
 def verifier(cat, motifs):
     """Arrête la construction si le catalogue renvoie à un fichier ou à un motif inexistant."""
@@ -131,6 +131,7 @@ def verifier(cat, motifs):
             if p['motif'] not in motifs: pb.append(f'{p["u"]} : motif inconnu « {p["motif"]} »')
     connues = {p['u'] for r in cat['rubriques'] for p in r['pages']}
     for q in cat['parcours']:
+        if 'groupes' in q: q['etapes'] = [x for g in q['groupes'] for x in g['pages']]      # parcours long, rangé par groupes
         if q['motif'] not in motifs: pb.append(f'parcours {q["id"]} : motif inconnu « {q["motif"]} »')
         pb += [f'parcours {q["id"]} : page introuvable {x}' for x in q['etapes'] if x not in connues]
     if pb: sys.exit('catalogue.json à corriger :\n  ' + '\n  '.join(pb))
@@ -140,17 +141,18 @@ def carte(r, p):
             f'<svg class="mo" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-{p["motif"]}"/></svg>'
             f'<div class="meta"><span class="tag d"><span aria-hidden="true">{p["icone"]}</span> {e(p["type"])}</span><span class="tag">{e(p["repere"])}</span></div>'
             f'<h4><a class="lk" href="{e(p["u"])}">{e(p["t"])}</a></h4><p>{e(p["d"])}</p><div class="hit"></div>'
-            f'<div class="go"><span class="act">{e(p["action"])}{ARROW}</span>{ETOILE}{STATUT}</div></article>')
+            f'<div class="go"><span class="act">{e(p["action"])}{ARROW}</span>{COEUR}{STATUT}</div></article>')
 
 def rendu_parcours(cat):
     pages = {p['u']: p for r in cat['rubriques'] for p in r['pages']}
     h = ['<section class="dom" id="parcours" style="--c:#0F766E"><details class="grp" data-id="parcours" open><summary><h2>Parcours guidés</h2>'
          '<span class="sd">Un objectif, les pages à faire, dans l’ordre.</span></summary><div class="packs">']
     for q in cat['parcours']:
-        li = ''.join(f'<li data-k="{e(x)}"><a href="{e(x)}"><span aria-hidden="true">{pages[x]["icone"]}</span><span>{e(pages[x]["t"])}</span><i aria-hidden="true"></i></a></li>' for x in q['etapes'])
-        h.append(f'<details class="pack" id="p-{q["id"]}" data-p="{q["id"]}" style="--c:{q["couleur"]}"><summary><svg class="mo" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-{q["motif"]}"/></svg>'
+        ol = lambda l: '<ol>' + ''.join(f'<li data-k="{e(x)}"><a href="{e(x)}"><span aria-hidden="true">{pages[x]["icone"]}</span><span>{"Atelier : " if "groupes" in q and x.startswith("activite_") else ""}{e(pages[x]["t"])}</span><i aria-hidden="true"></i></a></li>' for x in l) + '</ol>'
+        liste = '<div class="gs">' + ''.join(f'<section><h3>{k}. {e(g["t"])}</h3>{ol(g["pages"])}</section>' for k, g in enumerate(q['groupes'], 1)) + '</div>' if 'groupes' in q else ol(q['etapes'])
+        h.append(f'<details class="pack{" long" if "groupes" in q else ""}" id="p-{q["id"]}" data-p="{q["id"]}" style="--c:{q["couleur"]}"><summary><svg class="mo" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-{q["motif"]}"/></svg>'
                  f'<span class="pk"><span aria-hidden="true">{q["icone"]}</span> {e(q["nom"])}</span><span class="pt"><b>{e(q["t"])}</b><small><span class="pn">{len(q["etapes"])} étapes</span></small></span>'
-                 f'<span class="pb" aria-hidden="true"><i></i></span></summary><p>{e(q["d"])}</p><ol>{li}</ol><button class="link plink" type="button">Copier le lien du parcours</button></details>')
+                 f'<span class="pb" aria-hidden="true"><i></i></span></summary><p>{e(q["d"])}</p>{liste}<button class="link plink" type="button">Copier le lien du parcours</button></details>')
     return '\n'.join(h) + '</div></details></section>'
 
 def rendu(cat):

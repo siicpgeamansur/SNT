@@ -453,6 +453,99 @@
  ],
  "parcours": [
   {
+   "id": "annee-snt",
+   "t": "L’année de SNT, pas à pas",
+   "d": "Python d’abord, puis les nombres, et enfin les sept thèmes : pour chacun, l’atelier, puis ses deux TP.",
+   "icone": "🧭",
+   "nom": "Toute l’année",
+   "couleur": "#1565C0",
+   "motif": "boussole",
+   "groupes": [
+    {
+     "t": "Apprendre Python",
+     "pages": [
+      "activite_snt_python.html",
+      "tp_python_1_harry_potter.html",
+      "tp_python_2_pokemon.html",
+      "tp_python_3_asterix.html",
+      "tp_python_4_naruto.html",
+      "tp_python_5_one_piece.html",
+      "tp_python_6_zombies.html"
+     ]
+    },
+    {
+     "t": "Représentation des nombres",
+     "pages": [
+      "activite_snt_representation_nombres.html",
+      "tp_nombres_1_tintin.html",
+      "tp_nombres_2_tintin.html"
+     ]
+    },
+    {
+     "t": "Internet",
+     "pages": [
+      "activite_snt_internet.html",
+      "tp_internet_1_one_piece.html",
+      "tp_internet_2_one_piece.html"
+     ]
+    },
+    {
+     "t": "Le Web",
+     "pages": [
+      "activite_snt_Web.html",
+      "tp_web_1_harry_potter.html",
+      "tp_web_2_harry_potter.html"
+     ]
+    },
+    {
+     "t": "Les données structurées",
+     "pages": [
+      "activite_snt_donnees_structurees.html",
+      "tp_donnees_1_pokemon.html",
+      "tp_donnees_2_pokemon.html"
+     ]
+    },
+    {
+     "t": "Les réseaux sociaux",
+     "pages": [
+      "activite_snt_reseaux_sociaux.html",
+      "tp_reseaux_1_naruto.html",
+      "tp_reseaux_2_naruto.html"
+     ]
+    },
+    {
+     "t": "Localisation et cartographie",
+     "pages": [
+      "activite_snt_carte_GPS.html",
+      "tp_gps_1_seigneur_des_anneaux.html",
+      "tp_gps_2_seigneur_des_anneaux.html"
+     ]
+    },
+    {
+     "t": "La photographie numérique",
+     "pages": [
+      "activite_snt_photographie_numerique.html",
+      "tp_photo_1_asterix.html",
+      "tp_photo_2_asterix.html"
+     ]
+    },
+    {
+     "t": "Les objets connectés",
+     "pages": [
+      "activite_snt_objets_connectes.html",
+      "tp_objets_1_zombies.html",
+      "tp_objets_2_zombies.html"
+     ]
+    },
+    {
+     "t": "Le grand bilan",
+     "pages": [
+      "tp_python_7_multivers.html"
+     ]
+    }
+   ]
+  },
+  {
    "id": "apprendre-python",
    "t": "Apprendre Python pas à pas",
    "d": "Six TP dans l’ordre : chacun réutilise les précédents et ajoute une notion.",

@@ -50,6 +50,10 @@ Chaque TP dure 1 h, plus 30 min ★ pour aller plus loin. L'élève programme su
 | 📢 [TP Réseaux sociaux 2 · Naruto : la rumeur du village](https://siicpgeamansur.github.io/SNT/tp_reseaux_2_naruto.html) | Recommandations, rumeur, fil d’actualité, publicité. |
 | 🗺️ [TP GPS 1 · Le Seigneur des Anneaux : la carte de Gandalf](https://siicpgeamansur.github.io/SNT/tp_gps_1_seigneur_des_anneaux.html) | Coordonnées, distances, échelle et satellites. |
 | 🌋 [TP GPS 2 · Le Seigneur des Anneaux : la route du Mordor](https://siicpgeamansur.github.io/SNT/tp_gps_2_seigneur_des_anneaux.html) | Itinéraires, trajet le plus court et trace GPS. |
+| 🪨 [TP Photo 1 · Astérix : le menhir en pixels](https://siicpgeamansur.github.io/SNT/tp_photo_1_asterix.html) | Une image est une grille : lire et transformer ses pixels. |
+| 🔍 [TP Photo 2 · Astérix : l’image truquée](https://siicpgeamansur.github.io/SNT/tp_photo_2_asterix.html) | Compression, métadonnées, flou et contours. |
+| 🚨 [TP Objets connectés 1 · Zombies : le refuge automatique](https://siicpgeamansur.github.io/SNT/tp_objets_1_zombies.html) | Capteurs, alarme, thermostat et autonomie. |
+| 📡 [TP Objets connectés 2 · Zombies : le réseau des survivants](https://siicpgeamansur.github.io/SNT/tp_objets_2_zombies.html) | Messages, réseaux sans fil, vie privée et sécurité. |
 
 Même fonctionnement que les TP d'initiation, à faire ensuite et dans cet ordre.
 

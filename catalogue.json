@@ -102,7 +102,7 @@
    "id": "tp-themes",
    "titre": "Coder les thèmes de SNT",
    "couleur": "#5D4037",
-   "desc": "Un TP Python pour comprendre chaque thème, après les TP d’initiation.",
+   "desc": "Deux TP Python pour chacun des sept thèmes du programme, après les TP d’initiation.",
    "pages": [
     {
      "t": "Tintin : le calculateur de la fusée",
@@ -221,6 +221,46 @@
      "motif": "volcan",
      "icone": "🌋",
      "type": "TP GPS 2",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Astérix : le menhir en pixels",
+     "u": "tp_photo_1_asterix.html",
+     "d": "Une image est une grille : lire et transformer ses pixels.",
+     "motif": "menhir",
+     "icone": "🪨",
+     "type": "TP Photo 1",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Astérix : l’image truquée",
+     "u": "tp_photo_2_asterix.html",
+     "d": "Compression, métadonnées, flou et contours.",
+     "motif": "loupe",
+     "icone": "🔍",
+     "type": "TP Photo 2",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Zombies : le refuge automatique",
+     "u": "tp_objets_1_zombies.html",
+     "d": "Capteurs, alarme, thermostat et autonomie.",
+     "motif": "antenne",
+     "icone": "🚨",
+     "type": "TP Objets connectés 1",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Zombies : le réseau des survivants",
+     "u": "tp_objets_2_zombies.html",
+     "d": "Messages, réseaux sans fil, vie privée et sécurité.",
+     "motif": "relais",
+     "icone": "📡",
+     "type": "TP Objets connectés 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
     }
@@ -395,7 +435,7 @@
   {
    "id": "coder-les-themes",
    "t": "Coder les thèmes de SNT",
-   "d": "À faire après « Apprendre Python » : les nombres, Internet, le Web, les données, les réseaux sociaux, puis le GPS.",
+   "d": "À faire après « Apprendre Python » : les nombres, puis les sept thèmes du programme, à raison de deux TP par thème.",
    "icone": "🧭",
    "nom": "TP par thème",
    "couleur": "#5D4037",
@@ -412,7 +452,11 @@
     "tp_reseaux_1_naruto.html",
     "tp_reseaux_2_naruto.html",
     "tp_gps_1_seigneur_des_anneaux.html",
-    "tp_gps_2_seigneur_des_anneaux.html"
+    "tp_gps_2_seigneur_des_anneaux.html",
+    "tp_photo_1_asterix.html",
+    "tp_photo_2_asterix.html",
+    "tp_objets_1_zombies.html",
+    "tp_objets_2_zombies.html"
    ]
   },
   {

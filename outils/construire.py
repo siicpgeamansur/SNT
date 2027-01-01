@@ -101,6 +101,14 @@ def texte_page(source):
         vus.add(l); lignes.append(l)
     return p.titre.strip(), lignes
 
+def texte_tp(source):
+    """TP en ligne (outils/tp) : leçons, énoncés, cours et quiz, sans les corrigés ni les indices"""
+    d = json.loads(re.search(r'const TP = (.*);\n', source).group(1)); l = [d['univers'], d['titre'], d['recit'], *d['notions']]
+    for p in d['parties']: l += [p['t'], p['intro'], *(x for b in p['blocs'] for x in (b['t'], b['x']))]
+    l += [x for c in d['cours'] for x in (c['t'], c['h'])] + [q['q'] for q in d['quiz']]
+    l = [html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'«!?\w+»', '…', x).replace('`', ''))) for x in l]
+    return [x for x in (re.sub(r'\s+', ' ', x).strip() for x in l) if x]
+
 def finaliser(lignes, communes):
     texte = ' · '.join(l for l in lignes if l not in communes)
     mots = sorted(set(re.findall(r"[a-z0-9]{2,}", replie(texte))))
@@ -174,7 +182,7 @@ def main():
     for r in cat['rubriques']:
         for p in r['pages']:
             brutes.append((p['u'], [p['texte']] if p.get('texte') else        # PDF : texte fourni dans le catalogue
-                           texte_page(open(os.path.join(RACINE, p['u']), encoding='utf-8', errors='replace').read())[1]))
+                           (texte_tp if p['u'].startswith('tp_python_') else lambda s: texte_page(s)[1])(open(os.path.join(RACINE, p['u']), encoding='utf-8', errors='replace').read())))
     freq = {}
     for _, lignes in brutes:
         for l in set(lignes): freq[l] = freq.get(l, 0) + 1

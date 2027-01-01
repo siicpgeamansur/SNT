@@ -22,6 +22,19 @@
 | 🐍 [TP Python](https://siicpgeamansur.github.io/SNT/TP_SNT_Python_fonctions_vEleve.pdf) | Fonctions, boucles, ... pour préparer le DS de décembre |
 | 🔢 [Représentation des nombres](https://siicpgeamansur.github.io/SNT/activite_snt_representation_nombres.html) | Comment un ordinateur représente les nombres (binaire, hexadécimal, code Gray…) |
 
+### 🧪 Apprendre Python : six TP en ligne
+
+| TP | Notions |
+|---|---|
+| 🪄 [TP 1 : Harry Potter : la rentrée à Poudlard](https://siicpgeamansur.github.io/SNT/tp_python_1_harry_potter.html) | Variables, calculs et textes : vos premiers programmes. |
+| ⚡ [TP 2 : Pokémon : le carnet du dresseur](https://siicpgeamansur.github.io/SNT/tp_python_2_pokemon.html) | Conditions : if, elif, else, and, or. |
+| 🐗 [TP 3 : Astérix et Obélix : le banquet du village](https://siicpgeamansur.github.io/SNT/tp_python_3_asterix.html) | Boucles for et while, totaux et compteurs. |
+| 🥷 [TP 4 : Naruto : l’examen des ninjas](https://siicpgeamansur.github.io/SNT/tp_python_4_naruto.html) | Fonctions : def, paramètres et return. |
+| 🏴‍☠️ [TP 5 : One Piece : la carte au trésor](https://siicpgeamansur.github.io/SNT/tp_python_5_one_piece.html) | Listes et textes : parcourir, filtrer, chercher. |
+| 🧟 [TP 6 : Attaque de zombies : survivre jusqu’à l’aube](https://siicpgeamansur.github.io/SNT/tp_python_6_zombies.html) | TP bilan : toutes les notions des cinq premiers TP. |
+
+Chaque TP dure 1 h, plus 30 min ★ pour aller plus loin. L'élève programme sur [Basthon](https://console.basthon.fr/), puis saisit le résultat dans la page. Une bonne réponse ouvre la question suivante, une erreur donne un indice (trois au maximum, puis la solution). Les valeurs dépendent du **numéro de poste** (1 à 36) distribué par le professeur. Rien n'est envoyé : l'élève montre ou imprime son bilan.
+
 ### 🌐 Le Web et Internet
 
 | Activité | Description |
@@ -99,6 +112,12 @@ La liste des activités n'est écrite qu'à un seul endroit : `catalogue.json` (
 3. Publier ces trois fichiers.
 
 Ne pas modifier `index.html` à la main : il serait écrasé à la prochaine génération. Après une modification du contenu d'une page, relancer aussi le script pour mettre la recherche à jour.
+
+---
+
+## 🧪 Modifier un TP Python
+
+Le contenu de chaque TP est dans `outils/tp/tp_python_*.py`, la page commune dans `outils/tp/gabarit.html`. Lancer `python3 outils/tp/construire_tp.py` (ou avec le nom d'un seul TP) : le script exécute chaque corrigé pour les 36 postes, en déduit les réponses attendues, puis écrit les pages `tp_python_*.html`. Lancer ensuite `python3 outils/construire.py` pour la recherche.
 
 ---
 

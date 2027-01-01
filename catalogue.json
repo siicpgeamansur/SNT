@@ -41,6 +41,75 @@
    "court": "Fondamentaux"
   },
   {
+   "id": "tp-python",
+   "titre": "Apprendre Python",
+   "couleur": "#00796B",
+   "desc": "Six TP en ligne, à faire dans l’ordre, avec Basthon. Rien à installer.",
+   "pages": [
+    {
+     "t": "Harry Potter : la rentrée à Poudlard",
+     "u": "tp_python_1_harry_potter.html",
+     "d": "Variables, calculs et textes : vos premiers programmes.",
+     "motif": "baguette",
+     "icone": "🪄",
+     "type": "TP 1",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Pokémon : le carnet du dresseur",
+     "u": "tp_python_2_pokemon.html",
+     "d": "Conditions : if, elif, else, and, or.",
+     "motif": "herbes",
+     "icone": "⚡",
+     "type": "TP 2",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Astérix et Obélix : le banquet du village",
+     "u": "tp_python_3_asterix.html",
+     "d": "Boucles for et while, totaux et compteurs.",
+     "motif": "chaudron",
+     "icone": "🐗",
+     "type": "TP 3",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Naruto : l’examen des ninjas",
+     "u": "tp_python_4_naruto.html",
+     "d": "Fonctions : def, paramètres et return.",
+     "motif": "shuriken",
+     "icone": "🥷",
+     "type": "TP 4",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "One Piece : la carte au trésor",
+     "u": "tp_python_5_one_piece.html",
+     "d": "Listes et textes : parcourir, filtrer, chercher.",
+     "motif": "voilier",
+     "icone": "🏴‍☠️",
+     "type": "TP 5",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Attaque de zombies : survivre jusqu’à l’aube",
+     "u": "tp_python_6_zombies.html",
+     "d": "TP bilan : toutes les notions des cinq premiers TP.",
+     "motif": "nuit",
+     "icone": "🧟",
+     "type": "TP 6",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    }
+   ],
+   "court": "TP Python"
+  },
+  {
    "id": "web",
    "titre": "Le Web et Internet",
    "couleur": "#0070B8",
@@ -188,6 +257,23 @@
   }
  ],
  "parcours": [
+  {
+   "id": "apprendre-python",
+   "t": "Apprendre Python pas à pas",
+   "d": "Six TP dans l’ordre : chacun réutilise les précédents et ajoute une notion.",
+   "icone": "🪄",
+   "nom": "TP Python",
+   "couleur": "#00796B",
+   "motif": "baguette",
+   "etapes": [
+    "tp_python_1_harry_potter.html",
+    "tp_python_2_pokemon.html",
+    "tp_python_3_asterix.html",
+    "tp_python_4_naruto.html",
+    "tp_python_5_one_piece.html",
+    "tp_python_6_zombies.html"
+   ]
+  },
   {
    "id": "ds-python",
    "t": "Préparer le DS de Python",

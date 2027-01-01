@@ -35,6 +35,19 @@
 
 Chaque TP dure 1 h, plus 30 min ★ pour aller plus loin. L'élève programme sur [Basthon](https://console.basthon.fr/), puis saisit le résultat dans la page. Une bonne réponse ouvre la question suivante, une erreur donne un indice (trois au maximum, puis la solution). Les valeurs dépendent du **numéro de poste** (1 à 36) distribué par le professeur. Rien n'est envoyé : l'élève montre ou imprime son bilan.
 
+### 🧭 Coder les thèmes de SNT : un TP Python par notion
+
+| TP | Contenu |
+|---|---|
+| 🚀 [TP Nombres 1 · Tintin : le calculateur de la fusée](https://siicpgeamansur.github.io/SNT/tp_nombres_1_tintin.html) | Binaire, octets et conversions, par divisions successives. |
+| 📜 [TP Nombres 2 · Tintin : le secret des trois parchemins](https://siicpgeamansur.github.io/SNT/tp_nombres_2_tintin.html) | Coder les lettres et les couleurs, découper un texte. |
+| 🍾 [TP Internet 1 · One Piece : bouteilles à la mer](https://siicpgeamansur.github.io/SNT/tp_internet_1_one_piece.html) | Adresses IP et paquets, avec split et join. |
+| 🧭 [TP Internet 2 · One Piece : sur la route de Grand Line](https://siicpgeamansur.github.io/SNT/tp_internet_2_one_piece.html) | DNS et routage, avec les dictionnaires. |
+| 🦉 [TP Web 1 · Harry Potter : la bibliothèque enchantée](https://siicpgeamansur.github.io/SNT/tp_web_1_harry_potter.html) | URL, HTML et faux sites : chercher dans un texte. |
+| 📰 [TP Web 2 · Harry Potter : la Gazette du sorcier](https://siicpgeamansur.github.io/SNT/tp_web_2_harry_potter.html) | Fabriquer une page, un serveur et un moteur de recherche. |
+
+Même fonctionnement que les TP d'initiation, à faire ensuite et dans cet ordre.
+
 ### 🌐 Le Web et Internet
 
 | Activité | Description |
@@ -117,7 +130,7 @@ Ne pas modifier `index.html` à la main : il serait écrasé à la prochaine gé
 
 ## 🧪 Modifier un TP Python
 
-Le contenu de chaque TP est dans `outils/tp/tp_python_*.py`, la page commune dans `outils/tp/gabarit.html`. Lancer `python3 outils/tp/construire_tp.py` (ou avec le nom d'un seul TP) : le script exécute chaque corrigé pour les 36 postes, en déduit les réponses attendues, puis écrit les pages `tp_python_*.html`. Lancer ensuite `python3 outils/construire.py` pour la recherche.
+Le contenu de chaque TP est dans `outils/tp/tp_*.py`, la page commune dans `outils/tp/gabarit.html`. Lancer `python3 outils/tp/construire_tp.py` (ou avec le nom d'un seul TP) : le script exécute chaque corrigé pour les 36 postes, en déduit les réponses attendues, puis écrit les pages `tp_*.html`. Lancer ensuite `python3 outils/construire.py` pour la recherche.
 
 ---
 

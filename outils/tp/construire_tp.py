@@ -108,10 +108,11 @@ def construire(nom):
     for p in tp['parties']:
         mn = sum(b.get('min', 0) for b in p['blocs']); print(f'   {p["t"]:<38} {sum(b["genre"] == "question" for b in p["blocs"])} questions, {mn} min')
     data = {k: tp[k] for k in ('numero', 'titre', 'univers', 'court', 'notions', 'acquis', 'recit', 'cours', 'quiz')}
-    data.update(id=nom, postes=POSTES, parties=parties)
+    label = tp.get('label', f'TP Python {tp["numero"]}')
+    data.update(id=nom, label=label, postes=POSTES, parties=parties)
     html = open(os.path.join(ICI, 'gabarit.html'), encoding='utf-8').read()
-    html = (html.replace('<!--TITRE-->', f'TP Python {tp["numero"]} : {tp["titre"]} ({tp["univers"]}) — SNT seconde').replace('<!--DESC-->', tp['desc']).replace('<!--FICHIER-->', nom + '.html')
-            .replace('<!--COURT-->', f'TP Python {tp["numero"]}').replace('<!--DESSIN-->', tp['dessin']).replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
+    html = (html.replace('<!--TITRE-->', f'{label} : {tp["titre"]} ({tp["univers"]}) — SNT seconde').replace('<!--DESC-->', tp['desc']).replace('<!--FICHIER-->', nom + '.html')
+            .replace('<!--COURT-->', label).replace('<!--DESSIN-->', tp['dessin']).replace('/*DATA*/null', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')))
     open(os.path.join(RACINE, nom + '.html'), 'w', encoding='utf-8').write(html)
     print(f'{nom}.html : {nq} questions, {len(html) // 1024} Ko')
     for a in avert: print('   à vérifier —', a)
@@ -122,4 +123,4 @@ if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     noms = args or sorted(f[:-3] for f in os.listdir(ICI) if f.startswith('tp_') and f.endswith('.py'))
     T = [t for n in noms for t in construire(n)]
-    if '--tests' in sys.argv: json.dump(T, open('/tmp/tests_tp' + (args[0][-9:] if args else '') + '.json', 'w', encoding='utf-8'), ensure_ascii=False)   # pour rejouer les corrigés ailleurs (Pyodide)
+    if '--tests' in sys.argv: json.dump(T, open('/tmp/tests_tp' + ('_' + args[0] if args else '') + '.json', 'w', encoding='utf-8'), ensure_ascii=False)   # pour rejouer les corrigés ailleurs (Pyodide)

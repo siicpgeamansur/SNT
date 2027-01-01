@@ -113,6 +113,7 @@ legend{font-weight:600;padding:0 4px;max-width:100%}
 .dbody{padding:6px 16px 16px;overflow:auto}.dbody h3{margin:14px 0 4px;font-size:14px}.dbody p,.dbody li{margin:4px 0;font-size:13.5px}
 @media (max-width:820px){.ctoc{display:none}.ctoc-sel{display:block}.cwrap{display:block}.files .btn{padding:5px 8px}.card{padding:10px 11px}}
 @media print{#app,html,body{height:auto;display:block}header.band,#modes,.noprint,#toast{display:none!important}.view{overflow:visible;padding:0}body{font-size:12px}}
+#tp a:not(.btn),#cours a:not(.btn){color:var(--accent)}
 </style>
 </head>
 <body>
@@ -170,7 +171,7 @@ legend{font-weight:600;padding:0 4px;max-width:100%}
   const fini = q => !!(S.q[q.id] && S.q[q.id].s);
   const vars = q => q.v[q.v.length > 1 ? S.p - 1 : 0];
   const remplir = (t, q, code) => { const v = vars(q); return t.replace(/«(!?)(\w+)»/g, (m, b, k) => { const x = v[k]; return x === undefined ? m : code && !b ? x[x.length - 1] : x[0]; }); };
-  const html = (t, q) => { const v = vars(q); return rich(t.replace(/«!?(\w+)»/g, (m, k) => v[k] === undefined ? m : esc(v[k][0]))).replace(/&amp;(lt|gt|amp|quot);/g, '&$1;'); };
+  const html = (t, q) => { const v = vars(q); return rich(t).replace(/«!?(\w+)»/g, (m, k) => v[k] === undefined ? m : esc(v[k][0])); };
   const sol = q => remplir(new TextDecoder().decode(Uint8Array.from(atob(q.sol), c => c.charCodeAt(0))), q, true);
   const basthon = c => 'https://console.basthon.fr/?script=' + encodeURIComponent(c).replace(/[()']/g, x => '%' + x.charCodeAt(0).toString(16));
   const ouverte = q => q.n === 1 || fini(QS[q.n - 2]);
@@ -269,7 +270,7 @@ legend{font-weight:600;padding:0 4px;max-width:100%}
     if (s.r !== brut.trim() || !s.e) { s.e++; if (s.i >= 3) s.ap3 = 1; if (s.i < 3) s.i++; }
     s.r = brut.trim(); garder();
     const k = q.e[S.p - 1][e];
-    if (/error|erreur|traceback/i.test(brut)) f.append(h('p', null, 'Python signale une erreur : lisez la dernière ligne du message, elle donne le type d’erreur, et le numéro de ligne juste au-dessus. Le cours contient une page sur ces messages.'));
+    if (/error|erreur|traceback/i.test(brut)) f.append(h('p', null, 'Python signale une erreur : lisez la dernière ligne du message, elle donne le type d’erreur, et le numéro de ligne juste au-dessus. Le cours du TP Python 1 contient une page sur ces messages.'));
     else if (k !== undefined) f.append(h('p', { html: '<b>Erreur classique.</b> ' + html(q.err[k], q) }));
     else f.append(h('p', null, 'Lisez l’indice ci-dessous, corrigez votre programme, puis réessayez.'));
     dessine(q, c, f); f.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -281,7 +282,7 @@ legend{font-weight:600;padding:0 4px;max-width:100%}
   function accueil(box) {
     box.classList.remove('plusp');
     box.append($('#dessin').content.cloneNode(true));
-    box.append(h('p', { class: 'ckick' }, 'TP Python ' + TP.numero + ' · ' + TP.univers + ' · 1 h, puis 30 min pour aller plus loin'), h('h2', null, TP.titre), h('div', { html: rich(TP.recit) }));
+    box.append(h('p', { class: 'ckick' }, TP.label + ' · ' + TP.univers + ' · 1 h, puis 30 min pour aller plus loin'), h('h2', null, TP.titre), h('div', { html: rich(TP.recit) }));
     const n = h('input', { type: 'number', min: 1, max: TP.postes, value: S.p || ls.get('snt-tp-poste', '') || '', inputmode: 'numeric' }), fait = QS.some(q => S.q[q.id] && (S.q[q.id].e || S.q[q.id].s));
     const go = e => { e.preventDefault(); const v = +n.value; if (!Number.isInteger(v) || v < 1 || v > TP.postes) { toast('Le numéro va de 1 à ' + TP.postes + '.'); return; }
       if (v !== S.p && fait && !confirm('Changer de numéro efface les réponses de ce TP. Continuer ?')) return;
@@ -298,7 +299,7 @@ legend{font-weight:600;padding:0 4px;max-width:100%}
     box.classList.remove('plusp');
     const base = QS.filter(q => !q.plus), pl = QS.filter(q => q.plus), nb = l => l.filter(q => S.q[q.id] && S.q[q.id].s === 'ok').length, prem = QS.filter(q => { const s = S.q[q.id]; return s && s.s === 'ok' && !s.e && !s.i; }).length;
     const nom = h('input', { type: 'text', value: S.nom || '', placeholder: 'Nom, prénom, classe', 'aria-label': 'Nom, prénom et classe' }); nom.addEventListener('input', () => { S.nom = nom.value; nom.setAttribute('value', nom.value); garder(); });
-    box.append(h('p', { class: 'ckick' }, 'TP Python ' + TP.numero + ' · ' + TP.titre + ' · poste ' + (S.p || '?') + ' · ' + new Date().toLocaleDateString('fr-FR')), h('h2', null, 'Bilan du TP'), nom,
+    box.append(h('p', { class: 'ckick' }, TP.label + ' · ' + TP.titre + ' · poste ' + (S.p || '?') + ' · ' + new Date().toLocaleDateString('fr-FR')), h('h2', null, 'Bilan du TP'), nom,
       h('p', null, h('b', null, nb(base) + ' / ' + base.length), ' questions réussies dans la partie classique', pl.length ? ', ' : '', pl.length ? h('b', null, nb(pl) + ' / ' + pl.length) : '', pl.length ? ' pour aller plus loin' : '', ', dont ', h('b', null, String(prem)), ' du premier coup et sans indice.'),
       h('div', { class: 'pbar', 'aria-hidden': 'true' }, h('i', { style: 'width:' + 100 * nb(base) / base.length + '%' })));
     if (nb(base) === base.length) box.append(h('div', { class: 'fb ok' }, h('b', null, 'Mission accomplie !'), h('p', null, 'Toute la partie classique est réussie.')));

@@ -110,6 +110,75 @@
    "court": "TP Python"
   },
   {
+   "id": "tp-themes",
+   "titre": "Coder les thèmes de SNT",
+   "couleur": "#5D4037",
+   "desc": "Un TP Python pour comprendre chaque thème, après les TP d’initiation.",
+   "pages": [
+    {
+     "t": "Tintin : le calculateur de la fusée",
+     "u": "tp_nombres_1_tintin.html",
+     "d": "Binaire, octets et conversions, par divisions successives.",
+     "motif": "fusee",
+     "icone": "🚀",
+     "type": "TP Nombres 1",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Tintin : le secret des trois parchemins",
+     "u": "tp_nombres_2_tintin.html",
+     "d": "Coder les lettres et les couleurs, découper un texte.",
+     "motif": "parchemin",
+     "icone": "📜",
+     "type": "TP Nombres 2",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "One Piece : bouteilles à la mer",
+     "u": "tp_internet_1_one_piece.html",
+     "d": "Adresses IP et paquets, avec split et join.",
+     "motif": "bouteille",
+     "icone": "🍾",
+     "type": "TP Internet 1",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "One Piece : sur la route de Grand Line",
+     "u": "tp_internet_2_one_piece.html",
+     "d": "DNS et routage, avec les dictionnaires.",
+     "motif": "boussole",
+     "icone": "🧭",
+     "type": "TP Internet 2",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Harry Potter : la bibliothèque enchantée",
+     "u": "tp_web_1_harry_potter.html",
+     "d": "URL, HTML et faux sites : chercher dans un texte.",
+     "motif": "hibou",
+     "icone": "🦉",
+     "type": "TP Web 1",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Harry Potter : la Gazette du sorcier",
+     "u": "tp_web_2_harry_potter.html",
+     "d": "Fabriquer une page, un serveur et un moteur de recherche.",
+     "motif": "journal",
+     "icone": "📰",
+     "type": "TP Web 2",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    }
+   ],
+   "court": "TP par thème"
+  },
+  {
    "id": "web",
    "titre": "Le Web et Internet",
    "couleur": "#0070B8",
@@ -272,6 +341,23 @@
     "tp_python_4_naruto.html",
     "tp_python_5_one_piece.html",
     "tp_python_6_zombies.html"
+   ]
+  },
+  {
+   "id": "coder-les-themes",
+   "t": "Coder les thèmes de SNT",
+   "d": "À faire après « Apprendre Python » : les nombres, Internet, puis le Web.",
+   "icone": "🧭",
+   "nom": "TP par thème",
+   "couleur": "#5D4037",
+   "motif": "boussole",
+   "etapes": [
+    "tp_nombres_1_tintin.html",
+    "tp_nombres_2_tintin.html",
+    "tp_internet_1_one_piece.html",
+    "tp_internet_2_one_piece.html",
+    "tp_web_1_harry_potter.html",
+    "tp_web_2_harry_potter.html"
    ]
   },
   {

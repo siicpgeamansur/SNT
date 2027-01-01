@@ -182,7 +182,7 @@ def main():
     for r in cat['rubriques']:
         for p in r['pages']:
             brutes.append((p['u'], [p['texte']] if p.get('texte') else        # PDF : texte fourni dans le catalogue
-                           (texte_tp if p['u'].startswith('tp_python_') else lambda s: texte_page(s)[1])(open(os.path.join(RACINE, p['u']), encoding='utf-8', errors='replace').read())))
+                           (texte_tp if p['u'].startswith('tp_') else lambda s: texte_page(s)[1])(open(os.path.join(RACINE, p['u']), encoding='utf-8', errors='replace').read())))
     freq = {}
     for _, lignes in brutes:
         for l in set(lignes): freq[l] = freq.get(l, 0) + 1

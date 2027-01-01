@@ -1,81 +1,6 @@
 {
  "rubriques": [
   {
-   "id": "podcasts",
-   "titre": "Podcasts",
-   "couleur": "#00838F",
-   "desc": "Un épisode audio par thème, chacun terminé par un point de Python. Réseaux sociaux et objets connectés : bientôt.",
-   "pages": [
-    {
-     "t": "Du code binaire au crash d'Ariane 5",
-     "u": "podcasts_snt.html#ep1",
-     "d": "Penser comme une machine, puis variables, types et opérations en Python. (thème : Représentation des nombres)",
-     "motif": "casque",
-     "icone": "🎧",
-     "type": "Podcast 1",
-     "repere": "19 min",
-     "action": "Écouter l’épisode",
-     "texte": "Podcast SNT épisode 1 : Du code binaire au crash d'Ariane 5. Penser comme une machine, puis variables, types et opérations en Python."
-    },
-    {
-     "t": "La réalité matérielle du réseau Internet",
-     "u": "podcasts_snt.html#ep2",
-     "d": "Câbles, routeurs et paquets, puis listes et indexation en Python. (thème : Internet)",
-     "motif": "casque",
-     "icone": "🎧",
-     "type": "Podcast 2",
-     "repere": "15 min",
-     "action": "Écouter l’épisode",
-     "texte": "Podcast SNT épisode 2 : La réalité matérielle du réseau Internet. Câbles, routeurs et paquets, puis listes et indexation en Python."
-    },
-    {
-     "t": "Sous le capot du Web",
-     "u": "podcasts_snt.html#ep3",
-     "d": "HTTP, HTML et moteurs de recherche, puis les chaînes de caractères en Python. (thème : Le Web)",
-     "motif": "casque",
-     "icone": "🎧",
-     "type": "Podcast 3",
-     "repere": "22 min",
-     "action": "Écouter l’épisode",
-     "texte": "Podcast SNT épisode 3 : Sous le capot du Web. HTTP, HTML et moteurs de recherche, puis les chaînes de caractères en Python."
-    },
-    {
-     "t": "Des horloges atomiques à notre point bleu",
-     "u": "podcasts_snt.html#ep4",
-     "d": "Satellites et géolocalisation, puis conditions et booléens en Python. (thème : Localisation et cartographie)",
-     "motif": "casque",
-     "icone": "🎧",
-     "type": "Podcast 4",
-     "repere": "12 min",
-     "action": "Écouter l’épisode",
-     "texte": "Podcast SNT épisode 4 : Des horloges atomiques à notre point bleu. Satellites et géolocalisation, puis conditions et booléens en Python."
-    },
-    {
-     "t": "Du fichier CSV au langage SQL",
-     "u": "podcasts_snt.html#ep5",
-     "d": "Tables, descripteurs et requêtes, puis dictionnaires et boucle for en Python. (thème : Les données structurées)",
-     "motif": "casque",
-     "icone": "🎧",
-     "type": "Podcast 5",
-     "repere": "18 min",
-     "action": "Écouter l’épisode",
-     "texte": "Podcast SNT épisode 5 : Du fichier CSV au langage SQL. Tables, descripteurs et requêtes, puis dictionnaires et boucle for en Python."
-    },
-    {
-     "t": "Des photons aux pixels de nos smartphones",
-     "u": "podcasts_snt.html#ep6",
-     "d": "Capteur, pixels et couleurs, puis tableaux 2D et boucles imbriquées en Python. (thème : La photographie numérique)",
-     "motif": "casque",
-     "icone": "🎧",
-     "type": "Podcast 6",
-     "repere": "19 min",
-     "action": "Écouter l’épisode",
-     "texte": "Podcast SNT épisode 6 : Des photons aux pixels de nos smartphones. Capteur, pixels et couleurs, puis tableaux 2D et boucles imbriquées en Python."
-    }
-   ],
-   "court": "🎧 Podcasts"
-  },
-  {
    "id": "python",
    "titre": "Apprendre Python",
    "couleur": "#00796B",
@@ -590,6 +515,81 @@
     }
    ],
    "court": "S’entraîner"
+  },
+  {
+   "id": "podcasts",
+   "titre": "Podcasts",
+   "couleur": "#00838F",
+   "desc": "Un épisode audio par thème, chacun terminé par un point de Python. Réseaux sociaux et objets connectés : bientôt.",
+   "pages": [
+    {
+     "t": "Du code binaire au crash d'Ariane 5",
+     "u": "podcasts_snt.html#ep1",
+     "d": "Penser comme une machine, puis variables, types et opérations en Python. (thème : Représentation des nombres)",
+     "motif": "casque",
+     "icone": "🎧",
+     "type": "Podcast 1",
+     "repere": "19 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT épisode 1 : Du code binaire au crash d'Ariane 5. Penser comme une machine, puis variables, types et opérations en Python."
+    },
+    {
+     "t": "La réalité matérielle du réseau Internet",
+     "u": "podcasts_snt.html#ep2",
+     "d": "Câbles, routeurs et paquets, puis listes et indexation en Python. (thème : Internet)",
+     "motif": "casque",
+     "icone": "🎧",
+     "type": "Podcast 2",
+     "repere": "15 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT épisode 2 : La réalité matérielle du réseau Internet. Câbles, routeurs et paquets, puis listes et indexation en Python."
+    },
+    {
+     "t": "Sous le capot du Web",
+     "u": "podcasts_snt.html#ep3",
+     "d": "HTTP, HTML et moteurs de recherche, puis les chaînes de caractères en Python. (thème : Le Web)",
+     "motif": "casque",
+     "icone": "🎧",
+     "type": "Podcast 3",
+     "repere": "22 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT épisode 3 : Sous le capot du Web. HTTP, HTML et moteurs de recherche, puis les chaînes de caractères en Python."
+    },
+    {
+     "t": "Des horloges atomiques à notre point bleu",
+     "u": "podcasts_snt.html#ep4",
+     "d": "Satellites et géolocalisation, puis conditions et booléens en Python. (thème : Localisation et cartographie)",
+     "motif": "casque",
+     "icone": "🎧",
+     "type": "Podcast 4",
+     "repere": "12 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT épisode 4 : Des horloges atomiques à notre point bleu. Satellites et géolocalisation, puis conditions et booléens en Python."
+    },
+    {
+     "t": "Du fichier CSV au langage SQL",
+     "u": "podcasts_snt.html#ep5",
+     "d": "Tables, descripteurs et requêtes, puis dictionnaires et boucle for en Python. (thème : Les données structurées)",
+     "motif": "casque",
+     "icone": "🎧",
+     "type": "Podcast 5",
+     "repere": "18 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT épisode 5 : Du fichier CSV au langage SQL. Tables, descripteurs et requêtes, puis dictionnaires et boucle for en Python."
+    },
+    {
+     "t": "Des photons aux pixels de nos smartphones",
+     "u": "podcasts_snt.html#ep6",
+     "d": "Capteur, pixels et couleurs, puis tableaux 2D et boucles imbriquées en Python. (thème : La photographie numérique)",
+     "motif": "casque",
+     "icone": "🎧",
+     "type": "Podcast 6",
+     "repere": "19 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT épisode 6 : Des photons aux pixels de nos smartphones. Capteur, pixels et couleurs, puis tableaux 2D et boucles imbriquées en Python."
+    }
+   ],
+   "court": "🎧 Podcasts"
   }
  ],
  "parcours": [

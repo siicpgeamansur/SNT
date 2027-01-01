@@ -24,7 +24,7 @@ TP = dict(
                   'print("Lumos !")\nprint(3 + 2 * 10)   # la multiplication d\'abord', 'Lumos !\n23'),
             question('q1', 'Allumer sa baguette', '''<p>Ouvrez le programme dans Basthon et exécutez-le sans rien changer. Il affiche d’abord un message, puis un nombre magique.</p><p><b>Quel est ce nombre ?</b></p>''',
                      'print("Bienvenue à Poudlard")\nprint(«a» * «b» + «c»)',
-                     ['Le programme s’exécute avec le bouton en forme de triangle. Le résultat apparaît dans la partie droite de Basthon.', 'Il y a deux lignes affichées : la réponse est le nombre de la seconde ligne.', 'Python calcule «a» × «b» d’abord, puis ajoute «c».'],
+                     ['Le programme s’exécute avec le bouton <b>Exécuter</b>. Le résultat apparaît dans la partie droite de Basthon.', 'Il y a deux lignes affichées : la réponse est le nombre de la seconde ligne.', 'Python calcule «a» × «b» d’abord, puis ajoute «c».'],
                      depart='print("Bienvenue à Poudlard")\nprint(«a» * «b» + «c»)', direct=True, min=3,
                      donnees=lambda r: dict(a=r.randint(12, 39), b=r.randint(11, 29), c=r.randint(13, 97)),
                      erreurs=[('print(«a» * («b» + «c»))', 'Vous avez fait l’addition avant la multiplication. Sans parenthèses, la multiplication passe en premier.')],

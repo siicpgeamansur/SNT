@@ -186,5 +186,54 @@
    ],
    "court": "S’entraîner"
   }
+ ],
+ "parcours": [
+  {
+   "id": "ds-python",
+   "t": "Préparer le DS de Python",
+   "d": "Revoir les notions, refaire le TP, puis se tester avec des questions corrigées.",
+   "icone": "🐍",
+   "nom": "Python",
+   "couleur": "#2E7D32",
+   "motif": "accolades",
+   "etapes": [
+    "activite_snt_python.html",
+    "TP_SNT_Python_fonctions_vEleve.pdf",
+    "entrainement_snt_interro_ds.html"
+   ]
+  },
+  {
+   "id": "ouvrir-un-site",
+   "t": "Que se passe-t-il quand on ouvre un site ?",
+   "d": "Du réseau à la page affichée, puis son propre réseau local.",
+   "icone": "🌍",
+   "nom": "Web et Internet",
+   "couleur": "#0070B8",
+   "motif": "globe",
+   "etapes": [
+    "activite_snt_internet.html",
+    "activite_snt_Web.html",
+    "activite_snt_lan.html"
+   ]
+  },
+  {
+   "id": "revision-annee",
+   "t": "Réviser toute l’année",
+   "d": "Les sept thèmes du programme, puis l’escape game pour finir.",
+   "icone": "🎯",
+   "nom": "Programme complet",
+   "couleur": "#673AB7",
+   "motif": "cadenas",
+   "etapes": [
+    "activite_snt_internet.html",
+    "activite_snt_Web.html",
+    "activite_snt_reseaux_sociaux.html",
+    "activite_snt_donnees_structurees.html",
+    "activite_snt_carte_GPS.html",
+    "activite_snt_objets_connectes.html",
+    "activite_snt_photographie_numerique.html",
+    "escape_game_snt.html"
+   ]
+  }
  ]
 }

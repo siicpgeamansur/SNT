@@ -94,6 +94,7 @@
 La liste des activités n'est écrite qu'à un seul endroit : `catalogue.json` (rubriques → pages).
 
 1. Modifier `catalogue.json`. Le champ `motif` choisit le dessin en filigrane, parmi les `<symbol id="m-…">` de `outils/modele.html`.
+   Les parcours guidés se modifient dans la liste `parcours` : chaque étape est le nom de fichier d'une page du catalogue. Chaque parcours a son lien (`?p=ds-python`).
 2. Lancer `python3 outils/construire.py`, qui régénère `index.html` et `search-index.json`.
 3. Publier ces trois fichiers.
 

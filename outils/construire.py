@@ -121,6 +121,10 @@ def verifier(cat, motifs):
         for p in r['pages']:
             if not os.path.exists(os.path.join(RACINE, p['u'])): pb.append(f'{p["u"]} : fichier introuvable')
             if p['motif'] not in motifs: pb.append(f'{p["u"]} : motif inconnu « {p["motif"]} »')
+    connues = {p['u'] for r in cat['rubriques'] for p in r['pages']}
+    for q in cat['parcours']:
+        if q['motif'] not in motifs: pb.append(f'parcours {q["id"]} : motif inconnu « {q["motif"]} »')
+        pb += [f'parcours {q["id"]} : page introuvable {x}' for x in q['etapes'] if x not in connues]
     if pb: sys.exit('catalogue.json à corriger :\n  ' + '\n  '.join(pb))
 
 def carte(r, p):
@@ -130,11 +134,22 @@ def carte(r, p):
             f'<h4><a class="lk" href="{e(p["u"])}">{e(p["t"])}</a></h4><p>{e(p["d"])}</p><div class="hit"></div>'
             f'<div class="go"><span class="act">{e(p["action"])}{ARROW}</span>{ETOILE}{STATUT}</div></article>')
 
+def rendu_parcours(cat):
+    pages = {p['u']: p for r in cat['rubriques'] for p in r['pages']}
+    h = ['<section class="dom" id="parcours" style="--c:#0F766E"><details class="grp" data-id="parcours" open><summary><h2>Parcours guidés</h2>'
+         '<span class="sd">Un objectif, les pages à faire, dans l’ordre.</span></summary><div class="packs">']
+    for q in cat['parcours']:
+        li = ''.join(f'<li data-k="{e(x)}"><a href="{e(x)}"><span aria-hidden="true">{pages[x]["icone"]}</span><span>{e(pages[x]["t"])}</span><i aria-hidden="true"></i></a></li>' for x in q['etapes'])
+        h.append(f'<details class="pack" id="p-{q["id"]}" data-p="{q["id"]}" style="--c:{q["couleur"]}"><summary><svg class="mo" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-{q["motif"]}"/></svg>'
+                 f'<span class="pk"><span aria-hidden="true">{q["icone"]}</span> {e(q["nom"])}</span><span class="pt"><b>{e(q["t"])}</b><small><span class="pn">{len(q["etapes"])} étapes</span></small></span>'
+                 f'<span class="pb" aria-hidden="true"><i></i></span></summary><p>{e(q["d"])}</p><ol>{li}</ol><button class="link plink" type="button">Copier le lien du parcours</button></details>')
+    return '\n'.join(h) + '</div></details></section>'
+
 def rendu(cat):
     modele = open(os.path.join(ICI, 'modele.html'), encoding='utf-8').read()
     verifier(cat, set(re.findall(r'<symbol id="m-([^"]+)"', modele)))
     nav = ['<button class="nl" type="button" data-disc="all" aria-pressed="true">Tout</button>']
-    sauts, cartes, disc = [], [], {'all': ['Activités interactives', '#2E7D32']}
+    sauts, cartes, disc = ['<a href="#parcours" style="--c:#0F766E">Parcours</a>'], [rendu_parcours(cat)], {'all': ['Activités interactives', '#2E7D32']}
     for r in cat['rubriques']:
         i, t, c, n = r['id'], e(r['titre']), r['couleur'], len(r['pages'])
         disc[i] = [r['titre'], c]

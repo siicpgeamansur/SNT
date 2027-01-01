@@ -71,9 +71,9 @@ kbd{font:600 .72rem 'IBM Plex Sans',sans-serif;border:1px solid var(--line);bord
 /* domaines et cartes */
 .dom{margin-bottom:2.6rem}
 
-.dom,.grp,.tabs a,.tree details{--k:var(--c)}
-[data-theme="dark"] :is(.dom,.grp,.tabs a,.tree details){--k:color-mix(in srgb,var(--c) 55%,#fff)}
-.dom,.grp{scroll-margin-top:calc(var(--sticky,64px) + 12px)}
+.dom,.grp,.pack,.tabs a,.tree details{--k:var(--c)}
+[data-theme="dark"] :is(.dom,.grp,.pack,.tabs a,.tree details){--k:color-mix(in srgb,var(--c) 55%,#fff)}
+.dom,.grp,.pack{scroll-margin-top:calc(var(--sticky,64px) + 12px)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* progression */
@@ -139,6 +139,27 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 [data-theme="dark"] [data-s="f"]>a i::before{color:#4ADE80}[data-theme="dark"] [data-s="r"]>a i::before{color:#FB923C}
 .plink{margin:.2rem .5rem .5rem;color:var(--k)}
 
+/* parcours guidés */
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.6rem;align-items:start}
+.pack{position:relative;isolation:isolate;overflow:hidden;background:color-mix(in srgb,var(--c) 17%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 45%,var(--surface));border-radius:10px;box-shadow:var(--shadow);transition:box-shadow .18s,border-color .18s}
+.pack:hover,.pack[open]{border-color:var(--k)}.pack:hover{box-shadow:var(--shadow-h)}
+[data-theme="dark"] .pack{background:color-mix(in srgb,var(--c) 30%,var(--surface))}
+.pack .mo{top:-4px;right:-6px;width:78px;height:78px;opacity:.3}
+.pk{display:inline-block;margin-bottom:.35rem;padding:.1rem .55rem;border-radius:999px;font-size:.76rem;font-weight:700;color:#fff;background:color-mix(in srgb,var(--c) 85%,#000)}
+.pack>summary{padding:.6rem .8rem;cursor:pointer;list-style:none;border-radius:10px}
+.pack>summary:hover b{color:var(--k)}
+.pt{display:block}.pt b{display:block;font-size:.95rem;line-height:1.3}.pt small{font-size:.79rem;color:var(--fg2)}
+.pb{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--surface) 75%,transparent);margin-top:.45rem;overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:var(--k);transition:width .3s var(--ease)}
+.pack>p{padding:0 .8rem;font-size:.86rem;color:var(--fg2)}
+.pack ol{list-style:none;padding:.4rem .4rem 0}
+.pack li a{display:flex;gap:.5rem;align-items:center;padding:.38rem .4rem;border-radius:7px;text-decoration:none;font-size:.89rem;line-height:1.3}
+.pack li a:hover{background:var(--surface);color:var(--k)}
+.pack li a>span:nth-child(2){flex:1}
+.pack li i{flex:none;font-style:normal;font-weight:700;font-size:.85rem}
+.pack li i::before{content:""}
+.plink{margin:.2rem .5rem .5rem;color:var(--k)}
+
 /* reprendre et favoris */
 .note{margin-top:.8rem;padding:.8rem 1rem;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--surface));font-size:.92rem}
 .note ul{list-style:none;display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:.2rem 1.5rem;margin-top:.35rem;color:var(--fg2)}
@@ -162,6 +183,7 @@ footer .mail a{color:var(--at);font-weight:600;overflow-wrap:anywhere}
 .side-h{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.4rem;font-weight:700}
 .side-h .ib{font-size:1.200rem;line-height:1}
 .tree{font-size:.89rem}
+.tp{display:block;padding:.38rem .5rem;border-radius:7px;font-weight:600;text-decoration:none}.tp:hover{background:var(--subtle)}
 .tree summary{display:flex;align-items:center;gap:.55rem;padding:.38rem .5rem;border-radius:7px;cursor:pointer;list-style:none;font-weight:600;line-height:1.3}
 .tree summary:hover,.tree li a:hover{background:var(--subtle)}
 .tree summary span:first-of-type{flex:1}
@@ -202,7 +224,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--accent)}
 @media (max-width:760px){.note ul{grid-template-columns:1fr}}
 @media (max-width:640px){.top .wrap{gap:.45rem}.brand{flex:1}nav.main{flex:1 1 100%;gap:0}.nl{padding:.35rem .5rem;font-size:.86rem}
   .hero h1{font-size:1.35rem}.grp h2{font-size:1.1rem}.grid{grid-template-columns:minmax(0,1fr)}.bar{margin:1rem 0 1.2rem}
-  .grp{margin-bottom:.4rem}.grp>summary .sd{display:none}.hero{padding:1rem 1.1rem}.fav,.st{width:40px;height:40px}
+  .grp{margin-bottom:.4rem}.grp>summary .sd{display:none}.hero{padding:1rem 1.1rem}.packs{grid-template-columns:1fr}.fav,.st{width:40px;height:40px}
   .mine>div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.mine b,.mine a{flex:none;max-width:70vw}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
@@ -275,9 +297,13 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--accent)}
   </div>
   <div class="info"><span id="count" aria-live="polite"></span><span id="ft"></span><button class="link" id="fold" type="button">Tout replier</button><button class="link" id="share" type="button" title="Copier un lien vers cette sélection">Copier le lien</button></div>
  </div>
- <nav class="tabs" id="tabs" aria-label="Aller à une rubrique"><button type="button" id="sideO" aria-controls="side" aria-expanded="false">☰ Programme</button><a href="#fondamentaux" style="--c:#2E7D32">Fondamentaux</a><a href="#web" style="--c:#0070B8">Le Web et Internet</a><a href="#donnees" style="--c:#C2185B">Données et société</a><a href="#objets" style="--c:#E65100">Objets et images</a><a href="#jeux" style="--c:#673AB7">S’entraîner et jouer</a></nav>
+ <nav class="tabs" id="tabs" aria-label="Aller à une rubrique"><button type="button" id="sideO" aria-controls="side" aria-expanded="false">☰ Programme</button><a href="#parcours" style="--c:#0F766E">Parcours</a><a href="#fondamentaux" style="--c:#2E7D32">Fondamentaux</a><a href="#web" style="--c:#0070B8">Le Web et Internet</a><a href="#donnees" style="--c:#C2185B">Données et société</a><a href="#objets" style="--c:#E65100">Objets et images</a><a href="#jeux" style="--c:#673AB7">S’entraîner et jouer</a></nav>
  <section class="mine" id="mine" aria-label="Mes pages" hidden></section>
- <section class="dom" id="fondamentaux" data-disc="fondamentaux" style="--c:#2E7D32"><details class="grp" data-id="fondamentaux" style="--c:#2E7D32" open><summary><h2>Fondamentaux</h2><span class="sd">Python et les nombres, utiles toute l’année.</span></summary><div class="prog"><span class="pbar" aria-hidden="true"><i class="v"></i><i class="f"></i></span><span class="ptxt">0 / 3 exploré</span></div><div class="grid">
+ <section class="dom" id="parcours" style="--c:#0F766E"><details class="grp" data-id="parcours" open><summary><h2>Parcours guidés</h2><span class="sd">Un objectif, les pages à faire, dans l’ordre.</span></summary><div class="packs">
+<details class="pack" id="p-ds-python" data-p="ds-python" style="--c:#2E7D32"><summary><svg class="mo" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-accolades"/></svg><span class="pk"><span aria-hidden="true">🐍</span> Python</span><span class="pt"><b>Préparer le DS de Python</b><small><span class="pn">3 étapes</span></small></span><span class="pb" aria-hidden="true"><i></i></span></summary><p>Revoir les notions, refaire le TP, puis se tester avec des questions corrigées.</p><ol><li data-k="activite_snt_python.html"><a href="activite_snt_python.html"><span aria-hidden="true">🐍</span><span>Python</span><i aria-hidden="true"></i></a></li><li data-k="TP_SNT_Python_fonctions_vEleve.pdf"><a href="TP_SNT_Python_fonctions_vEleve.pdf"><span aria-hidden="true">📄</span><span>TP Python</span><i aria-hidden="true"></i></a></li><li data-k="entrainement_snt_interro_ds.html"><a href="entrainement_snt_interro_ds.html"><span aria-hidden="true">📝</span><span>Entraînement SNT en Python</span><i aria-hidden="true"></i></a></li></ol><button class="link plink" type="button">Copier le lien du parcours</button></details>
+<details class="pack" id="p-ouvrir-un-site" data-p="ouvrir-un-site" style="--c:#0070B8"><summary><svg class="mo" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-globe"/></svg><span class="pk"><span aria-hidden="true">🌍</span> Web et Internet</span><span class="pt"><b>Que se passe-t-il quand on ouvre un site ?</b><small><span class="pn">3 étapes</span></small></span><span class="pb" aria-hidden="true"><i></i></span></summary><p>Du réseau à la page affichée, puis son propre réseau local.</p><ol><li data-k="activite_snt_internet.html"><a href="activite_snt_internet.html"><span aria-hidden="true">🌍</span><span>Internet</span><i aria-hidden="true"></i></a></li><li data-k="activite_snt_Web.html"><a href="activite_snt_Web.html"><span aria-hidden="true">🕸️</span><span>Web</span><i aria-hidden="true"></i></a></li><li data-k="activite_snt_lan.html"><a href="activite_snt_lan.html"><span aria-hidden="true">🎮</span><span>Créer une LAN et jouer en ligne</span><i aria-hidden="true"></i></a></li></ol><button class="link plink" type="button">Copier le lien du parcours</button></details>
+<details class="pack" id="p-revision-annee" data-p="revision-annee" style="--c:#673AB7"><summary><svg class="mo" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-cadenas"/></svg><span class="pk"><span aria-hidden="true">🎯</span> Programme complet</span><span class="pt"><b>Réviser toute l’année</b><small><span class="pn">8 étapes</span></small></span><span class="pb" aria-hidden="true"><i></i></span></summary><p>Les sept thèmes du programme, puis l’escape game pour finir.</p><ol><li data-k="activite_snt_internet.html"><a href="activite_snt_internet.html"><span aria-hidden="true">🌍</span><span>Internet</span><i aria-hidden="true"></i></a></li><li data-k="activite_snt_Web.html"><a href="activite_snt_Web.html"><span aria-hidden="true">🕸️</span><span>Web</span><i aria-hidden="true"></i></a></li><li data-k="activite_snt_reseaux_sociaux.html"><a href="activite_snt_reseaux_sociaux.html"><span aria-hidden="true">💬</span><span>Réseaux sociaux</span><i aria-hidden="true"></i></a></li><li data-k="activite_snt_donnees_structurees.html"><a href="activite_snt_donnees_structurees.html"><span aria-hidden="true">📊</span><span>Données structurées</span><i aria-hidden="true"></i></a></li><li data-k="activite_snt_carte_GPS.html"><a href="activite_snt_carte_GPS.html"><span aria-hidden="true">🗺️</span><span>Cartographie et GPS</span><i aria-hidden="true"></i></a></li><li data-k="activite_snt_objets_connectes.html"><a href="activite_snt_objets_connectes.html"><span aria-hidden="true">📡</span><span>Objets connectés</span><i aria-hidden="true"></i></a></li><li data-k="activite_snt_photographie_numerique.html"><a href="activite_snt_photographie_numerique.html"><span aria-hidden="true">📸</span><span>Photographie numérique</span><i aria-hidden="true"></i></a></li><li data-k="escape_game_snt.html"><a href="escape_game_snt.html"><span aria-hidden="true">🎮</span><span>Escape game : Opération Cyclope</span><i aria-hidden="true"></i></a></li></ol><button class="link plink" type="button">Copier le lien du parcours</button></details></div></details></section>
+<section class="dom" id="fondamentaux" data-disc="fondamentaux" style="--c:#2E7D32"><details class="grp" data-id="fondamentaux" style="--c:#2E7D32" open><summary><h2>Fondamentaux</h2><span class="sd">Python et les nombres, utiles toute l’année.</span></summary><div class="prog"><span class="pbar" aria-hidden="true"><i class="v"></i><i class="f"></i></span><span class="ptxt">0 / 3 exploré</span></div><div class="grid">
 <article class="card" data-k="activite_snt_python.html" data-disc="fondamentaux"><svg class="mo" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-accolades"/></svg><div class="meta"><span class="tag d"><span aria-hidden="true">🐍</span> Python</span><span class="tag">Toute l’année</span></div><h4><a class="lk" href="activite_snt_python.html">Python</a></h4><p>Les notions de Python utiles toute l&#x27;année.</p><div class="hit"></div><div class="go"><span class="act">Ouvrir l’activité<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><button class="fav" type="button" aria-pressed="false" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></button><button class="st" type="button" data-s="" aria-label="Marquer comme faite"></button></div></article>
 <article class="card" data-k="TP_SNT_Python_fonctions_vEleve.pdf" data-disc="fondamentaux"><svg class="mo" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-livre"/></svg><div class="meta"><span class="tag d"><span aria-hidden="true">📄</span> TP (PDF)</span><span class="tag">Toute l’année</span></div><h4><a class="lk" href="TP_SNT_Python_fonctions_vEleve.pdf">TP Python</a></h4><p>Conditions, boucles, fonctions et listes : le sujet du TP, à lire ou à imprimer.</p><div class="hit"></div><div class="go"><span class="act">Ouvrir le PDF<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><button class="fav" type="button" aria-pressed="false" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></button><button class="st" type="button" data-s="" aria-label="Marquer comme faite"></button></div></article>
 <article class="card" data-k="activite_snt_representation_nombres.html" data-disc="fondamentaux"><svg class="mo" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-binaire"/></svg><div class="meta"><span class="tag d"><span aria-hidden="true">🔢</span> Nombres</span><span class="tag">Toute l’année</span></div><h4><a class="lk" href="activite_snt_representation_nombres.html">Représentation des nombres</a></h4><p>Binaire, hexadécimal, code Gray : comment un ordinateur représente les nombres.</p><div class="hit"></div><div class="go"><span class="act">Ouvrir l’activité<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><button class="fav" type="button" aria-pressed="false" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg></button><button class="st" type="button" data-s="" aria-label="Marquer comme faite"></button></div></article>
@@ -359,11 +385,15 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--accent)}
       c.st.dataset.s = e; c.st.title = 'Statut : ' + NOM[e] + ' (cliquer pour changer)'; c.st.setAttribute('aria-label', c.t + ', statut : ' + NOM[e] + '. Changer le statut');
       c.fav.setAttribute('aria-pressed', f ? 'true' : 'false'); c.fav.title = f ? 'Retirer des favoris' : 'Ajouter aux favoris'; c.fav.setAttribute('aria-label', 'Favori : ' + c.t);
     });
-    $$('.tree li').forEach(l => { l.dataset.s = etat(l.dataset.k); });
+    $$('.pack li,.tree li').forEach(l => { l.dataset.s = etat(l.dataset.k); });
     $$('.dom[data-disc]').forEach(d => {
       const l = [...d.querySelectorAll('.card')].map(x => etat(x.dataset.k)), v = l.filter(Boolean).length, f = l.filter(x => x === 'f').length, r = l.filter(x => x === 'r').length;
       d.querySelector('.pbar .v').style.width = 100 * v / l.length + '%'; d.querySelector('.pbar .f').style.width = 100 * f / l.length + '%';
       d.querySelector('.ptxt').textContent = v + ' / ' + l.length + (v > 1 ? ' explorés' : ' exploré') + (f ? ' · ' + f + (f > 1 ? ' faits' : ' fait') : '') + (r ? ' · ' + r + ' à revoir' : '');
+    });
+    $$('.pack').forEach(p => {
+      const l = [...p.querySelectorAll('li')], v = l.filter(x => x.dataset.s).length;
+      p.querySelector('.pb i').style.width = 100 * v / l.length + '%'; p.querySelector('.pn').textContent = v ? v + ' / ' + l.length + ' étapes' : l.length + ' étapes';
     });
     const nr = cards.filter(c => S.s[c.k] === 'r').length;
     $('[data-m="fav"] .mn').textContent = S.fav.length || ''; $('[data-m="r"] .mn').textContent = nr || '';
@@ -414,7 +444,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--accent)}
   (function () {
     const page = c => '<li data-k="' + esc(c.k) + '"><a href="' + esc(c.u) + '"><span>' + esc(c.t) + '</span><i aria-hidden="true"></i></a></li>';
     const pages = g => [...g.querySelectorAll('.card')].map(x => page(BYK.get(x.dataset.k))).join('');
-    $('#tree').innerHTML = $$('.dom[data-disc]').map(d => {
+    $('#tree').innerHTML = '<a class="tp" href="#parcours">Parcours guidés</a>' + $$('.dom[data-disc]').map(d => {
       const n = d.querySelectorAll('.card').length;
       return '<details name="prog" data-to="' + d.id + '" style="' + esc(d.getAttribute('style')) + '"><summary><span>' + esc(d.querySelector('h2').textContent) + '</span><span class="gn">' + n + '</span></summary>' +
         '<ul>' + pages(d) + '</ul></details>';
@@ -425,6 +455,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--accent)}
     const d = s.parentNode; if (d.open || !large.matches) return;
     const g = groupes.find(x => x.dataset.id === d.dataset.to); if (!g.open) plier(g, true); aller(g.parentNode);
   }));
+  $('.tp').addEventListener('click', e => { e.preventDefault(); tiroir(false); const g = $('#parcours .grp'); if (!g.open) plier(g, true); aller($('#parcours')); });
   function tiroir(o) { const s = $('#side'); if (s.classList.contains('open') === o) return; s.classList.toggle('open', o); $('#sideO').setAttribute('aria-expanded', o ? 'true' : 'false'); (o ? $('#sideX') : $('#sideO')).focus({ preventScroll: true }); }
   $('#sideO').addEventListener('click', () => tiroir(true)); $('#sideX').addEventListener('click', () => tiroir(false));
   document.addEventListener('click', e => { if ($('#side').classList.contains('open') && !e.target.closest('#side,#sideO')) { e.preventDefault(); tiroir(false); } }, true);
@@ -459,6 +490,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--accent)}
   addEventListener('storage', e => { if (e.key === CLE || e.key === null) { lire(); suivi(); } });
   addEventListener('pageshow', e => { if (e.persisted) { lire(); suivi(); } });
   $('#raz').addEventListener('click', () => { if (confirm('Effacer les statuts, les favoris et les pages récentes sur cet appareil ?')) { S = { s: {}, v: {}, fav: [], rec: [], plis: S.plis }; ecrire(); suivi(); apply(); toast('Suivi effacé'); } });
+  $$('.plink').forEach(b => b.addEventListener('click', () => copier(location.origin + location.pathname + '?p=' + b.closest('.pack').dataset.p)));
 
   /* ---------- filtrage ---------- */
   function apply() {
@@ -480,6 +512,8 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--accent)}
     }
     const force = !!(terms.length || st.m || st.disc !== 'all');
     $$('.dom[data-disc] .grp').forEach(g => { g.hidden = !g.querySelector('.card:not([hidden])'); g.open = force || pliOuvert(g); });
+    const np = !terms.length && !st.m && st.disc === 'all';
+    $('#parcours').hidden = $('.tp').hidden = !np; $('#parcours .grp').open = pliOuvert($('#parcours .grp'));
     $$('.dom[data-disc]').forEach(d => { d.hidden = !d.querySelector('.card:not([hidden])'); });
     $$('.tabs a').forEach(a => { const d = document.getElementById(a.hash.slice(1)); a.hidden = !d || d.hidden; });
     $$('.tree li').forEach(l => { l.hidden = BYK.get(l.dataset.k).el.hidden; });
@@ -534,6 +568,9 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--accent)}
   if (DISC[P.get('d')]) st.disc = P.get('d');
   if (P.get('q')) { st.q = P.get('q'); q.value = st.q; }
   suivi(); apply(); repere();
+  /* lien direct vers un parcours : ?p=ds-python */
+  const pk = P.get('p') && $$('.pack').find(x => x.dataset.p === P.get('p'));
+  if (pk) { $('#parcours .grp').open = true; pk.open = true; requestAnimationFrame(() => aller(pk)); }
 })();
 </script>
 </body>

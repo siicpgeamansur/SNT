@@ -128,7 +128,7 @@ def verifier(cat, motifs):
     pb = []
     for r in cat['rubriques']:
         for p in r['pages']:
-            if not os.path.exists(os.path.join(RACINE, p['u'])): pb.append(f'{p["u"]} : fichier introuvable')
+            if not os.path.exists(os.path.join(RACINE, p['u'].split('#')[0])): pb.append(f'{p["u"]} : fichier introuvable')
             if p['motif'] not in motifs: pb.append(f'{p["u"]} : motif inconnu « {p["motif"]} »')
     connues = {p['u'] for r in cat['rubriques'] for p in r['pages']}
     for q in cat['parcours']:

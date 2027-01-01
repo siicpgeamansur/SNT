@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Podcasts SNT — SNT en seconde</title>
+<script>(function(){try{var t=localStorage.getItem('sii-theme')||localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--accent:#2E7D32;--at:var(--accent);--bg:#F5F7FA;--surface:#fff;--subtle:#EEF2F6;--fg:#1E293B;--fg2:#475569;--muted:#64748B;--line:#DCE3EC;--shadow:0 1px 4px rgba(15,35,60,.06)}
+[data-theme="dark"]{--at:color-mix(in srgb,var(--accent) 55%,#fff);--bg:#0d1014;--surface:#151a20;--subtle:#1e252d;--fg:#eef2f6;--fg2:#b3bdc8;--muted:#8794a1;--line:#2a333d;--shadow:0 1px 4px rgba(0,0,0,.5);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--fg)}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 1.25rem}
+.top{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:2px solid var(--accent)}
+.top .wrap{display:flex;align-items:center;gap:1rem;min-height:60px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand b{display:block;font-size:1.05rem;line-height:1.1}
+.brand small{display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--at)}
+.back{margin-left:auto;font-weight:600;font-size:.92rem;color:var(--at);text-decoration:none;padding:.4rem .6rem;border-radius:7px}
+.back:hover{background:var(--subtle)}
+.ib{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.hero{color:#fff;background:linear-gradient(135deg,#1B5E20 0%,#2E7D32 55%,#00796B 100%);border-radius:12px;padding:1.3rem 1.4rem;margin-top:1.4rem}
+.hero small{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.hero h1{font-size:1.7rem;line-height:1.2;margin:.1rem 0 .3rem}
+.player{position:sticky;top:62px;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:.9rem 1rem;margin:1.2rem 0}
+.player b{display:block;min-height:1.4em;margin-bottom:.5rem}
+audio{width:100%}
+ol{list-style:none;display:grid;gap:.7rem;margin-bottom:2.5rem}
+li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;box-shadow:var(--shadow);padding:.35rem .5rem .6rem}
+.ep{display:flex;align-items:center;gap:.8rem;width:100%;background:none;border:0;text-align:left;cursor:pointer;padding:.5rem;border-radius:8px}
+.ep:hover{background:var(--subtle)}
+.n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-weight:700}
+.tx{flex:1}.tx b{display:block;line-height:1.3}.tx small{color:var(--muted);font-size:.86rem}
+.du{flex:none;font-size:.85rem;color:var(--muted)}
+.at{display:inline-block;margin-left:3.2rem;font-size:.85rem;font-weight:600;color:var(--at);text-decoration:none}
+.at:hover{text-decoration:underline}
+li.on{outline:2px solid var(--c)}
+li.on .tx b{color:var(--c)}
+[data-theme="dark"] li.on .tx b{color:color-mix(in srgb,var(--c) 55%,#fff)}
+p.note{color:var(--fg2);font-size:.92rem;margin:.2rem 0 1rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span aria-hidden="true" style="font-size:1.8rem">🎧</span><span><b>SNT en seconde</b><small>Podcasts</small></span></a>
+  <a class="back" href="index.html">← Toutes les activités</a>
+  <button class="ib" id="theme" type="button" aria-label="Changer de thème" title="Changer de thème">◐</button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <small>Écouter pour comprendre</small>
+    <h1>Les podcasts de SNT</h1>
+    <p>Un épisode par thème du programme, à écouter avant ou après l’atelier. Chacun se termine par un point de Python.</p>
+  </section>
+  <div class="player" aria-live="polite">
+    <b id="titre">Choisissez un épisode</b>
+    <audio id="lecteur" controls preload="none"></audio>
+  </div>
+  <p class="note">Les épisodes sur les réseaux sociaux et les objets connectés arrivent bientôt.</p>
+  <ol>
+    <li id="ep1" style="--c:#2E7D32">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/Episode_01_Du_code_binaire_au_crash_d_Ariane_5.m4a" data-t="Épisode 1 — Du code binaire au crash d'Ariane 5">
+        <span class="n">1</span>
+        <span class="tx"><b>Du code binaire au crash d'Ariane 5</b><small>Penser comme une machine (bases) · Python : Variables, types de base et opérations</small></span>
+        <span class="du">19 min</span>
+      </button>
+      <a class="at" href="activite_snt_representation_nombres.html">Atelier : Représentation des nombres →</a>
+    </li>
+    <li id="ep2" style="--c:#0070B8">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/Episode_02_La_realite_materielle_du_reseau_Internet.m4a" data-t="Épisode 2 — La réalité matérielle du réseau Internet">
+        <span class="n">2</span>
+        <span class="tx"><b>La réalité matérielle du réseau Internet</b><small>Internet · Python : Listes et indexation</small></span>
+        <span class="du">15 min</span>
+      </button>
+      <a class="at" href="activite_snt_internet.html">Atelier : Internet →</a>
+    </li>
+    <li id="ep3" style="--c:#3949AB">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/Episode_03_Sous_le_capot_du_Web.m4a" data-t="Épisode 3 — Sous le capot du Web">
+        <span class="n">3</span>
+        <span class="tx"><b>Sous le capot du Web</b><small>Le Web · Python : Chaînes de caractères (split, recherche)</small></span>
+        <span class="du">22 min</span>
+      </button>
+      <a class="at" href="activite_snt_Web.html">Atelier : Web →</a>
+    </li>
+    <li id="ep4" style="--c:#5D4037">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/Episode_04_Des_horloges_atomiques_a_notre_point_bleu.m4a" data-t="Épisode 4 — Des horloges atomiques à notre point bleu">
+        <span class="n">4</span>
+        <span class="tx"><b>Des horloges atomiques à notre point bleu</b><small>Cartographie et GPS · Python : Conditions (if / elif / else) et booléens</small></span>
+        <span class="du">12 min</span>
+      </button>
+      <a class="at" href="activite_snt_carte_GPS.html">Atelier : Cartographie et GPS →</a>
+    </li>
+    <li id="ep5" style="--c:#C2185B">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/Episode_05_Du_fichier_CSV_au_langage_SQL.m4a" data-t="Épisode 5 — Du fichier CSV au langage SQL">
+        <span class="n">5</span>
+        <span class="tx"><b>Du fichier CSV au langage SQL</b><small>Données structurées · Python : Dictionnaires et boucle for simple</small></span>
+        <span class="du">18 min</span>
+      </button>
+      <a class="at" href="activite_snt_donnees_structurees.html">Atelier : Données structurées →</a>
+    </li>
+    <li id="ep6" style="--c:#E65100">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/Episode_06_Des_photons_aux_pixels_de_nos_smartphones.m4a" data-t="Épisode 6 — Des photons aux pixels de nos smartphones">
+        <span class="n">6</span>
+        <span class="tx"><b>Des photons aux pixels de nos smartphones</b><small>Photographie numérique · Python : Tableaux 2D, tuples RVB et boucles imbriquées</small></span>
+        <span class="du">19 min</span>
+      </button>
+      <a class="at" href="activite_snt_photographie_numerique.html">Atelier : Photographie numérique →</a>
+    </li>
+  </ol>
+</main>
+<script>
+  const lecteur = document.getElementById('lecteur'), titre = document.getElementById('titre');
+  const eps = [...document.querySelectorAll('.ep')];
+  function choisir(b, jouer) {
+    document.querySelectorAll('li.on').forEach(l => l.classList.remove('on'));
+    b.closest('li').classList.add('on');
+    titre.textContent = b.dataset.t;
+    lecteur.src = b.dataset.src;
+    if (jouer) lecteur.play().catch(() => {});
+  }
+  eps.forEach(b => b.addEventListener('click', () => { choisir(b, true); history.replaceState(null, '', '#' + b.closest('li').id); }));
+  lecteur.addEventListener('ended', () => {
+    const i = eps.findIndex(b => b.closest('li').classList.contains('on'));
+    if (i >= 0 && i < eps.length - 1) { choisir(eps[i + 1], true); history.replaceState(null, '', '#' + eps[i + 1].closest('li').id); }
+  });
+  function depuisAncre() {
+    const li = location.hash && document.getElementById(location.hash.slice(1));
+    if (li && li.querySelector('.ep')) { choisir(li.querySelector('.ep'), false); li.scrollIntoView({ block: 'center' }); }
+  }
+  depuisAncre(); window.addEventListener('hashchange', depuisAncre);
+  document.getElementById('theme').addEventListener('click', () => {
+    const d = document.documentElement.getAttribute('data-theme') !== 'dark';
+    if (d) document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+    try { localStorage.setItem('sii-theme', d ? 'dark' : 'light'); localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+  });
+</script>
+</body>
+</html>

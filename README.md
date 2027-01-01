@@ -14,6 +14,10 @@
 
 > ⭐ **Repère pour les élèves** : dans les pages, ce qui porte une étoile **★** (section du cours, encadré violet « Pour aller plus loin », atelier, consigne ou question) **n'est pas exigible en seconde**. Ce sont des notions vues plus tard en spécialité NSI, pour les curieux. Tout ce qui n'a pas d'étoile est l'essentiel à maîtriser. Dans la vue **Quiz**, une case permet de n'afficher que les questions essentielles.
 
+### 🎧 Podcasts
+
+Six épisodes audio, un par thème, chacun terminé par un point de Python : [podcasts_snt.html](https://siicpgeamansur.github.io/SNT/podcasts_snt.html). Chaque épisode a aussi sa carte dans la rubrique de son thème. Les audios sont hébergés dans le dépôt `podcasts` (`audio/SNT/`) ; la page n'est pas référencée sur Google.
+
 ### 🧪 Apprendre Python
 
 | Page | Contenu |

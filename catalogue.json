@@ -17,17 +17,6 @@
      "action": "Ouvrir l’activité"
     },
     {
-     "t": "TP Python",
-     "u": "TP_SNT_Python_fonctions_vEleve.pdf",
-     "d": "Conditions, boucles, fonctions et listes : le sujet du TP, à lire ou à imprimer.",
-     "motif": "livre",
-     "icone": "📄",
-     "type": "TP (PDF)",
-     "repere": "Toute l’année",
-     "action": "Ouvrir le PDF",
-     "texte": "TP de SNT. Programmer en Python. Conditions if elif else, boucles for et while, fonctions def return, listes. Jeu de données."
-    },
-    {
      "t": "Représentation des nombres",
      "u": "activite_snt_representation_nombres.html",
      "d": "Binaire, hexadécimal, code Gray : comment un ordinateur représente les nombres.",
@@ -172,6 +161,66 @@
      "motif": "journal",
      "icone": "📰",
      "type": "TP Web 2",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Pokémon : le Pokédex en fichier",
+     "u": "tp_donnees_1_pokemon.html",
+     "d": "Lire un fichier CSV, filtrer, calculer, nettoyer.",
+     "motif": "pokedex",
+     "icone": "📕",
+     "type": "TP Données 1",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Pokémon : le tournoi de la Ligue",
+     "u": "tp_donnees_2_pokemon.html",
+     "d": "Trier, croiser deux tables, établir un classement.",
+     "motif": "podium",
+     "icone": "🏆",
+     "type": "TP Données 2",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Naruto : les liens du village",
+     "u": "tp_reseaux_1_naruto.html",
+     "d": "Le graphe des amis et des abonnés.",
+     "motif": "shuriken",
+     "icone": "🍥",
+     "type": "TP Réseaux sociaux 1",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Naruto : la rumeur du village",
+     "u": "tp_reseaux_2_naruto.html",
+     "d": "Recommandations, rumeur, fil d’actualité, publicité.",
+     "motif": "megaphone",
+     "icone": "📢",
+     "type": "TP Réseaux sociaux 2",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Le Seigneur des Anneaux : la carte de Gandalf",
+     "u": "tp_gps_1_seigneur_des_anneaux.html",
+     "d": "Coordonnées, distances, échelle et satellites.",
+     "motif": "parchemincarte",
+     "icone": "🗺️",
+     "type": "TP GPS 1",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Le Seigneur des Anneaux : la route du Mordor",
+     "u": "tp_gps_2_seigneur_des_anneaux.html",
+     "d": "Itinéraires, trajet le plus court et trace GPS.",
+     "motif": "volcan",
+     "icone": "🌋",
+     "type": "TP GPS 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
     }
@@ -346,7 +395,7 @@
   {
    "id": "coder-les-themes",
    "t": "Coder les thèmes de SNT",
-   "d": "À faire après « Apprendre Python » : les nombres, Internet, puis le Web.",
+   "d": "À faire après « Apprendre Python » : les nombres, Internet, le Web, les données, les réseaux sociaux, puis le GPS.",
    "icone": "🧭",
    "nom": "TP par thème",
    "couleur": "#5D4037",
@@ -357,20 +406,25 @@
     "tp_internet_1_one_piece.html",
     "tp_internet_2_one_piece.html",
     "tp_web_1_harry_potter.html",
-    "tp_web_2_harry_potter.html"
+    "tp_web_2_harry_potter.html",
+    "tp_donnees_1_pokemon.html",
+    "tp_donnees_2_pokemon.html",
+    "tp_reseaux_1_naruto.html",
+    "tp_reseaux_2_naruto.html",
+    "tp_gps_1_seigneur_des_anneaux.html",
+    "tp_gps_2_seigneur_des_anneaux.html"
    ]
   },
   {
    "id": "ds-python",
    "t": "Préparer le DS de Python",
-   "d": "Revoir les notions, refaire le TP, puis se tester avec des questions corrigées.",
+   "d": "Revoir les notions, puis se tester avec des questions corrigées.",
    "icone": "🐍",
    "nom": "Python",
    "couleur": "#2E7D32",
    "motif": "accolades",
    "etapes": [
     "activite_snt_python.html",
-    "TP_SNT_Python_fonctions_vEleve.pdf",
     "entrainement_snt_interro_ds.html"
    ]
   },

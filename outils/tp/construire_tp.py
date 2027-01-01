@@ -90,7 +90,7 @@ def construire(nom):
                 if dep and not b['bug']:
                     try: compile(dep, 'depart', 'exec')
                     except SyntaxError as x: sys.exit(f'{nom} {i} : code de départ invalide : {x}\n{dep}')
-                if dep and b['mode'] == 'code' and not b['direct'] and 'while ...' not in dep:   # « while ... » ne s’arrête jamais
+                if dep and b['mode'] == 'code' and not b['direct'] and not b['bug'] and 'while ...' not in dep:   # « while ... » ne s’arrête jamais
                     try: s = norme(sortie(b['depart'], base, cas))
                     except BaseException: s = ''
                     if s == n: avert.append(f'{i} poste {poste} : le code de départ donne déjà la réponse')

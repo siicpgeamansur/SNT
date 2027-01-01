@@ -19,7 +19,6 @@
 | Activité | Description |
 |---|---|
 | 🐍 [Python](https://siicpgeamansur.github.io/SNT/activite_snt_python.html) | Les notions de Python utiles toute l'année |
-| 🐍 [TP Python](https://siicpgeamansur.github.io/SNT/TP_SNT_Python_fonctions_vEleve.pdf) | Fonctions, boucles, ... pour préparer le DS de décembre |
 | 🔢 [Représentation des nombres](https://siicpgeamansur.github.io/SNT/activite_snt_representation_nombres.html) | Comment un ordinateur représente les nombres (binaire, hexadécimal, code Gray…) |
 
 ### 🧪 Apprendre Python : six TP en ligne
@@ -45,6 +44,12 @@ Chaque TP dure 1 h, plus 30 min ★ pour aller plus loin. L'élève programme su
 | 🧭 [TP Internet 2 · One Piece : sur la route de Grand Line](https://siicpgeamansur.github.io/SNT/tp_internet_2_one_piece.html) | DNS et routage, avec les dictionnaires. |
 | 🦉 [TP Web 1 · Harry Potter : la bibliothèque enchantée](https://siicpgeamansur.github.io/SNT/tp_web_1_harry_potter.html) | URL, HTML et faux sites : chercher dans un texte. |
 | 📰 [TP Web 2 · Harry Potter : la Gazette du sorcier](https://siicpgeamansur.github.io/SNT/tp_web_2_harry_potter.html) | Fabriquer une page, un serveur et un moteur de recherche. |
+| 📕 [TP Données 1 · Pokémon : le Pokédex en fichier](https://siicpgeamansur.github.io/SNT/tp_donnees_1_pokemon.html) | Lire un fichier CSV, filtrer, calculer, nettoyer. |
+| 🏆 [TP Données 2 · Pokémon : le tournoi de la Ligue](https://siicpgeamansur.github.io/SNT/tp_donnees_2_pokemon.html) | Trier, croiser deux tables, établir un classement. |
+| 🍥 [TP Réseaux sociaux 1 · Naruto : les liens du village](https://siicpgeamansur.github.io/SNT/tp_reseaux_1_naruto.html) | Le graphe des amis et des abonnés. |
+| 📢 [TP Réseaux sociaux 2 · Naruto : la rumeur du village](https://siicpgeamansur.github.io/SNT/tp_reseaux_2_naruto.html) | Recommandations, rumeur, fil d’actualité, publicité. |
+| 🗺️ [TP GPS 1 · Le Seigneur des Anneaux : la carte de Gandalf](https://siicpgeamansur.github.io/SNT/tp_gps_1_seigneur_des_anneaux.html) | Coordonnées, distances, échelle et satellites. |
+| 🌋 [TP GPS 2 · Le Seigneur des Anneaux : la route du Mordor](https://siicpgeamansur.github.io/SNT/tp_gps_2_seigneur_des_anneaux.html) | Itinéraires, trajet le plus court et trace GPS. |
 
 Même fonctionnement que les TP d'initiation, à faire ensuite et dans cet ordre.
 

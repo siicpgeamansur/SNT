@@ -102,7 +102,7 @@
    "id": "tp-themes",
    "titre": "Coder les thèmes de SNT",
    "couleur": "#5D4037",
-   "desc": "Deux TP Python pour chacun des sept thèmes du programme, après les TP d’initiation.",
+   "desc": "Deux TP Python pour chacun des sept thèmes du programme, puis un grand bilan.",
    "pages": [
     {
      "t": "Tintin : le calculateur de la fusée",
@@ -261,6 +261,16 @@
      "motif": "relais",
      "icone": "📡",
      "type": "TP Objets connectés 2",
+     "repere": "1 h + 30 min ★",
+     "action": "Commencer le TP"
+    },
+    {
+     "t": "Le portail des mondes : le grand bilan",
+     "u": "tp_python_7_multivers.html",
+     "d": "Un défi par thème de l’année, avec les héros de tous les univers.",
+     "motif": "portail",
+     "icone": "🌀",
+     "type": "TP 7",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
     }
@@ -435,7 +445,7 @@
   {
    "id": "coder-les-themes",
    "t": "Coder les thèmes de SNT",
-   "d": "À faire après « Apprendre Python » : les nombres, puis les sept thèmes du programme, à raison de deux TP par thème.",
+   "d": "À faire après « Apprendre Python » : les nombres, deux TP pour chacun des sept thèmes du programme, puis le grand bilan.",
    "icone": "🧭",
    "nom": "TP par thème",
    "couleur": "#5D4037",
@@ -456,7 +466,8 @@
     "tp_photo_1_asterix.html",
     "tp_photo_2_asterix.html",
     "tp_objets_1_zombies.html",
-    "tp_objets_2_zombies.html"
+    "tp_objets_2_zombies.html",
+    "tp_python_7_multivers.html"
    ]
   },
   {

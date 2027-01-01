@@ -54,6 +54,7 @@ Chaque TP dure 1 h, plus 30 min ★ pour aller plus loin. L'élève programme su
 | 🔍 [TP Photo 2 · Astérix : l’image truquée](https://siicpgeamansur.github.io/SNT/tp_photo_2_asterix.html) | Compression, métadonnées, flou et contours. |
 | 🚨 [TP Objets connectés 1 · Zombies : le refuge automatique](https://siicpgeamansur.github.io/SNT/tp_objets_1_zombies.html) | Capteurs, alarme, thermostat et autonomie. |
 | 📡 [TP Objets connectés 2 · Zombies : le réseau des survivants](https://siicpgeamansur.github.io/SNT/tp_objets_2_zombies.html) | Messages, réseaux sans fil, vie privée et sécurité. |
+| 🌀 [TP 7 · Le portail des mondes : le grand bilan](https://siicpgeamansur.github.io/SNT/tp_python_7_multivers.html) | Un défi par thème de l’année, avec les héros de tous les univers. |
 
 Même fonctionnement que les TP d'initiation, à faire ensuite et dans cet ordre.
 

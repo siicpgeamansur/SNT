@@ -144,6 +144,16 @@ def carte(r, p):
             f'<h4><a class="lk" href="{e(p["u"])}">{e(p["t"])}</a></h4><p>{e(p["d"])}</p><div class="hit"></div>'
             f'<div class="go"><span class="act">{e(p["action"])}{ARROW}</span>{COEUR}{STATUT}</div></article>')
 
+LECTURE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>'
+
+def ligne(r, p):
+    """épisode de podcast : une ligne de liste de lecture (comme sur l'accueil CPGE)"""
+    num = p['u'].split('#ep')[-1]
+    return (f'<div class="card row" data-k="{e(p["u"])}" data-disc="{r["id"]}" style="--c:{e(p.get("couleur") or r["couleur"])}">'
+            f'<span class="play">{LECTURE}</span><span class="num">{e(num)}</span>'
+            f'<div class="rt"><h4><a class="lk" href="{e(p["u"])}" title="{e(p["t"])}">{e(p["t"])}</a></h4><p>{e(p["d"])}</p><div class="hit"></div></div>'
+            f'<span class="tag d">{e(p.get("theme", ""))}</span><span class="dur">{e(p["repere"])}</span>{COEUR}{STATUT}</div>')
+
 def rendu_parcours(cat):
     pages = {p['u']: p for r in cat['rubriques'] for p in r['pages']}
     h = ['<section class="dom" id="parcours" style="--c:#0F766E"><details class="grp" data-id="parcours" open><summary><h2>Parcours guidés</h2>'
@@ -169,7 +179,8 @@ def rendu(cat):
         cartes.append(f'<section class="dom" id="{i}" data-disc="{i}" style="--c:{c}"><details class="grp" data-id="{i}" style="--c:{c}" open>'
                       f'<summary><h2>{t}</h2><span class="sd">{e(r["desc"])}</span></summary>'
                       f'<div class="prog"><span class="pbar" aria-hidden="true"><i class="v"></i><i class="f"></i></span><span class="ptxt">0 / {n} exploré</span></div>'
-                      '<div class="grid">\n' + '\n'.join(carte(r, p) for p in r['pages']) + '\n</div></details></section>')
+                      + ('<div class="list">\n' + '\n'.join(ligne(r, p) for p in r['pages']) if r['id'] == 'podcasts' else
+                       '<div class="grid">\n' + '\n'.join(carte(r, p) for p in r['pages'])) + '\n</div></details></section>')
     total = sum(len(r['pages']) for r in cat['rubriques'])
     out = (modele.replace('<!--NAV-->', ''.join(nav)).replace('<!--SAUTS-->', ''.join(sauts)).replace('<!--CARDS-->', '\n'.join(cartes))
            .replace('/*DISC*/{}', json.dumps(disc, ensure_ascii=False))

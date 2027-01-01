@@ -576,20 +576,6 @@
    ]
   },
   {
-   "id": "ouvrir-un-site",
-   "t": "Que se passe-t-il quand on ouvre un site ?",
-   "d": "Du réseau à la page affichée, puis son propre réseau local.",
-   "icone": "🌍",
-   "nom": "Web et Internet",
-   "couleur": "#0070B8",
-   "motif": "globe",
-   "etapes": [
-    "activite_snt_internet.html",
-    "activite_snt_Web.html",
-    "activite_snt_lan.html"
-   ]
-  },
-  {
    "id": "revision-annee",
    "t": "Réviser toute l’année",
    "d": "Les sept thèmes du programme, puis l’escape game pour finir.",

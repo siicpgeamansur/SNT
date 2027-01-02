@@ -43,6 +43,8 @@ li{background:var(--surface);border:1px solid var(--line);border-left:5px solid 
 li.on{outline:2px solid var(--c)}
 li.on .tx b{color:var(--c)}
 [data-theme="dark"] li.on .tx b{color:color-mix(in srgb,var(--c) 55%,#fff)}
+h2.hsh{font-size:1.15rem;margin:1.6rem 0 .6rem}
+.n{font-size:.9rem}
 p.note{color:var(--fg2);font-size:.92rem;margin:.2rem 0 1rem}
 </style>
 </head>
@@ -56,14 +58,13 @@ p.note{color:var(--fg2);font-size:.92rem;margin:.2rem 0 1rem}
   <section class="hero">
     <small>Écouter pour comprendre</small>
     <h1>Les podcasts de SNT</h1>
-    <p>Un épisode par thème du programme, à écouter avant ou après l’atelier. Chacun se termine par un point de Python.</p>
+    <p>Un épisode par thème du programme, à écouter avant ou après l’atelier, puis une synthèse et des hors-séries.</p>
   </section>
   <div class="player" aria-live="polite">
     <b id="titre">Choisissez un épisode</b>
     <audio id="lecteur" controls preload="none"></audio>
   </div>
-  <p class="note">Les épisodes sur les réseaux sociaux et les objets connectés arrivent bientôt.</p>
-  <ol>
+    <ol>
     <li id="ep1" style="--c:#2E7D32">
       <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/Episode_01_Du_code_binaire_au_crash_d_Ariane_5.m4a" data-t="Épisode 1 — Du code binaire au crash d'Ariane 5">
         <span class="n">1</span>
@@ -111,6 +112,67 @@ p.note{color:var(--fg2);font-size:.92rem;margin:.2rem 0 1rem}
         <span class="du">19 min</span>
       </button>
       <a class="at" href="activite_snt_photographie_numerique.html">Atelier : Photographie numérique →</a>
+    </li>
+    <li id="ep7" style="--c:#8E24AA">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/Episode_07_La_theorie_des_graphes_derriere_le_scroll.m4a" data-t="Épisode 7 — La théorie des graphes derrière le scroll">
+        <span class="n">7</span>
+        <span class="tx"><b>La théorie des graphes derrière le scroll</b><small>Réseaux sociaux</small></span>
+        <span class="du">25 min</span>
+      </button>
+      <a class="at" href="activite_snt_reseaux_sociaux.html">Atelier : Réseaux sociaux →</a>
+    </li>
+    <li id="ep8" style="--c:#B3261E">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/Episode_08_L_informatique_embarquee_des_montres_aux_metros.m4a" data-t="Épisode 8 — L’informatique embarquée, des montres aux métros">
+        <span class="n">8</span>
+        <span class="tx"><b>L’informatique embarquée, des montres aux métros</b><small>Objets connectés</small></span>
+        <span class="du">21 min</span>
+      </button>
+      <a class="at" href="activite_snt_objets_connectes.html">Atelier : Objets connectés →</a>
+    </li>
+    <li id="ep9" style="--c:#00838F">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/Episode_09_La_vraie_mecanique_derriere_nos_ecrans.m4a" data-t="Épisode 9 — La vraie mécanique derrière nos écrans">
+        <span class="n">9</span>
+        <span class="tx"><b>La vraie mécanique derrière nos écrans</b><small>Épisode de synthèse</small></span>
+        <span class="du">16 min</span>
+      </button>
+    </li>
+  </ol>
+  <h2 class="hsh">Hors-séries</h2>
+  <ol>
+    <li id="hs1" style="--c:#00838F">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/HorsSerie_01_La_realite_materielle_derriere_nos_ecrans.m4a" data-t="Hors-série 1 — La réalité matérielle derrière nos écrans">
+        <span class="n">HS1</span>
+        <span class="tx"><b>La réalité matérielle derrière nos écrans</b><small>Hors-série</small></span>
+        <span class="du">17 min</span>
+      </button>
+    </li>
+    <li id="hs2" style="--c:#00838F">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/HorsSerie_02_Ce_que_cache_vraiment_votre_telephone.m4a" data-t="Hors-série 2 — Ce que cache vraiment votre téléphone">
+        <span class="n">HS2</span>
+        <span class="tx"><b>Ce que cache vraiment votre téléphone</b><small>Hors-série</small></span>
+        <span class="du">24 min</span>
+      </button>
+    </li>
+    <li id="hs3" style="--c:#00838F">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/HorsSerie_03_Le_voyage_physique_d_une_photo_envoyee.m4a" data-t="Hors-série 3 — Le voyage physique d’une photo envoyée">
+        <span class="n">HS3</span>
+        <span class="tx"><b>Le voyage physique d’une photo envoyée</b><small>Hors-série</small></span>
+        <span class="du">18 min</span>
+      </button>
+    </li>
+    <li id="hs4" style="--c:#00838F">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/HorsSerie_04_Les_probabilites_derriere_l_illusion_d_intelligence.m4a" data-t="Hors-série 4 — Les probabilités derrière l’illusion d’intelligence">
+        <span class="n">HS4</span>
+        <span class="tx"><b>Les probabilités derrière l’illusion d’intelligence</b><small>Hors-série</small></span>
+        <span class="du">15 min</span>
+      </button>
+    </li>
+    <li id="hs5" style="--c:#00838F">
+      <button type="button" class="ep" data-src="https://siicpgeamansur.github.io/podcasts/audio/SNT/HorsSerie_05_Du_capteur_photo_au_fil_d_actualite.m4a" data-t="Hors-série 5 — Du capteur photo au fil d’actualité">
+        <span class="n">HS5</span>
+        <span class="tx"><b>Du capteur photo au fil d’actualité</b><small>Hors-série</small></span>
+        <span class="du">18 min</span>
+      </button>
     </li>
   </ol>
 </main>

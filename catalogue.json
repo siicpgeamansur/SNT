@@ -314,6 +314,17 @@
      "type": "TP Réseaux sociaux 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
+    },
+    {
+     "t": "La théorie des graphes derrière le scroll",
+     "u": "podcasts_snt.html#ep7",
+     "motif": "casque",
+     "icone": "🎧",
+     "repere": "25 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT Épisode 7 — La théorie des graphes derrière le scroll.",
+     "d": "Podcast du thème réseaux sociaux.",
+     "type": "Podcast 7"
     }
    ],
    "court": "Réseaux sociaux"
@@ -453,6 +464,17 @@
      "type": "TP Objets connectés 2",
      "repere": "1 h + 30 min ★",
      "action": "Commencer le TP"
+    },
+    {
+     "t": "L’informatique embarquée, des montres aux métros",
+     "u": "podcasts_snt.html#ep8",
+     "motif": "casque",
+     "icone": "🎧",
+     "repere": "21 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT Épisode 8 — L’informatique embarquée, des montres aux métros.",
+     "d": "Podcast du thème objets connectés.",
+     "type": "Podcast 8"
     }
    ],
    "court": "Objets"
@@ -520,7 +542,7 @@
    "id": "podcasts",
    "titre": "Podcasts",
    "couleur": "#00838F",
-   "desc": "Un épisode audio par thème, chacun terminé par un point de Python. Réseaux sociaux et objets connectés : bientôt.",
+   "desc": "Un épisode audio par thème, une synthèse et des hors-séries.",
    "pages": [
     {
      "t": "Du code binaire au crash d'Ariane 5",
@@ -599,6 +621,118 @@
      "texte": "Podcast SNT épisode 6 : Des photons aux pixels de nos smartphones. Capteur, pixels et couleurs, puis tableaux 2D et boucles imbriquées en Python.",
      "theme": "La photographie numérique",
      "couleur": "#E65100"
+    },
+    {
+     "t": "La théorie des graphes derrière le scroll",
+     "u": "podcasts_snt.html#ep7",
+     "motif": "casque",
+     "icone": "🎧",
+     "repere": "25 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT Épisode 7 — La théorie des graphes derrière le scroll.",
+     "d": "Thème : Réseaux sociaux",
+     "type": "Podcast 7",
+     "num": "7",
+     "theme": "Les réseaux sociaux",
+     "couleur": "#8E24AA"
+    },
+    {
+     "t": "L’informatique embarquée, des montres aux métros",
+     "u": "podcasts_snt.html#ep8",
+     "motif": "casque",
+     "icone": "🎧",
+     "repere": "21 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT Épisode 8 — L’informatique embarquée, des montres aux métros.",
+     "d": "Thème : Objets connectés",
+     "type": "Podcast 8",
+     "num": "8",
+     "theme": "Les objets connectés",
+     "couleur": "#B3261E"
+    },
+    {
+     "t": "La vraie mécanique derrière nos écrans",
+     "u": "podcasts_snt.html#ep9",
+     "motif": "casque",
+     "icone": "🎧",
+     "repere": "16 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT Épisode 9 — La vraie mécanique derrière nos écrans.",
+     "d": "Épisode de synthèse",
+     "type": "Podcast 9",
+     "num": "9",
+     "theme": "Synthèse",
+     "couleur": "#00838F"
+    },
+    {
+     "t": "La réalité matérielle derrière nos écrans",
+     "u": "podcasts_snt.html#hs1",
+     "motif": "casque",
+     "icone": "🎧",
+     "repere": "17 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT Hors-série 1 — La réalité matérielle derrière nos écrans.",
+     "d": "Hors-série",
+     "type": "Hors-série 1",
+     "num": "HS1",
+     "theme": "Hors-série",
+     "couleur": "#00838F"
+    },
+    {
+     "t": "Ce que cache vraiment votre téléphone",
+     "u": "podcasts_snt.html#hs2",
+     "motif": "casque",
+     "icone": "🎧",
+     "repere": "24 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT Hors-série 2 — Ce que cache vraiment votre téléphone.",
+     "d": "Hors-série",
+     "type": "Hors-série 2",
+     "num": "HS2",
+     "theme": "Hors-série",
+     "couleur": "#00838F"
+    },
+    {
+     "t": "Le voyage physique d’une photo envoyée",
+     "u": "podcasts_snt.html#hs3",
+     "motif": "casque",
+     "icone": "🎧",
+     "repere": "18 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT Hors-série 3 — Le voyage physique d’une photo envoyée.",
+     "d": "Hors-série",
+     "type": "Hors-série 3",
+     "num": "HS3",
+     "theme": "Hors-série",
+     "couleur": "#00838F"
+    },
+    {
+     "t": "Les probabilités derrière l’illusion d’intelligence",
+     "u": "podcasts_snt.html#hs4",
+     "motif": "casque",
+     "icone": "🎧",
+     "repere": "15 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT Hors-série 4 — Les probabilités derrière l’illusion d’intelligence.",
+     "d": "Hors-série",
+     "type": "Hors-série 4",
+     "num": "HS4",
+     "theme": "Hors-série",
+     "couleur": "#00838F"
+    },
+    {
+     "t": "Du capteur photo au fil d’actualité",
+     "u": "podcasts_snt.html#hs5",
+     "motif": "casque",
+     "icone": "🎧",
+     "repere": "18 min",
+     "action": "Écouter l’épisode",
+     "texte": "Podcast SNT Hors-série 5 — Du capteur photo au fil d’actualité.",
+     "d": "Hors-série",
+     "type": "Hors-série 5",
+     "num": "HS5",
+     "theme": "Hors-série",
+     "couleur": "#00838F"
     }
    ],
    "court": "🎧 Podcasts"

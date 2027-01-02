@@ -148,7 +148,7 @@ LECTURE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6
 
 def ligne(r, p):
     """épisode de podcast : une ligne de liste de lecture (comme sur l'accueil CPGE)"""
-    num = p['u'].split('#ep')[-1]
+    num = p.get('num') or p['u'].split('#ep')[-1]
     return (f'<div class="card row" data-k="{e(p["u"])}" data-disc="{r["id"]}" style="--c:{e(p.get("couleur") or r["couleur"])}">'
             f'<span class="play">{LECTURE}</span><span class="num">{e(num)}</span>'
             f'<div class="rt"><h4><a class="lk" href="{e(p["u"])}" title="{e(p["t"])}">{e(p["t"])}</a></h4><p>{e(p["d"])}</p><div class="hit"></div></div>'

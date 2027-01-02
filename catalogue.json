@@ -555,7 +555,17 @@
      "type": "Atelier",
      "repere": "Bonus",
      "action": "Jouer"
-    },
+    }
+   ],
+   "court": "S’entraîner"
+  },
+  {
+   "id": "culture",
+   "titre": "Culture scientifique",
+   "couleur": "#AD5B00",
+   "desc": "Pour le plaisir de comprendre : codes, sons, drones et ponts, dès la seconde.",
+   "court": "Culture",
+   "pages": [
     {
      "t": "Codes secrets",
      "u": "codes_secrets.html",
@@ -563,7 +573,7 @@
      "motif": "enigma",
      "icone": "🔐",
      "type": "Atelier",
-     "repere": "Bonus",
+     "repere": "Dès la seconde",
      "action": "Commencer"
     },
     {
@@ -573,7 +583,7 @@
      "motif": "planeur",
      "icone": "👾",
      "type": "Atelier",
-     "repere": "Bonus",
+     "repere": "Dès la seconde",
      "action": "Commencer"
     },
     {
@@ -583,19 +593,9 @@
      "motif": "spectre",
      "icone": "🎵",
      "type": "Atelier",
-     "repere": "Bonus",
+     "repere": "Dès la seconde",
      "action": "Commencer"
-    }
-   ],
-   "court": "S’entraîner"
-  },
-  {
-   "id": "si",
-   "titre": "Découvrir les sciences de l’ingénieur",
-   "couleur": "#AD5B00",
-   "desc": "Piloter, construire, comprendre les échecs : le métier d’ingénieur en trois simulations.",
-   "court": "Ingénieur",
-   "pages": [
+    },
     {
      "t": "Faites tenir le drone",
      "u": "faites_tenir_le_drone.html",

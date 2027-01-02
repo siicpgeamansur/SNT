@@ -545,6 +545,16 @@
      "type": "Atelier",
      "repere": "Bonus",
      "action": "Commencer"
+    },
+    {
+     "t": "Jeu de Hex",
+     "u": "jeu_de_hex.html",
+     "d": "Jouer contre l'ordinateur ou à deux, apprendre la stratégie, puis comprendre comment une machine choisit ses coups.",
+     "motif": "hex",
+     "icone": "🧩",
+     "type": "Atelier",
+     "repere": "Bonus",
+     "action": "Jouer"
     }
    ],
    "court": "S’entraîner"

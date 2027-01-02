@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('sii-theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<title>Jeu de Hex : jouer en ligne contre l'ordinateur, stratégie et algorithmes (SNT bonus)</title>
+<meta name="description" content="Jouez au jeu de Hex en ligne contre l'ordinateur (4 niveaux) ou à deux, apprenez la stratégie, relevez des défis et découvrez graphes, parcours et simulations. Bonus SNT, seconde.">
+<link rel="canonical" href="https://siicpgeamansur.github.io/SNT/jeu_de_hex.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jeu de Hex : jouer en ligne contre l'ordinateur, stratégie et algorithmes (SNT bonus)">
+<meta property="og:description" content="Jouez au jeu de Hex en ligne contre l'ordinateur (4 niveaux) ou à deux, apprenez la stratégie, relevez des défis et découvrez graphes, parcours et simulations. Bonus SNT, seconde.">
+<meta property="og:url" content="https://siicpgeamansur.github.io/SNT/jeu_de_hex.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="keywords" content="SNT, seconde, jeu de Hex, Nash, graphe, algorithme, parcours en largeur, Monte-Carlo, bonus">
+<meta name="robots" content="index, follow">
+<meta http-equiv="content-language" content="fr">
+<meta name="theme-color" content="#2e6da4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 1l12.100 7v14L15 29 2.900 22V8z' fill='%231f5fa8'/%3E%3Cpath d='M15 8l6.100 3.500v7L15 22l-6.100-3.500v-7z' fill='%23c0281f'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Jeu de Hex", "description": "Jouez au jeu de Hex en ligne contre l'ordinateur (4 niveaux) ou à deux, apprenez la stratégie, relevez des défis et découvrez graphes, parcours et simulations. Bonus SNT, seconde.", "inLanguage": "fr", "educationalLevel": "Seconde", "learningResourceType": ["Simulation", "Exercice"], "teaches": ["Graphe", "Parcours en largeur", "Simulation Monte-Carlo"], "isAccessibleForFree": true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--font-ui:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',monospace;--bg:#fff;--bar:#eee;--panel:#fff;--panel2:#f1f3f6;--field:#fff;--line:#b9bfc7;--fg:#111;--muted:#5a6068;--accent:#2e6da4;--accent-fg:#fff;--accent-soft:#dcebf8;--accent-ink:#1b4a76;--ok:#1e7a2e;--bad:#c0281f;--plus:#6a3fb5;--plus-soft:#efe8fa;color-scheme:light}
+:root[data-theme=dark]{--bg:#14181d;--bar:#1d232a;--panel:#191e24;--panel2:#212830;--field:#14181d;--line:#3b4551;--fg:#e8ecf0;--muted:#9ba6b2;--accent:#5b9bd5;--accent-fg:#0b1620;--accent-soft:#203449;--accent-ink:#b3d4f2;--ok:#62c673;--bad:#f2766d;--plus:#b99cf0;--plus-soft:#2a2340;color-scheme:dark}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--font-ui)}button,input{font:inherit;color:inherit}.inner{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+#app{height:100%;display:flex;flex-direction:column;min-height:0}.band{background:var(--bar);border-bottom:1px solid var(--line);flex:none}.row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-block:7px}.spacer{flex:1}
+.brand{font-weight:600;font-size:16px;display:flex;gap:9px;align-items:center}.brand small{font-weight:400;color:var(--muted);font-size:13px}
+.files{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font-size:13px;font-weight:500;padding:6px 11px;border:1px solid var(--line);background:var(--panel);border-radius:7px;cursor:pointer;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:var(--accent)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.btn.icon{padding:6px 8px}.btn.icon svg{width:17px;height:17px}.btn[aria-pressed=true]{border-color:var(--accent)}
+.seg{display:flex;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-y:hidden;background:var(--panel);-webkit-overflow-scrolling:touch}.seg button{flex:0 0 auto;border:0;border-right:1px solid var(--line);background:transparent;padding:7px 14px;font-size:13px;white-space:nowrap;cursor:pointer}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.work{flex:1;min-height:0;display:flex;gap:10px;padding-block:10px}#stage{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}#hint{padding:6px 12px;background:var(--bar);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}#scroller{overflow:auto;min-height:0;flex:1}#ws{padding:16px;max-width:1200px;margin:auto}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;margin-bottom:10px}.panel h3{margin:0 0 7px;font-size:15px}.small{font-size:12.5px;color:var(--muted)}
+.goal,.infob{background:var(--accent-soft);color:var(--accent-ink);padding:9px 12px;border-radius:8px;margin:9px 0}.infob.ok{color:var(--ok)}
+.plus{background:var(--plus-soft);border-left:3px solid var(--plus);padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}.plus>b:first-child{color:var(--plus)}
+.canvas3d{position:relative;height:470px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);overflow:hidden;touch-action:none;cursor:grab}.canvas3d:active{cursor:grabbing}.canvas3d canvas{display:block}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;align-items:center}
+.moves{display:grid;grid-template-columns:repeat(6,minmax(42px,1fr));gap:6px}.moves button{padding:8px 4px;font-family:var(--font-mono);font-weight:500;justify-content:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:9px 0}.stat{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel)}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{font:500 13px var(--font-mono)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:12px}
+.fld{display:block;font-size:12.5px;color:var(--muted);margin:7px 0}.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.txt{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field);font-family:var(--font-mono)}
+kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+#act{width:clamp(280px,26vw,360px);border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;min-height:0}#act .head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}#act .body{padding:12px;overflow:auto}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:5px 8px;gap:5px}.tabs button{border:0;background:transparent;padding:6px 9px;color:var(--muted);cursor:pointer}.tabs button[aria-selected=true]{color:var(--fg);border-bottom:2px solid var(--accent)}
+.q{border:1px solid var(--line);border-radius:8px;padding:9px;margin:8px 0}.q p{margin:0 0 4px}.q label{display:block;padding:4px;border-radius:5px;cursor:pointer}.q input{margin-right:7px}.good{background:rgba(30,122,46,.16)}.bad{background:rgba(192,40,31,.16)}.q .expl{font-size:12.5px;margin-top:5px}
+.course{padding:18px;max-width:900px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}.course p,.course li{max-width:78ch}.course .toolbar{align-items:flex-start}.course h2{font-size:25px;margin:4px 0 10px}.course h3{margin-top:24px}
+.formula{font:14px var(--font-mono);padding:10px 12px;background:var(--panel2);border-left:3px solid var(--accent);overflow:auto;margin:12px 0}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:12.5px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:13px;height:13px;border-radius:3px;border:1px solid #0005;flex:none}
+.course,#method{padding:18px;max-width:960px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}#method h2{font-size:25px;margin:4px 0 10px}#method h3{margin-top:22px}#method p,#method li{max-width:80ch}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.fig{margin:0;width:150px;text-align:center;font-size:12px;color:var(--muted)}.fig svg{width:100%;height:auto;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px}.fig figcaption{margin-top:4px;line-height:1.3}
+.memo{background:#fff6d6;color:#5b4300;border-left:3px solid #e0a800;padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}:root[data-theme=dark] .memo{background:#3a3018;color:#f5e2a8}
+.alg{font-weight:500;white-space:nowrap;padding:1px 6px}.try{font-size:12.5px}.trypair{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:5px 7px;background:var(--panel)}.trypair b{font-size:12.5px;margin-right:2px}
+.player{border:1px solid var(--accent);border-radius:10px;padding:10px;margin:10px 0;background:var(--panel);max-width:560px}.phead{display:flex;align-items:center;gap:10px}.phead .small{flex:1}.pview{height:300px;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0;touch-action:none;cursor:grab;background:var(--panel2)}.pview canvas{display:block}.ptoks{font:500 15px var(--font-mono);line-height:1.9;word-spacing:4px}.ptoks span{padding:1px 4px;border-radius:4px;color:var(--muted)}.ptoks span.done{color:var(--fg)}.ptoks span.cur{background:var(--accent);color:var(--accent-fg)}
+.steps{display:flex;flex-direction:column;gap:5px;margin:9px 0}.steps .btn{justify-content:flex-start;font-size:12.5px}.steps .btn.done{color:var(--ok);border-color:var(--ok)}.steps .btn.cur{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.seglist{padding-left:20px;margin:8px 0;font-size:13px;color:var(--fg)}.seglist li{padding:4px 6px;border-radius:6px;margin-bottom:3px}.seglist li.on{background:var(--accent-soft)}
+select.txt{font-family:var(--font-ui)}
+.memo .src{display:block;font-size:12px;margin-top:4px;opacity:.85}.memo .src a{color:inherit}
+.gray-chip{display:inline-block;width:11px;height:11px;border-radius:2px;background:#aeb4bc;vertical-align:-1px}
+.ctable{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}.ctable th,.ctable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ctable th{background:var(--panel2)}
+.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
+@media(max-width:820px){.fig{width:calc(50% - 5px)}.alg{white-space:normal}.inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.work{flex-direction:column}#act{position:fixed;z-index:5;bottom:0;left:0;right:0;width:auto;height:68%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0003}.canvas3d{height:340px}.layout{grid-template-columns:1fr}.moves{grid-template-columns:repeat(6,1fr)}}
+.course,#strat{padding:18px;max-width:960px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}#strat h2{font-size:25px;margin:4px 0 10px}#strat h3{margin-top:0}#strat p,#strat li{max-width:80ch}
+:root{--red:#c0281f;--blue:#1f5fa8;--cell:#fff;--cellline:#8b939d}:root[data-theme=dark]{--red:#e0574d;--blue:#4c93dc;--cell:#232b34;--cellline:#56616e}
+.layout{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr)}
+.hexb{width:100%;height:auto;display:block;max-height:min(66vh,620px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hexb .c{fill:var(--cell);stroke:var(--cellline);stroke-width:1.4}.hexb .e1{stroke:var(--red)}.hexb .e2{stroke:var(--blue)}.hexb .e1,.hexb .e2{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.hexb .s1{fill:var(--red)}.hexb .s2{fill:var(--blue)}.hexb .bar{stroke:#fff;stroke-width:3.4;stroke-linecap:round;opacity:.9}
+.hexb g[data-i]{outline:none}.hexb.play g.free{cursor:pointer}.hexb.play g.free:hover .c,.hexb g[data-i]:focus-visible .c{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
+.hexb .mark{fill:var(--accent-soft)}.hexb .good .c{fill:#cfeed6}.hexb .warn .c{fill:#ffe9a8}:root[data-theme=dark] .hexb .good .c{fill:#24502f}:root[data-theme=dark] .hexb .warn .c{fill:#5d4a16}
+.hexb .soft .c{fill:var(--accent-soft)}.hexb .out{opacity:.25}
+.hexb text{font:500 17px var(--font-mono);text-anchor:middle;dominant-baseline:central;fill:var(--fg);pointer-events:none}.hexb text.co{font-size:15px;fill:var(--muted)}.hexb text.on{fill:#fff}
+.hexb .last{fill:none;stroke:var(--fg);stroke-width:2.6}.hexb .win{fill:none;stroke:#f2b705;stroke-width:5}
+.hexb .lk{stroke:var(--accent);stroke-width:3;stroke-dasharray:5 5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.opts .fld{margin:0}.opts select{margin-top:3px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0;cursor:pointer}.chk input{margin-top:3px;accent-color:var(--accent)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:4px}.d1{background:var(--red)}.d2{background:var(--blue)}.r{color:var(--red);font-weight:600}.b{color:var(--blue);font-weight:600}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center}.lesson .hexb{max-height:330px}.stepbar{display:flex;gap:7px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.trio figure{margin:0;text-align:center;font-size:12.5px;color:var(--muted)}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px}.dlist .btn{justify-content:flex-start;text-align:left}.dlist .btn.done{color:var(--ok);border-color:var(--ok)}.dlist .btn[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+.gauge{display:flex;height:22px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:8px 0}.gauge i{display:block;background:var(--red)}.gauge i+i{background:var(--blue);flex:1}
+pre.code{font:12.5px/1.5 var(--font-mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;max-width:100%}
+.infob.bad0{background:#fbe3e1;color:#8c1d16}:root[data-theme=dark] .infob.bad0{background:#47211e;color:#ffb9b3}.infob.win0{background:#dcf3e1;color:#15602a}:root[data-theme=dark] .infob.win0{background:#1d4028;color:#9fe3b0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}#vPlay .stats{grid-template-columns:1fr 1fr}
+@media(max-width:820px){.layout,.lesson{grid-template-columns:minmax(0,1fr)}.trio{gap:6px}#ws{padding:10px}.hexb{max-height:none}.seg button{padding:7px 10px}#vAlgo .seg button{padding:7px 8px;font-size:12px}}
+</style></head>
+<body><div id="app">
+<header class="band"><div class="inner row">
+ <div class="brand"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l11.300 6.500v13L15 28 3.700 21.500v-13z" fill="none" stroke="var(--fg)" stroke-width="1.700"/><path d="M15 9l5.200 3v6L15 21l-5.200-3v-6z" fill="var(--accent)"/></svg><h1 style="all:unset">Jeu de Hex <small>SNT · seconde · bonus</small></h1></div>
+ <span class="spacer"></span>
+ <div class="files">
+  <a class="btn" href="https://siicpgeamansur.github.io/SNT/" title="Toutes les activités SNT">← Accueil SNT</a>
+  <button class="btn" id="bAct" type="button" aria-pressed="false">Activité</button>
+  <button class="btn" id="bCourse" type="button" aria-pressed="false">Cours</button>
+  <button class="btn" id="bHelp" type="button">Aide</button>
+  <button class="btn icon" id="bThemeC" type="button" aria-pressed="false" aria-label="Thème sombre" title="Passer en thème sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ </div>
+</div></header>
+<div class="band"><div class="inner row"><div class="seg" role="group" aria-label="Parties"><button id="tabPlay" aria-pressed="true" type="button">1. Jouer</button><button id="tabStrat" type="button" aria-pressed="false">2. Stratégie</button><button id="tabDef" type="button" aria-pressed="false">3. Défis</button><button id="tabAlgo" type="button" aria-pressed="false">4. Algorithmes</button></div><span class="spacer"></span><span class="small"><span class="dot d1"></span>Rouge relie le haut et le bas · <span class="dot d2"></span>Bleu relie la gauche et la droite</span></div></div>
+<main class="inner work" id="work"><section id="stage"><div id="hint"></div><div id="scroller"><div id="ws">
+
+<div id="vPlay" class="layout"><div>
+ <div class="panel"><div class="infob" id="msg" role="status" style="margin-top:0"></div><div id="board"></div>
+  <div class="toolbar"><button class="btn pri" id="new" type="button">Nouvelle partie</button><button class="btn" id="undo" type="button">Annuler le coup</button><button class="btn" id="hintB" type="button">💡 Indice</button><button class="btn" id="swapB" type="button" hidden>🍰 Échanger les couleurs</button></div>
+ </div></div><div>
+ <div class="panel"><h3>Réglages</h3><div class="opts">
+  <label class="fld">Adversaire<select class="txt" id="oLevel"><option value="1">Ordinateur : découverte</option><option value="2" selected>Ordinateur : facile</option><option value="3">Ordinateur : moyen</option><option value="4">Ordinateur : expert</option><option value="0">Deux joueurs</option></select></label>
+  <label class="fld">Plateau<select class="txt" id="oSize"><option value="4">4 × 4</option><option value="5">5 × 5</option><option value="7" selected>7 × 7</option><option value="9">9 × 9</option><option value="11">11 × 11 (classique)</option></select></label>
+  <label class="fld" style="grid-column:1/-1">Votre couleur<select class="txt" id="oCol"><option value="1">Rouge : je commence</option><option value="2">Bleu : l’ordinateur commence</option></select></label></div>
+  <label class="chk"><input type="checkbox" id="oPie"><span><b>Règle du gâteau</b> : après le premier coup, l’autre joueur peut échanger les couleurs.</span></label>
+  <label class="chk"><input type="checkbox" id="oCo" checked><span>Afficher les coordonnées</span></label>
+  <p class="small" style="margin-bottom:0">Changer l’adversaire, le plateau, la couleur ou la règle du gâteau lance une nouvelle partie.</p></div>
+ <div class="panel"><h3>État de la partie</h3><div class="stats"><div class="stat"><span>Coups joués</span><b id="sN">0</b></div><div class="stat"><span>Au tour de</span><b id="sT"></b></div><div class="stat"><span>Il manque à Rouge</span><b id="sR"></b></div><div class="stat"><span>Il manque à Bleu</span><b id="sB"></b></div></div><p class="small" style="margin:0">« Il manque » : nombre minimal de pierres à poser pour relier ses deux bords si l’adversaire ne jouait plus.</p></div>
+ <div class="panel"><h3>Ce que pense l’ordinateur</h3><p class="small" style="margin-top:0">Il termine des milliers de parties à partir de la position actuelle et compte les victoires. Chaque case affiche la chance de gagner du joueur qui doit jouer, en %.</p><button class="btn" id="think" type="button">Afficher les chances de gagner</button></div>
+</div></div>
+
+<div id="vDef" class="layout" hidden><div><div class="panel"><div class="infob" id="dMsg" role="status" style="margin-top:0"></div><div id="dBoard"></div><div class="toolbar"><button class="btn pri" id="dReset" type="button">Recommencer</button><button class="btn" id="dHelp" type="button">💡 Montrer la solution</button><button class="btn" id="dNext" type="button">Défi suivant →</button></div></div></div>
+ <div><div class="panel"><h3>Choisir un défi</h3><div class="dlist" id="dList"></div></div><div class="panel"><h3 id="dTitle"></h3><p id="dText" style="margin:0"></p></div><div class="panel"><p class="small" style="margin:0">Dans ces défis, l’ordinateur ne se trompe jamais : il explore toutes les suites possibles (le plateau est assez petit). Dans les défis 1 à 8, un seul premier coup permet de gagner à coup sûr.</p></div></div></div>
+
+<div id="vAlgo" class="layout" hidden><div><div class="panel"><div class="seg" role="group" aria-label="Algorithmes" style="margin-bottom:9px"><button type="button" data-al="bfs">A. Qui a gagné ?</button><button type="button" data-al="fill">B. Remplir au hasard</button><button type="button" data-al="mc">C. Choisir un coup</button></div><div id="aBoard"></div></div></div><div><div class="panel" id="aPanel"></div></div></div>
+
+</div></div></section><aside id="act" hidden aria-label="Activité"></aside></main>
+<section id="strat" hidden></section><section id="course" hidden class="course"></section></div>
+<div id="toast" class="toast" hidden role="status"></div>
+<noscript><div style="padding:16px;background:#fff0d8;color:#654500">JavaScript doit être activé pour utiliser cet atelier. Ouvrez cette page dans un navigateur récent.</div></noscript>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+/* ---------- Moteur : plateau, chemins, ordinateur, solveur exact ---------- */
+/* Case i = ligne*n + colonne. 0 = vide, 1 = Rouge (haut-bas), 2 = Bleu (gauche-droite). */
+const HEX=(()=>{
+ const DIR=[[0,1],[1,0],[1,-1],[0,-1],[-1,0],[-1,1]],geos={};
+ function geo(n){
+  if(geos[n])return geos[n];
+  const N=n*n,ring=new Int16Array(N*6),nb=[],br=[];
+  for(let i=0;i<N;i++){const r=i/n|0,c=i%n,l=[],b=[];
+   for(let k=0;k<6;k++){const y=r+DIR[k][0],x=c+DIR[k][1],oy=y<0||y>=n,ox=x<0||x>=n;ring[i*6+k]=oy&&ox?-3:oy?-1:ox?-2:y*n+x;if(!oy&&!ox)l.push(y*n+x)}
+   for(let k=0;k<6;k++){const k2=(k+1)%6,y=r+DIR[k][0]+DIR[k2][0],x=c+DIR[k][1]+DIR[k2][1];if(y>=0&&x>=0&&y<n&&x<n)b.push([y*n+x,ring[i*6+k],ring[i*6+k2]])}
+   nb.push(l);br.push(b)}
+  const start=[null,[],[]],end=[null,[],[]];
+  for(let k=0;k<n;k++){start[1].push(k);end[1].push(N-n+k);start[2].push(k*n);end[2].push(k*n+n-1)}
+  return geos[n]={n,N,ring,nb,br,start,end};
+ }
+ /* Chemin gagnant (parcours en largeur) ou null */
+ function winPath(b,n,col){
+  const g=geo(n),prev=new Int16Array(g.N).fill(-2),q=[];
+  for(const i of g.start[col])if(b[i]===col){prev[i]=-1;q.push(i)}
+  const last=new Uint8Array(g.N);for(const i of g.end[col])last[i]=1;
+  for(let h=0;h<q.length;h++){const i=q[h];if(last[i]){const p=[];for(let j=i;j>=0;j=prev[j])p.push(j);return p}
+   for(const j of g.nb[i])if(b[j]===col&&prev[j]===-2){prev[j]=i;q.push(j)}}
+  return null;
+ }
+ /* Pierres manquantes depuis un bord, case comprise (0 pour une pierre, 1 pour une case vide) */
+ function sweep(b,g,col,from,bridges){
+  const {n,N,nb,br}=g,d=new Int16Array(N).fill(999),opp=3-col,lv=[[],[]];
+  const put=(i,v)=>{if(v<d[i]){d[i]=v;(lv[v]=lv[v]||[]).push(i)}};
+  for(const i of from)if(b[i]!==opp)put(i,b[i]?0:1);
+  if(bridges){const top=from===g.start[col];for(let k=0;k<n-1;k++){
+   const [t,x,y]=col===1?(top?[n+k,k,k+1]:[N-2*n+k+1,N-n+k,N-n+k+1]):(top?[k*n+1,k*n,(k+1)*n]:[(k+1)*n+n-2,k*n+n-1,(k+1)*n+n-1]);
+   if(n>1&&b[t]!==opp&&!b[x]&&!b[y])put(t,b[t]?0:1)}}
+  for(let v=0;v<lv.length;v++){const L=lv[v]||[];for(let h=0;h<L.length;h++){const i=L[h];if(d[i]!==v)continue;
+   for(const j of nb[i])if(b[j]!==opp)put(j,v+(b[j]?0:1));
+   if(bridges)for(const [t,x,y] of br[i])if(!b[x]&&!b[y]&&b[t]!==opp)put(t,v+(b[t]?0:1))}}
+  return d;
+ }
+ function dist(b,n,col,bridges){
+  const g=geo(n),A=sweep(b,g,col,g.start[col],bridges),B=sweep(b,g,col,g.end[col],bridges),T=new Int16Array(g.N);let m=999;
+  for(let i=0;i<g.N;i++){T[i]=A[i]>900||B[i]>900?999:A[i]+B[i]-(b[i]?0:1);if(T[i]<m)m=T[i]}
+  return{d:m,T,A,B};
+ }
+ /* Remplissage au hasard à partir de b (modifié sur place) ; renvoie le gagnant */
+ const E=new Int16Array(400),P=new Int16Array(400),seen=new Uint8Array(400),Q=new Int16Array(400);
+ function playout(b,g,side,last,save){
+  const {N,ring}=g;let m=0;for(let i=0;i<N;i++)if(!b[i]){E[m]=i;P[i]=m++}
+  while(m){let mv=-1;
+   if(save&&last>=0){const o=last*6,s=(Math.random()*6)|0;
+    for(let t=0;t<6;t++){const k=(s+t)%6,a=ring[o+k],x=ring[o+(k+1)%6],c=ring[o+(k+2)%6];
+     if(x>=0&&!b[x]&&(a>=0?b[a]===side:-a===side)&&(c>=0?b[c]===side:-c===side)){mv=x;break}}}
+   if(mv<0)mv=E[(Math.random()*m)|0];
+   const p=P[mv],l=E[--m];E[p]=l;P[l]=p;b[mv]=side;last=mv;side=3-side}
+  return full(b,g);
+ }
+ function full(b,g){
+  const {n,N,nb}=g;seen.fill(0,0,N);let t=0;for(let i=0;i<n;i++)if(b[i]===1){seen[i]=1;Q[t++]=i}
+  for(let h=0;h<t;h++){const i=Q[h];if(i>=N-n)return 1;const L=nb[i];for(let k=0;k<L.length;k++){const j=L[k];if(b[j]===1&&!seen[j]){seen[j]=1;Q[t++]=j}}}
+  return 2;
+ }
+ /* Recherche arborescente Monte-Carlo */
+ class Tree{
+  constructor(b,n,side,smart){this.g=geo(n);this.b=Int8Array.from(b);this.n=n;this.side=side;this.smart=smart;this.sims=0;this.w=new Int8Array(n*n);this.root=this.node(this.b,side)}
+  node(b,side){
+   const mv=[];for(let i=0;i<b.length;i++)if(!b[i])mv.push(i);
+   const k=mv.length,o={side,mv,v:new Float64Array(k),w:new Float64Array(k),rv:new Float64Array(k).fill(1),rw:new Float64Array(k).fill(.5),ch:new Array(k)};
+   if(this.smart&&k){const r=dist(b,this.n,1,true),u=dist(b,this.n,2,true);
+    for(let j=0;j<k;j++){const i=mv[j],s=Math.min(6,r.T[i]-r.d)+Math.min(6,u.T[i]-u.d),p=.62-.045*s;o.rv[j]=12;o.rw[j]=12*p}}
+   return o;
+  }
+  step(){
+   const b=this.w;b.set(this.b);let o=this.root,last=-1,side=this.side;const path=[];
+   while(o.mv.length){
+    let bi=0,bs=-1;const{v,w,rv,rw}=o,k=o.mv.length;
+    for(let j=0;j<k;j++){const beta=rv[j]/(rv[j]+v[j]+rv[j]*v[j]*.002),s=(v[j]?w[j]/v[j]*(1-beta):0)+beta*rw[j]/rv[j]+Math.random()*1e-6;if(s>bs){bs=s;bi=j}}
+    last=o.mv[bi];b[last]=side;side=3-side;path.push(o,bi);
+    if(o.ch[bi])o=o.ch[bi];else if(v[bi]>=6&&o.mv.length>1)o=o.ch[bi]=this.node(b,side);else break;
+   }
+   const win=playout(b,this.g,side,last,this.smart);
+   for(let t=0;t<path.length;t+=2){const q=path[t],j=path[t+1],x=win===q.side?1:0;q.v[j]++;q.w[j]+=x;const{mv,rv,rw,side:s}=q;for(let u=0;u<mv.length;u++)if(b[mv[u]]===s){rv[u]++;rw[u]+=x}}
+   this.sims++;
+  }
+  stats(){const{mv,v,w}=this.root;return mv.map((m,j)=>({m,v:v[j],p:v[j]?w[j]/v[j]:null})).sort((a,b)=>b.v-a.v)}
+  best(){
+   const s=this.stats(),t=s[0];if(t.p<.93)return t;
+   /* position très favorable : préférer le coup qui raccourcit vraiment le chemin */
+   let bb=t,bd=99;const c=Int8Array.from(this.b);
+   for(const x of s)if(x.v>=Math.max(20,t.v*.02)&&x.p>=t.p-.02){c[x.m]=this.side;const d=dist(c,this.n,this.side,false).d;c[x.m]=0;if(d<bd){bd=d;bb=x}}
+   return bb;
+  }
+ }
+ function greedy(b,n,side,noise,bridges){
+  let best=-1,bs=1e9;const c=Int8Array.from(b);
+  for(let i=0;i<c.length;i++)if(!c[i]){c[i]=side;const m=dist(c,n,side,bridges).d,o=dist(c,n,3-side,bridges).d;c[i]=0;const y=(i/n|0)-(n-1)/2,x=i%n-(n-1)/2,s=(m===0?-50:m)-Math.min(o,50)+Math.random()*noise+.25*Math.max(Math.abs(x),Math.abs(y),Math.abs(x+y)); /* à égalité, plutôt vers le centre */if(s<bs){bs=s;best=i}}
+  return best;
+ }
+ /* Solveur exact pour les petits plateaux (n ≤ 5) : gagnant + ensemble de cases qui suffit au gagnant */
+ class Solver{
+  constructor(n){this.n=n;this.g=geo(n);this.memo=new Map()}
+  key(b,s){let r=0,u=0;for(let i=0;i<b.length;i++){if(b[i]===1)r+=2**i;else if(b[i]===2)u+=2**i}return s+':'+r+':'+u}
+  run(b,side){ /* {win: le joueur au trait gagne, car: masque} */
+   const k=this.key(b,side),h=this.memo.get(k);if(h)return h;
+   const opp=3-side;
+   const a=dist(b,this.n,side,true),c=dist(b,this.n,opp,true),L=[];
+   for(let i=0;i<b.length;i++)if(!b[i])L.push([a.T[i]+c.T[i],i]);L.sort((x,y)=>x[0]-y[0]);
+   let must=-1,un=0,res=null;
+   for(const[,i]of L){if(!(must>>>i&1))continue;
+    b[i]=side;
+    if(winPath(b,this.n,side)){b[i]=0;res={win:true,car:1<<i};break}
+    const r=this.run(b,opp);b[i]=0;
+    if(!r.win){res={win:true,car:r.car|1<<i};break}
+    must&=r.car;un|=r.car;
+   }
+   if(!res)res={win:false,car:un};
+   this.memo.set(k,res);return res;
+  }
+  winning(b,side){const o=[];for(let i=0;i<b.length;i++)if(!b[i]){b[i]=side;if(winPath(b,this.n,side)||!this.run(b,3-side).win)o.push(i);b[i]=0}return o}
+  /* Meilleure défense : le coup qui laisse le moins de réponses gagnantes à l'adversaire */
+  resist(b,side){
+   const w=this.winning(b,side);if(w.length){let bi=w[0],bd=99;for(const i of w){b[i]=side;const d=dist(b,this.n,side,false).d;b[i]=0;if(d<bd){bd=d;bi=i}}return{m:bi,win:true}}
+   let bi=-1,bs=1e9;const o=3-side;
+   for(let i=0;i<b.length;i++)if(!b[i]){b[i]=side;const k=this.winning(b,o).length,d=dist(b,this.n,o,false).d;b[i]=0;const s=k-3*d;if(s<bs){bs=s;bi=i}}
+   return{m:bi,win:false};
+  }
+ }
+ return{geo,winPath,dist,playout,full,Tree,greedy,Solver,DIR};
+})();
+
+/* ---------- Dessin du plateau ---------- */
+const NOM=['','Rouge','Bleu'],SP={1:'<b class="r">Rouge</b>',2:'<b class="b">Bleu</b>'};
+const cn=(i,n)=>String.fromCharCode(97+i%n)+((i/n|0)+1);
+const at=(s,n)=>(+s.slice(1)-1)*n+s.charCodeAt(0)-97;
+const S3=Math.sqrt(3),R0=30,W0=S3*R0;
+const ctr=(i,n)=>{const r=i/n|0,c=i%n;return[W0*(c+r/2),1.5*R0*r]};
+function svgBoard(n,b,o={}){
+ const pt=(x,y,k)=>{const a=Math.PI/180*(60*k-90);return[x+R0*Math.cos(a),y+R0*Math.sin(a)]},f=v=>v.toFixed(1); /* 0 haut, 1 haut-droite, 2 bas-droite, 3 bas, 4 bas-gauche, 5 haut-gauche */
+ const pad=o.coords?30:12,x0=-W0/2-pad,w=W0*(n+(n-1)/2)+2*pad,y0=-R0-pad,h=1.5*R0*(n-1)+2*R0+2*pad;
+ const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],L=(a,c)=>`<polyline class="e${c}" points="${a.map(p=>f(p[0])+','+f(p[1])).join(' ')}"/>`;
+ const V=(r,c,k)=>{const[x,y]=ctr(r*n+c,n);return pt(x,y,k)},top=[],bot=[],lef=[],rig=[];
+ for(let k=0;k<n;k++){top.push(V(0,k,5),V(0,k,0));bot.push(V(n-1,k,4),V(n-1,k,3));lef.push(V(k,0,5),V(k,0,4));rig.push(V(k,n-1,1),V(k,n-1,2))}
+ /* les deux coins à angle obtus sont partagés */
+ top.push(mid(V(0,n-1,0),V(0,n-1,1)));rig.unshift(mid(V(0,n-1,0),V(0,n-1,1)));lef.push(mid(V(n-1,0,4),V(n-1,0,3)));bot[0]=mid(V(n-1,0,4),V(n-1,0,3));bot.push(V(n-1,n-1,2));
+ let s='';
+ for(let i=0;i<n*n;i++){const[x,y]=ctr(i,n),free=!b[i],cl=(o.cls&&o.cls[i])||'';
+  s+=`<g data-i="${i}" class="${free?'free ':''}${cl}"${o.play?` role="button" tabindex="${i===(o.focus||0)?0:-1}" aria-label="${cn(i,n)}, ${b[i]?NOM[b[i]]:'case vide'}"`:''}><polygon class="c" points="${[0,1,2,3,4,5].map(k=>pt(x,y,k).map(f).join(',')).join(' ')}"/>`;
+  if(b[i]){s+=`<circle class="s${b[i]}" cx="${f(x)}" cy="${f(y)}" r="20"/>`;const t=o.text&&o.text[i]!=null;if(!t)s+=b[i]===1?`<path class="bar" d="M${f(x)} ${f(y-7)}v14"/>`:`<path class="bar" d="M${f(x-7)} ${f(y)}h14"/>`}
+  if(o.last===i)s+=`<circle class="last" cx="${f(x)}" cy="${f(y)}" r="23"/>`;
+  if(o.win&&o.win.includes(i))s+=`<circle class="win" cx="${f(x)}" cy="${f(y)}" r="21"/>`;
+  if(o.text&&o.text[i]!=null)s+=`<text class="${b[i]?'on':''}" x="${f(x)}" y="${f(y)}">${o.text[i]}</text>`;
+  s+='</g>'}
+ s+=L(top,1)+L(bot,1)+L(lef,2)+L(rig,2);
+ for(const[a,c]of o.links||[]){const p=ctr(a,n),q=ctr(c,n);s+=`<path class="lk" d="M${f(p[0])} ${f(p[1])}L${f(q[0])} ${f(q[1])}"/>`}
+ if(o.coords)for(let k=0;k<n;k++){const a=ctr(k,n),c=ctr(k*n,n);s+=`<text class="co" x="${f(a[0]-6)}" y="${f(a[1]-R0-15)}">${String.fromCharCode(97+k)}</text><text class="co" x="${f(c[0]-W0/2-16)}" y="${f(c[1]+3)}">${k+1}</text>`}
+ return`<svg class="hexb${o.play?' play':''}" viewBox="${f(x0)} ${f(y0)} ${f(w)} ${f(h)}" ${o.play?'role="group"':'role="img"'} aria-label="${o.label||'Plateau de Hex '+n+' par '+n}">${s}</svg>`;
+}
+/* clic et clavier (flèches + Entrée) */
+function wire(box,n,fn){
+ const svg=box.querySelector('svg');
+ svg.addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g)fn(+g.dataset.i)});
+ svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-i]');if(!g)return;const i=+g.dataset.i,r=i/n|0,c=i%n,d={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];
+  if(d){e.preventDefault();const y=r+d[0],x=c+d[1];if(y>=0&&x>=0&&y<n&&x<n){g.tabIndex=-1;const t=svg.querySelector(`[data-i="${y*n+x}"]`);t.tabIndex=0;t.focus();box._f=y*n+x}}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();box._f=i;fn(i)}});
+}
+function paint(box,n,b,o,fn){const had=box.contains(document.activeElement);o.focus=(box._f||0)<n*n?box._f||0:0;box.innerHTML=svgBoard(n,b,o);if(fn)wire(box,n,fn);if(had&&fn){const t=box.querySelector(`[data-i="${o.focus}"]`);if(t)t.focus({preventScroll:true})}}
+function say(el,t,c){el.className='infob '+(c||'');el.innerHTML=t}
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+/* fait tourner la recherche par petites tranches pour que la page reste fluide */
+async function search(T,ms,sims,alive){const end=performance.now()+ms;while(performance.now()<end&&T.sims<sims){const t=performance.now()+18;while(performance.now()<t&&T.sims<sims)T.step();await pause(0);if(!alive())return false}return true}
+
+/* ---------- 1. Jouer ---------- */
+let G=null,tok=0;
+const me=()=>G.level?G.human:G.turn;
+function newGame(){
+ tok++;const n=+$('#oSize').value,level=+$('#oLevel').value;
+ G={n,b:new Int8Array(n*n),turn:1,hist:[],level,human:+$('#oCol').value,pie:$('#oPie').checked,win:null,busy:false,heat:null,tip:-1};$('#oCol').disabled=!level;$('#board')._f=(n*n-1)>>1;
+ draw();next();
+}
+function canSwap(){return G.pie&&G.hist.length===1&&G.hist[0].m>=0&&!G.win}
+function draw(){
+ const{n,b}=G,t={},c={};if(G.heat)for(const h of G.heat)if(h.p!=null&&h.v>=10&&!b[h.m])t[h.m]=Math.round(h.p*100);
+ if(G.heat){const k=G.heat.filter(h=>t[h.m]!=null);if(k.length)c[k[0].m]='good'}
+ if(G.tip>=0)c[G.tip]='good';
+ const pl=G.hist.filter(h=>h.m>=0),last=pl.length?pl[pl.length-1].m:-1;
+ paint($('#board'),n,b,{play:true,coords:$('#oCo').checked,last,win:G.win&&G.win.path,text:t,cls:c},click);
+ $('#sN').textContent=pl.length;$('#sT').innerHTML=G.win?'Partie finie':SP[G.turn];
+ const q=k=>{const d=HEX.dist(b,n,k,false).d;return d>900?'bloqué':d===0?'relié !':d+' pierre'+(d>1?'s':'')};$('#sR').textContent=q(1);$('#sB').textContent=q(2);
+ const mine=!G.win&&!G.busy&&(!G.level||G.turn===G.human);
+ $('#undo').disabled=!G.hist.length||(G.level&&!G.hist.some(h=>h.by==='h'));$('#hintB').disabled=!mine;$('#think').disabled=!mine;$('#swapB').hidden=!(mine&&canSwap());
+ $('#think').textContent=G.heat?'Masquer les chances':'Afficher les chances de gagner';
+}
+function status(){
+ const m=$('#msg');
+ if(G.win){const w=G.win.w,path=`La chaîne gagnante compte ${G.win.path.length} pierres.`;
+  if(!G.level)return say(m,`🏆 ${SP[w]} gagne ! ${path}`,'win0');
+  return w===G.human?say(m,`🏆 Bravo, vous gagnez avec ${SP[w]} ! ${path}${G.level<4?' Essayez le niveau supérieur ou un plateau plus grand.':''}`,'win0'):say(m,`L’ordinateur gagne avec ${SP[w]}. ${path} Annulez quelques coups pour chercher où la partie a basculé.`,'bad0')}
+ const g=G.turn===1?'relier le haut et le bas':'relier la gauche et la droite';
+ if(G.level&&G.turn!==G.human)return say(m,`L’ordinateur (${SP[G.turn]}) réfléchit…`);
+ say(m,`${G.swapMsg?G.swapMsg+' ':''}${G.level?'À vous de jouer':'Au tour de'} ${G.level?'avec ':''}${SP[G.turn]} : il faut ${g}.${canSwap()?' Vous pouvez aussi échanger les couleurs.':''}`);
+}
+function put(i,by){
+ G.b[i]=G.turn;G.hist.push({m:i,by});G.heat=null;G.tip=-1;G.swapMsg='';const p=HEX.winPath(G.b,G.n,G.turn);
+ if(p)G.win={w:G.turn,path:p};else G.turn=3-G.turn;draw();next();
+}
+function swap(by){G.human=3-G.human;G.hist.push({m:-1,by});G.heat=null;G.tip=-1;
+ /* l'échange ne change pas le trait : c'est toujours à Bleu de jouer */
+ G.swapMsg=!G.level?'Les couleurs sont échangées : qui avait Rouge joue maintenant Bleu.':by==='h'?'Vous prenez Rouge, l’ordinateur prend Bleu.':'🍰 L’ordinateur a échangé les couleurs : il prend votre pierre rouge.';draw();next()}
+function click(i){if(G.win)return toast('La partie est finie : lancez-en une nouvelle.');if(G.busy||(G.level&&G.turn!==G.human))return toast('Patientez : l’ordinateur réfléchit.');if(G.b[i])return toast('Cette case est déjà occupée.');put(i,'h')}
+async function next(){
+ status();if(G.win||!G.level||G.turn===G.human)return;
+ const my=++tok,alive=()=>my===tok,g=G,t0=performance.now();g.busy=true;draw();await pause(60);if(!alive())return;
+ const n=g.n,N=n*n;let mv=-1,sw=false;
+ if(g.pie&&!g.hist.length)mv=n+(Math.random()<.5?0:1);            /* ouverture volontairement moyenne : l'adversaire peut échanger */
+ else if(canSwap()&&g.level>1){const T=new HEX.Tree(g.b,n,2,true);if(!await search(T,1200,20000,alive))return;sw=T.stats()[0].p<.5}
+ if(sw){await pause(300);if(!alive())return;g.busy=false;return swap('o')}
+ if(mv<0){
+  const fast=HEX.greedy(g.b,n,g.turn,g.level===1?4:1,false);
+  if(g.level===1&&Math.random()<.4){const f=[];for(let i=0;i<N;i++)if(!g.b[i])f.push(i);mv=f[Math.random()*f.length|0]}
+  else if(g.level<3)mv=fast;
+  else{const T=new HEX.Tree(g.b,n,g.turn,g.level===4);if(!await search(T,g.level===4?2500:900,g.level===4?(n<7?15000:1e9):400,alive))return;mv=T.best().m}
+ }
+ const left=450-(performance.now()-t0);if(left>0)await pause(left);if(!alive())return;
+ g.busy=false;put(mv,'o');
+}
+function undo(){
+ if(!G.hist.length)return;tok++;G.busy=false;let h;
+ do{h=G.hist.pop();if(h.m<0)G.human=3-G.human;else{G.b[h.m]=0;if(G.win)G.win=null;else G.turn=3-G.turn}}while(G.level&&h.by!=='h'&&G.hist.length);
+ G.heat=null;G.tip=-1;G.swapMsg='';draw();next();
+}
+async function analyse(ms){const my=++tok,alive=()=>my===tok;G.busy=true;draw();say($('#msg'),'Simulation de milliers de parties…');const T=new HEX.Tree(G.b,G.n,G.turn,true);const ok=await search(T,ms,60000,alive);if(!ok)return null;G.busy=false;return T}
+$('#new').onclick=newGame;$('#undo').onclick=undo;$('#swapB').onclick=()=>swap('h');
+$('#hintB').onclick=async()=>{const T=await analyse(1200);if(!T)return;const x=T.best();G.tip=x.m;draw();say($('#msg'),`💡 L’ordinateur jouerait <b>${cn(x.m,G.n)}</b> (case verte). Cherchez pourquoi : ce coup prolonge-t-il votre chaîne, ou barre-t-il la route à l’adversaire ?`)};
+$('#think').onclick=async()=>{if(G.heat){G.heat=null;draw();return status()}const T=await analyse(1600);if(!T)return;G.heat=T.stats();draw();say($('#msg'),`${T.sims.toLocaleString('fr-FR')} parties simulées. Chances de gagner de ${SP[G.turn]} selon le coup joué, en %. En vert : le coup le plus étudié. Les cases sans nombre ont été peu explorées.`)};
+['oSize','oLevel','oCol','oPie'].forEach(k=>$('#'+k).onchange=newGame);$('#oCo').onchange=draw;
+
+/* ---------- 2. Stratégie ---------- */
+const MAPS={3:'c1 a2 b2 c2 b3',4:'d1 c2 b3 a4',5:'e1 b2 c2 d2 e2 b3 c3 d3 a4 b4 c4 d4 a5'};
+/* chaque étape : r, b = pierres ; good/warn/soft = cases colorées ; t = texte */
+const LES=[
+ {n:5,h:'Le but : une chaîne d’un bord à l’autre',s:[
+  {r:'c1 c2 b3',b:'d2 b4 a3',t:'Deux cases se touchent si elles ont un côté commun. Une case du milieu a <b>6 voisines</b>. Ici, Rouge a déjà relié trois pierres en partant du haut.'},
+  {r:'c1 c2 b3 c4 b5',b:'d2 b4 a3 c5',warn:'c3',t:'Il manque encore <b>c3</b> à Rouge : c’est la seule case qui relie ses deux morceaux.'},
+  {r:'c1 c2 b3 c3 c4 b5',b:'d2 b4 a3 c5',win:1,t:'Rouge joue c3 et gagne : sa chaîne touche le haut et le bas. Les pierres qui ne sont pas sur le chemin ne comptent pas.'}]},
+ {n:5,h:'Le pont : relié sans se toucher',s:[
+  {r:'c2 b4',b:'',warn:'b3 c3',t:'Ces deux pierres rouges ne se touchent pas, mais elles ont <b>deux cases communes</b> : b3 et c3. C’est un <b>pont</b>.'},
+  {r:'c2 b4',b:'c3',warn:'b3',t:'Si Bleu joue sur l’une des deux cases…'},
+  {r:'c2 b3 b4',b:'c3',good:'b3',t:'… Rouge répond sur l’autre, et les pierres sont reliées. Bleu ne peut pas couper un pont : c’est comme si les pierres se touchaient déjà. Et on avance <b>deux fois plus vite</b>.'}]},
+ {n:5,h:'Arriver au bord',s:[
+  {r:'c4',b:'',warn:'b5 c5',t:'Une pierre sur l’<b>avant-dernière ligne</b> est déjà reliée au bord : il y a deux cases possibles, comme pour un pont.'},
+  {r:'c3',b:'',soft:'d3 b4 c4 d4 a5 b5 c5 d5',t:'Une pierre sur la <b>3<sup>e</sup> ligne</b> est aussi reliée au bord, si toutes les cases bleutées sont libres. Le solveur l’a vérifié : même si Bleu joue en premier, Rouge arrive toujours au bord.'},
+  {r:'c3',b:'c4',good:'b4',t:'Par exemple, Bleu joue c4. Rouge répond b4, qui touche c3…'},
+  {r:'c3 b4',b:'c4',warn:'a5 b5',t:'… et b4 est sur l’avant-dernière ligne, avec deux cases libres dessous. C’est gagné pour Rouge.'}]},
+ {n:6,h:'L’échelle',s:[
+  {r:'b5',b:'a6 a5',warn:'b6',t:'Rouge menace de toucher le bord en b6. Bleu est obligé de bloquer.'},
+  {r:'b5 c5',b:'a6 a5 b6',warn:'c6',t:'Rouge avance en c5 et menace c6. Bleu bloque encore. Les deux joueurs courent côte à côte le long du bord : c’est une <b>échelle</b>.'},
+  {r:'b5 c5 d5',b:'a6 a5 b6 c6',warn:'d6',t:'Sans aide, Rouge ne touche jamais le bord, et Bleu avance tranquillement vers la droite.'},
+  {r:'b5 c5 d5 e6',b:'a6 a5 b6 c6 d6',good:'e5',soft:'e6',t:'Mais si Rouge avait <b>déjà</b> une pierre en e6, l’échelle la rejoint en e5 : Rouge est relié. Avant de lancer une échelle, regardez ce qui vous attend au bout.'}]},
+ {n:5,h:'Attaquer et défendre, c’est pareil',s:[
+  {r:'a2',b:'',t:'Il n’y a jamais de match nul : <b>empêcher l’autre de passer, c’est forcément passer soi-même</b>. Sur ce plateau 5 × 5, Rouge a commencé en a2. Où Bleu doit-il jouer ?'},
+  {r:'a2',b:'c3',good:'c3',t:'Une seule réponse gagne à coup sûr : le <b>centre</b>. Bleu ne se colle pas à la pierre rouge : il se place plus loin, là où il barre la route et construit sa propre chaîne.'}]}
+];
+const stones=(n,s)=>{const b=new Int8Array(n*n);(s.r||'').split(' ').filter(Boolean).forEach(x=>b[at(x,n)]=1);(s.b||'').split(' ').filter(Boolean).forEach(x=>b[at(x,n)]=2);return b};
+function stepBoard(n,s){const b=stones(n,s),cls={};for(const k of['soft','warn','good'])(s[k]||'').split(' ').filter(Boolean).forEach(x=>cls[at(x,n)]=k);return svgBoard(n,b,{coords:true,cls,win:s.win?HEX.winPath(b,n,1):null})}
+function buildStrat(){
+ $('#strat').innerHTML=`<h2>Apprendre à bien jouer</h2><p>La règle tient en une phrase, mais le jeu est profond. Ces cinq idées suffisent pour battre un débutant. Avancez pas à pas dans chaque figure.</p>`+
+ LES.map((l,i)=>`<div class="panel lesson"><div class="lb" data-l="${i}"></div><div><h3>${i+1}. ${l.h}</h3><div class="lt" aria-live="polite" style="min-height:96px"></div><div class="stepbar"><button class="btn" type="button" data-p="-1">← Avant</button><span class="small ln"></span><button class="btn pri" type="button" data-p="1">Suite →</button></div></div></div>`).join('')+
+ `<div class="panel"><h3>6. Le premier coup</h3><p>Sur un petit plateau, un ordinateur peut étudier <b>toutes</b> les parties. En vert : les premiers coups avec lesquels Rouge gagne à coup sûr, s’il ne se trompe jamais ensuite. Sur les autres cases, c’est Bleu qui peut gagner.</p><div class="trio">${[3,4,5].map(n=>{const c={};MAPS[n].split(' ').forEach(x=>c[at(x,n)]='good');return`<figure>${svgBoard(n,new Int8Array(n*n),{cls:c,label:'Premiers coups gagnants sur un plateau '+n+' par '+n})}<figcaption>${n} × ${n} : ${MAPS[n].split(' ').length} coups gagnants sur ${n*n}</figcaption></figure>`}).join('')}</div><p style="margin-bottom:0">Le centre et la petite diagonale sont forts, les bords sont faibles. Commencer est donc un avantage. Pour équilibrer, on utilise la <b>règle du gâteau</b> : l’un coupe (il joue le premier coup), l’autre choisit sa part (il garde sa couleur ou il échange).</p></div><div class="toolbar"><button class="btn pri" type="button" id="toDef">S’entraîner avec les défis →</button></div>`;
+ document.querySelectorAll('.lesson').forEach((el,i)=>{let k=0;const l=LES[i],sh=()=>{el.querySelector('.lb').innerHTML=stepBoard(l.n,l.s[k]);el.querySelector('.lt').innerHTML='<p>'+l.s[k].t+'</p>';el.querySelector('.ln').textContent=(k+1)+' / '+l.s.length;el.querySelector('[data-p="-1"]').disabled=!k;el.querySelector('[data-p="1"]').disabled=k===l.s.length-1};
+  el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{k+=+b.dataset.p;sh()});sh()});
+ $('#toDef').onclick=()=>show('def');
+}
+
+/* ---------- 3. Défis ---------- */
+const DEF=[
+ {t:'Le dernier maillon',b:'0020200012020100001000010',x:'Rouge gagne en un seul coup. Trouvez la case qui relie tout.'},
+ {t:'Double menace',b:'0001010100020202100000002',x:'Gagnez en deux coups. Cherchez une case qui laisse <b>deux</b> façons de finir.'},
+ {t:'Le pont',b:'2010100010000000002022100',x:'Encore deux coups. Pensez au pont : deux pierres reliées sans se toucher.'},
+ {t:'Passer entre les gouttes',b:'0200200000200201100010001',x:'Bleu a l’air bien placé, mais un coup relie deux morceaux à la fois.'},
+ {t:'Par le côté',b:'0200100010000000020020100',x:'Le chemin le plus direct n’est pas toujours le bon.'},
+ {t:'Presque vide',b:'0002002001000000000001000',x:'Peu de pierres, donc beaucoup de possibilités. Où Bleu veut-il passer ?'},
+ {t:'Au cœur du jeu',b:'0001002000000002020101000',x:'Un seul coup tient toute la position. Il faudra ensuite bien répondre.'},
+ {t:'Le long voyage',b:'0001200200110000000000200',x:'Le plus difficile : Bleu va résister longtemps.'},
+ {t:'Plateau vide 4 × 4',n:4,b:'0'.repeat(16),x:'Vous commencez, contre un ordinateur parfait. Quatre premiers coups gagnent. Lesquels ? (Aide : l’onglet Stratégie.)'}
+];
+let D=null,dDone=[];try{dDone=JSON.parse(localStorage.getItem('hex-defis')||'[]');if(!Array.isArray(dDone))dDone=[]}catch(e){dDone=[]}
+const SOL={};const solver=n=>SOL[n]||(SOL[n]=new HEX.Solver(n));
+function loadDef(k){const d=DEF[k],n=d.n||5;D={k,n,b:Int8Array.from(d.b,Number),turn:1,last:-1,win:null,cls:{},busy:false,helped:false,tk:(D?D.tk:0)+1};$('#dTitle').textContent='Défi '+(k+1)+' : '+d.t;$('#dText').innerHTML=d.x;say($('#dMsg'),`Vous jouez ${SP[1]} (haut ↔ bas). À vous !`);$('#dBoard')._f=(n*n-1)>>1;drawDef()}
+function drawDef(){
+ paint($('#dBoard'),D.n,D.b,{play:true,coords:true,last:D.last,win:D.win,cls:D.cls},clickDef);
+ $('#dList').innerHTML=DEF.map((d,i)=>`<button type="button" class="btn${dDone.includes(i)?' done':''}" data-d="${i}" aria-pressed="${i===D.k}">${dDone.includes(i)?'✓':i+1+'.'} ${d.t}</button>`).join('');
+ $('#dList').querySelectorAll('button').forEach(b=>b.onclick=()=>loadDef(+b.dataset.d));
+ $('#dHelp').disabled=!!D.win||D.busy||D.lost;
+}
+async function clickDef(i){
+ if(D.win)return toast('Défi terminé : recommencez ou passez au suivant.');if(D.busy)return;if(D.b[i])return toast('Cette case est déjà occupée.');
+ const d=D,tk=d.tk,S=solver(d.n);d.b[i]=1;d.last=i;d.cls={};let p=HEX.winPath(d.b,d.n,1);
+ if(p){d.win=p;if(!d.helped&&!dDone.includes(d.k)){dDone.push(d.k);try{localStorage.setItem('hex-defis',JSON.stringify(dDone))}catch(e){}}drawDef();return say($('#dMsg'),d.helped?'Chaîne terminée, avec de l’aide. Recommencez sans montrer la solution pour valider le défi.':'🏆 Défi réussi !','win0')}
+ d.busy=true;drawDef();say($('#dMsg'),`${SP[2]} réfléchit…`);await pause(350);if(D!==d||d.tk!==tk)return;
+ const r=S.resist(d.b,2);d.b[r.m]=2;d.last=r.m;d.busy=false;p=HEX.winPath(d.b,d.n,2);
+ if(p){d.win=p;drawDef();return say($('#dMsg'),'Bleu a relié la gauche et la droite. Recommencez !','bad0')}
+ if(r.win){d.lost=true;drawDef();say($('#dMsg'),`Après <b>${cn(i,d.n)}</b>, Bleu répond <b>${cn(r.m,d.n)}</b> et gagne à coup sûr. Vous pouvez continuer pour le vérifier, ou recommencer.`,'bad0')}
+ else{drawDef();say($('#dMsg'),`Bien joué : vous gagnez toujours à coup sûr. Bleu a répondu <b>${cn(r.m,d.n)}</b>, continuez.`,'win0')}
+}
+$('#dReset').onclick=()=>loadDef(D.k);$('#dNext').onclick=()=>loadDef((D.k+1)%DEF.length);
+$('#dHelp').onclick=()=>{const w=solver(D.n).winning(D.b,1);D.helped=true;D.cls={};w.forEach(i=>D.cls[i]='good');drawDef();say($('#dMsg'),w.length===1?`Le seul coup gagnant est <b>${cn(w[0],D.n)}</b> (en vert). Pourquoi ?`:`En vert : les ${w.length} coups qui gagnent à coup sûr.`)};
+
+/* ---------- 4. Algorithmes ---------- */
+const AN=7;let A={m:'bfs',b:null,tk:0};
+function rndFill(){const b=new Int8Array(AN*AN);HEX.playout(b,HEX.geo(AN),1,-1,false);return b}
+function setAlgo(m){A.tk++;A={m,tk:A.tk,b:m==='mc'?midGame():rndFill(),tot:[0,0,0],res:{},k:-1};document.querySelectorAll('[data-al]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.al===m));panelAlgo();drawAlgo()}
+/* position de milieu de partie : 5 coups chacun, avec des coups raisonnables */
+function midGame(){const b=new Int8Array(AN*AN);for(let k=0;k<10;k++){const i=HEX.greedy(b,AN,k%2+1,5,false);b[i]=k%2+1;if(HEX.winPath(b,AN,k%2+1))return midGame()}return b}
+function drawAlgo(o={}){
+ if(A.m==='mc'){const t={},c={};let bm=-1;for(const i in A.res){t[i]=Math.round(A.res[i]*100);if(bm<0||A.res[i]>A.res[bm])bm=i}if(bm>=0)c[bm]='good';if(A.k>=0)c[A.k]='warn';return paint($('#aBoard'),AN,A.b,{play:true,coords:true,text:t,cls:c},i=>{if(!A.b[i])mcOne(i)})}
+ paint($('#aBoard'),AN,A.b,{coords:true,...o});
+}
+function panelAlgo(){
+ const p=$('#aPanel');
+ if(A.m==='bfs'){p.innerHTML=`<h3>A. Qui a gagné ?</h3><p>D’un coup d’œil, vous voyez la chaîne. Un ordinateur, lui, ne voit que des cases. Il procède de proche en proche, comme une tache d’encre :</p><ol style="padding-left:20px"><li>il part des pierres rouges de la <b>première ligne</b> (numéro&nbsp;1)&nbsp;;</li><li>il ajoute leurs voisines rouges pas encore vues (numéro 2), puis les voisines des voisines…</li><li>s’il atteint la <b>dernière ligne</b>, Rouge a gagné. S’il ne reste plus rien à visiter, c’est Bleu.</li></ol><div class="toolbar"><button class="btn pri" id="bGo" type="button">▶ Lancer le parcours</button><button class="btn" id="bNew" type="button">Autre plateau</button></div><div class="infob" id="aMsg" role="status">Avant de lancer, devinez : Rouge a-t-il relié le haut et le bas ?</div><p class="small">C’est un <b>parcours en largeur</b>. Le même principe sert à trouver un itinéraire ou à faire circuler un message dans un réseau. Le programme Python est dans le Cours.</p>`;
+  $('#bGo').onclick=bfsRun;$('#bNew').onclick=()=>setAlgo('bfs')}
+ else if(A.m==='fill'){p.innerHTML=`<h3>B. Un match nul est-il possible ?</h3><p>On remplit tout le plateau au hasard, en alternant Rouge et Bleu. Puis on cherche qui a relié ses bords : Rouge, Bleu, les deux, ou personne ?</p><div class="toolbar"><button class="btn pri" id="f1" type="button">Remplir une fois</button><button class="btn" id="f2" type="button">Remplir 1 000 fois</button></div><div class="stats"><div class="stat"><span>Rouge gagne</span><b id="fR">0</b></div><div class="stat"><span>Bleu gagne</span><b id="fB">0</b></div><div class="stat"><span>Aucun ou les deux</span><b id="fN">0</b></div></div><div class="gauge" aria-hidden="true"><i id="fg" style="width:50%"></i><i></i></div><div class="infob" id="aMsg" role="status">Lancez plusieurs essais et surveillez la troisième case.</div><p class="small">Mille essais ne sont pas une preuve, mais ils donnent une forte présomption. La preuve existe : John Nash l’a écrite (voir le Cours).</p>`;
+  $('#f1').onclick=()=>{fillN(1)};$('#f2').onclick=()=>fillN(1000)}
+ else{p.innerHTML=`<h3>C. Comment choisir un coup ?</h3><p>C’est à ${SP[1]} de jouer. Impossible d’étudier toutes les suites. Une idée simple : essayer un coup, puis <b>finir 500 parties au hasard</b> et compter les victoires.</p><p>Touchez une case vide pour l’évaluer, ou évaluez-les toutes.</p><div class="toolbar"><button class="btn pri" id="mAll" type="button">Évaluer toutes les cases</button><button class="btn" id="mNew" type="button">Autre position</button></div><div class="infob" id="aMsg" role="status">Quelle case choisiriez-vous ? Vérifiez votre idée.</div><p class="small">C’est la méthode de <b>Monte-Carlo</b>, du nom du célèbre casino. Les niveaux moyen et expert de cette page l’améliorent : ils consacrent plus de parties simulées aux coups prometteurs.</p>`;
+  $('#mAll').onclick=mcAll;$('#mNew').onclick=()=>setAlgo('mc')}
+}
+async function bfsRun(){
+ const tk=++A.tk,g=HEX.geo(AN),b=A.b,lev={},seen=new Set();let w=g.start[1].filter(i=>b[i]===1),k=0,hit=false,total=0;$('#bGo').disabled=true;
+ while(w.length){k++;w.forEach(i=>{lev[i]=k;seen.add(i)});total+=w.length;const cls={};w.forEach(i=>cls[i]='warn');drawAlgo({text:lev,cls});say($('#aMsg'),`Étape ${k} : ${w.length} nouvelle${w.length>1?'s':''} pierre${w.length>1?'s':''}, ${total} visitée${total>1?'s':''} en tout.`);
+  hit=w.some(i=>i>=AN*AN-AN);if(hit)break;await pause(650);if(A.tk!==tk||A.m!=='bfs')return;
+  const nx=new Set();w.forEach(i=>g.nb[i].forEach(j=>{if(b[j]===1&&!seen.has(j))nx.add(j)}));w=[...nx]}
+ const win=hit?1:2;drawAlgo({text:lev,win:HEX.winPath(b,AN,win)});$('#bGo').disabled=false;
+ say($('#aMsg'),hit?`La dernière ligne est atteinte à l’étape ${k} : ${SP[1]} a gagné. Le plus court chemin compte ${k} pierres.`:`Plus aucune pierre à visiter et la dernière ligne n’est pas atteinte : Rouge est bloqué, donc ${SP[2]} a gagné.`,'win0');
+}
+function fillN(k){for(let t=0;t<k;t++){A.b=rndFill();const r=!!HEX.winPath(A.b,AN,1),u=!!HEX.winPath(A.b,AN,2);A.tot[r===u?2:r?0:1]++}
+ const[r,u,z]=A.tot,f=x=>x.toLocaleString('fr-FR');$('#fR').textContent=f(r);$('#fB').textContent=f(u);$('#fN').textContent=f(z);$('#fg').style.width=100*r/(r+u+z)+'%';const w=HEX.winPath(A.b,AN,1)?1:2;drawAlgo({win:HEX.winPath(A.b,AN,w)});
+ say($('#aMsg'),`Sur le plateau affiché, ${SP[w]} a gagné. Total : ${f(r+u+z)} plateau${r+u+z>1?'x':''}, ${z===0?'et jamais de match nul.':z+' cas anormaux.'}`)}
+function mcEval(i,k){const g=HEX.geo(AN),w=new Int8Array(AN*AN);let s=0;for(let t=0;t<k;t++){w.set(A.b);w[i]=1;if(HEX.playout(w,g,2,i,false)===1)s++}return s/k}
+function mcOne(i){A.k=i;A.res[i]=mcEval(i,500);drawAlgo();say($('#aMsg'),`En jouant <b>${cn(i,AN)}</b>, ${SP[1]} gagne ${Math.round(A.res[i]*500)} parties au hasard sur 500, soit ${Math.round(A.res[i]*100)} %.`)}
+async function mcAll(){const tk=++A.tk;A.k=-1;$('#mAll').disabled=true;for(let i=0;i<AN*AN;i++)if(!A.b[i]){A.res[i]=mcEval(i,500);if(i%4===0){drawAlgo();await pause(0);if(A.tk!==tk||A.m!=='mc')return}}
+ drawAlgo();$('#mAll').disabled=false;const e=Object.entries(A.res).sort((a,b)=>b[1]-a[1]);say($('#aMsg'),`${(e.length*500).toLocaleString('fr-FR')} parties simulées. Meilleure case : <b>${cn(+e[0][0],AN)}</b> (en vert), avec ${Math.round(e[0][1]*100)} % de victoires. Recommencez : les nombres changent un peu, car les parties sont tirées au hasard.`,'win0')}
+document.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>setAlgo(b.dataset.al));
+
+/* ---------- Cours ---------- */
+const PY="def voisins(l, c, n):\n    \"\"\"Les cases qui touchent la case (l, c), sans sortir du plateau.\"\"\"\n    resultat = []\n    for dl, dc in [(0, 1), (1, 0), (1, -1), (0, -1), (-1, 0), (-1, 1)]:\n        if 0 <= l + dl < n and 0 <= c + dc < n:\n            resultat.append((l + dl, c + dc))\n    return resultat\n\ndef rouge_gagne(plateau):\n    \"\"\"Vrai si une chaîne de \"R\" relie le haut et le bas.\"\"\"\n    n = len(plateau)\n    a_visiter = [(0, c) for c in range(n) if plateau[0][c] == \"R\"]\n    deja_vues = set(a_visiter)\n    while a_visiter:                      # tant qu'il reste des cases\n        l, c = a_visiter.pop(0)           # la plus ancienne\n        if l == n - 1:                    # dernière ligne : gagné !\n            return True\n        for (i, j) in voisins(l, c, n):\n            if plateau[i][j] == \"R\" and (i, j) not in deja_vues:\n                deja_vues.add((i, j))\n                a_visiter.append((i, j))\n    return False                          # plus rien à visiter\n\nplateau = [\"..R.\",\n           \".BR.\",\n           \".RB.\",\n           \"BR.B\"]\nprint(rouge_gagne(plateau))\n";
+function buildCourse(){
+ $('#course').innerHTML=`<h2>Le jeu de Hex, entre jeu et informatique</h2>
+<h3>La règle</h3><p>Deux joueurs posent chacun leur tour une pierre sur une case vide. Les pierres ne bougent plus et ne sont jamais retirées. ${SP[1]} doit relier le haut et le bas, ${SP[2]} la gauche et la droite. Les quatre cases des coins appartiennent aux deux bords qu’elles touchent.</p>
+<h3>Un peu d’histoire</h3><p>Le Danois <b>Piet Hein</b> invente le jeu en 1942. Il le publie le 26 décembre 1942 dans le journal <i>Politiken</i>, sous le nom de <b>Polygon</b>. Vers 1948, à l’université de Princeton, le mathématicien américain <b>John Nash</b> le redécouvre, sans doute sans connaître Hein. Nash recevra plus tard le prix Nobel d’économie (1994), et sa vie inspirera le film <i>Un homme d’exception</i>. Le nom « Hex » arrive en 1952, avec la version du fabricant de jeux Parker Brothers.</p>
+<h3>Voir le plateau comme un graphe</h3><p>Pour l’ordinateur, le plateau n’est pas un dessin. C’est un <b>graphe</b> : chaque case est un <b>sommet</b>, et deux cases voisines sont reliées par une <b>arête</b>. Vous connaissez déjà d’autres graphes : un réseau social (des personnes et des liens d’amitié), une carte (des carrefours et des routes), Internet (des routeurs et des câbles).</p><div class="formula">« Rouge a-t-il gagné ? » = « existe-t-il un chemin de pierres rouges entre le haut et le bas ? »</div><p>L’algorithme de l’onglet 4.A répond à cette question. Le voici en Python. La liste <code>a_visiter</code> contient les pierres découvertes, et l’ensemble <code>deja_vues</code> évite de tourner en rond.</p><pre class="code"><code id="py"></code></pre><div class="toolbar"><button class="btn" type="button" id="copy">Copier le programme</button></div><p>Sur cet exemple, le programme affiche <code>True</code>.</p>
+<h3>Jamais de match nul</h3><p>Quand le plateau est plein, un joueur a gagné, et un seul. Imaginez que Rouge est de la terre et Bleu de l’eau : soit la terre forme un passage du haut au bas, soit l’eau coule de la gauche à la droite. Les deux ne peuvent pas se croiser, et l’un des deux existe toujours.</p>
+<div class="plus"><b>★ Pour aller plus loin : pourquoi pas sur un damier ?</b><p>Avec des cases carrées, quatre cases se rencontrent en un même point : deux pierres rouges et deux bleues peuvent s’y bloquer en diagonale, et la partie peut finir sans gagnant. Avec des hexagones, seules <b>trois</b> cases se rencontrent en un point : deux d’entre elles ont forcément la même couleur, et elles se touchent.</p></div>
+<div class="plus"><b>★ Pour aller plus loin : le premier joueur devrait toujours gagner</b><p>Nash l’a démontré sans donner la façon de jouer. Supposons que le <b>second</b> joueur possède une méthode infaillible. Alors le premier joue un coup quelconque, puis fait semblant d’être le second et <b>vole</b> cette méthode. Sa pierre en plus ne peut pas le gêner : à Hex, une pierre à soi n’est jamais un handicap. Il gagnerait donc lui aussi, ce qui est impossible. Comme il n’y a pas de match nul, c’est le premier joueur qui a une méthode gagnante (sans la règle du gâteau).</p><p>On sait qu’elle existe, mais on ne la connaît que sur de petits plateaux.</p></div>
+<h3>Pourquoi l’ordinateur ne calcule-t-il pas tout ?</h3><p>Parce qu’il y a trop de positions. Sur un plateau 11 × 11, on en compte environ <b>10<sup>56</sup></b> (un 1 suivi de 56 zéros). C’est bien plus que le nombre d’atomes de la Terre, environ 10<sup>50</sup>.</p>
+<table class="ctable"><tr><th>Plateau</th><th>Ce que l’on sait</th></tr><tr><td>4 × 4</td><td>Résolu ici, par votre navigateur, en une fraction de seconde.</td></tr><tr><td>5 × 5</td><td>Résolu en quelques secondes par le même programme (figure de l’onglet 2).</td></tr><tr><td>9 × 9</td><td>Tous les premiers coups sont résolus par des chercheurs de l’université de l’Alberta (Canada) au début des années 2010.</td></tr><tr><td>10 × 10</td><td>On sait depuis 2013 que commencer au centre gagne.</td></tr><tr><td>11 × 11</td><td>Pas de solution complète connue.</td></tr></table>
+<p>Pour les grands plateaux, les programmes <b>estiment</b> : ils simulent des parties (onglet 4.C) et, depuis quelques années, apprennent aussi à évaluer les positions avec des réseaux de neurones. C’est la même famille de méthodes que le programme AlphaGo au jeu de go.</p>
+<h3>À retenir</h3><ul><li>Un <b>graphe</b> représente des objets et leurs liens.</li><li>Un <b>parcours</b> visite un graphe de proche en proche et dit si deux endroits sont reliés.</li><li>Quand il y a trop de cas, on peut <b>estimer</b> avec des essais au hasard. Le résultat est utile, mais ce n’est pas une preuve.</li></ul>
+<p class="small">Sources : <a href="https://en.wikipedia.org/wiki/Hex_(board_game)" target="_blank" rel="noopener">Hex, Wikipédia (en anglais)</a> ; <a href="https://sites.ualberta.ca/~hayward/hex/" target="_blank" rel="noopener">page de Ryan Hayward, université de l’Alberta</a>. Les cartes des premiers coups gagnants et les défis ont été calculés par le solveur de cette page.</p><div class="toolbar"><button class="btn pri" type="button" id="cBack">Retour au jeu</button></div>`;
+ $('#py').textContent=PY;$('#cBack').onclick=()=>show('play');
+ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(PY);toast('Programme copié.')}catch(e){const r=document.createRange();r.selectNodeContents($('#py'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Programme sélectionné : copiez-le avec Ctrl + C.')}};
+}
+
+/* ---------- Navigation ---------- */
+const HINT={play:'Posez vos pierres chacun votre tour. Le premier qui relie ses deux bords gagne.',def:'Trouvez le coup gagnant. Vous jouez Rouge : reliez le haut et le bas.',algo:'Trois expériences pour comprendre comment un ordinateur joue à Hex.'};
+let view='';
+function show(v){view=v;
+ const w=['play','def','algo'].includes(v);$('#work').hidden=!w;$('#strat').hidden=v!=='strat';$('#course').hidden=v!=='course';$('#vPlay').hidden=v!=='play';$('#vDef').hidden=v!=='def';$('#vAlgo').hidden=v!=='algo';
+ for(const[id,k]of[['tabPlay','play'],['tabStrat','strat'],['tabDef','def'],['tabAlgo','algo'],['bCourse','course']])$('#'+id).setAttribute('aria-pressed',k===v);
+ if(w){$('#hint').textContent=HINT[v];$('#scroller').scrollTop=0}
+ if(v==='strat'&&!$('#strat').innerHTML)buildStrat();if(v==='course'&&!$('#course').innerHTML)buildCourse();if(v==='def'&&!D)loadDef(Math.max(0,DEF.findIndex((_,i)=>!dDone.includes(i))));if(v==='algo'&&!A.b)setAlgo('bfs');
+ if(v==='strat'||v==='course')$('#'+v).scrollTop=0;
+}
+$('#tabPlay').onclick=()=>show('play');$('#tabStrat').onclick=()=>show('strat');$('#tabDef').onclick=()=>show('def');$('#tabAlgo').onclick=()=>show('algo');$('#bCourse').onclick=()=>show(view==='course'?'play':'course');
+
+/* ---------- Activité, quiz et aide ---------- */
+const QUIZ=[
+ {q:'À Hex, comment gagne-t-on ?',a:['En capturant les pierres adverses','En reliant ses deux bords par une chaîne de pierres','En posant le plus de pierres'],ok:1,e:'Les pierres ne sont jamais retirées. Seule compte la chaîne qui relie les deux bords de sa couleur.'},
+ {q:'Combien de voisines a une case au milieu du plateau ?',a:['4','6','8'],ok:1,e:'Un hexagone a 6 côtés, donc 6 voisines.'},
+ {q:'Deux pierres rouges forment un pont. Bleu joue sur l’une des deux cases communes. Que fait Rouge ?',a:['Il joue sur l’autre case commune','Il abandonne cette chaîne','Il joue au centre'],ok:0,e:'Il reste toujours une case pour relier les pierres : un pont ne peut pas être coupé en un coup.'},
+ {q:'Une partie de Hex peut-elle se terminer par un match nul ?',a:['Oui, souvent','Oui, mais rarement','Non, jamais'],ok:2,e:'Sur un plateau plein, un joueur et un seul a relié ses bords. C’est un théorème.'},
+ {q:'Dans le graphe du plateau, que représente une arête ?',a:['Une case','Deux cases voisines','Une partie gagnée'],ok:1,e:'Les sommets sont les cases, et une arête relie deux cases qui se touchent.'},
+ {q:'Dans le parcours en largeur, pourquoi mémoriser les cases déjà vues ?',a:['Pour ne pas tourner en rond','Pour compter les points','Pour choisir la couleur'],ok:0,e:'Sans cette mémoire, le programme reviendrait sans fin sur les mêmes cases.'},
+ {q:'Un coup gagne 320 parties sur 500 simulées au hasard. Que peut-on dire ?',a:['Il gagne à coup sûr','Il semble bon : 64 % de victoires estimées','Il perd à coup sûr'],ok:1,e:'320 / 500 = 0,64. C’est une estimation : elle aide à choisir, mais ne prouve rien.'},
+ {q:'Pourquoi utilise-t-on la règle du gâteau ?',a:['Pour finir plus vite','Parce que commencer est un avantage','Pour éviter les matchs nuls'],ok:1,e:'Si le premier coup est trop fort, l’adversaire le prend en échangeant les couleurs. Il faut donc ouvrir avec un coup équilibré.'}
+];
+let actTab='cons';
+function renderAct(){
+ const a=$('#act');
+ const tab=(id,l)=>`<button type="button" role="tab" aria-selected="${actTab===id}" data-t="${id}">${l}</button>`;
+ let body='';
+ if(actTab==='cons')body=`<p class="small">Niveau découverte · 30 à 45 min · seul ou à deux</p><div class="goal"><b>Objectif.</b> Découvrir un jeu de stratégie, puis comprendre comment un ordinateur sait qui a gagné et choisit ses coups.</div><ol style="padding-left:20px"><li>Jouez une partie en <b>7 × 7</b> contre l’ordinateur, niveau découverte ou facile.</li><li>Onglet <b>Stratégie</b> : lisez les figures 2 (le pont) et 3 (arriver au bord). Rejouez en utilisant un pont.</li><li>Onglet <b>Défis</b> : réussissez les défis 1 à 3.</li><li>Onglet <b>Algorithmes</b>, A : devinez qui a gagné, puis lancez le parcours. Que veulent dire les numéros ?</li><li>Onglet <b>Algorithmes</b>, B : remplissez 1 000 plateaux. Combien de matchs nuls ?</li><li>Onglet <b>Algorithmes</b>, C : choisissez une case, puis comparez votre choix à celui des simulations.</li></ol><div class="panel"><b>Question</b><p>Votre voisin dit : « 1 000 essais sans match nul, donc c’est prouvé. » Êtes-vous d’accord ?</p><details><summary>Voir une réponse</summary><p>Non. Mille essais ne couvrent qu’une partie infime des plateaux possibles. Ils rendent l’idée très crédible, mais seule une démonstration vaut pour tous les cas. Ici, elle existe.</p></details></div><div class="plus"><b>★ Pour les motivés</b><p style="margin-bottom:0">Copiez le programme Python du Cours, puis modifiez-le pour tester si <b>Bleu</b> a gagné.</p><details><summary>Un indice</summary><p>Bleu part de la première <b>colonne</b> et doit atteindre la dernière colonne : il faut changer les cases de départ, le test d’arrivée et la lettre.</p></details></div><button type="button" class="btn pri" data-go="quiz">Passer au quiz →</button>`;
+ else if(actTab==='quiz')body=QUIZ.map((x,i)=>`<div class="q" id="q${i}"><p><b>${i+1}.</b> ${x.q}</p>${x.a.map((r,j)=>`<label><input type="radio" name="q${i}" value="${j}">${r}</label>`).join('')}<div class="expl" hidden></div></div>`).join('')+`<div class="toolbar"><button type="button" class="btn pri" id="check">Corriger</button><button type="button" class="btn" id="redo">Recommencer</button></div><p id="score" role="status"></p>`;
+ else body=`<p><b>Jouer</b> : touchez ou cliquez une case vide. Au clavier : touche Tab pour entrer dans le plateau, flèches pour se déplacer, Entrée pour poser.</p><p><b>Reconnaître les pierres</b> : trait vertical pour Rouge (haut-bas), trait horizontal pour Bleu (gauche-droite). Le dernier coup est entouré.</p><p><b>Annuler</b> : revient à votre coup précédent, même quand la partie est finie.</p><p><b>Indice</b> : montre le coup que jouerait l’ordinateur.</p><p><b>Niveaux</b> : découverte joue parfois au hasard ; facile cherche le chemin le plus court ; moyen simule 400 parties par coup ; expert en simule plusieurs milliers pendant 2 à 3 secondes et connaît les ponts.</p><p><b>Sur téléphone</b> : préférez les plateaux jusqu’à 7 × 7, ou tournez l’écran pour les plus grands.</p><p class="small">Tout le calcul se fait dans votre navigateur. Seule votre progression dans les défis est gardée, sur cet appareil.</p>`;
+ a.innerHTML=`<div class="head"><b>Activité guidée</b><button type="button" class="btn" id="closeAct">Fermer</button></div><div class="tabs" role="tablist">${tab('cons','Consignes')}${tab('quiz','Quiz')}${tab('aide','Aide')}</div><div class="body">${body}</div>`;
+ a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{actTab=b.dataset.t;renderAct()});
+ a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actTab=b.dataset.go;renderAct()});
+ $('#closeAct').onclick=()=>toggleAct(false);
+ if(actTab==='quiz'){
+  $('#check').onclick=()=>{let n=0,ans=0;QUIZ.forEach((x,i)=>{const box=$('#q'+i),v=box.querySelector('input:checked'),ex=box.querySelector('.expl');box.querySelectorAll('label').forEach(l=>l.className='');if(!v){ex.hidden=true;return}ans++;const good=+v.value===x.ok;if(good)n++;v.parentElement.className=good?'good':'bad';ex.hidden=false;ex.textContent=(good?'Exact. ':'Pas tout à fait. ')+x.e});$('#score').textContent=ans<QUIZ.length?`Score : ${n} / ${QUIZ.length} (${QUIZ.length-ans} question(s) sans réponse).`:`Score : ${n} / ${QUIZ.length}${n===QUIZ.length?' : bravo !':''}`};
+  $('#redo').onclick=renderAct;
+ }
+}
+function toggleAct(open){const a=$('#act');a.hidden=!open;$('#bAct').setAttribute('aria-pressed',open?'true':'false');if(open){if($('#work').hidden)show('play');renderAct()}}
+$('#bAct').onclick=()=>{if($('#act').hidden||$('#work').hidden){actTab='cons';toggleAct(true)}else toggleAct(false)};
+$('#bHelp').onclick=()=>{actTab='aide';toggleAct(true)};
+function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>x.hidden=true,2400)}
+(function(){
+ const bT=$('#bThemeC'),cur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+ function sync(){const d=cur()==='dark';bT.setAttribute('aria-pressed',d?'true':'false');bT.title=d?'Passer en thème clair':'Passer en thème sombre';bT.setAttribute('aria-label',bT.title)}
+ bT.onclick=()=>{const t=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('sii-theme',t)}catch(e){/* stockage indisponible */}sync()};
+ window.addEventListener('storage',e=>{if(e.key==='sii-theme'&&e.newValue){document.documentElement.setAttribute('data-theme',e.newValue);sync()}});sync();
+})();
+newGame();show({'#strategie':'strat','#defis':'def','#algorithmes':'algo','#cours':'course'}[location.hash]||'play');
+</script>
+</body></html>

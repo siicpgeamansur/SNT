@@ -605,6 +605,16 @@
      "type": "Atelier",
      "repere": "Dès la seconde",
      "action": "Jouer"
+    },
+    {
+     "t": "Construisez un pont",
+     "u": "construisez_un_pont.html",
+     "d": "Relier des barres, envoyer le camion et voir ce qui casse. Cinq chantiers, avec un budget à tenir.",
+     "motif": "treillis",
+     "icone": "🌉",
+     "type": "Jeu",
+     "repere": "Dès la seconde",
+     "action": "Jouer"
     }
    ]
   },

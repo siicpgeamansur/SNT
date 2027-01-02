@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('sii-theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<title>Construisez un pont : jeu de treillis, traction, compression et rupture en ligne (seconde, SI)</title>
+<meta name="description" content="Placez des barres, lancez le camion et voyez ce qui casse. Un jeu de construction avec un vrai calcul de treillis : triangles, traction, compression, flambage. Dès la seconde.">
+<link rel="canonical" href="https://siicpgeamansur.github.io/SNT/construisez_un_pont.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Construisez un pont : jeu de treillis, traction, compression et rupture en ligne (seconde, SI)">
+<meta property="og:description" content="Placez des barres, lancez le camion et voyez ce qui casse. Un jeu de construction avec un vrai calcul de treillis : triangles, traction, compression, flambage. Dès la seconde.">
+<meta property="og:url" content="https://siicpgeamansur.github.io/SNT/construisez_un_pont.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="keywords" content="pont, treillis, triangle, traction, compression, flambage, résistance des matériaux, sciences de l&#x27;ingénieur, seconde, CPGE, simulation">
+<meta name="robots" content="index, follow">
+<meta http-equiv="content-language" content="fr">
+<meta name="theme-color" content="#2e6da4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%231f5fa8'/%3E%3Cpath d='M2 22h26M5 22l5-10h10l5 10M10 12l5 10 5-10' fill='none' stroke='white' stroke-width='2.200' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Construisez un pont", "description": "Placez des barres, lancez le camion et voyez ce qui casse. Un jeu de construction avec un vrai calcul de treillis : triangles, traction, compression, flambage. Dès la seconde.", "inLanguage": "fr", "educationalLevel": "Seconde", "learningResourceType": ["Simulation", "Exercice"], "teaches": ["Treillis", "Traction et compression", "Flambage"], "isAccessibleForFree": true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--font-ui:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',monospace;--bg:#fff;--bar:#eee;--panel:#fff;--panel2:#f1f3f6;--field:#fff;--line:#b9bfc7;--fg:#111;--muted:#5a6068;--accent:#2e6da4;--accent-fg:#fff;--accent-soft:#dcebf8;--accent-ink:#1b4a76;--ok:#1e7a2e;--bad:#c0281f;--plus:#6a3fb5;--plus-soft:#efe8fa;color-scheme:light}
+:root[data-theme=dark]{--bg:#14181d;--bar:#1d232a;--panel:#191e24;--panel2:#212830;--field:#14181d;--line:#3b4551;--fg:#e8ecf0;--muted:#9ba6b2;--accent:#5b9bd5;--accent-fg:#0b1620;--accent-soft:#203449;--accent-ink:#b3d4f2;--ok:#62c673;--bad:#f2766d;--plus:#b99cf0;--plus-soft:#2a2340;color-scheme:dark}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--font-ui)}button,input{font:inherit;color:inherit}.inner{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+#app{height:100%;display:flex;flex-direction:column;min-height:0}.band{background:var(--bar);border-bottom:1px solid var(--line);flex:none}.row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-block:7px}.spacer{flex:1}
+.brand{font-weight:600;font-size:16px;display:flex;gap:9px;align-items:center}.brand small{font-weight:400;color:var(--muted);font-size:13px}
+.files{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font-size:13px;font-weight:500;padding:6px 11px;border:1px solid var(--line);background:var(--panel);border-radius:7px;cursor:pointer;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:var(--accent)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.btn.icon{padding:6px 8px}.btn.icon svg{width:17px;height:17px}.btn[aria-pressed=true]{border-color:var(--accent)}
+.seg{display:flex;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-y:hidden;background:var(--panel);-webkit-overflow-scrolling:touch}.seg button{flex:0 0 auto;border:0;border-right:1px solid var(--line);background:transparent;padding:7px 14px;font-size:13px;white-space:nowrap;cursor:pointer}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.work{flex:1;min-height:0;display:flex;gap:10px;padding-block:10px}#stage{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}#hint{padding:6px 12px;background:var(--bar);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}#scroller{overflow:auto;min-height:0;flex:1}#ws{padding:16px;max-width:1200px;margin:auto}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;margin-bottom:10px}.panel h3{margin:0 0 7px;font-size:15px}.small{font-size:12.5px;color:var(--muted)}
+.goal,.infob{background:var(--accent-soft);color:var(--accent-ink);padding:9px 12px;border-radius:8px;margin:9px 0}.infob.ok{color:var(--ok)}
+.plus{background:var(--plus-soft);border-left:3px solid var(--plus);padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}.plus>b:first-child{color:var(--plus)}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:9px 0}.stat{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel)}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{font:500 13px var(--font-mono)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:12px}
+.fld{display:block;font-size:12.5px;color:var(--muted);margin:7px 0}.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.txt{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field);font-family:var(--font-mono)}
+kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+#act{width:clamp(280px,26vw,360px);border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;min-height:0}#act .head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}#act .body{padding:12px;overflow:auto}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:5px 8px;gap:5px}.tabs button{border:0;background:transparent;padding:6px 9px;color:var(--muted);cursor:pointer}.tabs button[aria-selected=true]{color:var(--fg);border-bottom:2px solid var(--accent)}
+.q{border:1px solid var(--line);border-radius:8px;padding:9px;margin:8px 0}.q p{margin:0 0 4px}.q label{display:block;padding:4px;border-radius:5px;cursor:pointer}.q input{margin-right:7px}.good{background:rgba(30,122,46,.16)}.bad{background:rgba(192,40,31,.16)}.q .expl{font-size:12.5px;margin-top:5px}
+.course{padding:18px;max-width:900px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}.course p,.course li{max-width:78ch}.course .toolbar{align-items:flex-start}.course h2{font-size:25px;margin:4px 0 10px}.course h3{margin-top:24px}
+.formula{font:14px var(--font-mono);padding:10px 12px;background:var(--panel2);border-left:3px solid var(--accent);overflow:auto;margin:12px 0}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:12.5px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:13px;height:13px;border-radius:3px;border:1px solid #0005;flex:none}
+.memo{background:#fff6d6;color:#5b4300;border-left:3px solid #e0a800;padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}:root[data-theme=dark] .memo{background:#3a3018;color:#f5e2a8}
+select.txt{font-family:var(--font-ui)}
+.ctable{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}.ctable th,.ctable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ctable th{background:var(--panel2)}
+.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
+:root{--red:#c0281f;--blue:#1f5fa8;--cell:#fff;--cellline:#8b939d}:root[data-theme=dark]{--red:#e0574d;--blue:#4c93dc;--cell:#232b34;--cellline:#56616e}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0;cursor:pointer}.chk input{margin-top:3px;accent-color:var(--accent)}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px}.dlist .btn{justify-content:flex-start;text-align:left}.dlist .btn.done{color:var(--ok);border-color:var(--ok)}.dlist .btn[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+pre.code{font:12.5px/1.5 var(--font-mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;max-width:100%}
+.infob.bad0{background:#fbe3e1;color:#8c1d16}:root[data-theme=dark] .infob.bad0{background:#47211e;color:#ffb9b3}.infob.win0{background:#dcf3e1;color:#15602a}:root[data-theme=dark] .infob.win0{background:#1d4028;color:#9fe3b0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}#vPlay .stats{grid-template-columns:1fr 1fr}
+
+.layout{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);align-items:start}.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.opts .fld{margin:0}.fld b{color:var(--fg);font-family:var(--font-mono);font-weight:500}canvas{max-width:100%}.cv{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}textarea.txt{resize:vertical;min-height:64px}#ws a,.course a{color:var(--accent-ink)}
+.scroll{overflow-x:auto}
+.chantier{display:block;width:100%;height:auto;max-height:min(52vh,460px);background:var(--panel2);border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.ciel{fill:#dcecf9}.eau{fill:#8fbfe3}.roc{fill:#a89a86}:root[data-theme=dark] .ciel{fill:#182636}:root[data-theme=dark] .eau{fill:#28506f}:root[data-theme=dark] .roc{fill:#4d463c}
+.g{fill:var(--muted);opacity:.55}.b{stroke-linecap:round;stroke:#5b6672}:root[data-theme=dark] .b{stroke:#aeb9c5}.b.route{stroke:#333}:root[data-theme=dark] .b.route{stroke:#d8dde3}.nd{fill:var(--panel);stroke:var(--fg);stroke-width:.05}.app{fill:#e0a030;stroke:#8a5d00;stroke-width:.04}
+.tmp{stroke:var(--accent);stroke-width:.1;stroke-dasharray:.18 .14}.ko{fill:var(--bad)}.chantier text{font:500 .3px var(--font-ui);fill:var(--fg)}.cible{fill:transparent;stroke:transparent;stroke-width:.5;cursor:pointer}
+.dl{display:grid;gap:6px}.dl .btn{justify-content:flex-start;text-align:left}.dl .btn.done{color:var(--ok);border-color:var(--ok)}.dl .btn[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+.grad{height:12px;border-radius:6px;background:linear-gradient(90deg,#c0281f,#e8a39e,#b9bfc7,#9cc3ea,#1f5fa8);margin:6px 0 2px}.gradl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:900px){.fm{grid-template-columns:1fr}}.fm figure{margin:0}.fm figcaption{font-size:12.5px;margin-top:3px}.T{color:#1f5fa8;font-weight:600}.C{color:#c0281f;font-weight:600}:root[data-theme=dark] .T{color:#7db4e6}:root[data-theme=dark] .C{color:#f2766d}
+
+@media(max-width:820px){.alg{white-space:normal}.inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.work{flex-direction:column}#act{position:fixed;z-index:5;bottom:0;left:0;right:0;width:auto;height:68%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0003}.layout{grid-template-columns:minmax(0,1fr)}#ws{padding:10px}.seg button{padding:7px 10px}}
+
+</style></head>
+<body><div id="app">
+<header class="band"><div class="inner row">
+ <div class="brand"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 22h26M5 22l5-10h10l5 10M10 12l5 10 5-10" fill="none" stroke="var(--accent)" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/></svg><h1 style="all:unset">Construisez un pont <small>Culture scientifique · dès la seconde</small></h1></div>
+ <span class="spacer"></span>
+ <div class="files">
+  <a class="btn" href="https://siicpgeamansur.github.io/SNT/" title="Toutes les activités SNT">← Accueil SNT</a>
+  <button class="btn" id="bAct" type="button" aria-pressed="false">Activité</button>
+  <button class="btn" id="bCourse" type="button" aria-pressed="false">Cours</button>
+  <button class="btn" id="bHelp" type="button">Aide</button>
+  <button class="btn icon" id="bThemeC" type="button" aria-pressed="false" aria-label="Thème sombre" title="Passer en thème sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ </div>
+</div></header>
+<div class="band"><div class="inner row"><div class="seg" role="group" aria-label="Parties"><button type="button" data-v="construire" aria-pressed="false">1. Construire</button><button type="button" data-v="triangle" aria-pressed="false">2. Le triangle</button><button type="button" data-v="forces" aria-pressed="false">3. Tire ou pousse ?</button><button type="button" data-v="formes" aria-pressed="false">4. Comparer les formes</button></div></div></div>
+<main class="inner work" id="work"><section id="stage"><div id="hint"></div><div id="scroller"><div id="ws">
+<div id="v_construire" class="layout" hidden><div><div class="panel"><h3 id="nT"></h3><p id="nX" style="margin-top:0"></p><svg class="chantier" id="ch" role="img" aria-label="Chantier du pont"></svg>
+ <div class="toolbar"><div class="seg" role="group" aria-label="Outil"><button type="button" data-o="fine" aria-pressed="true">Barre fine</button><button type="button" data-o="grosse" aria-pressed="false">Barre épaisse</button><button type="button" data-o="gomme" aria-pressed="false">Gomme</button></div><button class="btn" type="button" id="annule">Annuler</button><button class="btn" type="button" id="vide">Tout effacer</button></div>
+ <label class="chk"><input type="checkbox" id="sym" checked><span>Construire en miroir : chaque barre est copiée de l’autre côté</span></label>
+ <div class="toolbar"><button class="btn pri" type="button" id="go">🚚 Envoyer le camion</button><button class="btn" type="button" id="stop">Revenir au plan</button><button class="btn" type="button" id="ex">Voir un exemple</button></div><div class="infob" id="nM" role="status"></div></div></div>
+ <div><div class="panel"><div class="stats" style="margin:0;grid-template-columns:1fr 1fr"><div class="stat"><span>Coût de vos barres</span><b id="cout"></b></div><div class="stat"><span>Budget</span><b id="bud"></b></div><div class="stat"><span>Barre la plus chargée</span><b id="util">–</b></div><div class="stat"><span>Camion</span><b id="cam"></b></div></div><div class="grad"></div><div class="gradl"><span>écrasée (compression)</span><span>étirée (traction)</span></div></div>
+ <div class="panel"><h3>Choisir un chantier</h3><div class="dl" id="nL"></div><p class="small" style="margin-bottom:0">★ le pont tient · ★★ il respecte le budget · ★★★ il coûte 15 % de moins que le budget.</p></div>
+ <div class="panel"><h3>Ce que supportent les barres</h3><table class="ctable" style="margin:0" id="tab"></table><p class="small" style="margin-bottom:0">Une barre courte résiste aussi bien dans les deux sens. Une barre longue se plie quand on l’écrase : c’est le <b>flambage</b>.</p></div></div></div>
+
+<div id="v_triangle" class="layout" hidden><div><div class="panel"><svg class="chantier" id="tri" viewBox="-1.6 -4.4 11.2 5.4" style="cursor:default" role="img" aria-label="Cadre carré et cadre avec diagonale"></svg><label class="fld">Force horizontale, en haut à gauche : <b id="pV"></b><input type="range" id="p" min="-100" max="100" value="0"></label><div class="infob" id="tM" role="status"></div></div></div>
+ <div><div class="panel"><h3>L’expérience</h3><p>Quatre barres, quatre <b>charnières</b>. À gauche, le carré. À droite, le même carré avec une barre en diagonale.</p><p style="margin-bottom:0">Poussez vers la droite, puis vers la gauche. Que devient chaque cadre ? Et que fait la diagonale ?</p></div><div class="panel"><h3>À faire chez vous</h3><p style="margin-bottom:0">Assemblez trois pailles en triangle et quatre en carré, avec des attaches parisiennes. Le triangle garde sa forme, le carré s’aplatit.</p></div>
+ <div class="plus"><b>★ Compter les barres</b><p style="margin-bottom:0">On part d’un triangle : 3 points, 3 barres. Chaque point ajouté demande 2 barres de plus. Pour n points, il faut donc au moins <b>2n − 3</b> barres. Le carré a 4 points : il lui en faut 5, or il n’en a que 4.</p></div></div></div>
+
+<div id="v_forces" class="layout" hidden><div><div class="panel"><div class="toolbar" style="margin-top:0"><div class="seg" role="group" aria-label="Structure" id="fS"></div></div><svg class="chantier" id="fo" role="img" aria-label="Structure à étudier" style="cursor:default"></svg><p class="small">Cliquez sur une barre pour changer votre réponse : <span class="T">étirée</span>, <span class="C">écrasée</span>, puis aucune.</p><div class="toolbar"><button class="btn pri" type="button" id="fOk">Vérifier</button><button class="btn" type="button" id="fSol">Voir les forces</button></div><div class="infob" id="fM" role="status"></div></div></div>
+ <div><div class="panel"><h3>Comment deviner ?</h3><p>Imaginez que vous remplacez la barre par une <b>ficelle</b>.</p><ul style="padding-left:20px;margin-bottom:0"><li>La structure tient toujours ? La barre est <b class="T">étirée</b> : elle tire sur ses deux extrémités.</li><li>Elle s’effondre ? La barre est <b class="C">écrasée</b> : elle pousse pour les tenir écartées.</li></ul></div><div class="panel"><h3>Avec votre corps</h3><p style="margin-bottom:0">Suspendez un sac à votre main, bras tendu vers le bas : votre bras est étiré. Posez le sac sur votre tête : votre cou est écrasé.</p></div></div></div>
+
+<div id="v_formes" class="layout" hidden><div><div class="panel"><div class="fm" id="fm"></div><label class="fld">Position du camion de 20 t : <b id="xV"></b><input type="range" id="x" min="0" max="100" value="50"></label><div class="infob" id="xM" role="status"></div></div></div>
+ <div><div class="panel"><h3>Résultats au passage du camion</h3><div class="scroll"><table class="ctable" style="margin:0" id="xT"></table></div><p class="small" style="margin-bottom:0">Forces maximales pendant toute la traversée, en kilonewtons. 10 kN, c’est à peu près le poids d’une tonne.</p></div>
+ <div class="panel"><h3>À observer</h3><ul style="padding-left:20px;margin:0"><li>La membrure du haut est toujours écrasée, celle du bas toujours étirée.</li><li>Dans le pont <b>Pratt</b>, les longues diagonales sont surtout étirées. Dans le <b>Howe</b>, elles sont écrasées. Lequel préférer en acier ?</li><li>Déplacez le camion : certaines diagonales changent de sens.</li></ul></div></div></div>
+
+</div></div></section><aside id="act" hidden aria-label="Activité"></aside></main>
+<section id="course" hidden class="course"><h2>Pourquoi un pont tient debout</h2>
+<h3>Tirer ou pousser</h3><p>Dans un <b>treillis</b>, les barres sont droites et articulées à leurs extrémités. Chacune ne peut faire que deux choses :</p><ul><li>être <b class="T">étirée</b> : on dit qu’elle travaille en <b>traction</b> ;</li><li>être <b class="C">écrasée</b> : elle travaille en <b>compression</b>.</li></ul><p>Le poids du camion passe de barre en barre, jusqu’aux appuis, puis jusqu’au sol. L’ingénieur doit suivre ce chemin et donner à chaque barre la bonne taille.</p>
+<h3>Le triangle, forme indéformable</h3><p>Avec trois longueurs données, on ne peut dessiner qu’un seul triangle. Ses angles sont donc bloqués. Avec quatre longueurs, le cadre peut s’aplatir. C’est pourquoi on voit des triangles partout : charpentes, grues, pylônes, cadres de vélo, tour Eiffel.</p>
+<h3>Le flambage : l’ennemi des barres longues</h3><p>Prenez une règle en plastique. Tirez dessus : elle résiste. Appuyez sur ses deux bouts : elle se courbe d’un coup. Ce phénomène s’appelle le <b>flambage</b>. Le mathématicien suisse <b>Leonhard Euler</b> en a donné la formule au XVIII<sup>e</sup> siècle.</p><div class="formula">longueur × 2 → force supportée en compression ÷ 4</div><p>Conséquence pratique : on place si possible les barres longues là où elles sont étirées, et on raccourcit celles qui sont écrasées.</p>
+<h3>Plus haut, moins de force</h3><p>Une charge de poids P est portée par deux barres inclinées d’un angle a. Plus les barres sont à plat, plus la force est grande. Voici un programme qui la calcule.</p><pre class="code"><code id="py"></code></pre><div class="toolbar"><button class="btn" type="button" id="copy">Copier le programme</button></div><p>Pour 100 kN, chaque barre subit 58 kN à 60°, mais 288 kN à 10°. Un pont très plat demande donc des barres bien plus solides.</p>
+<h3>Cinq familles de ponts</h3><table class="ctable"><tr><th>Famille</th><th>Idée</th><th>Exemple</th></tr><tr><td>À poutres</td><td>Une poutre posée sur des appuis. Simple, pour les petites portées.</td><td>la plupart des ponts d’autoroute</td></tr><tr><td>En arc</td><td>Tout est comprimé : parfait pour la pierre, qui supporte mal la traction.</td><td>pont du Gard (I<sup>er</sup> siècle)</td></tr><tr><td>En treillis</td><td>Des triangles de barres, légers et rigides.</td><td>viaduc de Garabit (1884), un arc en treillis de Gustave Eiffel</td></tr><tr><td>Suspendu</td><td>La route pend à de grands câbles étirés entre deux tours.</td><td>Golden Gate, San Francisco (1937)</td></tr><tr><td>À haubans</td><td>Des câbles obliques relient directement la route aux pylônes.</td><td>viaduc de Millau (2004), pont de Normandie (1995)</td></tr></table>
+<h3>La marge de sécurité</h3><p>Un ingénieur ne dessine jamais un pont qui tient « tout juste ». Le vent, la rouille, un convoi trop lourd ou un défaut du métal peuvent s’ajouter. Il prévoit donc une <b>marge</b> : chaque barre doit supporter nettement plus que la force calculée. Dans le jeu, regardez le pourcentage de la barre la plus chargée : 98 %, c’est gagné… mais le construiriez-vous vraiment ?</p>
+<div class="plus"><b>★ Pour aller plus loin : comment la page calcule-t-elle les forces ?</b><p>À chaque point, les forces doivent se compenser exactement, à l’horizontale et à la verticale. Cela donne deux équations par point. Pour 12 points, l’ordinateur résout un système d’une vingtaine d’équations. En classe préparatoire, vous apprendrez à le faire à la main sur de petits treillis, et à l’ordinateur pour les grands. Les logiciels professionnels utilisent le même principe avec des millions d’équations.</p></div>
+<h3>À retenir</h3><ul><li>Une barre de treillis est soit <b>étirée</b>, soit <b>écrasée</b>.</li><li>Le <b>triangle</b> est indéformable.</li><li>Une barre longue et écrasée risque le <b>flambage</b>.</li><li>Un bon pont est solide, léger, et garde une <b>marge de sécurité</b>.</li></ul>
+<p class="small">Modèle utilisé : barres articulées, calcul élastique de treillis, poids des barres compris. Valeurs simplifiées : traction limite 250 kN pour une barre fine, compression limitée à 1 000 / L² kN (L en mètres). La flexion de la route n’est pas prise en compte. L’effondrement est une animation, pas un calcul exact. Un vrai projet suit des règles de calcul bien plus complètes.</p>
+<div class="toolbar"><button class="btn pri" type="button" data-go-v="construire">Retour à l’activité</button></div></section></div>
+<div id="toast" class="toast" hidden role="status"></div>
+<noscript><div style="padding:16px;background:#fff0d8;color:#654500">JavaScript doit être activé pour utiliser cette page. Ouvrez-la dans un navigateur récent.</div></noscript>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const fr=(x,n=0)=>x.toFixed(n).replace('.',','),PAS=2,G=9.81; /* une case = 2 m */
+/* ---------- Calcul d'un treillis ---------- */
+/* barres : [x1,y1,x2,y2,type] en cases ; type 0 fine, 1 épaisse, 2 route */
+const LIM=(t,L)=>{const k=t?2:1;return{T:250*k,C:Math.min(250*k,1000*k*k/(L*L))}},cle=(x,y)=>x+','+y,lg=b=>PAS*Math.hypot(b[2]-b[0],b[3]-b[1]);
+function treillis(B,app){ /* app : [[x,y,bloqueX]] ; renvoie {ok,F(charges)} */
+ const id=new Map,N=[];for(const b of B)for(const[x,y]of[[b[0],b[1]],[b[2],b[3]]])if(!id.has(cle(x,y))){id.set(cle(x,y),N.length);N.push([x,y])}
+ const n=2*N.length,fix=new Uint8Array(n);for(const[x,y,h]of app){const i=id.get(cle(x,y));if(i===undefined)continue;fix[2*i+1]=1;if(h)fix[2*i]=1}
+ const lib=[],pos=new Int16Array(n).fill(-1);for(let i=0;i<n;i++)if(!fix[i]){pos[i]=lib.length;lib.push(i)}const m=lib.length,K=Array.from({length:m},()=>new Float64Array(2*m));
+ const D=B.map(b=>{const L=lg(b),c=PAS*(b[2]-b[0])/L,s=PAS*(b[3]-b[1])/L,i=id.get(cle(b[0],b[1])),j=id.get(cle(b[2],b[3])),k=2e5*(b[4]?2:1)/L,v=[[2*i,-c],[2*i+1,-s],[2*j,c],[2*j+1,s]];for(const[p,a]of v)for(const[q,e]of v)if(pos[p]>=0&&pos[q]>=0)K[pos[p]][pos[q]]+=k*a*e;return{v,k,L}});
+ for(let i=0;i<m;i++)K[i][m+i]=1;
+ for(let c=0;c<m;c++){let r=c;for(let i=c+1;i<m;i++)if(Math.abs(K[i][c])>Math.abs(K[r][c]))r=i;if(Math.abs(K[r][c])<1e-3)return{ok:false,N,noeud:N[lib[c]>>1]};[K[c],K[r]]=[K[r],K[c]];const p=K[c][c];for(let j=c;j<2*m;j++)K[c][j]/=p;for(let i=0;i<m;i++)if(i!==c&&K[i][c]){const f=K[i][c];for(let j=c;j<2*m;j++)K[i][j]-=f*K[c][j]}}
+ const deform=P=>{const U=new Float64Array(n);for(let i=0;i<m;i++){let s=0;for(const[j,p]of P)if(pos[j]>=0)s+=K[i][m+pos[j]]*p;U[lib[i]]=s}return U};
+ const F=P=>{const U=deform(P);return D.map(d=>d.k*d.v.reduce((s,[p,a])=>s+a*U[p],0))};
+ const propre=[];B.forEach((b,i)=>{const w=.5*(b[4]===1?2:b[4]===2?3:1)*D[i].L/2;for(const k of[D[i].v[1][0],D[i].v[3][0]])propre.push([k,-w])});
+ return{ok:true,N,id,F,propre,L:D.map(d=>d.L)}}
+/* charge du camion : deux essieux espacés d'une case, chacun partagé entre les deux points voisins de la route */
+function camion(T,x,n,t){const P=[];for(const e of[x-.5,x+.5]){if(e<=0||e>=n)continue;const i=Math.floor(e),f=e-i;for(const[k,w]of[[i,1-f],[i+1,f]])if(w>0)P.push([2*T.id.get(cle(k,0))+1,-t*G/2*w])}return P}
+function traverse(B,app,n,t,pas=.1){const T=treillis(B,app);if(!T.ok)return T;const r=[],L=B.map((b,i)=>LIM(b[4],T.L[i])),mx=B.map(()=>[0,0]);let pire=0,ib=0,casse=-1;
+ for(let x=-.6;x<=n+.6;x+=pas){const F=T.F(T.propre.concat(camion(T,x,n,t))),u=F.map((f,i)=>f>=0?f/L[i].T:f/L[i].C);r.push({x,F,u});u.forEach((v,i)=>{mx[i][0]=Math.max(mx[i][0],F[i]);mx[i][1]=Math.min(mx[i][1],F[i]);if(Math.abs(v)>pire){pire=Math.abs(v);ib=i}if(Math.abs(v)>1&&casse<0)casse=r.length-1})}
+ return{ok:true,r,pire,ib,casse,T,mx}}
+const teinte=u=>{const k=Math.min(1,Math.abs(u)),a=[150,160,170],b=u>0?[31,95,168]:[192,40,31];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*Math.min(1,.15+k))).join()})`};
+const ligne=(b,c='',s='')=>`<line class="b ${c}" x1="${b[0]}" y1="${-b[1]}" x2="${b[2]}" y2="${-b[3]}" stroke-width="${b[4]===2?.2:b[4]?.19:.1}" style="${s}"/>`;
+const dessCam=(x,y,a=0,e=1)=>`<g transform="translate(${x} ${-y}) rotate(${a}) scale(${e})"><rect x="-.85" y="-.95" width="1.15" height=".62" rx=".06" fill="#e08a1e"/><path d="M.34-.78h.3l.22.25v.2H.34z" fill="#c9302c"/><circle cx="-.5" cy="-.22" r=".17" fill="#222"/><circle cx=".5" cy="-.22" r=".17" fill="#222"/></g>`;
+/* ---------- Formes classiques ---------- */
+function forme(f,n,h,t=0,bas=false){const s=bas?-1:1,B=[],a=(x1,y1,x2,y2,k=t)=>B.push([x1,y1*s,x2,y2*s,k]),c=n/2;
+ if(f==='warren'){for(let i=0;i<n;i+=2){a(i,0,i+1,h);a(i+1,h,i+2,0);if(i+3<n)a(i+1,h,i+3,h);a(i+1,0,i+1,h)}}
+ else{for(let i=1;i<n;i++)a(i,0,i,h);for(let i=1;i<n-1;i++)a(i,h,i+1,h);a(0,0,1,h);a(n-1,h,n,0);for(let i=1;i<n-1;i++){const g=i<c;if(f==='pratt')g?a(i,h,i+1,0):a(i,0,i+1,h);else g?a(i,0,i+1,h):a(i,h,i+1,0)}}
+ return B}
+function arc(n,H){const B=[];for(let i=1;i<n;i++)B.push([i,0,i,H[i],0]);for(let i=0;i<n;i++)B.push([i,H[i],i+1,H[i+1],0]);for(let i=1;i<n-1;i++)B.push(i<n/2?[i,H[i],i+1,0,0]:[i,0,i+1,H[i+1],0]);return B}
+function renforce(B,N){for(let k=0;k<12;k++){const A=route(N.n).concat(B),q=traverse(A,appuis(N),N.n,N.cam);if(!q.ok||q.casse<0)break;q.mx.forEach((m,i)=>{const l=LIM(A[i][4],lg(A[i]));if((m[0]>l.T||-m[1]>l.C)&&!A[i][4])A[i][4]=1})}return B}
+const voute=(n,h)=>arc(n,Array.from({length:n+1},(_,i)=>Math.min(h,i,n-i)));
+/* ---------- 1. Construire ---------- */
+const NIV=[
+ {t:'Le ruisseau',x:'8 mètres à franchir, un camion de 10 tonnes. Un premier pont pour se faire la main.',n:4,cam:10,y0:-2,y1:2,bud:2400,ex:()=>forme('pratt',4,1)},
+ {t:'La rivière',x:'12 mètres, et un camion de 16 tonnes. La hauteur du pont va compter.',n:6,cam:16,y0:-2,y1:3,bud:4200,ex:()=>forme('warren',6,1)},
+ {t:'Le canal',x:'12 mètres, 20 tonnes, et des bateaux dessous : rien ne doit descendre sous la route.',n:6,cam:20,y0:0,y1:3,bud:5800,ex:()=>voute(6,2)},
+ {t:'La vallée',x:'16 mètres, 26 tonnes. Les barres fines ne suffiront pas partout.',n:8,cam:26,y0:-3,y1:3,bud:13000,ex:()=>forme('howe',8,2,0,true)},
+ {t:'★ Le ravin',x:'20 mètres et 30 tonnes, mais la roche offre deux points d’appui plus bas, sur les parois. Pensez à un arc.',n:10,cam:30,y0:-3,y1:2,bud:13500,app:[[0,-2],[10,-2]],ex:()=>voute(10,2)}];
+const PRIX=b=>lg(b)*(b[4]?200:100);let iN=0,bar=[],histo=[],outil='fine',tmp=null,sim=null,et={},plans={};try{et=JSON.parse(localStorage.getItem('sii-pont')||'{}')}catch(e){/* stockage indisponible */}
+const route=n=>Array.from({length:n},(_,i)=>[i,0,i+1,0,2]),appuis=N=>[[0,0,1],[N.n,0,0]].concat((N.app||[]).map(a=>[...a,1]));
+const pareil=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]&&a[3]===b[3]||a[0]===b[2]&&a[1]===b[3]&&a[2]===b[0]&&a[3]===b[1];
+function fond(N){const n=N.n,b=Math.min(N.y0,-2)-1.2;return`<rect class="ciel" x="-2" y="${-N.y1-1.3}" width="${n+4}" height="${N.y1+1.3-b}"/><rect class="eau" x="-2" y="${-b-.7}" width="${n+4}" height=".7"/><path class="roc" d="M-2 .1H.12V${-b}H-2zM${n-.12} .1H${n+2}V${-b}H${n-.12}z"/><path d="M-2 0H0M${n} 0H${n+2}" stroke="#333" stroke-width=".2"/>`}
+function dessin(){const N=NIV[iN],n=N.n,b=Math.min(N.y0,-2)-1.2;let h=fond(N);$('#ch').setAttribute('viewBox',`-2 ${-N.y1-1.3} ${n+4} ${N.y1+1.3-b}`);
+ const B=route(n).concat(bar);if(!sim)for(let x=0;x<=n;x++)for(let y=N.y0;y<=N.y1;y++)h+=`<circle class="g" cx="${x}" cy="${-y}" r=".07"/>`;
+ if(sim&&sim.dyn){const P=sim.dyn;P.B.forEach((q,i)=>{if(!q.mort)h+=ligne([P.p[q.i][0],P.p[q.i][1],P.p[q.j][0],P.p[q.j][1],q.t],q.t===2?'route':'',q.u===undefined?'':`stroke:${teinte(q.u)}`);else{const a=P.p[q.i],c=P.p[q.j],mx=(a[0]+c[0])/2,my=(a[1]+c[1])/2;if(i===P.ib)h+=`<text x="${mx}" y="${-my}" text-anchor="middle" style="font-size:.7px">💥</text>`}});h+=dessCam(P.cam[0],P.cam[1]+.1,P.cam[2],.85)}
+ else{const e=sim&&sim.res.r?sim.res.r[sim.k]:null;B.forEach((q,i)=>h+=ligne(q,q[4]===2?'route':'',e?`stroke:${teinte(e.u[i])}`:''));if(e)h+=dessCam(e.x,.1,0,.85)}
+ if(!(sim&&sim.dyn)){const v=new Set;for(const q of B)for(const[x,y]of[[q[0],q[1]],[q[2],q[3]]])if(!v.has(cle(x,y))){v.add(cle(x,y));h+=`<circle class="nd" cx="${x}" cy="${-y}" r=".11"/>`}}
+ for(const[x,y]of appuis(N))h+=`<path class="app" d="M${x} ${-y+.1}l.26.42h-.52z"/>`;
+ if(sim&&sim.res.noeud&&!sim.dyn)h+=`<circle class="ko" cx="${sim.res.noeud[0]}" cy="${-sim.res.noeud[1]}" r=".2"/>`;
+ if(tmp)h+=`<circle cx="${tmp.a[0]}" cy="${-tmp.a[1]}" r=".2" fill="none" stroke="var(--accent)" stroke-width=".07"/>`+(tmp.b?`<line class="tmp" x1="${tmp.a[0]}" y1="${-tmp.a[1]}" x2="${tmp.b[0]}" y2="${-tmp.b[1]}"/>`:'');
+ $('#ch').innerHTML=h;const c=bar.reduce((s,q)=>s+PRIX(q),0);$('#cout').textContent=fr(c).replace(/\B(?=(\d{3})+$)/g,' ')+' €';$('#cout').style.color=c>N.bud?'var(--bad)':'';$('#bud').textContent=String(N.bud).replace(/\B(?=(\d{3})+$)/g,' ')+' €';$('#cam').textContent=N.cam+' t'}
+const coord=e=>{const s=$('#ch'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return[p.x,-p.y]};
+const proche=(p,d=.5)=>{const N=NIV[iN],x=Math.round(p[0]),y=Math.round(p[1]);return x>=0&&x<=N.n&&y>=N.y0&&y<=N.y1&&Math.hypot(p[0]-x,p[1]-y)<d?[x,y]:null};
+const msg=(t,c='')=>{$('#nM').className='infob'+(c?' '+c:'');$('#nM').textContent=t};
+const miroir=q=>[NIV[iN].n-q[0],q[1],NIV[iN].n-q[2],q[3],q[4]];
+function ajoute(a,b){const q=[...a,...b,outil==='grosse'?1:0];if(a[0]===b[0]&&a[1]===b[1])return;if(a[1]===0&&b[1]===0)return msg('La route est déjà là, et elle est offerte.');if(lg(q)>4.5)return msg('Barre trop longue : 4,5 m au maximum.','bad0');histo.push(bar.slice());for(const z of $('#sym').checked?[q,miroir(q)]:[q]){const i=bar.findIndex(w=>pareil(w,z));if(i>=0)bar[i]=z;else bar.push(z)}plans[iN]=bar;msg(`Barre de ${fr(lg(q),1)} m : elle supporte ${fr(LIM(q[4],lg(q)).T)} kN en traction, ${fr(LIM(q[4],lg(q)).C)} kN en compression.`)}
+function gomme(p){let bi=-1,bd=.3;bar.forEach((q,i)=>{const dx=q[2]-q[0],dy=q[3]-q[1],t=Math.max(0,Math.min(1,((p[0]-q[0])*dx+(p[1]-q[1])*dy)/(dx*dx+dy*dy))),d=Math.hypot(p[0]-q[0]-t*dx,p[1]-q[1]-t*dy);if(d<bd){bd=d;bi=i}});if(bi<0)return;histo.push(bar.slice());const q=bar[bi];bar=bar.filter(z=>!pareil(z,q)&&!($('#sym').checked&&pareil(z,miroir(q))));plans[iN]=bar}
+let premier=null;
+$('#ch').onpointerdown=e=>{e.preventDefault();if(sim){plan();return}const p=coord(e);if(outil==='gomme'){gomme(p);dessin();return}const a=proche(p,.6);if(!a){premier=null;tmp=null;dessin();return}if(premier&&cle(...premier)!==cle(...a)){ajoute(premier,a);premier=null;tmp=null;dessin();return}$('#ch').setPointerCapture(e.pointerId);tmp={a,b:null,tire:true};dessin()};
+$('#ch').onpointermove=e=>{if(!tmp||!tmp.tire)return;const p=coord(e),a=proche(p,.6);tmp.b=a||p;dessin()};
+$('#ch').onpointerup=e=>{if(!tmp||!tmp.tire)return;const a=proche(coord(e),.6);tmp.tire=false;if(a&&cle(...a)!==cle(...tmp.a)){ajoute(tmp.a,a);tmp=null;premier=null}else if(a){premier=tmp.a;tmp.b=null;msg('Premier point choisi. Touchez le second.')}else{tmp=null;premier=null}dessin()};
+$('#ch').onpointercancel=()=>{tmp=null;dessin()};
+document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{outil=b.dataset.o;premier=tmp=null;document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b));plan()});
+function plan(){if(sim)cancelAnimationFrame(sim.raf);sim=null;$('#util').textContent='–';dessin()}
+$('#annule').onclick=()=>{if(histo.length){bar=histo.pop();plans[iN]=bar}plan()};$('#vide').onclick=()=>{if(bar.length)histo.push(bar.slice());bar=[];plans[iN]=bar;plan();msg('Chantier vide. Faites glisser d’un point à un autre pour poser une barre.')};$('#stop').onclick=()=>{plan();msg('Modifiez votre pont, puis relancez.')};
+$('#ex').onclick=()=>{plan();histo.push(bar.slice());bar=renforce(NIV[iN].ex(),NIV[iN]);plans[iN]=bar;dessin();msg('Un pont possible. Il tient, mais il y a moins cher : à vous de l’améliorer !')};
+function niveau(i){plans[iN]=bar;if(sim)cancelAnimationFrame(sim.raf);sim=null;iN=i;bar=plans[i]||[];histo=[];tmp=premier=null;const N=NIV[i];$('#nT').textContent=`Chantier ${i+1} : ${N.t}`;$('#nX').textContent=N.x;$('#util').textContent='–';msg('Faites glisser d’un point à un autre pour poser une barre. Les triangles orange sont les appuis.');dessin();listeN()}
+function listeN(){$('#nL').innerHTML=NIV.map((d,i)=>`<button type="button" class="btn${et[i]?' done':''}" aria-pressed="${i===iN}" data-i="${i}">${i+1}. ${d.t} <span style="margin-left:auto">${'★'.repeat(et[i]||0)}${'☆'.repeat(3-(et[i]||0))}</span></button>`).join('');$('#nL').querySelectorAll('button').forEach(b=>b.onclick=()=>niveau(+b.dataset.i))}
+/* effondrement : points reliés par des barres, intégration de Verlet */
+function chute(B,app,ib,x,cam){const id=new Map,p=[];for(const b of B)for(const[a,c]of[[b[0],b[1]],[b[2],b[3]]])if(!id.has(cle(a,c))){id.set(cle(a,c),p.length);p.push([a,c,a,c,0])}for(const[a,c,h]of app){const i=id.get(cle(a,c));if(i!==undefined)p[i][4]=h?1:2}
+ return{p,ib,x,cam:[x,0,0],B:B.map((b,i)=>({i:id.get(cle(b[0],b[1])),j:id.get(cle(b[2],b[3])),l:Math.hypot(b[2]-b[0],b[3]-b[1]),t:b[4],mort:i===ib})),t:0}}
+function pasChute(S,N){const g=G/PAS*.0083*.0083,fd=Math.min(N.y0,-2)-.6;S.t+=.0083;for(const q of S.p){if(q[4]===1)continue;if(q[4]===2&&q[0]<N.n-.35)q[4]=0;const vx=(q[0]-q[2])*.997,vy=(q[1]-q[3])*.997;q[2]=q[0];q[3]=q[1];q[0]+=vx;if(q[4]===2){q[1]=q[3]=0;continue}q[1]+=vy-g;if(q[1]<fd){q[1]=fd;q[2]=q[0]-vx*.3}}
+ let seg=null;for(const b of S.B)if(b.t===2&&!b.mort){const a=S.p[b.i],c=S.p[b.j];if(S.x>=b.x0&&S.x<=b.x0+1)seg=[a,c,S.x-b.x0]}
+ if(seg){const[a,c,f]=seg;for(const[q,w]of[[a,1-f],[c,f]])if(!q[4])q[1]-=g*w*1.5}
+ for(let k=0;k<30;k++)for(const b of S.B){if(b.mort)continue;const a=S.p[b.i],c=S.p[b.j],dx=c[0]-a[0],dy=c[1]-a[1],d=Math.hypot(dx,dy)||1e-6,e=(d-b.l)/d,wa=a[4]===1?0:1,wc=c[4]===1?0:1;if(!(wa+wc))continue;if(k===29&&Math.abs(d-b.l)/b.l>.035&&S.t>.05)b.mort=true;a[0]+=dx*e*wa/(wa+wc);a[1]+=dy*e*wa/(wa+wc);c[0]-=dx*e*wc/(wa+wc);c[1]-=dy*e*wc/(wa+wc);if(a[4]===2)a[1]=0;if(c[4]===2)c[1]=0}
+ if(seg){const[a,c,f]=seg;S.cam=[a[0]+(c[0]-a[0])*f,Math.max(fd,a[1]+(c[1]-a[1])*f),-Math.atan2(c[1]-a[1],c[0]-a[0])*180/Math.PI];S.v=.02}else if(S.x>0&&S.x<N.n){S.v=(S.v||0)+g;S.cam[1]=Math.max(fd,S.cam[1]-S.v);S.cam[2]+=S.cam[1]>fd?.8:0}}
+function lance(){plan();const N=NIV[iN],B=route(N.n).concat(bar),ap=appuis(N),res=traverse(B,ap,N.n,N.cam);sim={res,k:0};premier=tmp=null;
+ const casse=(ib,x)=>{const D=chute(B,ap,ib,x);D.B.forEach((b,i)=>{if(b.t===2)b.x0=B[i][0]});sim.dyn=D;if(res.r)D.B.forEach((b,i)=>b.u=res.r[sim.k].u[i])};
+ if(!res.ok){const r0=sim;sim.montre=true;dessin();msg(`Ce pont n’est pas rigide : le point rouge peut bouger sans qu’aucune barre ne s’y oppose. Ajoutez des triangles.`,'bad0');sim.raf=setTimeout(()=>{if(sim!==r0)return;casse(-1,.5);anim()},1300)}
+ else{msg('Le camion avance. Bleu : étirée. Rouge : écrasée.');anim()}
+ let der=0,acc=0;function anim(){const S=sim;const f=ts=>{if(sim!==S)return;const d=Math.min(.05,(ts-der)/1000||.016);der=ts;if(S.dyn){acc+=d;while(acc>.0083){acc-=.0083;pasChute(S.dyn,N)}dessin();if(S.dyn.t>3.5)return fin()}else{S.av=(S.av||0)+d*N.n/4.5/.1;S.k=Math.min(res.r.length-1,Math.floor(S.av));if(res.casse>=0&&S.k>=res.casse){S.k=res.casse;const e=res.r[S.k];let ib=0;e.u.forEach((u,i)=>{if(Math.abs(u)>Math.abs(e.u[ib]))ib=i});S.ib=ib;S.uF=e.F[ib];casse(ib,Math.max(.05,Math.min(N.n-.05,e.x)))}dessin();const u=Math.max(...res.r[S.k].u.map(Math.abs));S.um=Math.max(S.um||0,u);$('#util').textContent=fr(100*S.um)+' %';if(!S.dyn&&S.k>=res.r.length-1)return fin()}S.raf=requestAnimationFrame(f)};S.raf=requestAnimationFrame(f)}
+ function fin(){const c=bar.reduce((s,q)=>s+PRIX(q),0);if(!res.ok)return msg('Effondrement : sans triangles, les barres pivotent autour des points. Regardez l’onglet 2.','bad0');if(res.casse>=0){const b=B[sim.ib],L=lg(b);return msg(`Rupture ! ${b[4]===2?'Un tronçon de route':'Une barre de '+fr(L,1)+' m'} ${sim.uF>0?'a été trop étirée':LIM(b[4],L).C<LIM(b[4],L).T?'a flambé : trop longue pour être autant écrasée':'a été trop écrasée'} (${fr(Math.abs(sim.uF))} kN pour ${fr(sim.uF>0?LIM(b[4],L).T:LIM(b[4],L).C)} kN au maximum). Renforcez-la, raccourcissez-la ou donnez de la hauteur au pont.`,'bad0')}
+  const s=c<=N.bud*.85?3:c<=N.bud?2:1;et[iN]=Math.max(et[iN]||0,s);try{localStorage.setItem('sii-pont',JSON.stringify(et))}catch(e){/* stockage indisponible */}$('#util').textContent=fr(100*res.pire)+' %';msg(`Le pont tient ! ${'★'.repeat(s)} La barre la plus chargée est à ${fr(100*res.pire)} % de sa limite. `+(s===3?'Solide et économique.':s===2?'Pour trois étoiles, économisez encore un peu.':'Il dépasse le budget : quelles barres ne servent presque à rien ?')+(res.pire>.9?' Attention, la marge de sécurité est très faible.':''),'win0');listeN();sim.k=res.r.reduce((m,e,i)=>Math.max(...e.u.map(Math.abs))>Math.max(...res.r[m].u.map(Math.abs))?i:m,0);dessin()}}
+$('#go').onclick=()=>{lance();if(matchMedia('(max-width:820px)').matches)$('#ch').scrollIntoView({block:'nearest'})};
+$('#tab').innerHTML='<tr><th>Longueur</th><th>Fine : étirée / écrasée</th><th>Épaisse</th></tr>'+[2,2.83,4,4.47].map(L=>`<tr><td>${fr(L,1)} m</td><td>${fr(LIM(0,L).T)} / ${fr(LIM(0,L).C)} kN</td><td>${fr(LIM(1,L).T)} / ${fr(LIM(1,L).C)} kN</td></tr>`).join('')+'<tr><td>Prix</td><td>100 € par mètre</td><td>200 € par mètre</td></tr>';
+/* ---------- 2. Triangle ---------- */
+function dessTri(){const p=+$('#p').value,a=p/100*50*Math.PI/180,s=3*Math.sin(a),c=3*Math.cos(a),e=p/100*.05;$('#pV').textContent=p===0?'aucune':(p>0?'vers la droite':'vers la gauche')+`, ${fr(Math.abs(p)/10,1)} kN`;
+ const b=(x1,y1,x2,y2,col,w=.16)=>`<line x1="${x1}" y1="${-y1}" x2="${x2}" y2="${-y2}" stroke="${col||'#7c8792'}" stroke-width="${w}" stroke-linecap="round"/>`,n=(x,y)=>`<circle class="nd" cx="${x}" cy="${-y}" r=".13"/>`,f=(x,y)=>p?`<path d="M${x-(p>0?.3:-.3)-p/75} ${-y}L${x-(p>0?.3:-.3)} ${-y}m${p>0?-.22:.22}-.16l${p>0?.22:-.22} .16 ${p>0?-.22:.22} .16" fill="none" stroke="#e08a1e" stroke-width=".11"/>`:'';
+ const ap=x=>`<path class="app" d="M${x} .12l.3.45h-.6z"/>`;
+ $('#tri').innerHTML=`<rect class="ciel" x="-2" y="-5" width="13" height="7"/>${[0,3,5,8].map(ap).join('')}`+b(0,0,3,0)+b(0,0,s,c)+b(3,0,3+s,c)+b(s,c,3+s,c)+[[0,0],[3,0],[s,c],[3+s,c]].map(q=>n(...q)).join('')+f(s,c)+
+ b(5,0,8,0)+b(5,0,5+e,3,teinte(p/100))+b(8,0,8+e,3)+b(5+e,3,8+e,3,teinte(-p/100))+b(5,0,8+e,3,p?teinte(p/100*1.2):'#7c8792',.16)+[[5,0],[8,0],[5+e,3],[8+e,3]].map(q=>n(...q)).join('')+f(5+e,3)+`<text x="1.5" y=".85" text-anchor="middle">carré</text><text x="6.5" y=".85" text-anchor="middle">carré + diagonale</text>`;
+ const T=treillis([[0,0,1,0,0],[0,0,0,1,0],[1,0,1,1,0],[0,1,1,1,0],[0,0,1,1,0]],[[0,0,1],[1,0,1]]),F=T.F([[2*T.id.get('0,1'),p/10]])[4];
+ $('#tM').textContent=p===0?'Aucune force : les deux cadres se ressemblent. Poussez !':`Le carré s’aplatit sans résister. L’autre ne bouge presque pas : sa diagonale est ${F>0?'étirée':'écrasée'}, avec une force de ${fr(Math.abs(F),1)} kN${Math.abs(p)>50?', plus grande que la poussée elle-même':''}.`}
+$('#p').oninput=dessTri;
+/* ---------- 3. Deviner ---------- */
+const STR=[
+ {n:'Le toit',B:[[0,0,2,2,0],[2,2,4,0,0],[0,0,4,0,0]],a:[[0,0,1],[4,0,0]],c:[[2,2,40]],e:'Le poids pousse les deux pentes, qui s’écartent. La barre du bas les retient : elle est étirée. Sans elle, les murs seraient poussés vers l’extérieur.'},
+ {n:'La potence',B:[[0,2,2,2,0],[0,0,2,2,0]],a:[[0,0,1],[0,2,1]],c:[[2,2,30]],mur:true,e:'La barre du haut est étirée : elle retient la charge. La barre oblique la soutient par-dessous : elle est écrasée. Une ficelle suffirait en haut, pas en bas.'},
+ {n:'Le petit pont',B:[[0,0,1,1,0],[1,1,2,1,0],[2,1,3,1,0],[3,1,4,0,0],[0,0,1,0,0],[1,0,2,0,0],[2,0,3,0,0],[3,0,4,0,0],[1,0,1,1,0],[3,0,3,1,0],[1,1,2,0,0],[3,1,2,0,0],[2,0,2,1,0]],a:[[0,0,1],[4,0,0]],c:[[2,0,80]],e:'En haut, tout est écrasé. En bas, tout est étiré. Les deux diagonales centrales retiennent la charge : étirées aussi. Trois montants ne portent rien ici, mais ils serviront quand la charge se déplacera.'}];
+let iS=0,rep=[],vu=false,ver=false;$('#fS').innerHTML=STR.map((s,i)=>`<button type="button" data-i="${i}">${s.n}</button>`).join('');
+const calc=s=>{const T=treillis(s.B,s.a);return T.F(s.c.map(([x,y,p])=>[2*T.id.get(cle(x,y))+1,-p])).map(f=>Math.abs(f)<.5?0:f)};
+function dessF(){const s=STR[iS],F=calc(s);$('#fS').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===iS));$('#fo').setAttribute('viewBox','-1.2 -2.6 6.4 3.7');let h='<rect class="ciel" x="-2" y="-4" width="9" height="7"/>'+(s.mur?'<rect class="roc" x="-1.2" y="-3" width="1.05" height="5"/>':'');
+ s.B.forEach((b,i)=>{const r=vu?Math.sign(F[i]):rep[i],col=r>0?'#1f5fa8':r<0?'#c0281f':'#8b959f';h+=`<line class="b" x1="${b[0]}" y1="${-b[1]}" x2="${b[2]}" y2="${-b[3]}" stroke-width=".13" style="stroke:${col}"/>`});
+ for(const[x,y]of s.a)h+=s.mur?'':`<path class="app" d="M${x} ${-y+.1}l.22.36h-.44z"/>`;const v=new Set;for(const b of s.B)for(const[x,y]of[[b[0],b[1]],[b[2],b[3]]])if(!v.has(cle(x,y))){v.add(cle(x,y));h+=`<circle class="nd" cx="${x}" cy="${-y}" r=".09"/>`}
+ for(const[x,y,p]of s.c)h+=`<path d="M${x} ${-y+.12}V${-y+.75}m-.12-.16l.12.16.12-.16" fill="none" stroke="#e08a1e" stroke-width=".07"/><text x="${x+.15}" y="${-y+.72}" style="font-size:.22px">${p} kN</text>`;
+ s.B.forEach((b,i)=>{const x=(b[0]+b[2])/2,y=-(b[1]+b[3])/2;if(vu)h+=`<g><rect x="${x-.27}" y="${y-.13}" width=".54" height=".26" rx=".06" fill="var(--panel)" stroke="var(--line)" stroke-width=".02"/><text x="${x}" y="${y+.065}" text-anchor="middle" style="font-size:.19px">${fr(Math.abs(F[i]))}</text></g>`;else if(ver)h+=`<text x="${x}" y="${y+.1}" text-anchor="middle" style="font-size:.3px;font-weight:700;fill:${(rep[i]||0)===Math.sign(F[i])?'var(--ok)':'var(--bad)'}">${(rep[i]||0)===Math.sign(F[i])?'✓':'✗'}</text>`;h+=`<line class="cible" data-i="${i}" x1="${b[0]}" y1="${-b[1]}" x2="${b[2]}" y2="${-b[3]}" style="stroke-width:.34" tabindex="0" role="button" aria-label="Barre ${i+1} : ${rep[i]>0?'étirée':rep[i]<0?'écrasée':'aucune force'}"/>`});
+ $('#fo').innerHTML=h;$('#fo').querySelectorAll('.cible').forEach(l=>{const f=()=>{const i=+l.dataset.i;vu=ver=false;rep[i]=rep[i]>0?-1:rep[i]<0?0:1;dessF();const z=$('#fo').querySelector(`[data-i="${i}"]`);z.focus({preventScroll:true})};l.onclick=f;l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}})}
+function struct(i){iS=i;rep=STR[i].B.map(()=>0);vu=ver=false;$('#fM').className='infob';$('#fM').textContent='Cliquez sur les barres, puis vérifiez. Laissez en gris une barre qui ne porte rien.';dessF()}
+$('#fS').querySelectorAll('button').forEach(b=>b.onclick=()=>struct(+b.dataset.i));
+$('#fOk').onclick=()=>{const s=STR[iS],F=calc(s),k=F.filter((f,i)=>Math.sign(f)!==rep[i]).length;ver=true;vu=false;dessF();$('#fM').className='infob '+(k?'bad0':'win0');$('#fM').textContent=k?`${k} barre${k>1?'s':''} à revoir. Pensez à la ficelle.`:'Tout est exact ! '+s.e};
+$('#fSol').onclick=()=>{vu=true;ver=false;dessF();$('#fM').className='infob';$('#fM').textContent='Forces en kN. '+STR[iS].e};
+/* ---------- 4. Comparer ---------- */
+const FO=[['Pratt (1844)',forme('pratt',8,1)],['Howe (1840)',forme('howe',8,1)],['Warren (1848)',forme('warren',8,1)],['Bow-string (arc et tirant)',arc(8,[0,1,2,2,2,2,2,1,0])]].map(([n,B])=>{const b=route(8).concat(B);return{n,B:b,bar:B,r:traverse(b,[[0,0,1],[8,0,0]],8,20,.08)}});
+function dessX(){const k=+$('#x').value/100*8;$('#xV').textContent=fr(k*2,1)+' m';$('#fm').innerHTML=FO.map(f=>{const e=f.r.r.reduce((a,b)=>Math.abs(b.x-k)<Math.abs(a.x-k)?b:a);return`<figure><svg class="chantier" viewBox="-1 -3.3 10 4.2" style="cursor:default"><rect class="ciel" x="-1" y="-4" width="10" height="6"/><path class="roc" d="M-1 .1H.1V2H-1zM7.900 .1H9V2H7.900z"/>${f.B.map((b,i)=>ligne(b,'',`stroke:${teinte(e.F[i]/300)}`)).join('')}${dessCam(k,.1,0,.9)}</svg><figcaption><b>${f.n}</b></figcaption></figure>`}).join('')}
+$('#x').oninput=dessX;
+$('#xT').innerHTML='<tr><th>Pont</th><th>Barres</th><th>Traction</th><th>Compression</th></tr>'+FO.map(f=>{const n=f.B.length-f.bar.length,m=f.r.mx;return`<tr><td>${f.n.replace(/ \(.*/,'')}</td><td>${fr(f.bar.reduce((s,b)=>s+lg(b),0))} m</td><td>${fr(Math.max(...m.map(x=>x[0])))}</td><td>${fr(-Math.min(...m.map(x=>x[1])))}</td></tr>`}).join('');
+$('#xM').textContent='Le bow-string est plus haut au milieu, là où l’effort est le plus grand : ses barres sont moins chargées. En échange, il en faut plus de mètres.';
+/* ---------- Textes ---------- */
+const PY=`from math import sin, radians
+
+P = 100      # poids à porter, en kN
+
+for angle in [60, 45, 30, 20, 10]:
+    force = P / (2 * sin(radians(angle)))
+    print("angle", angle, "° : chaque barre subit", round(force), "kN")
+`;
+$('#py').textContent=PY;$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(PY);toast('Programme copié.')}catch(e){toast('Copie impossible : sélectionnez le texte à la main.')}};
+const CONSIGNES=`<p class="small">Niveau découverte · 45 min · seul ou à deux</p><div class="goal"><b>Objectif.</b> Construire un pont qui tient, et comprendre pourquoi les autres cassent.</div><ol style="padding-left:20px"><li>Onglet <b>Construire</b>, chantier 1 : envoyez le camion <b>sans rien construire</b>. Que fait la route ?</li><li>Onglet <b>Le triangle</b> : poussez le cadre. Notez ce qui change avec la diagonale.</li><li>Revenez au chantier 1 et construisez un pont avec des triangles.</li><li>Relevez la barre la plus chargée. Comment gagner des étoiles ?</li><li>Onglet <b>Tire ou pousse ?</b> : réussissez les deux premières structures.</li><li>Tentez les chantiers 2 et 3.</li></ol><div class="panel"><b>Question</b><p>Votre pont tient avec une barre chargée à 99 %. Le livreriez-vous au client ?</p><details><summary>Voir une réponse</summary><p>Non. Un camion un peu plus lourd, du vent ou de la rouille suffirait à le faire tomber. Un ingénieur garde toujours une marge de sécurité.</p></details></div><div class="plus"><b>★ Pour les motivés</b><p style="margin-bottom:0">Chantier 5 : comparez un pont posé sur la route seule et un arc appuyé sur les parois. Lequel coûte le moins cher ?</p><details><summary>Un indice</summary><p>Partez de l’appui bas de gauche, montez vers le milieu sous la route, redescendez vers l’appui bas de droite. Reliez l’arc à la route par des montants et des diagonales.</p></details></div>`;
+const AIDE=`<p><b>Poser une barre</b> : faites glisser d’un point à un autre, ou touchez un point puis un second. 4,5 m au maximum.</p><p><b>Remplacer</b> : choisissez « Barre épaisse » et repassez sur une barre fine.</p><p><b>Gomme</b> : touchez la barre à enlever. En mode miroir, sa jumelle part aussi.</p><p><b>Couleurs</b> : bleu, étirée ; rouge, écrasée. Plus la couleur est vive, plus la limite est proche.</p><p><b>Point rouge</b> : ce point n’est pas assez tenu. Il manque un triangle, ou une barre pend dans le vide.</p><p class="small">Vos étoiles sont gardées sur cet appareil seulement.</p>`;
+const QUIZ=[
+ {q:'Pourquoi utilise-t-on des triangles dans un pont ?',a:['C’est plus joli','Un triangle ne peut pas se déformer sans casser une barre','Il coûte toujours moins cher'],ok:1,e:'Trois longueurs fixent les trois angles. Un carré articulé, lui, s’aplatit.'},
+ {q:'Une barre est étirée. De quel effort s’agit-il ?',a:['Traction','Compression','Flambage'],ok:0,e:'Traction quand on tire, compression quand on écrase.'},
+ {q:'Quelle barre pourrait-on remplacer par un câble ?',a:['Une barre écrasée','Une barre étirée','N’importe laquelle'],ok:1,e:'Un câble peut tirer, mais pas pousser.'},
+ {q:'Qu’est-ce que le flambage ?',a:['Un incendie','Une barre écrasée qui se courbe brusquement','Une barre qui rouille'],ok:1,e:'Il menace surtout les barres longues et minces.'},
+ {q:'On double la longueur d’une barre écrasée, sans changer son épaisseur. La force qu’elle supporte avant de flamber est…',a:['la même','divisée par 2','divisée par 4'],ok:2,e:'La force limite varie comme 1 / L². C’est la formule d’Euler.'},
+ {q:'Un camion roule sur un pont en treillis posé sur ses deux bouts. Que font les barres horizontales du haut ?',a:['Elles sont écrasées','Elles sont étirées','Elles ne servent à rien'],ok:0,e:'Le pont se courbe très légèrement vers le bas : le haut se raccourcit, le bas s’allonge.'},
+ {q:'Pourquoi garder une marge de sécurité ?',a:['Pour dépenser le budget','Parce que les charges et les matériaux ne sont jamais connus parfaitement','Parce que la loi interdit l’acier'],ok:1,e:'Vent, usure, surcharge, défauts : il faut prévoir l’imprévu.'},
+ {q:'Un treillis a 6 points. Combien de barres lui faut-il au minimum pour être rigide ?',a:['6','9','12'],ok:1,e:'2 × 6 − 3 = 9. Encore faut-il bien les placer !',s:1}];
+function onShow(v){if(v!=='construire'&&sim)plan();if(v==='triangle')dessTri();if(v==='forces')dessF();if(v==='formes')dessX()}
+niveau(0);struct(0);
+
+/* ---------- Navigation, activité, quiz et aide ---------- */
+const HINT={"construire": "Reliez les points pour soutenir la route, puis envoyez le camion.", "triangle": "Poussez sur le cadre. Quelle forme résiste ?", "forces": "Pour chaque barre, devinez si elle est étirée ou écrasée.", "formes": "Le même camion sur quatre ponts célèbres par leur dessin."};
+let view='',actTab='cons',seulEss=false;
+function show(v){const avant=view;view=v;const c=v==='course';$('#work').hidden=c;$('#course').hidden=!c;
+ for(const k in HINT)$('#v_'+k).hidden=k!==v;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#bCourse').setAttribute('aria-pressed',c);
+ if(c)$('#course').scrollTop=0;else{$('#hint').textContent=HINT[v];$('#scroller').scrollTop=0}
+ if(typeof onShow==='function')onShow(v,avant)}
+const PREM=Object.keys(HINT)[0];
+document.querySelectorAll('.seg [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('#bCourse').onclick=()=>show(view==='course'?PREM:'course');
+document.querySelectorAll('[data-go-v]').forEach(b=>b.onclick=()=>show(b.dataset.goV));
+function renderAct(){
+ const a=$('#act'),tab=(id,l)=>`<button type="button" role="tab" aria-selected="${actTab===id}" data-t="${id}">${l}</button>`;
+ const body=actTab==='cons'?CONSIGNES+'<button type="button" class="btn pri" data-go="quiz">Passer au quiz →</button>':actTab==='aide'?AIDE:
+  `<label class="chk"><input type="checkbox" id="ess" ${seulEss?'checked':''}><span>Seulement l’essentiel (sans les questions ★)</span></label>`+QUIZ.map((x,i)=>x.s&&seulEss?'':`<div class="q" id="q${i}"><p><b>${i+1}.</b> ${x.s?'<span title="Pour aller plus loin" style="color:var(--plus)">★</span> ':''}${x.q}</p>${x.a.map((r,j)=>`<label><input type="radio" name="q${i}" value="${j}">${r}</label>`).join('')}<div class="expl" hidden></div></div>`).join('')+'<div class="toolbar"><button type="button" class="btn pri" id="check">Corriger</button><button type="button" class="btn" id="redo">Recommencer</button></div><p id="score" role="status"></p>';
+ a.innerHTML=`<div class="head"><b>Activité guidée</b><button type="button" class="btn" id="closeAct">Fermer</button></div><div class="tabs" role="tablist">${tab('cons','Consignes')}${tab('quiz','Quiz')}${tab('aide','Aide')}</div><div class="body">${body}</div>`;
+ a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{actTab=b.dataset.t;renderAct()});
+ a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actTab=b.dataset.go;renderAct()});
+ $('#closeAct').onclick=()=>toggleAct(false);
+ if(actTab==='quiz'){
+  $('#ess').onchange=e=>{seulEss=e.target.checked;renderAct()};
+  $('#check').onclick=()=>{let n=0,ans=0,tot=0;QUIZ.forEach((x,i)=>{const box=$('#q'+i);if(!box)return;tot++;const v=box.querySelector('input:checked'),ex=box.querySelector('.expl');box.querySelectorAll('label').forEach(l=>l.className='');if(!v){ex.hidden=true;return}ans++;const good=+v.value===x.ok;if(good)n++;v.parentElement.className=good?'good':'bad';ex.hidden=false;ex.textContent=(good?'Exact. ':'Pas tout à fait. ')+x.e});$('#score').textContent=`Score : ${n} / ${tot}`+(ans<tot?` (${tot-ans} question(s) sans réponse).`:n===tot?' : bravo !':'')};
+  $('#redo').onclick=renderAct;
+ }
+}
+function toggleAct(open){const a=$('#act');a.hidden=!open;$('#bAct').setAttribute('aria-pressed',open?'true':'false');if(open){if($('#work').hidden)show(PREM);renderAct()}if(typeof onResize==='function')onResize()}
+$('#bAct').onclick=()=>{if($('#act').hidden||$('#work').hidden){actTab='cons';toggleAct(true)}else toggleAct(false)};
+$('#bHelp').onclick=()=>{actTab='aide';toggleAct(true)};
+function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>x.hidden=true,2400)}
+(function(){
+ const bT=$('#bThemeC'),cur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+ function sync(){const d=cur()==='dark';bT.setAttribute('aria-pressed',d?'true':'false');bT.title=d?'Passer en thème clair':'Passer en thème sombre';bT.setAttribute('aria-label',bT.title)}
+ bT.onclick=()=>{const t=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('sii-theme',t)}catch(e){/* stockage indisponible */}sync()};
+ window.addEventListener('storage',e=>{if(e.key==='sii-theme'&&e.newValue){document.documentElement.setAttribute('data-theme',e.newValue);sync()}});sync();
+})();
+
+show(HINT[location.hash.slice(1)]?location.hash.slice(1):location.hash==='#cours'?'course':PREM);
+</script>
+</body></html>

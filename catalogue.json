@@ -535,26 +535,6 @@
      "type": "Jeu",
      "repere": "Bonus",
      "action": "Commencer"
-    },
-    {
-     "t": "Atelier Rubik's Cube",
-     "u": "atelier_rubiks_cube.html",
-     "d": "Un Rubik's Cube en 3D pour comprendre ce qu'est un algorithme : notation, suite inverse et ordre d'une séquence.",
-     "motif": "rubik",
-     "icone": "🧩",
-     "type": "Atelier",
-     "repere": "Bonus",
-     "action": "Commencer"
-    },
-    {
-     "t": "Jeu de Hex",
-     "u": "jeu_de_hex.html",
-     "d": "Jouer contre l'ordinateur ou à deux, apprendre la stratégie, puis comprendre comment une machine choisit ses coups.",
-     "motif": "hex",
-     "icone": "🧩",
-     "type": "Atelier",
-     "repere": "Bonus",
-     "action": "Jouer"
     }
    ],
    "court": "S’entraîner"
@@ -563,7 +543,7 @@
    "id": "culture",
    "titre": "Culture scientifique",
    "couleur": "#AD5B00",
-   "desc": "Pour le plaisir de comprendre : codes, sons, drones et ponts, dès la seconde.",
+   "desc": "Pour le plaisir de comprendre : codes, jeux, sons, drones et ponts, dès la seconde.",
    "court": "Culture",
    "pages": [
     {
@@ -603,6 +583,26 @@
      "motif": "drone",
      "icone": "🚁",
      "type": "Jeu",
+     "repere": "Dès la seconde",
+     "action": "Jouer"
+    },
+    {
+     "t": "Atelier Rubik's Cube",
+     "u": "atelier_rubiks_cube.html",
+     "d": "Un Rubik's Cube en 3D pour comprendre ce qu'est un algorithme : notation, suite inverse et ordre d'une séquence.",
+     "motif": "rubik",
+     "icone": "🧩",
+     "type": "Atelier",
+     "repere": "Dès la seconde",
+     "action": "Commencer"
+    },
+    {
+     "t": "Jeu de Hex",
+     "u": "jeu_de_hex.html",
+     "d": "Jouer contre l'ordinateur ou à deux, apprendre la stratégie, puis comprendre comment une machine choisit ses coups.",
+     "motif": "hex",
+     "icone": "🧩",
+     "type": "Atelier",
      "repere": "Dès la seconde",
      "action": "Jouer"
     }

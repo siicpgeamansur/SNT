@@ -10,6 +10,7 @@ que la page reconnaisse la réponse fausse et donne l'explication adaptée.
 
 Écrire un TP : voir le mode d'emploi en tête de commun.py.
 """
+import subprocess
 import base64, contextlib, importlib.util, io, json, os, random, re, signal, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -133,4 +134,5 @@ if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     noms = args or sorted(f[:-3] for f in os.listdir(ICI) if f.startswith('tp_') and f.endswith('.py'))
     T = [t for n in noms for t in construire(n)]
+    subprocess.run([sys.executable, os.path.join(RACINE, 'outils', 'ponts.py')], check=True)   # liens vers les pages Culture
     if '--tests' in sys.argv: json.dump(T, open('/tmp/tests_tp' + ('_' + args[0] if args else '') + '.json', 'w', encoding='utf-8'), ensure_ascii=False)   # pour rejouer les corrigés ailleurs (Pyodide)

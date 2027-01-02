@@ -658,5 +658,55 @@
    "rep": 6,
    "h": "algorithmes"
   }
- ]
+ ],
+ "_tp": {
+  "tp_web_2_harry_potter": [
+   [
+    "shazam#reco",
+    "retrouver un morceau grâce à un index, comme un moteur de recherche"
+   ],
+   [
+    "codes_secrets#defis",
+    "comprendre ce que protège le cadenas du navigateur"
+   ]
+  ],
+  "tp_python_7_multivers": [
+   [
+    "jeu_de_la_vie",
+    "programmer un monde entier avec une seule règle"
+   ],
+   [
+    "art_et_code",
+    "dessiner avec des boucles et du hasard"
+   ],
+   [
+    "de_la_seconde_a_l_ingenieur",
+    "voir où mènent les sciences et le numérique après la seconde"
+   ]
+  ],
+  "tp_python_1_harry_potter": [
+   [
+    "pourquoi_ca_a_rate",
+    "un nombre trop grand pour sa case a détruit une fusée"
+   ]
+  ],
+  "tp_python_6_zombies": [
+   [
+    "jeu_de_la_vie",
+    "simuler des cellules qui naissent, survivent et se propagent"
+   ]
+  ],
+  "tp_internet_1_one_piece": [
+   [
+    "codes_secrets",
+    "rendre un message illisible pendant son voyage"
+   ]
+  ],
+  "tp_internet_2_one_piece": [
+   [
+    "jeu_de_hex#algorithmes",
+    "chercher un chemin de proche en proche, comme pour un routage"
+   ]
+  ]
+ }
 }

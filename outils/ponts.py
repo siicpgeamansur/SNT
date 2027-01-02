@@ -4,8 +4,10 @@
 
 Lit outils/ponts.json et met à jour, entre deux repères, la fin de chaque page concernée :
 - page Culture : un panneau « Réutiliser le cours » par onglet (rappel, exercice, liens) ;
+- TP : encadré « Pour aller plus loin, en culture scientifique » dans le Bilan ;
 - page de thème : ouverture directe d'un chapitre (#cours-<chapitre>) et renvoi vers la page Culture.
 On peut le relancer autant de fois que l'on veut. Une page reconstruite doit repasser par ce script.
+Dans ponts.json, « _tp » ajoute des liens à certains TP : [page#onglet, phrase].
 Champs : sel (onglet), n (notion), r (rappel), c (thème#chapitre), tp, v (phrase du lien retour),
 q, a (la première réponse est la bonne) ou rep (nombre), u (unité), e (explication), x (lien en plus), h (ancre).
 """
@@ -39,7 +41,12 @@ THEME='''<style>.pont-c{margin:20px 0 4px;padding:11px 14px;border:1px solid var
 <script>(function(){const P=__P__;if(typeof COURSE==='undefined'||typeof openCourse!=='function')return;
 for(const s of COURSE)if(P[s.id])s.h+='<div class="pont-c"><p><b>🔭 Pour voir cette notion autrement</b></p><ul>'+P[s.id].map(l=>'<li><a href="'+l[0]+'" target="_blank" rel="noopener">'+l[1]+'</a> : '+l[2]+'.</li>').join('')+'</ul></div>';
 const ouvre=()=>{const m=/^#cours-(\\w+)$/.exec(location.hash);if(m&&COURSE.some(s=>s.id===m[1]))openCourse(m[1])};addEventListener('hashchange',ouvre);ouvre()})()</script>'''
-retour={}
+TP='''<style>.pont-t{margin:14px 0;padding:11px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}.pont-t p{margin:0 0 4px}.pont-t ul{margin:0;padding-left:20px}.pont-t li{margin:3px 0}</style>
+<script>(function(){const P=__P__,z=document.querySelector('#tp>div');if(!z)return;
+const pose=()=>{const o=document.querySelector('#seg [aria-selected="true"]');if(!o||o.textContent!=='Bilan'||z.querySelector('.pont-t'))return;const r=z.querySelector('.fb.ok')||z.querySelector('.pbar');if(!r)return;const d=document.createElement('div');d.className='pont-t noprint';d.innerHTML='<p><b>🔭 Pour aller plus loin, en culture scientifique</b></p><ul>'+P.map(l=>'<li><a href="'+l[0]+'" target="_blank" rel="noopener">'+l[1]+'</a> : '+l[2]+'.</li>').join('')+'</ul>';r.after(d)};
+new MutationObserver(pose).observe(z,{childList:true});pose()})()</script>'''
+PLUS=P.pop('_tp',{})
+retour={};vers={}
 for f,L in P.items():
     o=[];nom=noms[f+'.html']
     for p in L:
@@ -48,7 +55,16 @@ for f,L in P.items():
         q={k:([nb(z) for z in p[k]] if k=='a' else nb(p[k]) if isinstance(p[k],str) else p[k]) for k in('n','r','q','a','rep','u','e') if k in p}
         o.append({'s':p['sel'] if p['sel'][0]=='#' else '#v_'+p['sel'],'l':l,**q})
         h=p.get('h',p['sel'] if p['sel'][0]!='#' else '');h='' if h=='main' else h
+        vers.setdefault(p['tp'],[]).append([f+('#'+h if h else ''),p['v']])
         retour.setdefault(t,{}).setdefault(i,[]).append([f'{f}.html'+('#'+h if h else ''),nb(nom),nb(p['v'])])
     injecte(f+'.html',CULT.replace('__P__',js(o)))
 for t,d in retour.items(): injecte(t,THEME.replace('__P__',js(d)))
-print(f'ponts.py : {sum(map(len,P.values()))} ponts, {len(P)} pages Culture, {len(retour)} pages de thème')
+for t,L in PLUS.items(): vers.setdefault(t,[]).extend(L)
+for t,L in vers.items():            # au plus trois pages par TP, les plus liées d'abord
+    pages=[l[0].split('#')[0] for l in L];choix={}
+    for l in L: choix.setdefault(l[0].split('#')[0],l)
+    o=[]
+    for g in sorted(choix,key=lambda g:-pages.count(g))[:3]:
+        u,_,h=choix[g][0].partition('#');o.append([u+'.html'+('#'+h if h else ''),nb(noms[u+'.html']),nb(choix[g][1])])
+    injecte(t+'.html',TP.replace('__P__',js(o)))
+print(f'ponts.py : {sum(map(len,P.values()))} ponts, {len(P)} pages Culture, {len(retour)} pages de thème, {len(vers)} TP')

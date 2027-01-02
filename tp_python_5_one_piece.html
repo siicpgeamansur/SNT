@@ -370,4 +370,8 @@ legend{font-weight:600;padding:0 4px;max-width:100%}
   montrer('tp');
 })();
 </script>
+<!-- ponts:debut --><style>.pont-t{margin:14px 0;padding:11px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}.pont-t p{margin:0 0 4px}.pont-t ul{margin:0;padding-left:20px}.pont-t li{margin:3px 0}</style>
+<script>(function(){const P=[["art_et_machines.html#marcher","L’art, la science et les machines","chercher la meilleure patte parmi des milliers"],["atelier_rubiks_cube.html","Atelier Rubik's Cube","annuler des coups en parcourant une liste à l’envers"]],z=document.querySelector('#tp>div');if(!z)return;
+const pose=()=>{const o=document.querySelector('#seg [aria-selected="true"]');if(!o||o.textContent!=='Bilan'||z.querySelector('.pont-t'))return;const r=z.querySelector('.fb.ok')||z.querySelector('.pbar');if(!r)return;const d=document.createElement('div');d.className='pont-t noprint';d.innerHTML='<p><b>🔭 Pour aller plus loin, en culture scientifique</b></p><ul>'+P.map(l=>'<li><a href="'+l[0]+'" target="_blank" rel="noopener">'+l[1]+'</a> : '+l[2]+'.</li>').join('')+'</ul>';r.after(d)};
+new MutationObserver(pose).observe(z,{childList:true});pose()})()</script><!-- ponts:fin -->
 </body></html>

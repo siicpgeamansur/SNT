@@ -972,23 +972,6 @@
    ]
   },
   {
-   "id": "apprendre-python",
-   "t": "Apprendre Python pas à pas",
-   "d": "Six TP dans l’ordre : chacun réutilise les précédents et ajoute une notion.",
-   "icone": "🪄",
-   "nom": "TP Python",
-   "couleur": "#00796B",
-   "motif": "baguette",
-   "etapes": [
-    "tp_python_1_harry_potter.html",
-    "tp_python_2_pokemon.html",
-    "tp_python_3_asterix.html",
-    "tp_python_4_naruto.html",
-    "tp_python_5_one_piece.html",
-    "tp_python_6_zombies.html"
-   ]
-  },
-  {
    "id": "ds-python",
    "t": "Préparer le DS de Python",
    "d": "Revoir les notions, puis se tester avec des questions corrigées.",

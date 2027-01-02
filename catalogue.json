@@ -555,6 +555,16 @@
      "type": "Atelier",
      "repere": "Bonus",
      "action": "Jouer"
+    },
+    {
+     "t": "Codes secrets",
+     "u": "codes_secrets.html",
+     "d": "Chiffrer comme César, casser un code en comptant les lettres, puis faire tourner une machine Enigma.",
+     "motif": "enigma",
+     "icone": "🔐",
+     "type": "Atelier",
+     "repere": "Bonus",
+     "action": "Commencer"
     }
    ],
    "court": "S’entraîner"

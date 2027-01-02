@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('sii-theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<title>Faites tenir le drone : jeu pour comprendre le régulateur PID et l’asservissement (seconde, SI)</title>
+<meta name="description" content="Pilotez un drone à la main, puis laissez un régulateur PID le tenir en l’air. Réglez P, I et D comme dans un jeu, réussissez 6 missions et comprenez la boucle fermée. Dès la seconde.">
+<link rel="canonical" href="https://siicpgeamansur.github.io/SNT/faites_tenir_le_drone.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Faites tenir le drone : jeu pour comprendre le régulateur PID et l’asservissement (seconde, SI)">
+<meta property="og:description" content="Pilotez un drone à la main, puis laissez un régulateur PID le tenir en l’air. Réglez P, I et D comme dans un jeu, réussissez 6 missions et comprenez la boucle fermée. Dès la seconde.">
+<meta property="og:url" content="https://siicpgeamansur.github.io/SNT/faites_tenir_le_drone.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="keywords" content="drone, PID, régulateur, asservissement, boucle fermée, sciences de l&#x27;ingénieur, SI, seconde, SNT, CPGE, simulation">
+<meta name="robots" content="index, follow">
+<meta http-equiv="content-language" content="fr">
+<meta name="theme-color" content="#2e6da4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%231f5fa8'/%3E%3Cg fill='none' stroke='white' stroke-width='1.800' stroke-linecap='round'%3E%3Cpath d='M3 9h9M18 9h9M7.500 9v4M22.500 9v4'/%3E%3C/g%3E%3Cpath d='M7 13h16l-3 5h-10z' fill='white'/%3E%3Cpath d='M15 21v6M12.500 24.500L15 27l2.500-2.500' fill='none' stroke='white' stroke-width='1.800' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Faites tenir le drone", "description": "Pilotez un drone à la main, puis laissez un régulateur PID le tenir en l’air. Réglez P, I et D comme dans un jeu, réussissez 6 missions et comprenez la boucle fermée. Dès la seconde.", "inLanguage": "fr", "educationalLevel": "Seconde", "learningResourceType": ["Simulation", "Exercice"], "teaches": ["Boucle fermée", "Régulateur PID", "Stabilité"], "isAccessibleForFree": true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--font-ui:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',monospace;--bg:#fff;--bar:#eee;--panel:#fff;--panel2:#f1f3f6;--field:#fff;--line:#b9bfc7;--fg:#111;--muted:#5a6068;--accent:#2e6da4;--accent-fg:#fff;--accent-soft:#dcebf8;--accent-ink:#1b4a76;--ok:#1e7a2e;--bad:#c0281f;--plus:#6a3fb5;--plus-soft:#efe8fa;color-scheme:light}
+:root[data-theme=dark]{--bg:#14181d;--bar:#1d232a;--panel:#191e24;--panel2:#212830;--field:#14181d;--line:#3b4551;--fg:#e8ecf0;--muted:#9ba6b2;--accent:#5b9bd5;--accent-fg:#0b1620;--accent-soft:#203449;--accent-ink:#b3d4f2;--ok:#62c673;--bad:#f2766d;--plus:#b99cf0;--plus-soft:#2a2340;color-scheme:dark}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--font-ui)}button,input{font:inherit;color:inherit}.inner{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+#app{height:100%;display:flex;flex-direction:column;min-height:0}.band{background:var(--bar);border-bottom:1px solid var(--line);flex:none}.row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-block:7px}.spacer{flex:1}
+.brand{font-weight:600;font-size:16px;display:flex;gap:9px;align-items:center}.brand small{font-weight:400;color:var(--muted);font-size:13px}
+.files{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font-size:13px;font-weight:500;padding:6px 11px;border:1px solid var(--line);background:var(--panel);border-radius:7px;cursor:pointer;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:var(--accent)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.btn.icon{padding:6px 8px}.btn.icon svg{width:17px;height:17px}.btn[aria-pressed=true]{border-color:var(--accent)}
+.seg{display:flex;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-y:hidden;background:var(--panel);-webkit-overflow-scrolling:touch}.seg button{flex:0 0 auto;border:0;border-right:1px solid var(--line);background:transparent;padding:7px 14px;font-size:13px;white-space:nowrap;cursor:pointer}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.work{flex:1;min-height:0;display:flex;gap:10px;padding-block:10px}#stage{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}#hint{padding:6px 12px;background:var(--bar);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}#scroller{overflow:auto;min-height:0;flex:1}#ws{padding:16px;max-width:1200px;margin:auto}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;margin-bottom:10px}.panel h3{margin:0 0 7px;font-size:15px}.small{font-size:12.5px;color:var(--muted)}
+.goal,.infob{background:var(--accent-soft);color:var(--accent-ink);padding:9px 12px;border-radius:8px;margin:9px 0}.infob.ok{color:var(--ok)}
+.plus{background:var(--plus-soft);border-left:3px solid var(--plus);padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}.plus>b:first-child{color:var(--plus)}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:9px 0}.stat{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel)}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{font:500 13px var(--font-mono)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:12px}
+.fld{display:block;font-size:12.5px;color:var(--muted);margin:7px 0}.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.txt{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field);font-family:var(--font-mono)}
+kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+#act{width:clamp(280px,26vw,360px);border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;min-height:0}#act .head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}#act .body{padding:12px;overflow:auto}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:5px 8px;gap:5px}.tabs button{border:0;background:transparent;padding:6px 9px;color:var(--muted);cursor:pointer}.tabs button[aria-selected=true]{color:var(--fg);border-bottom:2px solid var(--accent)}
+.q{border:1px solid var(--line);border-radius:8px;padding:9px;margin:8px 0}.q p{margin:0 0 4px}.q label{display:block;padding:4px;border-radius:5px;cursor:pointer}.q input{margin-right:7px}.good{background:rgba(30,122,46,.16)}.bad{background:rgba(192,40,31,.16)}.q .expl{font-size:12.5px;margin-top:5px}
+.course{padding:18px;max-width:900px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}.course p,.course li{max-width:78ch}.course .toolbar{align-items:flex-start}.course h2{font-size:25px;margin:4px 0 10px}.course h3{margin-top:24px}
+.formula{font:14px var(--font-mono);padding:10px 12px;background:var(--panel2);border-left:3px solid var(--accent);overflow:auto;margin:12px 0}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:12.5px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:13px;height:13px;border-radius:3px;border:1px solid #0005;flex:none}
+.memo{background:#fff6d6;color:#5b4300;border-left:3px solid #e0a800;padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}:root[data-theme=dark] .memo{background:#3a3018;color:#f5e2a8}
+select.txt{font-family:var(--font-ui)}
+.ctable{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}.ctable th,.ctable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ctable th{background:var(--panel2)}
+.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
+:root{--red:#c0281f;--blue:#1f5fa8;--cell:#fff;--cellline:#8b939d}:root[data-theme=dark]{--red:#e0574d;--blue:#4c93dc;--cell:#232b34;--cellline:#56616e}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0;cursor:pointer}.chk input{margin-top:3px;accent-color:var(--accent)}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px}.dlist .btn{justify-content:flex-start;text-align:left}.dlist .btn.done{color:var(--ok);border-color:var(--ok)}.dlist .btn[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+pre.code{font:12.5px/1.5 var(--font-mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;max-width:100%}
+.infob.bad0{background:#fbe3e1;color:#8c1d16}:root[data-theme=dark] .infob.bad0{background:#47211e;color:#ffb9b3}.infob.win0{background:#dcf3e1;color:#15602a}:root[data-theme=dark] .infob.win0{background:#1d4028;color:#9fe3b0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}#vPlay .stats{grid-template-columns:1fr 1fr}
+
+.layout{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);align-items:start}.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.opts .fld{margin:0}.fld b{color:var(--fg);font-family:var(--font-mono);font-weight:500}canvas{max-width:100%}.cv{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}textarea.txt{resize:vertical;min-height:64px}#ws a,.course a{color:var(--accent-ink)}
+.scroll{overflow-x:auto}
+.scene{display:block;width:100%;height:360px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.gaz{width:100%;padding:18px;font-size:17px;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.gaz.on{background:#e08a1e;border-color:#e08a1e;color:#111}
+.fld.P b{color:#c0392b}.fld.I b{color:#1e8449}.fld.D b{color:#2e6da4}:root[data-theme=dark] .fld.P b{color:#ef7d70}:root[data-theme=dark] .fld.I b{color:#62c673}:root[data-theme=dark] .fld.D b{color:#7db4e6}.fld.P input{accent-color:#c0392b}.fld.I input{accent-color:#1e8449}
+.forces{display:grid;grid-template-columns:auto 1fr 62px;gap:5px 9px;align-items:center;font-size:13px}.forces div{position:relative;height:15px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;overflow:hidden}.forces div::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--muted)}.forces i{position:absolute;top:0;bottom:0}.forces b{font:500 12.5px var(--font-mono);text-align:right}
+.dl{display:grid;gap:6px}.dl .btn{justify-content:flex-start;text-align:left}.dl .btn.done{color:var(--ok);border-color:var(--ok)}.dl .btn[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+.crit{list-style:none;margin:8px 0;padding:0}.crit li{padding:3px 0}.crit .y{color:var(--ok)}.crit .n{color:var(--bad)}
+.bloc{width:100%;height:auto;display:block}.bloc rect,.bloc circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}.bloc path{fill:none;stroke:var(--fg);stroke-width:1.6}.bloc text{font:13px var(--font-ui);fill:var(--fg);text-anchor:middle}.bloc text.s{font-size:11.5px;fill:var(--muted)}
+
+@media(max-width:820px){.alg{white-space:normal}.inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.work{flex-direction:column}#act{position:fixed;z-index:5;bottom:0;left:0;right:0;width:auto;height:68%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0003}.layout{grid-template-columns:minmax(0,1fr)}#ws{padding:10px}.seg button{padding:7px 10px}}
+@media(max-width:820px){.scene{height:300px}}
+</style></head>
+<body><div id="app">
+<header class="band"><div class="inner row">
+ <div class="brand"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="var(--fg)" stroke-width="1.800" stroke-linecap="round"><path d="M3 9h9M18 9h9M7.500 9v4M22.500 9v4"/></g><path d="M7 13h16l-3 5h-10z" fill="var(--accent)"/><path d="M15 21v6M12.500 24.500L15 27l2.500-2.500" fill="none" stroke="var(--accent)" stroke-width="1.800" stroke-linecap="round"/></svg><h1 style="all:unset">Faites tenir le drone <small>Sciences de l’ingénieur · dès la seconde</small></h1></div>
+ <span class="spacer"></span>
+ <div class="files">
+  <a class="btn" href="https://siicpgeamansur.github.io/SNT/" title="Toutes les activités SNT">← Accueil SNT</a>
+  <button class="btn" id="bAct" type="button" aria-pressed="false">Activité</button>
+  <button class="btn" id="bCourse" type="button" aria-pressed="false">Cours</button>
+  <button class="btn" id="bHelp" type="button">Aide</button>
+  <button class="btn icon" id="bThemeC" type="button" aria-pressed="false" aria-label="Thème sombre" title="Passer en thème sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ </div>
+</div></header>
+<div class="band"><div class="inner row"><div class="seg" role="group" aria-label="Parties"><button type="button" data-v="main" aria-pressed="false">1. Piloter à la main</button><button type="button" data-v="pid" aria-pressed="false">2. Régler le PID</button><button type="button" data-v="missions" aria-pressed="false">3. Missions</button><button type="button" data-v="compar" aria-pressed="false">4. P, I, D un par un</button></div></div></div>
+<main class="inner work" id="work"><section id="stage"><div id="hint"></div><div id="scroller"><div id="ws">
+<div id="v_main" class="layout" hidden><div><div class="panel"><canvas class="scene" id="s1" role="img" aria-label="Drone à piloter"></canvas><div class="toolbar"><button class="btn gaz pri" type="button" id="gaz">🚁 Gaz ! Maintenez appuyé (ou barre d’espace)</button></div><div class="toolbar"><button class="btn" type="button" id="m1go">Démarrer l’épreuve (30 s)</button><button class="btn" type="button" id="m1pid">Regarder le programme faire</button></div><div class="infob" id="m1" role="status"></div></div></div>
+ <div><div class="panel"><div class="stats" style="margin:0;grid-template-columns:1fr 1fr"><div class="stat"><span>Temps restant</span><b id="mT">30,0 s</b></div><div class="stat"><span>Dans la zone</span><b id="mS">0 %</b></div><div class="stat"><span>Votre record</span><b id="mR">–</b></div><div class="stat"><span>Le programme</span><b id="mP">–</b></div></div></div>
+ <div class="panel"><h3>Ce que vous faites sans y penser</h3><p>Vous <b>regardez</b> où est le drone. Vous <b>comparez</b> avec la zone verte. Vous <b>agissez</b> sur les gaz. Puis vous recommencez, plusieurs fois par seconde.</p><p style="margin-bottom:0">Regarder, comparer, agir : c’est une <b>boucle fermée</b>. Un drone fait la même chose, avec un capteur, un petit ordinateur et des moteurs.</p></div>
+ <div class="panel"><h3>Pourquoi est-ce difficile ?</h3><ul style="margin:0;padding-left:20px"><li>Le drone a de l’<b>élan</b> : il continue à monter quand vous lâchez.</li><li>Les moteurs répondent avec un petit <b>retard</b>.</li></ul></div></div></div>
+
+<div id="v_pid" class="layout" hidden><div><div class="panel"><canvas class="scene" id="s2" role="img" aria-label="Drone piloté par le programme"></canvas><h3 style="margin-top:12px">Altitude au cours du temps</h3><canvas class="cv" id="c2" style="height:150px"></canvas>
+ <div class="toolbar"><button class="btn pri" type="button" id="p2re">Poser et redécoller</button><button class="btn" type="button" id="p2v">💨 Rafale</button><button class="btn" type="button" id="p2c" aria-pressed="false">📦 Accrocher un colis</button><button class="btn" type="button" id="p2pause">Pause</button></div><div class="infob" id="m2" role="status"></div></div></div>
+ <div><div class="panel"><h3>Vos réglages</h3><label class="fld P">P, la réaction à l’écart : <b id="aPV"></b><input type="range" id="aP" min="0" max="30" step="0.5"></label><label class="fld I">I, la mémoire des écarts : <b id="aIV"></b><input type="range" id="aI" min="0" max="15" step="0.5"></label><label class="fld D">D, le frein : <b id="aDV"></b><input type="range" id="aD" min="0" max="15" step="0.5"></label><label class="fld">Altitude demandée : <b id="aZV"></b><input type="range" id="aZ" min="1" max="9" step="0.5" value="5"></label></div>
+ <div class="panel"><h3>Qui pousse, en ce moment ?</h3><div class="forces" id="forces"></div><p class="small" style="margin-bottom:0">Le programme additionne les trois et envoie le total aux moteurs. Pour tenir en l’air, il faut 9,8 N vers le haut : le poids du drone (1 kg).</p></div>
+ <div class="panel"><h3>À essayer, dans l’ordre</h3><ol style="margin:0;padding-left:20px"><li>Mettez P à 8, I et D à 0. Décrivez le mouvement.</li><li>Montez D jusqu’à 6. Le drone se calme, mais à quelle hauteur s’arrête-t-il ?</li><li>Montez I doucement. Que devient l’écart ?</li><li>Accrochez le colis, avec puis sans I.</li></ol></div></div></div>
+
+<div id="v_missions" class="layout" hidden><div><div class="panel"><h3 id="dT"></h3><p id="dX"></p><canvas class="scene" id="s3" style="height:250px" role="img" aria-label="Drone en mission"></canvas><canvas class="cv" id="c3" style="height:170px;margin-top:8px"></canvas><div class="toolbar"><button class="btn pri" type="button" id="dGo">▶ Lancer la mission</button><button class="btn" type="button" id="dH">💡 Indice</button><button class="btn" type="button" id="dS">Un réglage qui marche</button></div><ul class="crit" id="dC"></ul><div class="infob" id="dM" role="status"></div></div></div>
+ <div><div class="panel"><h3>Vos réglages</h3><label class="fld P">P, la réaction à l’écart : <b id="bPV"></b><input type="range" id="bP" min="0" max="30" step="0.5"></label><label class="fld I">I, la mémoire des écarts : <b id="bIV"></b><input type="range" id="bI" min="0" max="15" step="0.5"></label><label class="fld D">D, le frein : <b id="bDV"></b><input type="range" id="bD" min="0" max="15" step="0.5"></label></div><div class="panel"><h3>Choisir une mission</h3><div class="dl" id="dL"></div></div></div></div>
+
+<div id="v_compar" class="layout" hidden><div><div class="panel"><canvas class="cv" id="c4" style="height:320px"></canvas><div id="k4"></div></div><div class="panel"><h3>La boucle fermée</h3><div class="scroll"><svg class="bloc" viewBox="0 0 700 190" style="min-width:520px" role="img" aria-label="Schéma de la boucle fermée"><circle cx="120" cy="70" r="15"/><path d="M10 70H103M135 70H200M330 70H390M490 70H545M655 70H695M675 70V155H120V87"/><path d="M97 65l8 5-8 5M194 65l8 5-8 5M384 65l8 5-8 5M539 65l8 5-8 5M115 93l5-8 5 8M688 65l8 5-8 5"/><rect x="202" y="45" width="128" height="50" rx="6"/><rect x="392" y="45" width="98" height="50" rx="6"/><rect x="547" y="45" width="108" height="50" rx="6"/><rect x="330" y="132" width="120" height="44" rx="6"/><text x="266" y="67">Programme</text><text x="266" y="84">P + I + D</text><text x="441" y="75">Moteurs</text><text x="601" y="75">Drone</text><text x="390" y="159">Capteur</text><text x="113" y="75">+</text><text x="121" y="82">−</text><text class="s" x="52" y="58">altitude voulue</text><text class="s" x="167" y="58">écart</text><text class="s" x="361" y="40">ordre</text><text class="s" x="517" y="40">poussée</text><text class="s" x="640" y="120">altitude réelle</text></svg></div></div></div>
+ <div><div class="panel"><h3 style="color:#c0392b">P comme proportionnel</h3><p style="margin-bottom:0">Plus l’écart est grand, plus on pousse. C’est un ressort accroché à l’altitude voulue. Seul, il fait <b>osciller</b>, et le drone reste trop bas : si l’écart était nul, P ne pousserait plus du tout, et le drone tomberait.</p></div>
+ <div class="panel"><h3 style="color:#2e6da4">D comme dérivé</h3><p style="margin-bottom:0">Il regarde la <b>vitesse</b>. Si le drone arrive trop vite, il freine avant le but. C’est l’amortisseur. Trop fort, il ralentit tout et s’affole au moindre bruit du capteur.</p></div>
+ <div class="panel"><h3 style="color:#1e8449">I comme intégral</h3><p style="margin-bottom:0">Il <b>additionne les écarts</b> au fil du temps. Tant que le drone est trop bas, il pousse un peu plus. C’est lui qui supprime l’écart final. Trop fort, il dépasse et fait osciller.</p></div></div></div>
+
+</div></div></section><aside id="act" hidden aria-label="Activité"></aside></main>
+<section id="course" hidden class="course"><h2>Commander une machine : la boucle fermée</h2>
+<h3>Ouverte ou fermée ?</h3><p>Un grille-pain chauffe pendant deux minutes, que le pain soit brûlé ou non : il ne vérifie rien. C’est une <b>boucle ouverte</b>. Un four mesure sa température et chauffe plus ou moins pour tenir 180 °C : c’est une <b>boucle fermée</b>. La machine utilise le résultat de sa propre action pour se corriger.</p>
+<table class="ctable"><tr><th>Système</th><th>Ce qu’on veut</th><th>Capteur</th><th>Action</th></tr><tr><td>Drone</td><td>une altitude</td><td>baromètre, télémètre</td><td>vitesse des hélices</td></tr><tr><td>Régulateur de vitesse</td><td>110 km/h</td><td>vitesse des roues</td><td>accélérateur</td></tr><tr><td>Chauffage</td><td>19 °C</td><td>thermomètre</td><td>chaudière ou radiateur</td></tr><tr><td>Vous, sous la douche</td><td>eau agréable</td><td>la peau</td><td>le mitigeur</td></tr></table>
+<p>La douche montre le piège du <b>retard</b> : l’eau met quelques secondes à changer. Si l’on tourne trop fort le robinet, on passe du glacé au brûlant, sans fin. Un système mal réglé fait la même chose : il <b>oscille</b>.</p>
+<h3>Trois idées pour corriger</h3><p>L’<b>écart</b> est la différence entre ce qu’on veut et ce qu’on mesure.</p><ul><li><b>P</b> regarde le <b>présent</b> : quel est l’écart maintenant ?</li><li><b>I</b> se souvient du <b>passé</b> : l’écart dure-t-il depuis longtemps ?</li><li><b>D</b> devine l’<b>avenir</b> : l’écart est-il en train de diminuer très vite ?</li></ul><div class="formula">poussée = P × écart + I × (somme des écarts dans le temps) + D × (vitesse à laquelle l’écart change)</div>
+<h3>Les trois qualités que l’on cherche</h3><ul><li>La <b>stabilité</b> : le système se calme au lieu d’osciller de plus en plus.</li><li>La <b>précision</b> : à la fin, l’écart est nul ou très petit.</li><li>La <b>rapidité</b> : le but est atteint en peu de temps.</li></ul><p>Améliorer l’une abîme souvent les autres. Trouver le bon compromis, c’est le travail de l’ingénieur.</p>
+<h3>Le même programme, en Python</h3><p>Le programme découpe le temps en petits pas. À chaque pas, il mesure, calcule la poussée, puis met à jour la vitesse et l’altitude.</p><pre class="code"><code id="py"></code></pre><div class="toolbar"><button class="btn" type="button" id="copy">Copier le programme</button></div><p>L’altitude affichée approche de 5 m, seconde après seconde. Mettez <code>I = 0</code> : elle s’arrête trop bas.</p>
+<h3>Un peu d’histoire</h3><p>À la fin du XVIII<sup>e</sup> siècle, <b>James Watt</b> équipe ses machines à vapeur d’un régulateur à boules : quand la machine va trop vite, les boules s’écartent et ferment la vapeur. En 1922, l’ingénieur <b>Nicolas Minorsky</b> décrit la correction à trois termes en étudiant la façon dont les marins tiennent le cap d’un navire. Cent ans plus tard, le PID reste le régulateur le plus répandu dans l’industrie.</p>
+<div class="plus"><b>★ Pour aller plus loin : pourquoi P seul s’arrête trop bas</b><p>Quand le drone ne bouge plus, la poussée doit être égale au poids. Avec P seul : P × écart = m × g. Il reste donc un écart de m × g / P. Avec P = 8 et un drone de 1 kg, cela fait 9,8 / 8 ≈ 1,2 m. Augmenter P réduit l’écart, mais ne l’annule jamais. Avec I, la somme continue de grandir tant qu’il reste un écart : l’équilibre n’est possible qu’à écart nul.</p></div>
+<div class="plus"><b>★ Pour aller plus loin : et en classe préparatoire ?</b><p>En sciences de l’ingénieur, on apprend à <b>calculer</b> ces réglages au lieu de tâtonner. On décrit le drone par des équations, puis par une « fonction de transfert ». On prédit alors s’il sera stable, précis et rapide avant même de le construire. Les mêmes outils servent pour un bras de robot, un pilote automatique ou une fusée qui se repose debout.</p></div>
+<h3>À retenir</h3><ul><li>Boucle fermée : <b>mesurer, comparer, agir</b>, puis recommencer.</li><li>Une machine bien réglée est <b>stable</b>, <b>précise</b> et <b>rapide</b>.</li><li>Un réglage plus fort n’est pas toujours meilleur.</li></ul>
+<p>Pour écouter la suite : le podcast <a href="podcasts_snt.html#hs3">Équilibre des drones, avions et fusées</a>.</p>
+<p class="small">Modèle utilisé : drone de 1 kg qui ne bouge que verticalement, moteurs avec un retard de 0,12 s, poussée limitée à 20 N, frottement de l’air simplifié. Un vrai drone règle aussi son inclinaison, plusieurs centaines de fois par seconde.</p>
+<div class="toolbar"><button class="btn pri" type="button" data-go-v="main">Retour à l’activité</button></div></section></div>
+<div id="toast" class="toast" hidden role="status"></div>
+<noscript><div style="padding:16px;background:#fff0d8;color:#654500">JavaScript doit être activé pour utiliser cette page. Ouvrez-la dans un navigateur récent.</div></noscript>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const coul=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),fr=(x,n=1)=>x.toFixed(n).replace('.',',');
+/* ---------- Modèle : mouvement vertical ---------- */
+const DT=.01,G=9.81,TAU=.12,FROT=.6,UMAX=20;
+function alea(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+class Drone{
+ constructor(o={}){this.r=alea(o.graine||7);this.sig=o.bruit||0;this.raz()}
+ raz(){this.z=0;this.v=0;this.u=0;this.m=1;this.t=0;this.I=0;this.dv=0;this.zm=null;this.vent=0;this.ord=0;this.pid=[0,0,0];this.choc=false}
+ mesure(){if(!this.sig)return this.z;let s=0;for(let i=0;i<6;i++)s+=this.r();return this.z+this.sig*(s-3)*1.41}
+ commande(zc,P,I,D){const y=this.mesure(),e=zc-y,d=this.zm===null?0:(y-this.zm)/DT;this.zm=y;this.dv+=DT/(.05+DT)*(d-this.dv);const p=P*e,q=-D*this.dv;let u=p+I*this.I+q;
+  if((u<UMAX||e<0)&&(u>0||e>0))this.I+=e*DT;u=p+I*this.I+q;this.pid=[p,I*this.I,q];this.ord=Math.max(0,Math.min(UMAX,u));return this.ord}
+ pas(o){this.u+=DT/TAU*(o-this.u);let a=(this.u+this.vent-FROT*this.v)/this.m-G;this.v+=a*DT;this.z+=this.v*DT;this.choc=false;if(this.z<=0){if(this.v<-4)this.choc=true;this.z=0;if(this.v<0)this.v=0}if(this.z>12){this.z=12;this.v=Math.min(0,this.v)}this.t+=DT}
+}
+/* ---------- Dessins ---------- */
+function toile(id){const c=$(id),l=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!l)return null;if(c.width!==Math.round(l*d)||c.height!==Math.round(h*d)){c.width=Math.round(l*d);c.height=Math.round(h*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,l,h);g.textAlign='left';g.font='11px IBM Plex Mono,monospace';return{g,l,h}}
+const ZM=10.5;let helice=0;
+function scene(id,d,zc,o={}){const T=toile(id);if(!T)return;const{g,l,h}=T,Y=z=>h-26-z/ZM*(h-50),x=l/2;
+ const sombre=document.documentElement.getAttribute('data-theme')==='dark',q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,sombre?'#16263a':'#cfe6f8');q.addColorStop(1,sombre?'#1d232a':'#f4f9fd');g.fillStyle=q;g.fillRect(0,0,l,h);g.fillStyle=sombre?'#2c4a33':'#a9cf9b';g.fillRect(0,h-20,l,20);
+ g.strokeStyle=coul('--muted');g.fillStyle=coul('--muted');g.lineWidth=1;g.beginPath();for(let z=0;z<=10;z++){g.moveTo(36,Y(z));g.lineTo(z%5?42:48,Y(z));if(z%2===0)g.fillText(z+' m',6,Y(z)+4)}g.moveTo(36,Y(0));g.lineTo(36,Y(10));g.stroke();
+ if(o.zone){const ok=Math.abs(d.z-zc)<=o.zone;g.fillStyle=ok?'rgba(46,158,70,.35)':'rgba(46,158,70,.16)';g.fillRect(52,Y(zc+o.zone),l-60,Y(zc-o.zone)-Y(zc+o.zone))}
+ if(o.plafond){g.fillStyle='rgba(192,40,31,.25)';g.fillRect(52,0,l-60,Y(o.plafond));g.fillStyle=coul('--bad');g.fillText('plafond',58,Y(o.plafond)-5)}
+ g.strokeStyle='#2e9e46';g.setLineDash([7,5]);g.lineWidth=2;g.beginPath();g.moveTo(52,Y(zc));g.lineTo(l-8,Y(zc));g.stroke();g.setLineDash([]);
+ if(d.vent){g.strokeStyle=coul('--muted');g.lineWidth=2;g.beginPath();for(let k=-2;k<3;k++){const a=x+k*34,y0=Y(d.z)-58-((helice*3+k*13)%18)*(d.vent<0?-1:1),s=d.vent<0?1:-1;g.moveTo(a,y0);g.lineTo(a,y0+s*18);g.moveTo(a-4,y0+s*12);g.lineTo(a,y0+s*18);g.lineTo(a+4,y0+s*12)}g.stroke()}
+ const y=Y(d.z)-10;helice+=.35+d.u*.05;g.strokeStyle=coul('--fg');g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(x-40,y-8);g.lineTo(x-16,y);g.moveTo(x+40,y-8);g.lineTo(x+16,y);g.moveTo(x-12,y+7);g.lineTo(x-16,y+13);g.moveTo(x+12,y+7);g.lineTo(x+16,y+13);g.stroke();
+ g.fillStyle=coul('--accent');g.beginPath();g.roundRect(x-18,y-8,36,15,6);g.fill();for(const s of[-40,40]){g.fillStyle=coul('--fg');g.fillRect(x+s-2,y-15,4,8);g.strokeStyle=coul('--muted');g.lineWidth=2.5;const r=20*Math.abs(Math.cos(helice*(d.u>.5?1:0)));g.beginPath();g.moveTo(x+s-r-4,y-16);g.lineTo(x+s+r+4,y-16);g.stroke();
+  if(d.u>.3){g.strokeStyle='rgba(224,138,30,.85)';g.lineWidth=3;g.beginPath();g.moveTo(x+s,y+2);g.lineTo(x+s,y+2+Math.min(Math.max(0,h-24-y),d.u*1.7));g.stroke()}}
+ if(d.m>1){g.strokeStyle=coul('--fg');g.lineWidth=1;g.beginPath();g.moveTo(x,y+7);g.lineTo(x,y+15);g.stroke();g.fillStyle='#b98545';g.fillRect(x-10,y+14,20,15)}
+ g.fillStyle=coul('--fg');g.fillText(fr(d.z,2)+' m',x+66,y)}
+/* courbe : L = [[t,z],…], cibles = fonction du temps */
+function courbe(id,series,t0,t1,zc,o={}){const T=toile(id);if(!T)return;const{g,l,h}=T,X=t=>34+(t-t0)/(t1-t0)*(l-44),Y=z=>h-20-z/ZM*(h-32);g.strokeStyle=coul('--line');g.fillStyle=coul('--muted');g.lineWidth=1;g.beginPath();for(let z=0;z<=10;z+=5){g.moveTo(34,Y(z));g.lineTo(l-10,Y(z));g.fillText(z+' m',4,Y(z)+4)}g.stroke();g.textAlign='center';const p=t1-t0>14?5:2;for(let t=Math.ceil(t0/p)*p;t<=t1;t+=p)g.fillText(t+' s',Math.max(44,Math.min(l-16,X(t))),h-5);
+ if(o.plafond){g.fillStyle='rgba(192,40,31,.2)';g.fillRect(34,0,l-44,Y(o.plafond))}if(o.bande)for(const[a,b,e]of o.bande){g.fillStyle='rgba(46,158,70,.18)';g.fillRect(X(a),Y(zc(a)+e),X(b)-X(a),Y(zc(a)-e)-Y(zc(a)+e))}
+ g.strokeStyle='#2e9e46';g.setLineDash([6,5]);g.lineWidth=1.5;g.beginPath();for(let k=0;k<=200;k++){const t=t0+(t1-t0)*k/200;g.lineTo(X(t),Y(zc(t)))}g.stroke();g.setLineDash([]);
+ if(o.evt)for(const[t,n]of o.evt){g.strokeStyle=coul('--muted');g.setLineDash([2,3]);g.beginPath();g.moveTo(X(t),8);g.lineTo(X(t),h-20);g.stroke();g.setLineDash([]);g.fillStyle=coul('--muted');g.textAlign='left';g.fillText(n,X(t)+3,16)}
+ for(const s of series){g.strokeStyle=s.c;g.lineWidth=2.2;g.beginPath();for(const[t,z]of s.p)if(t>=t0)g.lineTo(X(t),Y(z));g.stroke()}}
+/* ---------- Boucle d'animation commune ---------- */
+let raf=0,der=0,reste=0;
+function anime(ts){raf=requestAnimationFrame(anime);const d=Math.min(.05,(ts-der)/1000||0);der=ts;reste+=d;let n=0;while(reste>=DT){reste-=DT;n++}
+ if(view==='main')jeu(n);else if(view==='pid')libre(n);else if(view==='missions')mission(n)}
+/* ---------- 1. À la main ---------- */
+const d1=new Drone;let app=false,ep=null,rec=0,tenu=false;try{rec=+localStorage.getItem('sii-drone-rec')||0}catch(e){/* stockage indisponible */}
+const cible=t=>t<10?4:t<20?7:2.5,ZONE=.8;
+function jeu(n){for(let k=0;k<n;k++){const zc=ep?cible(ep.t):4;let o;if(ep&&ep.auto||tenu)o=d1.commande(zc,14,6,8);else o=app?17:4;d1.pas(o);if(d1.choc&&!tenu&&!(ep&&ep.auto))$('#m1').textContent='Atterrissage brutal ! Redonnez des gaz avant de toucher le sol.';
+  if(ep){ep.t+=DT;if(Math.abs(d1.z-zc)<=ZONE)ep.s+=DT;if(ep.t>=30){const s=Math.round(ep.s/30*100);if(ep.auto){$('#mP').textContent=s+' %';$('#m1').textContent=`Le programme reste ${s} % du temps dans la zone. Il perd seulement le temps de changer d’altitude.`}else{if(s>rec){rec=s;try{localStorage.setItem('sii-drone-rec',s)}catch(e){/* stockage indisponible */}}$('#mR').textContent=rec+' %';$('#m1').textContent=`Terminé : ${s} % du temps dans la zone. `+(s<35?'Conseil : donnez de petits coups de gaz, et lâchez avant d’arriver.':s<60?'Pas mal. Anticipez davantage les changements d’altitude.':'Excellent pilotage !')+' Comparez avec le programme.'}$('#m1go').textContent='Recommencer (30 s)';if(!ep.auto)d1.I=G/6;ep=null;tenu=true;break}}}
+ scene('#s1',d1,ep?cible(ep.t):4,{zone:ZONE});if(ep){$('#mT').textContent=fr(30-ep.t)+' s';$('#mS').textContent=Math.round(100*ep.s/Math.max(.01,ep.t))+' %'}}
+const appuie=v=>{app=v;$('#gaz').classList.toggle('on',v)};$('#gaz').onpointerdown=e=>{e.preventDefault();$('#gaz').setPointerCapture(e.pointerId);if(ep&&ep.auto)ep=null;tenu=false;appuie(true)};$('#gaz').onpointerup=$('#gaz').onpointercancel=()=>appuie(false);$('#gaz').oncontextmenu=e=>e.preventDefault();
+addEventListener('keydown',e=>{if(e.code==='Space'&&view==='main'&&!/INPUT|SUMMARY/.test(e.target.tagName)){e.preventDefault();if(!e.repeat){if(ep&&ep.auto)ep=null;tenu=false;appuie(true)}}});addEventListener('keyup',e=>{if(e.code==='Space'&&view==='main'){e.preventDefault();appuie(false)}});addEventListener('blur',()=>appuie(false));
+function depart(auto){d1.raz();tenu=false;ep={t:0,s:0,auto};$('#m1').textContent=auto?'Le programme pilote, avec un réglage déjà trouvé.':'C’est parti ! La zone verte changera deux fois de hauteur.';$('#m1go').blur();$('#m1pid').blur()}
+$('#m1go').onclick=()=>depart(false);$('#m1pid').onclick=()=>depart(true);$('#mR').textContent=rec?rec+' %':'–';$('#m1').textContent='Entraînez-vous librement, puis démarrez l’épreuve.';
+/* ---------- 2. Réglage libre ---------- */
+const d2=new Drone;let h2=[],pause=false,rafale=0,Zc=[[0,5]];
+const lie=(p,cb)=>{const o={};for(const k of'PID'){const r=$('#'+p+k);o[k]=()=>+r.value;const f=()=>{$('#'+p+k+'V').textContent=fr(+r.value);if(cb)cb()};r.addEventListener('input',f);o['s'+k]=v=>{r.value=v;f()}}return o};
+const A=lie('a');A.sP(8);A.sI(0);A.sD(0);
+$('#aZ').oninput=()=>{$('#aZV').textContent=fr(+$('#aZ').value)+' m';if(Zc[Zc.length-1][1]!==+$('#aZ').value)Zc.push([d2.t,+$('#aZ').value])};$('#aZ').oninput();
+const zc2=t=>{let v=Zc[0][1];for(const[a,b]of Zc)if(a<=t)v=b;return v};
+function libre(n){if(pause)n=0;const z=+$('#aZ').value;for(let k=0;k<n;k++){d2.vent=rafale>0?-9:0;if(rafale>0)rafale-=DT;d2.pas(d2.commande(z,A.P(),A.I(),A.D()));if(Math.round(d2.t/DT)%4===0)h2.push([d2.t,d2.z])}
+ while(h2.length&&h2[0][0]<d2.t-16)h2.shift();scene('#s2',d2,z);const t0=Math.max(0,d2.t-15);courbe('#c2',[{c:coul('--accent'),p:h2}],t0,t0+15,zc2);
+ const C=['#c0392b','#1e8449','#2e6da4'];$('#forces').innerHTML=['P','I','D'].map((k,i)=>{const v=d2.pid[i],w=Math.min(50,Math.abs(v)/30*50);return`<span>${k}</span><div><i style="background:${C[i]};width:${w}%;${v<0?'right':'left'}:50%"></i></div><b>${v<0?'−':''}${fr(Math.abs(v))} N</b>`}).join('')+`<span>Total</span><div><i style="background:#e08a1e;width:${d2.ord/30*50}%;left:50%"></i></div><b>${fr(d2.ord)} N</b>`;
+ if(n&&Math.round(d2.t*100)%25<n)diag(z)}
+function diag(z){const R=h2.filter(p=>p[0]>d2.t-5);if(d2.t<6||R.length<90){$('#m2').textContent='Décollage en cours… attendez quelques secondes avant de juger.';return}if(Zc[Zc.length-1][0]>d2.t-6){$('#m2').textContent='Nouvelle altitude demandée : observez la réponse.';return}const a=Math.min(...R.map(p=>p[1])),b=Math.max(...R.map(p=>p[1])),m=R.reduce((s,p)=>s+p[1],0)/R.length,e=z-m;
+ $('#m2').textContent=b<.05?'Le drone ne décolle pas : la poussée demandée est plus faible que son poids.':b-a>.6?`Il oscille de ${fr(b-a)} m. Il manque sans doute un frein (D), ou bien P ou I est trop fort.`:b-a>.12?'Il se calme peu à peu.':Math.abs(e)>.1?`Stable, mais ${fr(Math.abs(e),2)} m trop ${e>0?'bas':'haut'}. Qui peut corriger un écart qui dure ?`:'Stable et à la bonne hauteur. Testez-le avec une rafale ou un colis !'}
+$('#p2re').onclick=()=>{const c=d2.m;d2.raz();d2.m=c;h2=[];rafale=0;Zc=[[0,+$('#aZ').value]]};$('#p2v').onclick=()=>{rafale=.8;$('#m2').textContent='Une rafale pousse le drone vers le bas.'};$('#p2c').onclick=()=>{const b=d2.m===1;d2.m=b?1.4:1;$('#p2c').setAttribute('aria-pressed',b);$('#p2c').textContent=b?'📦 Lâcher le colis':'📦 Accrocher un colis';$('#m2').textContent=b?'400 g de plus à porter.':'Colis lâché !'};$('#p2pause').onclick=()=>{pause=!pause;$('#p2pause').textContent=pause?'Reprendre':'Pause'};
+/* ---------- 3. Missions ---------- */
+const max=(L,a,b,f)=>{let m=0;for(const p of L)if(p[0]>=a&&p[0]<=b)m=Math.max(m,f(p));return m};
+const MIS=[
+ {t:'Décoller',x:'Montez à 5 m. Après 8 secondes, restez à moins de 1 m de cette altitude.',T:14,zc:5,bande:[[8,14,1]],sol:[14,0,7],h:'Sans frein, le drone oscille. Et si P est trop faible, il reste trop bas. Montez P au-dessus de 10, puis ajoutez du D.',c:[['À moins de 1 m de 5 m, de 8 à 14 s',L=>max(L,8,14,p=>Math.abs(p[1]-5))<=1]]},
+ {t:'Au centimètre près',x:'Une photo à 5 m pile. À la fin, l’écart doit être inférieur à 5 cm.',T:16,zc:5,bande:[[12,16,.25]],sol:[12,5,7],h:'P et D ne suppriment jamais l’écart à eux seuls. Il faut une mémoire.',c:[['Écart inférieur à 5 cm, de 12 à 16 s',L=>max(L,12,16,p=>Math.abs(p[1]-5))<=.05]]},
+ {t:'Sous le plafond',x:'Vous volez dans une salle. Montez à 5 m sans jamais dépasser 5,30 m, et soyez en place en moins de 8 secondes.',T:14,zc:5,plafond:5.3,bande:[[8,14,.25]],sol:[12,4,9],h:'Il faut arriver doucement : plus de D, et peu de I, car la mémoire accumulée pendant la montée fait dépasser.',c:[['Ne jamais dépasser 5,30 m',L=>max(L,0,14,p=>p[1])<=5.3],['À moins de 25 cm, de 8 à 14 s',L=>max(L,8,14,p=>Math.abs(p[1]-5))<=.25]]},
+ {t:'La livraison',x:'À la 8e seconde, un colis de 400 g s’accroche. Le drone ne doit pas descendre de plus de 50 cm, et doit revenir à moins de 10 cm avant la 16e seconde.',T:20,zc:5,evt:[[8,'colis']],bande:[[16,20,.25]],colis:8,sol:[18,8,9],h:'P fort pour résister tout de suite, I pour revenir à la bonne hauteur, et D pour garder le calme.',c:[['Descendre de 50 cm au maximum',L=>{const z=L.find(p=>p[0]>=8)[1];return max(L,8,20,p=>z-p[1])<=.5}],['Moins de 10 cm d’écart, de 16 à 20 s',L=>max(L,16,20,p=>Math.abs(p[1]-5))<=.1]]},
+ {t:'La tempête',x:'Des rafales frappent à 8, 11 et 14 secondes, vers le bas puis vers le haut. Restez à moins de 60 cm de 5 m, de 8 à 18 secondes.',T:18,zc:5,evt:[[8,'↓'],[11,'↑'],[14,'↓']],bande:[[8,18,.6]],vent:[[8,-9],[11,8],[14,-9]],sol:[26,8,11],h:'Une rafale est courte : I n’a pas le temps d’agir. Augmentez nettement P et D ensemble.',c:[['À moins de 60 cm, de 8 à 18 s',L=>max(L,8,18,p=>Math.abs(p[1]-5))<=.6]]},
+ {t:'★ Le capteur qui tremble',x:'Votre altimètre est bon marché : sa mesure tremble. Tenez 5 m à moins de 20 cm, de 10 à 16 secondes, sans affoler les moteurs : l’ordre envoyé ne doit pas trembler de plus de 3 N en moyenne.',T:16,zc:5,bruit:.03,bande:[[10,16,.2]],sol:[7,3,4.5],h:'D regarde la vitesse de la mesure : il amplifie les tremblements. Il faut moins de D, donc aussi moins de P et de I.',c:[['À moins de 20 cm, de 10 à 16 s',L=>max(L,10,16,p=>Math.abs(p[1]-5))<=.2],['Moteurs calmes : tremblement de 3 N au maximum',(L,s)=>s.agit<=3]]}];
+function simule(M,P,I,D){const d=new Drone({bruit:M.bruit}),L=[];let s=0,n=0,om=0;for(let k=0;k<Math.round(M.T/DT);k++){const t=k*DT;if(M.colis&&t>=M.colis)d.m=1.4;d.vent=0;if(M.vent)for(const[a,f]of M.vent)if(t>=a&&t<a+.5)d.vent=f;const o=d.commande(M.zc,P,I,D);d.pas(o);om+=.02*(o-om);if(t>10){s+=(o-om)**2;n++}L.push([t,d.z,d.u,d.m,d.vent])}return{L,agit:Math.sqrt(s/(n||1))}}
+let iM=0,vol=null,faits=[];try{faits=JSON.parse(localStorage.getItem('sii-drone')||'[]')}catch(e){/* stockage indisponible */}
+const B=lie('b');
+function dessM(k){const M=MIS[iM],p=vol?vol.r.L[Math.min(k,vol.r.L.length-1)]:[0,0,0,1,0];scene('#s3',{z:p[1],u:p[2],m:p[3],vent:p[4]},M.zc,{plafond:M.plafond});courbe('#c3',vol?[{c:coul('--accent'),p:vol.r.L.slice(0,k).filter((_,i)=>i%5===0)}]:[],0,M.T,()=>M.zc,M)}
+function choisit(i){iM=i;vol=null;const M=MIS[i];$('#dT').textContent=`Mission ${i+1} : ${M.t}`;$('#dX').textContent=M.x;$('#dC').innerHTML=M.c.map(c=>`<li>○ ${c[0]}</li>`).join('');$('#dM').className='infob';$('#dM').textContent='Choisissez P, I et D, puis lancez.';listeM();dessM(0)}
+function listeM(){$('#dL').innerHTML=MIS.map((d,i)=>`<button type="button" class="btn${faits.includes(i)?' done':''}" aria-pressed="${i===iM}" data-i="${i}">${faits.includes(i)?'✓':i+1+'.'} ${d.t}</button>`).join('');$('#dL').querySelectorAll('button').forEach(b=>b.onclick=()=>choisit(+b.dataset.i))}
+$('#dGo').onclick=()=>{const M=MIS[iM];vol={r:simule(M,B.P(),B.I(),B.D()),k:0,g:[B.P(),B.I(),B.D()]};$('#dC').innerHTML=M.c.map(c=>`<li>○ ${c[0]}</li>`).join('');$('#dM').className='infob';$('#dM').textContent='Mission en cours…'};
+function mission(n){if(!vol||vol.fin)return;vol.k+=2*n;dessM(vol.k);if(vol.k>=vol.r.L.length){vol.fin=true;const M=MIS[iM],R=M.c.map(c=>c[1](vol.r.L,vol.r)),ok=R.every(x=>x);$('#dC').innerHTML=M.c.map((c,i)=>`<li class="${R[i]?'y':'n'}">${R[i]?'✓':'✗'} ${c[0]}</li>`).join('');$('#dM').className='infob '+(ok?'win0':'bad0');$('#dM').textContent=(ok?'Mission réussie ':'Mission manquée ')+`avec P = ${fr(vol.g[0])}, I = ${fr(vol.g[1])}, D = ${fr(vol.g[2])}.`+(M.bruit?` Tremblement des moteurs : ${fr(vol.r.agit)} N.`:'')+(ok?'':' Regardez la courbe : oscille-t-elle, ou reste-t-elle trop loin ?');if(ok&&!faits.includes(iM)){faits.push(iM);try{localStorage.setItem('sii-drone',JSON.stringify(faits))}catch(e){/* stockage indisponible */}listeM()}}}
+$('#dH').onclick=()=>{$('#dM').className='infob';$('#dM').textContent='💡 '+MIS[iM].h};$('#dS').onclick=()=>{const s=MIS[iM].sol;B.sP(s[0]);B.sI(s[1]);B.sD(s[2]);$('#dM').className='infob';$('#dM').textContent=`P = ${fr(s[0])}, I = ${fr(s[1])}, D = ${fr(s[2])} : lancez pour vérifier. Il existe beaucoup d’autres réglages.`};
+B.sP(8);B.sI(0);B.sD(2);
+/* ---------- 4. Comparer ---------- */
+const CMP=[['P seul','#c0392b',[8,0,0],'oscille, et autour d’une hauteur trop basse'],['P + D','#2e6da4',[8,0,6],'calme, mais 1,2 m trop bas'],['P + I + D','#1e8449',[12,5,7],'calme et à la bonne hauteur'],['Trop de I','#8e44ad',[8,15,4],'dépasse beaucoup avant de se calmer'],['Trop de D','#d68910',[8,2,15],'tarde à se stabiliser']];
+let vus=[true,true,true,false,false];
+$('#k4').innerHTML=CMP.map((c,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${vus[i]?'checked':''}><span><span style="color:${c[1]}">━</span> <b>${c[0]}</b> (P = ${c[2][0]}, I = ${c[2][1]}, D = ${c[2][2]}) : ${c[3]}</span></label>`).join('');
+$('#k4').querySelectorAll('input').forEach(x=>x.onchange=()=>{vus[+x.dataset.i]=x.checked;dess4()});
+function dess4(){courbe('#c4',CMP.filter((_,i)=>vus[i]).map(c=>({c:c[1],p:simule({T:16,zc:5},...c[2]).L.filter((_,i)=>i%4===0)})),0,16,()=>5)}
+/* ---------- Textes ---------- */
+const PY=`P, I, D = 12, 5, 7
+masse, g, dt = 1.0, 9.81, 0.01
+altitude, vitesse, somme = 0.0, 0.0, 0.0
+voulue = 5.0
+ecart_avant = voulue - altitude
+
+for pas in range(1000):                      # 10 secondes
+    ecart = voulue - altitude                # mesurer et comparer
+    somme = somme + ecart * dt
+    variation = (ecart - ecart_avant) / dt
+    ecart_avant = ecart
+    poussee = P * ecart + I * somme + D * variation
+    poussee = max(0, min(20, poussee))       # limites des moteurs
+    acceleration = poussee / masse - g       # loi de Newton
+    vitesse = vitesse + acceleration * dt
+    altitude = max(0, altitude + vitesse * dt)
+    if pas % 100 == 99:
+        print((pas + 1) // 100, "s :", round(altitude, 2), "m")
+`;
+$('#py').textContent=PY;$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(PY);toast('Programme copié.')}catch(e){toast('Copie impossible : sélectionnez le texte à la main.')}};
+const CONSIGNES=`<p class="small">Niveau découverte · 30 à 45 min · seul ou à deux</p><div class="goal"><b>Objectif.</b> Comprendre comment une machine se corrige toute seule, et pourquoi son réglage est un compromis.</div><ol style="padding-left:20px"><li>Onglet <b>Piloter à la main</b> : faites l’épreuve deux fois, puis regardez le programme.</li><li>Onglet <b>Régler le PID</b> : suivez les quatre essais proposés à droite, en notant ce que fait chaque réglage.</li><li>Envoyez une rafale sur un drone bien réglé. Qui réagit le premier, P, I ou D ?</li><li>Onglet <b>Missions</b> : réussissez les missions 1 à 3, puis tentez la livraison et la tempête.</li><li>Onglet <b>P, I, D un par un</b> : vérifiez vos observations.</li></ol><div class="panel"><b>Question</b><p>Un camarade dit : « Mettons P, I et D au maximum, ce sera le meilleur drone. » Qu’en pensez-vous ? Essayez.</p><details><summary>Voir une réponse</summary><p>Un réglage plus fort réagit plus vite, mais il consomme plus et amplifie les tremblements du capteur (mission 6). Trop de I fait aussi dépasser. Le bon réglage dépend de ce qu’on demande : stabilité, précision, rapidité.</p></details></div><div class="plus"><b>★ Pour les motivés</b><p style="margin-bottom:0">Copiez le programme Python du Cours. Ajoutez un colis de 400 g à la moitié du vol.</p><details><summary>Un indice</summary><p>Dans la boucle : <code>if pas == 500:</code> puis <code>masse = 1.4</code>. Prolongez le vol à 2 000 pas pour voir le retour à 5 m.</p></details></div>`;
+const AIDE=`<p><b>À la main</b> : maintenez le bouton Gaz ou la barre d’espace. Relâchez : le drone retombe. De petits coups valent mieux qu’un long appui.</p><p><b>Régler le PID</b> : les réglages agissent tout de suite, même en vol. Le message bleu décrit ce que fait le drone.</p><p><b>Missions</b> : le vol est montré deux fois plus vite que la réalité. Même réglage, même résultat.</p><p><b>Dessin</b> : traits orange, la poussée ; pointillés verts, l’altitude demandée.</p><p class="small">Votre record et vos missions réussies sont gardés sur cet appareil seulement.</p>`;
+const QUIZ=[
+ {q:'Qu’est-ce qu’une boucle fermée ?',a:['Un circuit électrique','Un système qui mesure son résultat pour se corriger','Un programme qui ne s’arrête jamais'],ok:1,e:'Mesurer, comparer, agir, et recommencer.'},
+ {q:'Lequel de ces appareils fonctionne en boucle ouverte ?',a:['Un régulateur de vitesse','Un radiateur avec thermostat','Un grille-pain à minuterie'],ok:2,e:'Le grille-pain compte le temps, sans regarder le pain.'},
+ {q:'Le drone oscille sans se calmer. Quel réglage augmenter en premier ?',a:['P','I','D'],ok:2,e:'D freine le mouvement : c’est l’amortisseur.'},
+ {q:'Le drone est stable, mais reste 80 cm trop bas. Que faut-il ajouter ?',a:['Un peu de I','Un peu moins de P','Rien, c’est normal'],ok:0,e:'I additionne les écarts : tant qu’il en reste un, il pousse davantage.'},
+ {q:'On tourne trop fort le robinet de la douche et l’eau passe du froid au brûlant. À quoi est-ce dû ?',a:['Au retard entre l’action et l’effet','À la couleur de l’eau','À un manque de pression'],ok:0,e:'On corrige trop, car on ne voit pas encore l’effet. C’est une cause classique d’oscillation.'},
+ {q:'Quelles sont les trois qualités recherchées ?',a:['Légèreté, beauté, prix','Stabilité, précision, rapidité','Puissance, bruit, vitesse'],ok:1,e:'Et il faut souvent choisir un compromis entre elles.'},
+ {q:'Un bruit de capteur fait trembler les moteurs. Quel terme l’amplifie le plus ?',a:['P','I','D'],ok:2,e:'D réagit à la vitesse de la mesure. Un petit tremblement rapide lui paraît être une grande vitesse.',s:1},
+ {q:'Drone de 1 kg, P = 10, sans I. Quel écart reste-t-il, une fois stable ? (g ≈ 10 m/s²)',a:['0 m','1 m','10 m'],ok:1,e:'À l’équilibre, P × écart = m × g, donc écart = 10 / 10 = 1 m.',s:1}];
+function onShow(v){der=performance.now();reste=0;appuie(false);if(v!=='main'){ep=null}if(v==='main'&&!ep){d1.raz();tenu=false}if(v==='missions')dessM(vol?vol.k:0);if(v==='compar')dess4();cancelAnimationFrame(raf);raf=requestAnimationFrame(anime)}
+function onResize(){if(view==='missions')dessM(vol?vol.k:0);if(view==='compar')dess4()}
+addEventListener('resize',onResize);new MutationObserver(onResize).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+setTimeout(()=>{choisit(0)},0);
+
+/* ---------- Navigation, activité, quiz et aide ---------- */
+const HINT={"main": "Tenez le drone dans la zone verte pendant 30 secondes. Plus difficile qu’il n’y paraît.", "pid": "Un petit programme pilote à votre place. À vous de choisir ses trois réglages.", "missions": "Six missions, six exigences. Un seul réglage ne suffira pas.", "compar": "Que fait chaque réglage ? Superposez les courbes et comparez."};
+let view='',actTab='cons',seulEss=false;
+function show(v){const avant=view;view=v;const c=v==='course';$('#work').hidden=c;$('#course').hidden=!c;
+ for(const k in HINT)$('#v_'+k).hidden=k!==v;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#bCourse').setAttribute('aria-pressed',c);
+ if(c)$('#course').scrollTop=0;else{$('#hint').textContent=HINT[v];$('#scroller').scrollTop=0}
+ if(typeof onShow==='function')onShow(v,avant)}
+const PREM=Object.keys(HINT)[0];
+document.querySelectorAll('.seg [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('#bCourse').onclick=()=>show(view==='course'?PREM:'course');
+document.querySelectorAll('[data-go-v]').forEach(b=>b.onclick=()=>show(b.dataset.goV));
+function renderAct(){
+ const a=$('#act'),tab=(id,l)=>`<button type="button" role="tab" aria-selected="${actTab===id}" data-t="${id}">${l}</button>`;
+ const body=actTab==='cons'?CONSIGNES+'<button type="button" class="btn pri" data-go="quiz">Passer au quiz →</button>':actTab==='aide'?AIDE:
+  `<label class="chk"><input type="checkbox" id="ess" ${seulEss?'checked':''}><span>Seulement l’essentiel (sans les questions ★)</span></label>`+QUIZ.map((x,i)=>x.s&&seulEss?'':`<div class="q" id="q${i}"><p><b>${i+1}.</b> ${x.s?'<span title="Pour aller plus loin" style="color:var(--plus)">★</span> ':''}${x.q}</p>${x.a.map((r,j)=>`<label><input type="radio" name="q${i}" value="${j}">${r}</label>`).join('')}<div class="expl" hidden></div></div>`).join('')+'<div class="toolbar"><button type="button" class="btn pri" id="check">Corriger</button><button type="button" class="btn" id="redo">Recommencer</button></div><p id="score" role="status"></p>';
+ a.innerHTML=`<div class="head"><b>Activité guidée</b><button type="button" class="btn" id="closeAct">Fermer</button></div><div class="tabs" role="tablist">${tab('cons','Consignes')}${tab('quiz','Quiz')}${tab('aide','Aide')}</div><div class="body">${body}</div>`;
+ a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{actTab=b.dataset.t;renderAct()});
+ a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actTab=b.dataset.go;renderAct()});
+ $('#closeAct').onclick=()=>toggleAct(false);
+ if(actTab==='quiz'){
+  $('#ess').onchange=e=>{seulEss=e.target.checked;renderAct()};
+  $('#check').onclick=()=>{let n=0,ans=0,tot=0;QUIZ.forEach((x,i)=>{const box=$('#q'+i);if(!box)return;tot++;const v=box.querySelector('input:checked'),ex=box.querySelector('.expl');box.querySelectorAll('label').forEach(l=>l.className='');if(!v){ex.hidden=true;return}ans++;const good=+v.value===x.ok;if(good)n++;v.parentElement.className=good?'good':'bad';ex.hidden=false;ex.textContent=(good?'Exact. ':'Pas tout à fait. ')+x.e});$('#score').textContent=`Score : ${n} / ${tot}`+(ans<tot?` (${tot-ans} question(s) sans réponse).`:n===tot?' : bravo !':'')};
+  $('#redo').onclick=renderAct;
+ }
+}
+function toggleAct(open){const a=$('#act');a.hidden=!open;$('#bAct').setAttribute('aria-pressed',open?'true':'false');if(open){if($('#work').hidden)show(PREM);renderAct()}if(typeof onResize==='function')onResize()}
+$('#bAct').onclick=()=>{if($('#act').hidden||$('#work').hidden){actTab='cons';toggleAct(true)}else toggleAct(false)};
+$('#bHelp').onclick=()=>{actTab='aide';toggleAct(true)};
+function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>x.hidden=true,2400)}
+(function(){
+ const bT=$('#bThemeC'),cur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+ function sync(){const d=cur()==='dark';bT.setAttribute('aria-pressed',d?'true':'false');bT.title=d?'Passer en thème clair':'Passer en thème sombre';bT.setAttribute('aria-label',bT.title)}
+ bT.onclick=()=>{const t=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('sii-theme',t)}catch(e){/* stockage indisponible */}sync()};
+ window.addEventListener('storage',e=>{if(e.key==='sii-theme'&&e.newValue){document.documentElement.setAttribute('data-theme',e.newValue);sync()}});sync();
+})();
+
+show(HINT[location.hash.slice(1)]?location.hash.slice(1):location.hash==='#cours'?'course':PREM);
+</script>
+</body></html>

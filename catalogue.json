@@ -590,6 +590,25 @@
    "court": "S’entraîner"
   },
   {
+   "id": "si",
+   "titre": "Découvrir les sciences de l’ingénieur",
+   "couleur": "#AD5B00",
+   "desc": "Piloter, construire, comprendre les échecs : le métier d’ingénieur en trois simulations.",
+   "court": "Ingénieur",
+   "pages": [
+    {
+     "t": "Faites tenir le drone",
+     "u": "faites_tenir_le_drone.html",
+     "d": "Piloter un drone à la main, puis régler le programme qui le tient en l’air. Six missions pour trouver le bon réglage.",
+     "motif": "drone",
+     "icone": "🚁",
+     "type": "Jeu",
+     "repere": "Dès la seconde",
+     "action": "Jouer"
+    }
+   ]
+  },
+  {
    "id": "podcasts",
    "titre": "Podcasts",
    "couleur": "#00838F",

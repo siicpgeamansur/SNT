@@ -117,6 +117,12 @@ Chaque TP dure 1 h, plus 30 min ★ pour aller plus loin. L'élève programme su
 | 👾 [Jeu de la vie](https://siicpgeamansur.github.io/SNT/jeu_de_la_vie.html) | L'automate cellulaire de Conway : dessiner ou poser des figures célèbres (planeur, pulsar, **canon de Gosper**), suivre la population, **prédire** la génération suivante, relever 6 défis vérifiés par simulation, puis **changer la règle**. Cours avec programme Python, quiz et un volet ★ : portes logiques, problème de l'arrêt |
 | 🎵 [Shazam, comment ça marche ?](https://siicpgeamansur.github.io/SNT/shazam.html) | Fabriquer un son et voir son **spectre**, retrouver une note ou un accord sur un piano (micro facultatif pour la voix), construire l'**empreinte** d'un morceau (spectrogramme, étoiles, paires), puis jouer contre la machine, qui reconnaît vraiment 8 mélodies dans le bruit. Cours avec programme Python, quiz et un volet ★ sur Fourier. À associer au podcast hors-série sur Shazam |
 
+### 🛠️ Découvrir les sciences de l’ingénieur
+
+| Activité | Description |
+|---|---|
+| 🚁 [Faites tenir le drone](https://siicpgeamansur.github.io/SNT/faites_tenir_le_drone.html) | Tenir un drone en l'air à la main, puis laisser un **régulateur PID** piloter : réglages en direct, rafales et colis, **6 missions** (précision, plafond, tempête, capteur bruité…), courbes comparées P, PD et PID. Cours sur la **boucle fermée** avec programme Python, quiz et un volet ★ vers la CPGE. À associer au podcast hors-série sur l'équilibre des drones |
+
 ---
 
 ## 🧭 Thèmes officiels du programme

@@ -983,25 +983,6 @@
     "activite_snt_python.html",
     "entrainement_snt_interro_ds.html"
    ]
-  },
-  {
-   "id": "revision-annee",
-   "t": "Réviser toute l’année",
-   "d": "Les sept thèmes du programme, puis l’escape game pour finir.",
-   "icone": "🎯",
-   "nom": "Programme complet",
-   "couleur": "#673AB7",
-   "motif": "cadenas",
-   "etapes": [
-    "activite_snt_internet.html",
-    "activite_snt_Web.html",
-    "activite_snt_reseaux_sociaux.html",
-    "activite_snt_donnees_structurees.html",
-    "activite_snt_carte_GPS.html",
-    "activite_snt_objets_connectes.html",
-    "activite_snt_photographie_numerique.html",
-    "escape_game_snt.html"
-   ]
   }
  ]
 }

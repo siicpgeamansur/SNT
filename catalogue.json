@@ -635,6 +635,16 @@
      "type": "Orientation",
      "repere": "Dès la seconde",
      "action": "Découvrir"
+    },
+    {
+     "t": "De la seconde à l’ingénieur",
+     "u": "de_la_seconde_a_l_ingenieur.html",
+     "d": "Un même drone expliqué en seconde, en PCSI puis en PSI*. Montez les marches, puis concevez le vôtre.",
+     "motif": "marches",
+     "icone": "🪜",
+     "type": "Atelier",
+     "repere": "Dès la seconde",
+     "action": "Monter"
     }
    ]
   },

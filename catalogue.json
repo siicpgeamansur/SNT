@@ -575,6 +575,16 @@
      "type": "Atelier",
      "repere": "Bonus",
      "action": "Commencer"
+    },
+    {
+     "t": "Shazam, comment ça marche ?",
+     "u": "shazam.html",
+     "d": "Voir le spectre d’un son, deviner une note, puis reconnaître un morceau dans le bruit, mieux que la machine ?",
+     "motif": "spectre",
+     "icone": "🎵",
+     "type": "Atelier",
+     "repere": "Bonus",
+     "action": "Commencer"
     }
    ],
    "court": "S’entraîner"

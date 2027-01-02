@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('sii-theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<title>Shazam, comment ça marche ? Spectre d’un son, notes et empreinte musicale en ligne (SNT bonus)</title>
+<meta name="description" content="Voyez le spectre d’un son, devinez une note, accordez-vous au micro, puis construisez l’empreinte d’un morceau et reconnaissez-le dans le bruit. Simulateur, cours et quiz. Bonus SNT, seconde.">
+<link rel="canonical" href="https://siicpgeamansur.github.io/SNT/shazam.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shazam, comment ça marche ? Spectre d’un son, notes et empreinte musicale en ligne (SNT bonus)">
+<meta property="og:description" content="Voyez le spectre d’un son, devinez une note, accordez-vous au micro, puis construisez l’empreinte d’un morceau et reconnaissez-le dans le bruit. Simulateur, cours et quiz. Bonus SNT, seconde.">
+<meta property="og:url" content="https://siicpgeamansur.github.io/SNT/shazam.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="keywords" content="SNT, seconde, Shazam, spectre, son, note, fréquence, harmoniques, Fourier, spectrogramme, empreinte, bonus">
+<meta name="robots" content="index, follow">
+<meta http-equiv="content-language" content="fr">
+<meta name="theme-color" content="#2e6da4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%231f5fa8'/%3E%3Cpath d='M4 15h3M9 9v12M13 4v22M17 11v8M21 7v16M26 13v4' fill='none' stroke='white' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Shazam, comment ça marche ?", "description": "Voyez le spectre d’un son, devinez une note, accordez-vous au micro, puis construisez l’empreinte d’un morceau et reconnaissez-le dans le bruit. Simulateur, cours et quiz. Bonus SNT, seconde.", "inLanguage": "fr", "educationalLevel": "Seconde", "learningResourceType": ["Simulation", "Exercice"], "teaches": ["Spectre d’un son", "Fréquence et note", "Spectrogramme", "Empreinte acoustique"], "isAccessibleForFree": true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--font-ui:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',monospace;--bg:#fff;--bar:#eee;--panel:#fff;--panel2:#f1f3f6;--field:#fff;--line:#b9bfc7;--fg:#111;--muted:#5a6068;--accent:#2e6da4;--accent-fg:#fff;--accent-soft:#dcebf8;--accent-ink:#1b4a76;--ok:#1e7a2e;--bad:#c0281f;--plus:#6a3fb5;--plus-soft:#efe8fa;color-scheme:light}
+:root[data-theme=dark]{--bg:#14181d;--bar:#1d232a;--panel:#191e24;--panel2:#212830;--field:#14181d;--line:#3b4551;--fg:#e8ecf0;--muted:#9ba6b2;--accent:#5b9bd5;--accent-fg:#0b1620;--accent-soft:#203449;--accent-ink:#b3d4f2;--ok:#62c673;--bad:#f2766d;--plus:#b99cf0;--plus-soft:#2a2340;color-scheme:dark}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--font-ui)}button,input{font:inherit;color:inherit}.inner{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+#app{height:100%;display:flex;flex-direction:column;min-height:0}.band{background:var(--bar);border-bottom:1px solid var(--line);flex:none}.row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-block:7px}.spacer{flex:1}
+.brand{font-weight:600;font-size:16px;display:flex;gap:9px;align-items:center}.brand small{font-weight:400;color:var(--muted);font-size:13px}
+.files{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font-size:13px;font-weight:500;padding:6px 11px;border:1px solid var(--line);background:var(--panel);border-radius:7px;cursor:pointer;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:var(--accent)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.btn.icon{padding:6px 8px}.btn.icon svg{width:17px;height:17px}.btn[aria-pressed=true]{border-color:var(--accent)}
+.seg{display:flex;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-y:hidden;background:var(--panel);-webkit-overflow-scrolling:touch}.seg button{flex:0 0 auto;border:0;border-right:1px solid var(--line);background:transparent;padding:7px 14px;font-size:13px;white-space:nowrap;cursor:pointer}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.work{flex:1;min-height:0;display:flex;gap:10px;padding-block:10px}#stage{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}#hint{padding:6px 12px;background:var(--bar);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}#scroller{overflow:auto;min-height:0;flex:1}#ws{padding:16px;max-width:1200px;margin:auto}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;margin-bottom:10px}.panel h3{margin:0 0 7px;font-size:15px}.small{font-size:12.5px;color:var(--muted)}
+.goal,.infob{background:var(--accent-soft);color:var(--accent-ink);padding:9px 12px;border-radius:8px;margin:9px 0}.infob.ok{color:var(--ok)}
+.plus{background:var(--plus-soft);border-left:3px solid var(--plus);padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}.plus>b:first-child{color:var(--plus)}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:9px 0}.stat{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel)}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{font:500 13px var(--font-mono)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:12px}
+.fld{display:block;font-size:12.5px;color:var(--muted);margin:7px 0}.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.txt{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field);font-family:var(--font-mono)}
+kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+#act{width:clamp(280px,26vw,360px);border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;min-height:0}#act .head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}#act .body{padding:12px;overflow:auto}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:5px 8px;gap:5px}.tabs button{border:0;background:transparent;padding:6px 9px;color:var(--muted);cursor:pointer}.tabs button[aria-selected=true]{color:var(--fg);border-bottom:2px solid var(--accent)}
+.q{border:1px solid var(--line);border-radius:8px;padding:9px;margin:8px 0}.q p{margin:0 0 4px}.q label{display:block;padding:4px;border-radius:5px;cursor:pointer}.q input{margin-right:7px}.good{background:rgba(30,122,46,.16)}.bad{background:rgba(192,40,31,.16)}.q .expl{font-size:12.5px;margin-top:5px}
+.course{padding:18px;max-width:900px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}.course p,.course li{max-width:78ch}.course .toolbar{align-items:flex-start}.course h2{font-size:25px;margin:4px 0 10px}.course h3{margin-top:24px}
+.formula{font:14px var(--font-mono);padding:10px 12px;background:var(--panel2);border-left:3px solid var(--accent);overflow:auto;margin:12px 0}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:12.5px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:13px;height:13px;border-radius:3px;border:1px solid #0005;flex:none}
+.memo{background:#fff6d6;color:#5b4300;border-left:3px solid #e0a800;padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}:root[data-theme=dark] .memo{background:#3a3018;color:#f5e2a8}
+select.txt{font-family:var(--font-ui)}
+.ctable{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}.ctable th,.ctable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ctable th{background:var(--panel2)}
+.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
+:root{--red:#c0281f;--blue:#1f5fa8;--cell:#fff;--cellline:#8b939d}:root[data-theme=dark]{--red:#e0574d;--blue:#4c93dc;--cell:#232b34;--cellline:#56616e}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0;cursor:pointer}.chk input{margin-top:3px;accent-color:var(--accent)}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px}.dlist .btn{justify-content:flex-start;text-align:left}.dlist .btn.done{color:var(--ok);border-color:var(--ok)}.dlist .btn[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+pre.code{font:12.5px/1.5 var(--font-mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;max-width:100%}
+.infob.bad0{background:#fbe3e1;color:#8c1d16}:root[data-theme=dark] .infob.bad0{background:#47211e;color:#ffb9b3}.infob.win0{background:#dcf3e1;color:#15602a}:root[data-theme=dark] .infob.win0{background:#1d4028;color:#9fe3b0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}#vPlay .stats{grid-template-columns:1fr 1fr}
+
+.layout{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);align-items:start}.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.opts .fld{margin:0}.fld b{color:var(--fg);font-family:var(--font-mono);font-weight:500}canvas{max-width:100%}.cv{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}textarea.txt{resize:vertical;min-height:64px}#ws a,.course a{color:var(--accent-ink)}
+.scroll{overflow-x:auto}
+.harm{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;text-align:center;font-size:12px;color:var(--muted)}.harm input{writing-mode:vertical-lr;direction:rtl;width:22px;height:110px;accent-color:var(--accent)}.harm b{display:block;font:500 11.5px var(--font-mono);color:var(--fg)}
+.piano{position:relative;height:150px;display:flex;touch-action:manipulation;user-select:none;-webkit-user-select:none;margin:10px 0}.piano button{border:1px solid var(--muted);cursor:pointer;padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;font-size:12px}.piano .bl{flex:1;background:#fff;color:#333;border-radius:0 0 6px 6px}.piano .no{position:absolute;top:0;width:7.500%;height:60%;background:#222;color:#ddd;border-radius:0 0 5px 5px;z-index:1;font-size:10px}.piano .sel{background:var(--accent);color:var(--accent-fg)}.piano .ok{background:#2e9e46;color:#fff}.piano .ko{background:var(--bad);color:#fff}
+.carte2{display:block;width:100%;border-radius:8px;background:#0b1026;border:1px solid var(--line)}
+.scores{display:grid;grid-template-columns:minmax(120px,auto) 1fr 40px;gap:5px 10px;align-items:center;font-size:13px}.scores i{display:block;height:16px;border-radius:4px;background:var(--accent);min-width:2px}.scores i.b{background:#2e9e46}.scores b{font:500 13px var(--font-mono)}
+.choix{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px}.choix .btn{justify-content:flex-start;text-align:left}.choix .btn[aria-pressed=true]{background:var(--accent-soft)}.choix .ok{border-color:var(--ok);color:var(--ok)}.choix .ko{border-color:var(--bad);color:var(--bad)}
+.tuner{text-align:center}.tuner b{display:block;font:500 34px/1.2 var(--font-mono)}.aig{position:relative;height:26px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(90deg,transparent 45%,rgba(30,122,46,.3) 45% 55%,transparent 55%);margin:8px 0}.aig i{position:absolute;top:2px;bottom:2px;width:4px;border-radius:2px;background:var(--bad);left:50%;transform:translateX(-50%)}
+
+@media(max-width:820px){.alg{white-space:normal}.inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.work{flex-direction:column}#act{position:fixed;z-index:5;bottom:0;left:0;right:0;width:auto;height:68%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0003}.layout{grid-template-columns:minmax(0,1fr)}#ws{padding:10px}.seg button{padding:7px 10px}}
+@media(max-width:820px){.piano{height:120px}.piano .n{font-size:10px}}
+</style></head>
+<body><div id="app">
+<header class="band"><div class="inner row">
+ <div class="brand"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 15h3M9 9v12M13 4v22M17 11v8M21 7v16M26 13v4" fill="none" stroke="var(--accent)" stroke-width="2.600" stroke-linecap="round"/></svg><h1 style="all:unset">Shazam, comment ça marche ? <small>SNT · seconde · bonus</small></h1></div>
+ <span class="spacer"></span>
+ <div class="files">
+  <a class="btn" href="https://siicpgeamansur.github.io/SNT/" title="Toutes les activités SNT">← Accueil SNT</a>
+  <button class="btn" id="bAct" type="button" aria-pressed="false">Activité</button>
+  <button class="btn" id="bCourse" type="button" aria-pressed="false">Cours</button>
+  <button class="btn" id="bHelp" type="button">Aide</button>
+  <button class="btn icon" id="bThemeC" type="button" aria-pressed="false" aria-label="Thème sombre" title="Passer en thème sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ </div>
+</div></header>
+<div class="band"><div class="inner row"><div class="seg" role="group" aria-label="Parties"><button type="button" data-v="son" aria-pressed="false">1. Voir un son</button><button type="button" data-v="note" aria-pressed="false">2. Trouver la note</button><button type="button" data-v="carte" aria-pressed="false">3. La carte d’étoiles</button><button type="button" data-v="reco" aria-pressed="false">4. Reconnaître</button></div></div></div>
+<main class="inner work" id="work"><section id="stage"><div id="hint"></div><div id="scroller"><div id="ws">
+<div id="v_son" class="layout" hidden><div>
+ <div class="panel"><h3>Le son dans le temps : l’air qui vibre</h3><canvas class="cv" id="cOnde" style="height:150px"></canvas><h3 style="margin-top:12px">Le même son, trié par fréquences : son <b>spectre</b></h3><canvas class="cv" id="cSpec" style="height:190px"></canvas>
+ <div class="toolbar"><button class="btn pri" type="button" id="jSon">🔊 Écouter</button><span class="small">Baissez le volume de votre appareil avant la première écoute.</span></div><div class="infob" id="mSon" role="status"></div></div></div>
+ <div><div class="panel"><h3>Hauteur</h3><label class="fld">Fréquence fondamentale : <b id="fV"></b><input type="range" id="f0" min="110" max="880" value="220"></label></div>
+ <div class="panel"><h3>Timbre</h3><div class="choix" id="tim"></div><p class="small">Ou réglez vous-même chaque harmonique :</p><div class="harm" id="harm"></div><p class="small" style="margin-bottom:0">L’harmonique 2 vibre deux fois plus vite que la fondamentale, l’harmonique 3 trois fois plus vite, etc.</p></div>
+ <div class="panel"><h3>À essayer</h3><ol style="margin:0;padding-left:20px"><li>Passez du diapason au violon sans toucher à la hauteur. Est-ce la même note ?</li><li>Doublez la fréquence, de 220 à 440 Hz. Que se passe-t-il dans le spectre, et à l’oreille ?</li></ol></div></div></div>
+
+<div id="v_note" class="layout" hidden><div><div class="panel"><div class="seg" role="group" aria-label="Difficulté"><button type="button" id="n1" aria-pressed="true">Une note</button><button type="button" id="n3" aria-pressed="false">★ Un accord de 3 notes</button></div>
+ <div class="toolbar"><button class="btn pri" type="button" id="nPlay">🔊 Écouter le son mystère</button><button class="btn" type="button" id="nNew">Autre son</button></div><canvas class="cv" id="cNote" style="height:200px;cursor:crosshair"></canvas><p class="small">Passez la souris ou le doigt sur le spectre pour lire une fréquence : <b id="nF" style="font-family:var(--font-mono)">–</b></p><div class="piano" id="piano" role="group" aria-label="Piano"></div>
+ <div class="toolbar"><button class="btn pri" type="button" id="nOk">Vérifier</button><button class="btn" type="button" id="nSol">Solution</button></div><div class="infob" id="nM" role="status"></div></div></div>
+ <div><div class="panel"><h3>Lire le spectre</h3><p>Le pic le plus à <b>gauche</b> donne la note. Les autres sont ses harmoniques : ils sont régulièrement espacés.</p><table class="ctable" id="tabN"></table></div>
+ <div class="panel"><h3>Et votre voix ?</h3><p class="small">Chantez, sifflez ou jouez d’un instrument. Le son reste dans votre appareil, rien n’est enregistré ni envoyé.</p><button class="btn" type="button" id="mic">🎤 Activer le micro</button><div class="tuner" id="tuner" hidden><b id="tN">–</b><span class="small" id="tF"></span><div class="aig"><i id="tA"></i></div><span class="small">trop grave · juste · trop aigu</span></div></div></div></div>
+
+<div id="v_carte" class="layout" hidden><div><div class="panel"><canvas class="carte2" id="cCarte" style="height:330px"></canvas><p class="small">Horizontalement, le temps. Verticalement, la fréquence, de 0 à 2 000 Hz. Plus c’est clair, plus le son est fort.</p>
+ <label class="chk"><input type="checkbox" id="k1" checked><span><b>1. Le spectrogramme</b> : des spectres calculés environ 30 fois par seconde, rangés côte à côte</span></label><label class="chk"><input type="checkbox" id="k2"><span><b>2. Les étoiles</b> : on ne garde que les points plus forts que tous leurs voisins</span></label><label class="chk"><input type="checkbox" id="k3"><span><b>3. Les paires</b> : on relie chaque étoile à quelques étoiles qui la suivent</span></label>
+ <div class="toolbar"><button class="btn pri" type="button" id="cPlay">🔊 Écouter</button></div><div class="infob" id="cM" role="status"></div></div></div>
+ <div><div class="panel"><h3>Choisir un morceau</h3><div class="choix" id="cL"></div></div><div class="panel"><h3>Ce que l’on garde</h3><div class="stats" id="cS" style="grid-template-columns:1fr"></div><p class="small" style="margin-bottom:0">Une paire se résume à trois nombres : fréquence de la première étoile, fréquence de la seconde, temps qui les sépare. C’est une petite <b>empreinte</b>, facile à chercher dans un dictionnaire.</p></div></div></div>
+
+<div id="v_reco" class="layout" hidden><div><div class="panel"><div class="toolbar" style="margin-top:0"><button class="btn pri" type="button" id="rNew">Nouvel extrait mystère</button><button class="btn" type="button" id="rPlay">🔊 Réécouter</button></div><h3>Votre réponse</h3><div class="choix" id="rL"></div>
+ <div class="toolbar"><button class="btn pri" type="button" id="rGo">🖥️ Demander à la machine</button></div><div class="infob" id="rM" role="status"></div><div id="rRes" hidden><h3>Empreintes alignées, morceau par morceau</h3><div class="scores" id="rS"></div><h3 style="margin-top:14px">La preuve : le décalage</h3><canvas class="cv" id="cDec" style="height:130px"></canvas><p class="small" id="rD"></p></div></div>
+ <div class="panel"><h3>L’extrait vu par la machine</h3><canvas class="carte2" id="cExt" style="height:210px"></canvas></div></div>
+ <div><div class="panel"><h3>Conditions d’écoute</h3><label class="fld">Durée de l’extrait : <b id="dV"></b><input type="range" id="du" min="1" max="6" step="0.5" value="3"></label><label class="fld">Bruit : <b id="bV"></b><input type="range" id="br" min="0" max="10" value="3"></label><label class="fld">Version<select class="txt" id="ver"><option value="0">Enregistrement d’origine</option><option value="1">★ Chantée un peu plus haut</option><option value="2">★ Jouée 25 % plus vite</option></select></label><p class="small" style="margin-bottom:0">Ces réglages s’appliquent au même extrait : augmentez le bruit jusqu’à ce que la machine se trompe.</p></div>
+ <div class="panel"><h3>Score</h3><div class="stats" style="grid-template-columns:1fr 1fr;margin:0"><div class="stat"><span>Vous</span><b id="sV">0 / 0</b></div><div class="stat"><span>La machine</span><b id="sM">0 / 0</b></div></div></div>
+ <div class="plus"><b>★ Pourquoi ne reconnaît-elle pas un air fredonné ?</b><p style="margin-bottom:0">Essayez la version chantée un peu plus haut. Pour vous, c’est le même air. Pour la machine, toutes les fréquences ont changé : aucune empreinte ne correspond. Elle reconnaît un <b>enregistrement</b>, pas une mélodie.</p></div></div></div>
+
+</div></div></section><aside id="act" hidden aria-label="Activité"></aside></main>
+<section id="course" hidden class="course"><h2>Comment une application reconnaît une chanson</h2>
+<h3>Un son est une vibration</h3><p>Quand une corde vibre, elle pousse l’air autour d’elle, et cette vibration voyage jusqu’à l’oreille. Le nombre de vibrations par seconde s’appelle la <b>fréquence</b>. Elle se mesure en <b>hertz</b> (Hz). Plus elle est grande, plus le son est <b>aigu</b>. Un jeune humain entend environ de 20 à 20 000 Hz.</p><p>Le <b>la</b> du diapason vibre à <b>440 Hz</b>. Doubler la fréquence fait monter d’une <b>octave</b> : on retrouve le même nom de note, plus haut.</p>
+<h3>Le spectre : la recette du son</h3><p>Une note jouée par un instrument contient plusieurs fréquences à la fois. La plus grave est la <b>fondamentale</b> : elle donne la note. Les autres sont les <b>harmoniques</b>, à 2 fois, 3 fois, 4 fois la fondamentale. Leur dosage fait le <b>timbre</b> : c’est ainsi que l’on distingue une flûte d’un violon qui jouent la même note.</p><div class="formula">la joué au violon : 440 Hz + 880 Hz + 1 320 Hz + 1 760 Hz + …</div><p>Le <b>spectre</b> affiche ce dosage. On le calcule avec une méthode issue des travaux du mathématicien français <b>Joseph Fourier</b>, publiés en 1822, bien avant l’ordinateur.</p>
+<h3>Du micro aux nombres</h3><p>Un ordinateur ne stocke pas une courbe, mais une liste de nombres : il mesure la vibration des milliers de fois par seconde. C’est l’<b>échantillonnage</b>. Un CD utilise 44 100 mesures par seconde. Comparer directement ces millions de nombres serait lent, et le moindre bruit les changerait tous.</p>
+<h3>L’idée de Shazam, en quatre étapes</h3><ol><li><b>Spectrogramme.</b> On calcule un spectre pour chaque petit instant et on les range côte à côte.</li><li><b>Étoiles.</b> On ne garde que les points les plus forts de leur voisinage. Le bruit ajoute de fausses étoiles, mais il cache rarement les plus brillantes.</li><li><b>Empreintes.</b> On relie les étoiles deux par deux. Chaque paire donne trois nombres, que l’on range dans un grand <b>dictionnaire</b> : empreinte → (morceau, instant).</li><li><b>Alignement.</b> Pour chaque empreinte de l’extrait, on lit le dictionnaire. Si l’extrait vient bien de ce morceau, toutes les réponses donnent le <b>même décalage</b> de temps. C’est la preuve.</li></ol>
+<p>Cette méthode a été publiée en 2003 par <b>Avery Wang</b>, l’un des fondateurs de Shazam. D’après son article, un extrait très abîmé peut être reconnu même si seulement 1 à 2 % de ses empreintes survivent.</p>
+<div class="memo"><b>Une analogie.</b> Pour reconnaître le ciel, on ne mémorise pas chaque centimètre carré. On repère quelques étoiles brillantes et les distances entre elles : voilà la Grande Ourse. Un nuage en cache une partie ? La forme suffit encore.</div>
+<h3>Chercher vite : le dictionnaire</h3><p>En Python, un dictionnaire retrouve une valeur à partir de sa clé presque instantanément, même avec des millions d’entrées. L’application ne compare donc pas l’extrait à chaque chanson l’une après l’autre.</p><div class="formula">empreintes[(440, 660, 12)] → [("Ode à la joie", 81), ("Frère Jacques", 240)]</div>
+<div class="plus"><b>★ Pour aller plus loin : trouver une fréquence en Python</b><p>Pour savoir si un signal contient la fréquence f, on le compare à une vibration pure de fréquence f. Si elles se ressemblent, le total est grand. Sinon, les produits positifs et négatifs se compensent. C’est le principe de la transformée de Fourier.</p><pre class="code"><code id="py"></code></pre><div class="toolbar"><button class="btn" type="button" id="copy">Copier le programme</button></div><p>Le programme retrouve les deux notes cachées : <code>440 Hz</code> et <code>660 Hz</code>.</p></div>
+<div class="plus"><b>★ Pour aller plus loin : un calcul qui a changé le monde</b><p>La comparaison directe demande énormément de multiplications. En 1965, James Cooley et John Tukey publient la <b>transformée de Fourier rapide</b> (FFT). Pour 1 024 mesures, elle demande environ 100 fois moins d’opérations. Elle sert aujourd’hui dans les téléphones, l’imagerie médicale, la compression du son et l’analyse des vibrations des machines. Vous la retrouverez en classe préparatoire.</p></div>
+<h3>À retenir</h3><ul><li>La <b>fréquence</b> donne la hauteur, le dosage des <b>harmoniques</b> donne le timbre.</li><li>Un <b>spectre</b> montre quelles fréquences composent un son.</li><li>Une bonne <b>empreinte</b> garde peu d’informations, mais celles qui résistent au bruit.</li></ul>
+<p>Pour écouter la suite : le podcast <a href="podcasts_snt.html#hs5">Shazam et reconnaissance musicale</a>.</p>
+<p class="small">Source : <a href="https://www.princeton.edu/~cuff/ele201/files/Wang03-shazam.pdf" target="_blank" rel="noopener">A. Wang, « An Industrial-Strength Audio Search Algorithm », 2003 (en anglais)</a>. Page pédagogique indépendante, sans lien avec l’entreprise Shazam. Les mélodies, toutes du domaine public, sont jouées par un petit synthétiseur.</p>
+<div class="toolbar"><button class="btn pri" type="button" data-go-v="son">Retour à l’activité</button></div></section></div>
+<div id="toast" class="toast" hidden role="status"></div>
+<noscript><div style="padding:16px;background:#fff0d8;color:#654500">JavaScript doit être activé pour utiliser cette page. Ouvrez-la dans un navigateur récent.</div></noscript>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+/* ---------- Signal ---------- */
+const coul=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+ for(let l=2;l<=n;l<<=1){const a=-2*Math.PI/l,wr=Math.cos(a),wi=Math.sin(a),h=l>>1;for(let i=0;i<n;i+=l){let r=1,s=0;for(let k=0;k<h;k++){const p=i+k,q=p+h,x=re[q]*r-im[q]*s,y=re[q]*s+im[q]*r;re[q]=re[p]-x;im[q]=im[p]-y;re[p]+=x;im[p]+=y;const t=r*wr-s*wi;s=r*wi+s*wr;r=t}}}}
+let AC=null,SRC=null;
+function joue(x,fs,fin){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();tais();const b=AC.createBuffer(1,x.length,fs);let m=0;for(const v of x)m=Math.max(m,Math.abs(v));const d=b.getChannelData(0),g=.35/(m||1);for(let i=0;i<x.length;i++)d[i]=x[i]*g;const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.onended=()=>{if(SRC===s)SRC=null;if(fin)fin()};s.start();SRC=s;return s}catch(e){toast('Le son n’est pas disponible sur cet appareil.');if(fin)fin()}}
+function tais(){if(SRC){try{SRC.stop()}catch(e){/* déjà arrêté */}SRC=null}}
+const NOMS=['do','do♯','ré','ré♯','mi','fa','fa♯','sol','sol♯','la','la♯','si'],hz=m=>440*2**((m-69)/12),nom=m=>NOMS[((m%12)+12)%12];
+function toile(id){const c=$(id),l=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!l)return null;c.width=l*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);g.font='11px IBM Plex Mono,monospace';return{g,l,h}}
+/* spectre dessiné : liste de [fréquence, hauteur 0..1] ou tableau continu */
+function axeF(g,l,h,fm,pas){g.strokeStyle=coul('--line');g.fillStyle=coul('--muted');g.textAlign='center';g.beginPath();for(let f=0;f<=fm;f+=pas){const x=8+f/fm*(l-16);g.moveTo(x,h-18);g.lineTo(x,h-13);if(f%(pas*2)===0)g.fillText(f+(f===0?' Hz':''),Math.max(14,Math.min(l-16,x)),h-3)}g.moveTo(8,h-18);g.lineTo(l-8,h-18);g.stroke()}
+/* ---------- 1. Voir un son ---------- */
+const TIM={Diapason:[1,0,0,0,0,0,0,0],'Flûte':[1,.35,.12,.05,0,0,0,0],Clarinette:[1,.04,.7,.05,.45,.05,.25,.03],Violon:[1,.75,.6,.5,.4,.3,.25,.2],Trompette:[.5,.8,1,.9,.7,.5,.35,.25]};
+let H=TIM.Violon.slice(),tim='Violon';
+$('#tim').innerHTML=Object.keys(TIM).map(t=>`<button type="button" class="btn" data-t="${t}">${t}</button>`).join('');
+$('#harm').innerHTML=H.map((_,i)=>`<label>${i+1}<br><input type="range" min="0" max="100" data-i="${i}" aria-label="Harmonique ${i+1}"><b></b></label>`).join('');
+$('#tim').querySelectorAll('button').forEach(b=>b.onclick=()=>{tim=b.dataset.t;H=TIM[tim].slice();majS();jSon()});
+$('#harm').querySelectorAll('input').forEach(r=>r.oninput=()=>{H[+r.dataset.i]=r.value/100;tim='';majS()});
+$('#f0').oninput=()=>majS();
+function majS(){const f=+$('#f0').value,m=Math.round(69+12*Math.log2(f/440)),ec=Math.round(100*(69+12*Math.log2(f/440)-m));$('#fV').textContent=f+' Hz';
+ $('#tim').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tim));$('#harm').querySelectorAll('input').forEach((r,i)=>{r.value=H[i]*100;r.nextElementSibling.textContent=f*(i+1)>=10000?'':f*(i+1)});
+ let T=toile('#cOnde');if(T){const{g,l,h}=T,D=.02;let M=0;const v=[];for(let x=0;x<=l;x++){let s=0;for(let k=0;k<8;k++)s+=H[k]*Math.sin(2*Math.PI*f*(k+1)*x/l*D);v.push(s);M=Math.max(M,Math.abs(s))}g.strokeStyle=coul('--line');g.beginPath();g.moveTo(0,h/2);g.lineTo(l,h/2);g.stroke();g.strokeStyle=coul('--accent');g.lineWidth=2;g.beginPath();v.forEach((s,x)=>g.lineTo(x,h/2-s/(M||1)*(h/2-22)));g.stroke();
+  const P=l/D/f;g.strokeStyle=g.fillStyle=coul('--bad');g.lineWidth=1.5;g.beginPath();g.moveTo(0,12);g.lineTo(P,12);g.moveTo(1,7);g.lineTo(1,17);g.moveTo(P,7);g.lineTo(P,17);g.stroke();g.fillText(`une période : ${(1000/f).toFixed(1).replace('.',',')} ms`,P+6,16);g.fillStyle=coul('--muted');g.textAlign='right';g.fillText('20 ms affichées',l-6,h-5)}
+ T=toile('#cSpec');if(T){const{g,l,h}=T,F=7200;axeF(g,l,h,F,500);const M=Math.max(...H)||1;H.forEach((a,k)=>{if(!a)return;const x=8+f*(k+1)/F*(l-16),y=(h-40)*a/M;g.fillStyle=k?coul('--accent'):coul('--bad');g.fillRect(x-2.5,h-18-y,5,y);g.textAlign='center';if(f/F*(l-16)>30||k%4===0)g.fillText(f*(k+1),x,h-22-y)})}
+ const n=H.filter(x=>x>.02).length;$('#mSon').textContent=!n?'Silence : tous les harmoniques sont à zéro.':`Note la plus proche : ${nom(m)} (${hz(m).toFixed(1).replace('.',',')} Hz)${Math.abs(ec)>12?', mais un peu '+(ec>0?'trop aigu':'trop grave'):''}. `+(n===1?'Une seule fréquence : un son pur, comme un diapason.':`${n} fréquences mélangées : c’est ce dosage qui fait le timbre.`)}
+function timbre(f,h,fs,d){const n=Math.round(fs*d),x=new Float32Array(n);h.forEach((a,k)=>{if(!a||f*(k+1)>fs/2)return;const w=2*Math.PI*f*(k+1)/fs;for(let i=0;i<n;i++)x[i]+=a*Math.sin(w*i)});const e=Math.round(fs*.04);for(let i=0;i<e;i++){x[i]*=i/e;x[n-1-i]*=i/e}return x}
+function jSon(){if(!H.some(x=>x))return tais();joue(timbre(+$('#f0').value,H,44100,1.4),44100)}$('#jSon').onclick=jSon;
+/* ---------- 2. Trouver la note ---------- */
+const P0=60,NB=13;let acc=1,myst=[],sel=new Set,spN=null,revele=false;
+$('#tabN').innerHTML='<tr><th>Note</th><th>Hz</th><th>Note</th><th>Hz</th></tr>'+[0,1,2,3,4,5].map(i=>`<tr><td>${nom(i)}</td><td>${Math.round(hz(P0+i))}</td><td>${nom(i+6)}</td><td>${Math.round(hz(P0+i+6))}</td></tr>`).join('');
+(()=>{const bl=[0,2,4,5,7,9,11,12],no=[[1,1],[3,2],[6,4],[8,5],[10,6]];$('#piano').innerHTML=bl.map(k=>`<button type="button" class="bl" data-m="${P0+k}" aria-pressed="false"><span class="n">${nom(k)}</span></button>`).join('')+no.map(([k,p])=>`<button type="button" class="no" style="left:${p*12.5-3.75}%" data-m="${P0+k}" aria-pressed="false" aria-label="${nom(k)}"><span class="n">${nom(k)}</span></button>`).join('');
+ $('#piano').querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=+b.dataset.m;if(revele){revele=false;sel.clear()}if(acc===1){sel.clear();sel.add(m)}else if(sel.has(m))sel.delete(m);else{if(sel.size>=3)return toast('Trois notes au maximum : touchez-en une pour l’enlever.');sel.add(m)}joue(pianote([m]),8000);majP()})})();
+const PI=[1,.6,.35,.22,.12];
+function pianote(ms){const n=8000*1.4|0,x=new Float32Array(n);for(const m of ms)PI.forEach((a,k)=>{const f=hz(m)*(k+1);if(f<3900)for(let i=0;i<n;i++)x[i]+=a*Math.sin(2*Math.PI*f*i/8000)*Math.exp(-i/8000*(1.8+k*.6))*Math.min(1,i/60)});return x}
+function majP(){$('#piano').querySelectorAll('button').forEach(b=>{const m=+b.dataset.m;b.classList.toggle('sel',sel.has(m)&&!revele);b.classList.toggle('ok',revele&&myst.includes(m));b.classList.toggle('ko',revele&&sel.has(m)&&!myst.includes(m));b.setAttribute('aria-pressed',sel.has(m))})}
+function specDe(x){const N=8192,re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=(x[i]||0)*(.5-.5*Math.cos(2*Math.PI*i/N));fft(re,im);const s=new Float64Array(N/2);for(let i=0;i<N/2;i++)s[i]=Math.hypot(re[i],im[i]);const m=Math.max(...s);return s.map(v=>v/m)}
+const FN=1700;let curs=null;
+function dessN(){const T=toile('#cNote');if(!T||!spN)return;const{g,l,h}=T;axeF(g,l,h,FN,100);g.fillStyle=coul('--accent');g.strokeStyle=coul('--accent');g.lineWidth=1.5;g.beginPath();for(let x=0;x<=l-16;x++){const a=x/(l-16)*FN/8000*8192,b=(x+1)/(l-16)*FN/8000*8192;let v=0;for(let i=Math.floor(a);i<=b;i++)v=Math.max(v,spN[i]);g.lineTo(8+x,h-19-v*(h-36))}g.stroke();if(curs!==null){g.strokeStyle=coul('--bad');g.lineWidth=1;g.beginPath();const x=8+curs/FN*(l-16);g.moveTo(x,4);g.lineTo(x,h-18);g.stroke()}}
+const lit=e=>{const r=$('#cNote').getBoundingClientRect();curs=Math.max(0,Math.min(FN,(e.clientX-r.left-8)/(r.width-16)*FN));$('#nF').textContent=Math.round(curs)+' Hz';dessN()};$('#cNote').onpointermove=lit;$('#cNote').onpointerdown=lit;
+function nouvN(){revele=false;sel.clear();if(acc===1){let m;do m=P0+Math.floor(Math.random()*12);while(m===myst[0]);myst=[m]}else{const r=P0+Math.floor(Math.random()*6);myst=Math.random()<.5?[r,r+4,r+7]:[r,r+3,r+7]}spN=specDe(pianote(myst));curs=null;$('#nF').textContent='–';$('#nM').className='infob';$('#nM').textContent=acc===1?'Écoutez, puis repérez le pic le plus à gauche et cherchez sa fréquence dans le tableau.':'Trois notes ensemble. Les trois premiers pics en partant de la gauche sont les trois notes.';majP();dessN()}
+$('#n1').onclick=()=>mode(1);$('#n3').onclick=()=>mode(3);function mode(n){acc=n;$('#n1').setAttribute('aria-pressed',n===1);$('#n3').setAttribute('aria-pressed',n===3);nouvN()}
+$('#nNew').onclick=()=>{nouvN();joue(pianote(myst),8000)};$('#nPlay').onclick=()=>joue(pianote(myst),8000);
+$('#nOk').onclick=()=>{if(sel.size!==acc)return toast(acc===1?'Choisissez une touche du piano.':'Choisissez trois touches.');const ok=myst.every(m=>sel.has(m));revele=ok;majP();$('#nM').className='infob '+(ok?'win0':'bad0');const s=[...sel][0];$('#nM').textContent=ok?(acc===1?`Exact : ${nom(s)}, ${Math.round(hz(s))} Hz.`:`Exact : ${myst.map(nom).join(', ')}. C’est un accord ${myst[1]-myst[0]===4?'majeur':'mineur'}.`):acc===1?`Vous avez choisi ${nom(s)} (${Math.round(hz(s))} Hz). Le son mystère est plus ${s<myst[0]?'aigu':'grave'}.`:`${[...sel].filter(m=>myst.includes(m)).length} bonne(s) note(s) sur 3.`};
+$('#nSol').onclick=()=>{revele=true;majP();$('#nM').className='infob';$('#nM').textContent='Réponse : '+myst.map(m=>`${nom(m)} (${Math.round(hz(m))} Hz)`).join(', ')+'.'};
+/* micro : hauteur par autocorrélation */
+let MIC=null;
+function hauteur(x,fs){const n=x.length;let e=0;for(const v of x)e+=v*v;if(Math.sqrt(e/n)<.008)return 0;const mi=Math.floor(fs/1500),ma=Math.min(n>>1,Math.ceil(fs/70)),W=n-ma,c=new Float32Array(ma+1);let a0=0;for(let i=0;i<W;i++)a0+=x[i]*x[i];for(let t=mi;t<=ma;t++){let s=0,p=0;for(let i=0;i<W;i++){s+=x[i]*x[i+t];p+=x[i+t]*x[i+t]}c[t]=2*s/(a0+p)}let m=0;for(let t=mi;t<=ma;t++)m=Math.max(m,c[t]);if(m<.75)return 0;for(let t=mi+1;t<ma;t++)if(c[t]>.93*m&&c[t]>=c[t-1]&&c[t]>=c[t+1]){const d=c[t-1]-2*c[t]+c[t+1];return fs/(t+(d?(c[t-1]-c[t+1])/2/d:0))}return 0}
+function stopMic(){if(!MIC)return;MIC.s.getTracks().forEach(t=>t.stop());clearInterval(MIC.i);MIC=null;$('#tuner').hidden=true;$('#mic').textContent='🎤 Activer le micro'}
+$('#mic').onclick=async()=>{if(MIC)return stopMic();try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();tais();const a=AC.createAnalyser();a.fftSize=4096;AC.createMediaStreamSource(s).connect(a);const b=new Float32Array(2048);$('#tuner').hidden=false;$('#mic').textContent='⏹ Couper le micro';MIC={s,i:setInterval(()=>{a.getFloatTimeDomainData(b);const f=hauteur(b,AC.sampleRate);if(!f){$('#tF').textContent='Chantez une note tenue…';return}const q=69+12*Math.log2(f/440),m=Math.round(q);$('#tN').textContent=nom(m);$('#tF').textContent=`${f.toFixed(0)} Hz (juste : ${hz(m).toFixed(0)} Hz)`;$('#tA').style.left=50+(q-m)*90+'%'},110)}}catch(e){toast('Micro refusé ou absent : le reste de la page fonctionne sans lui.')}};
+/* ---------- Morceaux (domaine public) : note en demi-tons MIDI, durée en temps ---------- */
+const DEG={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const part=s=>s.trim().split(/\s+/).map(t=>{const[,n,d,o,l]=t.match(/^([A-G])(#?)(\d)(?::([\d.]+))?$/);return[DEG[n]+(d?1:0)+12*(+o+1),+(l||1)]});
+const MOR=[
+ ['Frère Jacques',132,'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2'],
+ ['Au clair de la lune',126,'G4 G4 G4 A4 B4:2 A4:2 G4 B4 A4 A4 G4:4 A4 A4 A4 A4 E4:2 E4:2 A4 G4 F#4 E4 D4:4 G4 G4 G4 A4 B4:2 A4:2 G4 B4 A4 A4 G4:4'],
+ ['Ah ! vous dirai-je, maman',116,'F4 F4 C5 C5 D5 D5 C5:2 A#4 A#4 A4 A4 G4 G4 F4:2 C5 C5 A#4 A#4 A4 A4 G4:2 C5 C5 A#4 A#4 A4 A4 G4:2 F4 F4 C5 C5 D5 D5 C5:2'],
+ ['Ode à la joie',138,'F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 F#4:1.5 E4:.5 E4:2 F#4 F#4 G4 A4 A4 G4 F#4 E4 D4 D4 E4 F#4 E4:1.5 D4:.5 D4:2 E4 E4 F#4 D4 E4 F#4:.5 G4:.5 F#4 D4'],
+ ['Vive le vent',168,'B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4 C5 C5 C5 C5 C5 B4 B4 B4 B4 A4 A4 B4 A4:2 D5:2 B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4'],
+ ['Lettre à Élise',76,'E5:.25 D#5:.25 E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25 A4:.75 C4:.25 E4:.25 A4:.25 B4:.75 E4:.25 G#4:.25 B4:.25 C5:.75 E4:.25 E5:.25 D#5:.25 E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25 A4:.75 C4:.25 E4:.25 A4:.25 B4:.75 E4:.25 C5:.25 B4:.25 A4:1 B4:.25 C5:.25 D5:.25 E5:.75 G4:.25 F5:.25 E5:.25 D5:.75 F4:.25 E5:.25 D5:.25 C5:.75'],
+ ['La Marseillaise',112,'D4:.25 D4:.75 D4:.25 G4 G4 A4 A4 D5:1.5 B4:.5 G4:.75 G4:.25 B4:.75 G4:.25 E4 C5:2 A4:.75 F#4:.25 G4:2 G4:.75 A4:.25 B4 B4 B4 C5:.75 B4:.25 B4 A4:2 A4:.75 B4:.25 C5 C5 C5 D5:.75 C5:.25 B4:2'],
+ ['Joyeux anniversaire',120,'C4:.75 C4:.25 D4 C4 F4 E4:2 C4:.75 C4:.25 D4 C4 G4 F4:2 C4:.75 C4:.25 C5 A4 F4 E4 D4:2 A#4:.75 A#4:.25 A4 F4 G4 F4:3']
+].map(([n,t,s])=>({n,t,p:part(s)}));
+const FS=8000,NF=1024,HOP=256,BM=256;
+function synth(M,tr=0,vit=1){const sp=60/M.t/vit;let T=0;for(const[,d]of M.p)T+=d*sp;const x=new Float32Array(Math.ceil((T+.5)*FS));let t=0;
+ for(const[m,d]of M.p){const i0=Math.round(t*FS),n=Math.round((d*sp+.12)*FS);for(const[dm,g]of[[0,1],[-12,.45]])PI.forEach((a,k)=>{const f=hz(m+dm+tr)*(k+1);if(f>3800)return;const w=2*Math.PI*f/FS,q=1.5+.9*k;for(let i=0;i<n&&i0+i<x.length;i++){const e=i/FS;x[i0+i]+=g*a*Math.sin(w*i)*Math.exp(-e*q)*Math.min(1,i/50,(n-i)/400)}});t+=d*sp}return x}
+function spectro(x){const nb=Math.max(0,Math.floor((x.length-NF)/HOP)+1),S=[],re=new Float64Array(NF),im=new Float64Array(NF);for(let k=0;k<nb;k++){for(let i=0;i<NF;i++){re[i]=x[k*HOP+i]*(.5-.5*Math.cos(2*Math.PI*i/NF));im[i]=0}fft(re,im);const s=new Float32Array(BM);for(let i=0;i<BM;i++)s[i]=Math.log10(1e-3+Math.hypot(re[i],im[i]));S.push(s)}return S}
+function etoiles(S){const o=[],DT=5,DF=9;if(!S.length)return o;let mx=-9;for(const s of S)for(const v of s)mx=Math.max(mx,v);
+ for(let t=0;t<S.length;t++)for(let f=12;f<BM-1;f++){const v=S[t][f];if(v<mx-1.5)continue;let ok=true;for(let a=Math.max(0,t-DT);a<=Math.min(S.length-1,t+DT)&&ok;a++)for(let b=Math.max(0,f-DF);b<=Math.min(BM-1,f+DF);b++)if(S[a][b]>v||S[a][b]===v&&(a<t||a===t&&b<f)){ok=false;break}if(ok)o.push([t,f])}return o}
+function paires(E){const o=[];for(let i=0;i<E.length;i++){let n=0;for(let j=i+1;j<E.length&&n<6;j++){const d=E[j][0]-E[i][0];if(d<2)continue;if(d>45)break;if(Math.abs(E[j][1]-E[i][1])>90)continue;o.push([E[i],E[j]]);n++}}return o}
+const cle=(a,b,d)=>a*65536+b*256+d;
+let BASE=null;
+function base(){if(BASE)return BASE;BASE=new Map;MOR.forEach((M,i)=>{M.x=synth(M);M.S=spectro(M.x);M.E=etoiles(M.S);M.P=paires(M.E);for(const[a,b]of M.P){const k=cle(a[1],b[1],b[0]-a[0]);if(!BASE.has(k))BASE.set(k,[]);BASE.get(k).push([i,a[0]])}});return BASE}
+function reconnais(x){base();const S=spectro(x),E=etoiles(S),P=paires(E),h=MOR.map(()=>new Map);for(const[a,b]of P)for(let e=-1;e<2;e++)for(const[i,t]of BASE.get(cle(a[1],b[1],b[0]-a[0]+e))||[]){const d=t-a[0];h[i].set(d,(h[i].get(d)||0)+1)}
+ const sc=h.map(m=>{let b=0,o=0;for(const d of m.keys()){const v=(m.get(d)||0)+(m.get(d+1)||0);if(v>b){b=v;o=d}}return{v:b,d:o}}),r=sc.map((s,i)=>[s.v,i]).sort((a,b)=>b[0]-a[0]);return{S,E,P,h,sc,r,qui:r[0][0]>=6&&r[0][0]>=1.4*r[1][0]?r[0][1]:-1}}
+/* ---------- 3. Carte d'étoiles ---------- */
+function carteSon(id,S,E,P,o){const T=toile(id);if(!T||!S.length)return;const{g,l,h}=T,c=document.createElement('canvas');c.width=S.length;c.height=BM;const q=c.getContext('2d'),I=q.createImageData(S.length,BM);let mx=-9;for(const s of S)for(const v of s)mx=Math.max(mx,v);
+ for(let t=0;t<S.length;t++)for(let f=0;f<BM;f++){const v=o.s?Math.max(0,Math.min(1,(S[t][f]-mx+2.2)/2.2)):0,i=((BM-1-f)*S.length+t)*4,d=o.e?.55:1;I.data[i]=11+v*v*240*d;I.data[i+1]=16+v*v*170*d;I.data[i+2]=38+v*150*d;I.data[i+3]=255}q.putImageData(I,0,0);g.imageSmoothingEnabled=true;g.drawImage(c,0,0,l,h);
+ const X=t=>(t+.5)/S.length*l,Y=f=>h-(f+.5)/BM*h;if(o.p){g.strokeStyle='rgba(120,190,255,.4)';g.lineWidth=.8;g.beginPath();for(const[a,b]of P){g.moveTo(X(a[0]),Y(a[1]));g.lineTo(X(b[0]),Y(b[1]))}g.stroke()}
+ if(o.e){g.fillStyle='#fff3b0';for(const[t,f]of E){g.beginPath();g.arc(X(t),Y(f),2.3,0,7);g.fill()}}
+ g.fillStyle='#aab6d8';g.textAlign='left';for(const f of[500,1000,1500])g.fillText(f+' Hz',4,Y(f/FS*NF)-2);g.textAlign='right';g.fillText((S.length*HOP/FS).toFixed(0)+' s',l-5,h-5);if(o.t>=0){g.strokeStyle='#ff7a6b';g.lineWidth=1.5;g.beginPath();g.moveTo(o.t*l,0);g.lineTo(o.t*l,h);g.stroke()}}
+let iC=3,tC=-1,raf=0;
+$('#cL').innerHTML=MOR.map((m,i)=>`<button type="button" class="btn" data-i="${i}">${m.n}</button>`).join('');$('#cL').querySelectorAll('button').forEach(b=>b.onclick=()=>{iC=+b.dataset.i;stopC();majCa()});
+function majCa(){base();const M=MOR[iC];$('#cL').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===iC));const o={s:$('#k1').checked,e:$('#k2').checked,p:$('#k3').checked,t:tC};carteSon('#cCarte',M.S,M.E,M.P,o);
+ $('#cS').innerHTML=`<div class="stat"><span>Le son : mesures enregistrées</span><b>${M.x.length.toLocaleString('fr-FR')}</b></div><div class="stat"><span>Étoiles gardées</span><b>${M.E.length.toLocaleString('fr-FR')}</b></div><div class="stat"><span>Empreintes (paires) dans le dictionnaire</span><b>${M.P.length.toLocaleString('fr-FR')}</b></div>`;
+ $('#cM').textContent=o.p?'Chaque trait est une empreinte. Le dictionnaire de cette page en contient '+MOR.reduce((s,m)=>s+m.P.length,0).toLocaleString('fr-FR')+' pour 8 morceaux.':o.e?'Décochez le spectrogramme : il ne reste qu’un ciel étoilé, et il suffit à reconnaître le morceau.':'Chaque trait horizontal est une note ou l’un de ses harmoniques. Suivez la mélodie !'}
+for(const k of['#k1','#k2','#k3'])$(k).onchange=()=>majCa();
+function stopC(){cancelAnimationFrame(raf);tC=-1;tais();$('#cPlay').textContent='🔊 Écouter'}
+$('#cPlay').onclick=()=>{if(tC>=0){stopC();majCa();return}const M=MOR[iC];if(!joue(M.x,FS,()=>{if(tC>=0){stopC();majCa()}}))return;$('#cPlay').textContent='⏹ Arrêter';const t0=AC.currentTime;tC=0;const f=()=>{tC=(AC.currentTime-t0)/(M.x.length/FS);if(tC>1)tC=1;majCa();raf=requestAnimationFrame(f)};f()};
+/* ---------- 4. Reconnaître ---------- */
+const BR=['aucun','léger','salon','rue calme','rue','café','café bondé','gare','concert','usine','tempête'];
+let X={i:-1},bruit=null,rep=-1,mach=null,sc=[0,0,0,0];
+function graineBruit(n){const b=new Float32Array(n);let a=0,c=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;a=.96*a+.04*w;c=.6*c+.4*w;b[i]=5*a+.8*c+.35*w}let e=0;for(const v of b)e+=v*v;e=Math.sqrt(e/n);return b.map(v=>v/e)}
+function extrait(i,t0,d,niv,ver,br){const M=MOR[i];base();const tr=ver===1?.5:0,vit=ver===2?1.25:1,y=ver?(M['v'+ver]=M['v'+ver]||synth(M,tr,vit)):M.x,a=Math.round(Math.min(t0/vit*FS,y.length-d*FS-1)),s=y.slice(Math.max(0,a),Math.max(0,a)+Math.round(d*FS));let e=0;for(const v of s)e+=v*v;e=Math.sqrt(e/s.length);const g=niv?e*10**(-(18-3.2*niv)/20):0;return s.map((v,k)=>v+g*br[k%br.length])}
+const regl=()=>[+$('#du').value,+$('#br').value,+$('#ver').value];
+function majR(){const[d,b]=regl();$('#dV').textContent=String(d).replace('.',',')+' s';$('#bV').textContent=BR[b]}
+function refait(){majR();if(X.i<0)return;const[d,b,v]=regl();X.x=extrait(X.i,X.t,d,b,v,bruit);$('#rRes').hidden=true;mach=null;dessX();$('#rGo').disabled=false}
+function dessX(){if(!X.x)return;const S=spectro(X.x),E=etoiles(S);carteSon('#cExt',S,E,[],{s:true,e:true,p:false,t:-1})}
+$('#rL').innerHTML=MOR.map((m,i)=>`<button type="button" class="btn" data-i="${i}">${m.n}</button>`).join('');
+function dessRep(){$('#rL').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('ok',rep>=0&&i===X.i);b.classList.toggle('ko',rep>=0&&i===rep&&i!==X.i)})}
+$('#rL').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(X.i<0)return toast('Lancez d’abord un extrait mystère.');if(rep>=0)return toast('Vous avez déjà répondu. Demandez un nouvel extrait.');rep=+b.dataset.i;sc[1]++;if(rep===X.i)sc[0]++;dessRep();$('#rM').className='infob '+(rep===X.i?'win0':'bad0');$('#rM').textContent=rep===X.i?`Exact : ${MOR[rep].n} ! Et la machine ?`:`C’était ${MOR[X.i].n}. Et la machine, l’aurait-elle trouvé ?`;score()});
+const score=()=>{$('#sV').textContent=`${sc[0]} / ${sc[1]}`;$('#sM').textContent=`${sc[2]} / ${sc[3]}`};
+$('#rNew').onclick=()=>{base();let i;do i=Math.floor(Math.random()*MOR.length);while(i===X.i);const L=MOR[i].x.length/FS;bruit=graineBruit(FS*6);X={i,t:Math.random()*Math.max(0,L-4),compte:false};rep=-1;dessRep();refait();joue(X.x,FS);$('#rM').className='infob';$('#rM').textContent='Quel est ce morceau ? Répondez avant de demander à la machine.'};
+$('#rPlay').onclick=()=>X.x?joue(X.x,FS):toast('Lancez d’abord un extrait mystère.');
+$('#rGo').onclick=()=>{if(X.i<0)return toast('Lancez d’abord un extrait mystère.');const r=mach=reconnais(X.x),bon=r.qui===X.i;if(!X.compte){X.compte=true;sc[3]++;if(bon)sc[2]++;score()}if(rep<0){rep=-2;}
+ const mx=Math.max(8,r.r[0][0]);$('#rS').innerHTML=r.r.map(([v,i])=>`<span>${MOR[i].n}</span><i class="${i===r.qui?'b':''}" style="width:${100*v/mx}%"></i><b>${v}</b>`).join('');$('#rRes').hidden=false;
+ $('#rM').className='infob '+(bon?'win0':'bad0');$('#rM').textContent=(r.qui<0?'La machine répond : « Je ne sais pas. » Aucun morceau ne se détache assez.':bon?`La machine répond : ${MOR[r.qui].n}. C’est exact.`:`La machine répond : ${MOR[r.qui].n}. Elle se trompe !`)+(r.qui!==X.i&&rep===-2?` C’était ${MOR[X.i].n}.`:'');
+ if(rep===-2){$('#rL').querySelectorAll('button')[X.i].classList.add('ok')}dessDec()};
+function dessDec(){const T=toile('#cDec');if(!T||!mach)return;const{g,l,h}=T,i=mach.r[0][1],m=mach.h[i],n=MOR[i].S.length,k=90,b=new Array(k).fill(0);for(const[d,v]of m){const q=Math.floor((d+20)/(n+20)*k);if(q>=0&&q<k)b[q]+=v}const M=Math.max(...b,1);g.fillStyle=coul('--accent');b.forEach((v,q)=>{const y=v/M*(h-34);g.fillRect(6+q*(l-12)/k,h-18-y,(l-12)/k-1,y)});g.fillStyle=coul('--muted');g.fillText('début du morceau',6,h-4);g.textAlign='right';g.fillText('fin',l-6,h-4);
+ const s=mach.sc[i].d*HOP/FS;$('#rD').textContent=`Pour ${MOR[i].n}, chaque barre compte les empreintes qui placent l’extrait à cet endroit. `+(mach.qui>=0?`Une barre domine : l’extrait commence à ${Math.max(0,s).toFixed(1).replace('.',',')} s du début. Un air qui se répète donne parfois plusieurs barres.`:'Aucune barre ne domine vraiment : ces coïncidences sont dues au hasard.')}
+$('#du').oninput=$('#br').oninput=$('#ver').onchange=refait;
+/* ---------- Textes ---------- */
+const PY=`from math import sin, cos, pi, sqrt
+
+N = 1000          # nombre de mesures
+TE = 1 / 8000     # temps entre deux mesures, en secondes
+signal = [sin(2*pi*440*k*TE) + 0.5*sin(2*pi*660*k*TE) for k in range(N)]
+
+def force(f):
+    """Ressemblance entre le signal et une vibration de fréquence f."""
+    a = sum(signal[k] * cos(2*pi*f*k*TE) for k in range(N))
+    b = sum(signal[k] * sin(2*pi*f*k*TE) for k in range(N))
+    return 2 * sqrt(a*a + b*b) / N
+
+for f in range(100, 1001, 20):
+    if force(f) > 0.3:
+        print(f, "Hz, force", round(force(f), 2))
+`;
+$('#py').textContent=PY;$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(PY);toast('Programme copié.')}catch(e){toast('Copie impossible : sélectionnez le texte à la main.')}};
+const CONSIGNES=`<p class="small">Niveau découverte · 30 à 45 min · casque conseillé</p><div class="goal"><b>Objectif.</b> Comprendre ce qu’est le spectre d’un son, puis comment une application s’en sert pour reconnaître un morceau.</div><ol style="padding-left:20px"><li>Onglet <b>Voir un son</b> : comparez le diapason et la trompette à la même hauteur. Qu’est-ce qui change dans le spectre ?</li><li>Réglez 440 Hz : de quelle note s’agit-il ?</li><li>Onglet <b>Trouver la note</b> : réussissez 3 sons mystère en lisant le spectre.</li><li>Onglet <b>La carte d’étoiles</b> : cochez 2, puis décochez 1. Reconnaissez-vous encore la mélodie, à l’œil ?</li><li>Onglet <b>Reconnaître</b> : jouez 5 manches contre la machine.</li><li>Augmentez le bruit et raccourcissez l’extrait. À partir de quand la machine échoue-t-elle ? Et vous ?</li></ol><div class="panel"><b>Question</b><p>Pourquoi ne pas comparer directement le son enregistré à ceux de la base, nombre par nombre ?</p><details><summary>Voir une réponse</summary><p>Parce que le moindre bruit, un volume différent ou un départ décalé change tous les nombres. Les étoiles, elles, restent presque au même endroit. Et elles sont bien moins nombreuses.</p></details></div><div class="plus"><b>★ Pour les motivés</b><p style="margin-bottom:0">Copiez le programme Python du Cours et ajoutez une troisième fréquence au signal. Le programme la retrouve-t-il ?</p><details><summary>Un indice</summary><p>Le programme ne teste que les multiples de 20 Hz. Choisissez par exemple 880 Hz, avec une force d’au moins 0,4.</p></details></div>`;
+const AIDE=`<p><b>Pas de son ?</b> Vérifiez le volume, et le bouton silencieux sur un iPhone.</p><p><b>Spectre</b> : en rouge la fondamentale, en bleu les harmoniques.</p><p><b>Piano</b> : il va du do (262 Hz) au do suivant (523 Hz). Chaque touche joue sa note.</p><p><b>Micro</b> : facultatif. Le navigateur demande votre accord. Le son est analysé sur place, sans enregistrement.</p><p><b>Reconnaître</b> : les réglages de durée, de bruit et de version s’appliquent à l’extrait en cours. Seule la première réponse compte dans le score.</p><p class="small">Le simulateur suit la même idée que l’application, en plus petit : 8 morceaux au lieu de millions.</p>`;
+const QUIZ=[
+ {q:'Que mesure la fréquence d’un son ?',a:['Son volume','Le nombre de vibrations par seconde','Sa durée'],ok:1,e:'Elle se mesure en hertz. Plus elle est grande, plus le son est aigu.'},
+ {q:'Le la du diapason est à 440 Hz. Où est le la de l’octave au-dessus ?',a:['450 Hz','660 Hz','880 Hz'],ok:2,e:'Monter d’une octave, c’est doubler la fréquence.'},
+ {q:'Une flûte et un violon jouent la même note. Qu’est-ce qui diffère dans le spectre ?',a:['La position du premier pic','La hauteur des pics harmoniques','Rien'],ok:1,e:'Même fondamentale, donc même note. Le dosage des harmoniques change : c’est le timbre.'},
+ {q:'Un spectre a des pics à 300, 600 et 900 Hz. Quelle est la fondamentale ?',a:['300 Hz','600 Hz','900 Hz'],ok:0,e:'C’est le pic le plus grave. Les autres sont ses multiples.'},
+ {q:'Que représente l’axe horizontal d’un spectrogramme ?',a:['La fréquence','Le temps','Le volume'],ok:1,e:'Le temps est horizontal, la fréquence verticale, et la couleur indique l’intensité.'},
+ {q:'Pourquoi ne garder que les étoiles ?',a:['Pour faire joli','Parce qu’elles résistent au bruit et prennent peu de place','Parce que l’oreille n’entend qu’elles'],ok:1,e:'Le bruit modifie tout le reste, mais cache rarement les points les plus forts.'},
+ {q:'Comment l’application sait-elle que toutes les empreintes viennent du bon morceau ?',a:['Elles donnent toutes le même décalage de temps','Elles sont de la même couleur','Elles sont très nombreuses'],ok:0,e:'Des coïncidences dues au hasard donneraient des décalages dispersés.'},
+ {q:'Vous fredonnez un air un peu plus haut que l’original. La méthode des étoiles échoue. Pourquoi ?',a:['Le volume est trop faible','Toutes les fréquences ont changé, donc toutes les empreintes aussi','Le dictionnaire est trop lent'],ok:1,e:'Elle reconnaît un enregistrement précis. D’autres méthodes existent pour les airs fredonnés.',s:1}];
+function onShow(v,a){stopC();if(a==='note'&&v!=='note')stopMic();if(v==='son')majS();if(v==='note'){if(!spN)nouvN();else dessN()}if(v==='carte')setTimeout(majCa,20);if(v==='reco'){majR();dessX();dessDec()}}
+function onResize(){({son:majS,note:dessN,carte:majCa,reco:()=>{dessX();dessDec()}}[view]||(()=>{}))()}
+addEventListener('resize',onResize);new MutationObserver(onResize).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+$('#rM').textContent='Appuyez sur « Nouvel extrait mystère ».';
+
+/* ---------- Navigation, activité, quiz et aide ---------- */
+const HINT={"son": "Fabriquez un son, écoutez-le et regardez de quoi il est fait.", "note": "Écoutez, lisez le spectre et retrouvez la touche du piano.", "carte": "D’un morceau entier, on ne garde que quelques points : son empreinte.", "reco": "Un extrait, du bruit, huit morceaux possibles. Qui trouvera le premier, vous ou la machine ?"};
+let view='',actTab='cons',seulEss=false;
+function show(v){const avant=view;view=v;const c=v==='course';$('#work').hidden=c;$('#course').hidden=!c;
+ for(const k in HINT)$('#v_'+k).hidden=k!==v;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#bCourse').setAttribute('aria-pressed',c);
+ if(c)$('#course').scrollTop=0;else{$('#hint').textContent=HINT[v];$('#scroller').scrollTop=0}
+ if(typeof onShow==='function')onShow(v,avant)}
+const PREM=Object.keys(HINT)[0];
+document.querySelectorAll('.seg [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('#bCourse').onclick=()=>show(view==='course'?PREM:'course');
+document.querySelectorAll('[data-go-v]').forEach(b=>b.onclick=()=>show(b.dataset.goV));
+function renderAct(){
+ const a=$('#act'),tab=(id,l)=>`<button type="button" role="tab" aria-selected="${actTab===id}" data-t="${id}">${l}</button>`;
+ const body=actTab==='cons'?CONSIGNES+'<button type="button" class="btn pri" data-go="quiz">Passer au quiz →</button>':actTab==='aide'?AIDE:
+  `<label class="chk"><input type="checkbox" id="ess" ${seulEss?'checked':''}><span>Seulement l’essentiel (sans les questions ★)</span></label>`+QUIZ.map((x,i)=>x.s&&seulEss?'':`<div class="q" id="q${i}"><p><b>${i+1}.</b> ${x.s?'<span title="Pour aller plus loin" style="color:var(--plus)">★</span> ':''}${x.q}</p>${x.a.map((r,j)=>`<label><input type="radio" name="q${i}" value="${j}">${r}</label>`).join('')}<div class="expl" hidden></div></div>`).join('')+'<div class="toolbar"><button type="button" class="btn pri" id="check">Corriger</button><button type="button" class="btn" id="redo">Recommencer</button></div><p id="score" role="status"></p>';
+ a.innerHTML=`<div class="head"><b>Activité guidée</b><button type="button" class="btn" id="closeAct">Fermer</button></div><div class="tabs" role="tablist">${tab('cons','Consignes')}${tab('quiz','Quiz')}${tab('aide','Aide')}</div><div class="body">${body}</div>`;
+ a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{actTab=b.dataset.t;renderAct()});
+ a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actTab=b.dataset.go;renderAct()});
+ $('#closeAct').onclick=()=>toggleAct(false);
+ if(actTab==='quiz'){
+  $('#ess').onchange=e=>{seulEss=e.target.checked;renderAct()};
+  $('#check').onclick=()=>{let n=0,ans=0,tot=0;QUIZ.forEach((x,i)=>{const box=$('#q'+i);if(!box)return;tot++;const v=box.querySelector('input:checked'),ex=box.querySelector('.expl');box.querySelectorAll('label').forEach(l=>l.className='');if(!v){ex.hidden=true;return}ans++;const good=+v.value===x.ok;if(good)n++;v.parentElement.className=good?'good':'bad';ex.hidden=false;ex.textContent=(good?'Exact. ':'Pas tout à fait. ')+x.e});$('#score').textContent=`Score : ${n} / ${tot}`+(ans<tot?` (${tot-ans} question(s) sans réponse).`:n===tot?' : bravo !':'')};
+  $('#redo').onclick=renderAct;
+ }
+}
+function toggleAct(open){const a=$('#act');a.hidden=!open;$('#bAct').setAttribute('aria-pressed',open?'true':'false');if(open){if($('#work').hidden)show(PREM);renderAct()}if(typeof onResize==='function')onResize()}
+$('#bAct').onclick=()=>{if($('#act').hidden||$('#work').hidden){actTab='cons';toggleAct(true)}else toggleAct(false)};
+$('#bHelp').onclick=()=>{actTab='aide';toggleAct(true)};
+function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>x.hidden=true,2400)}
+(function(){
+ const bT=$('#bThemeC'),cur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+ function sync(){const d=cur()==='dark';bT.setAttribute('aria-pressed',d?'true':'false');bT.title=d?'Passer en thème clair':'Passer en thème sombre';bT.setAttribute('aria-label',bT.title)}
+ bT.onclick=()=>{const t=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('sii-theme',t)}catch(e){/* stockage indisponible */}sync()};
+ window.addEventListener('storage',e=>{if(e.key==='sii-theme'&&e.newValue){document.documentElement.setAttribute('data-theme',e.newValue);sync()}});sync();
+})();
+
+show(HINT[location.hash.slice(1)]?location.hash.slice(1):location.hash==='#cours'?'course':PREM);
+</script>
+</body></html>

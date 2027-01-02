@@ -645,6 +645,16 @@
      "type": "Atelier",
      "repere": "Dès la seconde",
      "action": "Monter"
+    },
+    {
+     "t": "L’art et le code",
+     "u": "art_et_code.html",
+     "d": "Dessiner avec des règles, du hasard et des points, à la manière de Vera Molnár, Morellet, LeWitt et Seurat.",
+     "motif": "desordre",
+     "icone": "🎨",
+     "type": "Atelier",
+     "repere": "Dès la seconde",
+     "action": "Créer"
     }
    ]
   },

@@ -655,6 +655,16 @@
      "type": "Atelier",
      "repere": "Dès la seconde",
      "action": "Créer"
+    },
+    {
+     "t": "L’art, la science et les machines",
+     "u": "art_et_machines.html",
+     "d": "Équilibrer un mobile, faire marcher une créature de plage, paver, photographier le mouvement et composer, avec Calder, Jansen, Escher, Marey et Xenakis.",
+     "motif": "mobile",
+     "icone": "🪁",
+     "type": "Atelier",
+     "repere": "Dès la seconde",
+     "action": "Créer"
     }
    ]
   },

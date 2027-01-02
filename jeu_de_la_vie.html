@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('sii-theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<title>Jeu de la vie de Conway en ligne : simulateur, règles, défis et programme Python (SNT bonus)</title>
+<meta name="description" content="Dessinez des cellules et regardez-les vivre : planeur, canon, explosion. Simulateur du jeu de la vie de Conway, exercices, défis, autres règles et programme Python. Bonus SNT, seconde.">
+<link rel="canonical" href="https://siicpgeamansur.github.io/SNT/jeu_de_la_vie.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jeu de la vie de Conway en ligne : simulateur, règles, défis et programme Python (SNT bonus)">
+<meta property="og:description" content="Dessinez des cellules et regardez-les vivre : planeur, canon, explosion. Simulateur du jeu de la vie de Conway, exercices, défis, autres règles et programme Python. Bonus SNT, seconde.">
+<meta property="og:url" content="https://siicpgeamansur.github.io/SNT/jeu_de_la_vie.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="keywords" content="SNT, seconde, jeu de la vie, Conway, automate cellulaire, planeur, canon de Gosper, algorithme, Python, bonus">
+<meta name="robots" content="index, follow">
+<meta http-equiv="content-language" content="fr">
+<meta name="theme-color" content="#2e6da4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%231f5fa8'/%3E%3Cg fill='white'%3E%3Crect x='12' y='4' width='7' height='7' rx='1.500'/%3E%3Crect x='20' y='12' width='7' height='7' rx='1.500'/%3E%3Crect x='4' y='20' width='7' height='7' rx='1.500'/%3E%3Crect x='12' y='20' width='7' height='7' rx='1.500'/%3E%3Crect x='20' y='20' width='7' height='7' rx='1.500'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Jeu de la vie", "description": "Dessinez des cellules et regardez-les vivre : planeur, canon, explosion. Simulateur du jeu de la vie de Conway, exercices, défis, autres règles et programme Python. Bonus SNT, seconde.", "inLanguage": "fr", "educationalLevel": "Seconde", "learningResourceType": ["Simulation", "Exercice"], "teaches": ["Automate cellulaire", "Algorithme", "Grille et voisinage"], "isAccessibleForFree": true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--font-ui:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',monospace;--bg:#fff;--bar:#eee;--panel:#fff;--panel2:#f1f3f6;--field:#fff;--line:#b9bfc7;--fg:#111;--muted:#5a6068;--accent:#2e6da4;--accent-fg:#fff;--accent-soft:#dcebf8;--accent-ink:#1b4a76;--ok:#1e7a2e;--bad:#c0281f;--plus:#6a3fb5;--plus-soft:#efe8fa;color-scheme:light}
+:root[data-theme=dark]{--bg:#14181d;--bar:#1d232a;--panel:#191e24;--panel2:#212830;--field:#14181d;--line:#3b4551;--fg:#e8ecf0;--muted:#9ba6b2;--accent:#5b9bd5;--accent-fg:#0b1620;--accent-soft:#203449;--accent-ink:#b3d4f2;--ok:#62c673;--bad:#f2766d;--plus:#b99cf0;--plus-soft:#2a2340;color-scheme:dark}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--font-ui)}button,input{font:inherit;color:inherit}.inner{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+#app{height:100%;display:flex;flex-direction:column;min-height:0}.band{background:var(--bar);border-bottom:1px solid var(--line);flex:none}.row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-block:7px}.spacer{flex:1}
+.brand{font-weight:600;font-size:16px;display:flex;gap:9px;align-items:center}.brand small{font-weight:400;color:var(--muted);font-size:13px}
+.files{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font-size:13px;font-weight:500;padding:6px 11px;border:1px solid var(--line);background:var(--panel);border-radius:7px;cursor:pointer;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:var(--accent)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.btn.icon{padding:6px 8px}.btn.icon svg{width:17px;height:17px}.btn[aria-pressed=true]{border-color:var(--accent)}
+.seg{display:flex;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-y:hidden;background:var(--panel);-webkit-overflow-scrolling:touch}.seg button{flex:0 0 auto;border:0;border-right:1px solid var(--line);background:transparent;padding:7px 14px;font-size:13px;white-space:nowrap;cursor:pointer}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.work{flex:1;min-height:0;display:flex;gap:10px;padding-block:10px}#stage{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}#hint{padding:6px 12px;background:var(--bar);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}#scroller{overflow:auto;min-height:0;flex:1}#ws{padding:16px;max-width:1200px;margin:auto}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;margin-bottom:10px}.panel h3{margin:0 0 7px;font-size:15px}.small{font-size:12.5px;color:var(--muted)}
+.goal,.infob{background:var(--accent-soft);color:var(--accent-ink);padding:9px 12px;border-radius:8px;margin:9px 0}.infob.ok{color:var(--ok)}
+.plus{background:var(--plus-soft);border-left:3px solid var(--plus);padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}.plus>b:first-child{color:var(--plus)}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:9px 0}.stat{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel)}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{font:500 13px var(--font-mono)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:12px}
+.fld{display:block;font-size:12.5px;color:var(--muted);margin:7px 0}.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.txt{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field);font-family:var(--font-mono)}
+kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+#act{width:clamp(280px,26vw,360px);border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;min-height:0}#act .head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}#act .body{padding:12px;overflow:auto}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:5px 8px;gap:5px}.tabs button{border:0;background:transparent;padding:6px 9px;color:var(--muted);cursor:pointer}.tabs button[aria-selected=true]{color:var(--fg);border-bottom:2px solid var(--accent)}
+.q{border:1px solid var(--line);border-radius:8px;padding:9px;margin:8px 0}.q p{margin:0 0 4px}.q label{display:block;padding:4px;border-radius:5px;cursor:pointer}.q input{margin-right:7px}.good{background:rgba(30,122,46,.16)}.bad{background:rgba(192,40,31,.16)}.q .expl{font-size:12.5px;margin-top:5px}
+.course{padding:18px;max-width:900px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}.course p,.course li{max-width:78ch}.course .toolbar{align-items:flex-start}.course h2{font-size:25px;margin:4px 0 10px}.course h3{margin-top:24px}
+.formula{font:14px var(--font-mono);padding:10px 12px;background:var(--panel2);border-left:3px solid var(--accent);overflow:auto;margin:12px 0}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:12.5px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:13px;height:13px;border-radius:3px;border:1px solid #0005;flex:none}
+.memo{background:#fff6d6;color:#5b4300;border-left:3px solid #e0a800;padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}:root[data-theme=dark] .memo{background:#3a3018;color:#f5e2a8}
+select.txt{font-family:var(--font-ui)}
+.ctable{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}.ctable th,.ctable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ctable th{background:var(--panel2)}
+.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
+:root{--red:#c0281f;--blue:#1f5fa8;--cell:#fff;--cellline:#8b939d}:root[data-theme=dark]{--red:#e0574d;--blue:#4c93dc;--cell:#232b34;--cellline:#56616e}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0;cursor:pointer}.chk input{margin-top:3px;accent-color:var(--accent)}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px}.dlist .btn{justify-content:flex-start;text-align:left}.dlist .btn.done{color:var(--ok);border-color:var(--ok)}.dlist .btn[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+pre.code{font:12.5px/1.5 var(--font-mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;max-width:100%}
+.infob.bad0{background:#fbe3e1;color:#8c1d16}:root[data-theme=dark] .infob.bad0{background:#47211e;color:#ffb9b3}.infob.win0{background:#dcf3e1;color:#15602a}:root[data-theme=dark] .infob.win0{background:#1d4028;color:#9fe3b0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}#vPlay .stats{grid-template-columns:1fr 1fr}
+
+.layout{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);align-items:start}.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.opts .fld{margin:0}.fld b{color:var(--fg);font-family:var(--font-mono);font-weight:500}canvas{max-width:100%}.cv{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}textarea.txt{resize:vertical;min-height:64px}#ws a,.course a{color:var(--accent-ink)}
+.scroll{overflow-x:auto}
+.grille{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel2);touch-action:none;cursor:crosshair}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.pal button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 4px;cursor:pointer;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}.pal button:hover{border-color:var(--accent)}.pal button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}.pal svg{height:30px;max-width:80px;fill:var(--accent)}
+.pal+.small{margin-bottom:0}.pal h4{grid-column:1/-1;margin:6px 0 0;font-size:12.5px;color:var(--muted);font-weight:500}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ex h3{text-align:center}.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;max-width:360px;margin:auto;touch-action:manipulation}.mg button,.mg span{aspect-ratio:1;border:1px solid var(--line);background:var(--field);border-radius:4px;padding:0;display:flex;align-items:center;justify-content:center;font:500 13px var(--font-mono);color:var(--muted)}.mg button{cursor:pointer}.mg .v{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.mg .n{outline:3px solid #e0a030;outline-offset:-3px}.mg .ko{box-shadow:inset 0 0 0 4px var(--bad)}.mg .okk{box-shadow:inset 0 0 0 4px var(--ok)}
+.dl{display:grid;gap:6px}.dl .btn{justify-content:flex-start;text-align:left}.dl .btn.done{color:var(--ok);border-color:var(--ok)}.dl .btn[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+.bs{display:grid;grid-template-columns:auto repeat(9,1fr);gap:4px;align-items:center;text-align:center;font-size:12.5px}.bs>span:first-child,.bs .l{text-align:left}.bs button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:7px 0;cursor:pointer;font-family:var(--font-mono)}.bs button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+.carte{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.carte div{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px}.carte b{display:block}
+
+@media(max-width:820px){.alg{white-space:normal}.inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.work{flex-direction:column}#act{position:fixed;z-index:5;bottom:0;left:0;right:0;width:auto;height:68%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0003}.layout{grid-template-columns:minmax(0,1fr)}#ws{padding:10px}.seg button{padding:7px 10px}}
+
+</style></head>
+<body><div id="app">
+<header class="band"><div class="inner row">
+ <div class="brand"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><g fill="var(--accent)"><rect x="12" y="4" width="7" height="7" rx="1.500"/><rect x="20" y="12" width="7" height="7" rx="1.500"/><rect x="4" y="20" width="7" height="7" rx="1.500"/><rect x="12" y="20" width="7" height="7" rx="1.500"/><rect x="20" y="20" width="7" height="7" rx="1.500"/></g></svg><h1 style="all:unset">Jeu de la vie <small>SNT · seconde · bonus</small></h1></div>
+ <span class="spacer"></span>
+ <div class="files">
+  <a class="btn" href="https://siicpgeamansur.github.io/SNT/" title="Toutes les activités SNT">← Accueil SNT</a>
+  <button class="btn" id="bAct" type="button" aria-pressed="false">Activité</button>
+  <button class="btn" id="bCourse" type="button" aria-pressed="false">Cours</button>
+  <button class="btn" id="bHelp" type="button">Aide</button>
+  <button class="btn icon" id="bThemeC" type="button" aria-pressed="false" aria-label="Thème sombre" title="Passer en thème sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ </div>
+</div></header>
+<div class="band"><div class="inner row"><div class="seg" role="group" aria-label="Parties"><button type="button" data-v="libre" aria-pressed="false">1. Expérimenter</button><button type="button" data-v="regle" aria-pressed="false">2. La règle</button><button type="button" data-v="defis" aria-pressed="false">3. Défis</button><button type="button" data-v="mondes" aria-pressed="false">4. Autres règles</button></div></div></div>
+<main class="inner work" id="work"><section id="stage"><div id="hint"></div><div id="scroller"><div id="ws">
+<div id="v_libre" class="layout" hidden><div><div class="panel"><canvas class="grille" id="g1" role="img" aria-label="Grille du jeu de la vie"></canvas>
+ <div class="toolbar"><button class="btn pri" id="play1" type="button">▶ Lecture</button><button class="btn" id="step1" type="button">Une étape</button><button class="btn" id="back1" type="button">⟲ Retour au départ</button><button class="btn" id="clr1" type="button">Effacer</button><button class="btn" id="rnd1" type="button">Au hasard</button></div>
+ <label class="fld">Vitesse : <b id="spV"></b><input type="range" id="sp" min="1" max="60" value="10"></label><div class="infob" id="m1" role="status"></div></div>
+ <div class="panel"><h3>Population au cours du temps</h3><canvas class="cv" id="pop" style="height:130px"></canvas></div></div>
+ <div><div class="panel"><div class="stats" style="margin-top:0;grid-template-columns:1fr 1fr"><div class="stat"><span>Génération</span><b id="gen">0</b></div><div class="stat"><span>Cellules vivantes</span><b id="viv">0</b></div></div><h3>Figures célèbres</h3><div class="pal" id="pal"></div><p class="small">Choisissez une figure, puis cliquez sur la grille pour la poser. Sans figure choisie, vous dessinez case par case.</p>
+ <label class="chk"><input type="checkbox" id="neuf" checked><span>Colorer en orange les cellules qui viennent de naître</span></label><label class="chk"><input type="checkbox" id="tore"><span>Relier les bords : ce qui sort à droite rentre à gauche</span></label></div></div></div>
+
+<div id="v_regle" class="layout" hidden><div><div class="panel"><div class="ex"><div><h3>Maintenant</h3><div class="mg" id="eA"></div></div><div><h3>Ensuite ?</h3><div class="mg" id="eB"></div></div></div><div class="infob" id="eM" role="status"></div><div class="toolbar"><button class="btn pri" id="eOk" type="button">Vérifier</button><button class="btn" id="eNb" type="button" aria-pressed="false">💡 Afficher les nombres de voisines</button><button class="btn" id="eNew" type="button">Autre exercice</button></div></div></div>
+ <div><div class="panel"><h3>La règle complète</h3><p>Chaque case a <b>8 voisines</b>. On compte celles qui sont vivantes.</p><div class="carte"><div><b>Exactement 3</b>La case sera vivante. Si elle était morte, c’est une naissance.</div><div><b>Exactement 2</b>Rien ne change : vivante, elle survit ; morte, elle reste morte.</div><div><b>0 ou 1</b>La case sera morte : une cellule seule meurt d’isolement.</div><div><b>4 ou plus</b>La case sera morte : une cellule trop entourée étouffe.</div></div><p>Toutes les cases changent <b>en même temps</b>. On compte donc toujours sur l’ancienne grille.</p></div><div class="panel"><h3>Votre série</h3><p style="margin:0">Exercices réussis du premier coup : <b id="eS">0</b> / <span id="eT">0</span></p></div></div></div>
+
+<div id="v_defis" class="layout" hidden><div><div class="panel"><h3 id="dT"></h3><p id="dX"></p><canvas class="grille" id="g3" role="img" aria-label="Grille du défi"></canvas><div class="infob" id="dM" role="status"></div><div class="toolbar"><button class="btn pri" id="dGo" type="button">▶ Lancer et vérifier</button><button class="btn" id="dBack" type="button">⟲ Mon dessin</button><button class="btn" id="dClr" type="button">Effacer</button><button class="btn" id="dH" type="button">💡 Indice</button><button class="btn" id="dS" type="button">Solution</button></div></div></div><div><div class="panel"><h3>Choisir un défi</h3><div class="dl" id="dL"></div></div><div class="panel"><p class="small" style="margin:0">Il y a souvent plusieurs bonnes réponses. La page simule votre dessin et vérifie le but, quelle que soit la figure trouvée. La grille continue au-delà de ce que vous voyez.</p></div></div></div>
+
+<div id="v_mondes" class="layout" hidden><div><div class="panel"><canvas class="grille" id="g4" role="img" aria-label="Grille avec une autre règle"></canvas><div class="toolbar"><button class="btn pri" id="play4" type="button">▶ Lecture</button><button class="btn" id="step4" type="button">Une étape</button><button class="btn" id="rnd4" type="button">Semer au hasard</button><button class="btn" id="cen4" type="button">Semer au centre</button><button class="btn" id="clr4" type="button">Effacer</button></div><div class="infob" id="m4" role="status"></div></div></div>
+ <div><div class="panel"><h3>Votre règle</h3><div class="bs" id="bs"></div><p class="small">Cochez les nombres de voisines qui font <b>naître</b> une cellule et ceux qui la laissent <b>survivre</b>.</p><p style="margin-bottom:0">Écriture abrégée : <code id="bsT"></code></p></div><div class="panel"><h3>Mondes à visiter</h3><div class="dl" id="mond"></div></div><div class="plus"><b>★ Combien de règles ?</b><p style="margin-bottom:0">Il y a 18 cases à cocher ou non, donc 2<sup>18</sup> = 262 144 mondes possibles. La plupart se figent ou explosent. Conway a longuement cherché une règle dont on ne peut pas deviner l’issue.</p></div></div></div>
+
+</div></div></section><aside id="act" hidden aria-label="Activité"></aside></main>
+<section id="course" hidden class="course"><h2>Le jeu de la vie : des règles minuscules, un monde immense</h2>
+<h3>Un jeu sans joueur</h3><p>En 1970, le mathématicien britannique <b>John Conway</b> imagine une grille de cases, vivantes ou mortes. On choisit le départ, puis on ne touche plus à rien : la règle fait tout. Le chroniqueur Martin Gardner présente ce jeu dans la revue <i>Scientific American</i> en octobre 1970, et des milliers de passionnés s’y mettent, souvent sur les ordinateurs de leur travail.</p>
+<h3>La règle</h3><div class="formula">naissance : une case morte avec exactement 3 voisines vivantes devient vivante<br>survie : une cellule vivante avec 2 ou 3 voisines vivantes reste vivante<br>sinon : la case est morte à la génération suivante</div>
+<h3>Ce que l’on voit apparaître</h3><table class="ctable"><tr><th>Famille</th><th>Comportement</th><th>Exemples</th></tr><tr><td>Figures stables</td><td>Ne changent plus jamais.</td><td>bloc, ruche</td></tr><tr><td>Oscillateurs</td><td>Reviennent à leur forme après quelques générations (la <b>période</b>).</td><td>clignotant (2), pulsar (3)</td></tr><tr><td>Vaisseaux</td><td>Retrouvent leur forme, mais plus loin.</td><td>planeur, vaisseau léger</td></tr><tr><td>Canons</td><td>Fabriquent des vaisseaux sans fin.</td><td>canon de Gosper</td></tr></table>
+<p>Personne n’a programmé le planeur. La règle ne parle que d’une case et de ses voisines, et pourtant une figure qui se déplace apparaît. On appelle cela l’<b>émergence</b> : un comportement d’ensemble que l’on ne lit pas dans les règles de détail. Un vol d’étourneaux, un embouteillage ou une fourmilière fonctionnent aussi ainsi.</p>
+<h3>Comment le programmer ?</h3><p>La grille est une liste de lignes, comme une image en noir et blanc : 1 pour vivante, 0 pour morte. À chaque étape, on fabrique une <b>nouvelle</b> grille sans modifier l’ancienne.</p><pre class="code"><code id="py"></code></pre><div class="toolbar"><button class="btn" type="button" id="copy">Copier le programme</button></div><p>Le programme affiche trois générations du clignotant : couché, debout, puis de nouveau couché.</p>
+<div class="memo"><b>L’erreur classique.</b> Si l’on modifie la grille pendant qu’on la parcourt, les cases suivantes comptent des voisines déjà changées. Le résultat est faux. C’est pour cela que le programme crée <code>nouvelle</code>.</div>
+<h3>Peut-on prévoir l’avenir ?</h3><p>Le jeu de la vie est entièrement <b>déterministe</b> : le même départ donne toujours la même suite, sans hasard. Pourtant, avec 5 cellules seulement, le <b>R-pentomino</b> s’agite pendant 1 103 générations avant de se calmer. Le seul moyen simple de le savoir est de simuler.</p>
+<div class="plus"><b>★ Pour aller plus loin : un pari à 50 dollars</b><p>Conway pensait qu’aucune figure ne pouvait grandir sans fin, et il a promis 50 dollars à qui le prouverait ou le démentirait avant la fin de 1970. En novembre, une équipe du MIT menée par <b>Bill Gosper</b> a gagné le pari avec un canon qui lance un planeur toutes les 30 générations.</p></div>
+<div class="plus"><b>★ Pour aller plus loin : un ordinateur dans le jeu</b><p>Un flux de planeurs peut représenter des bits : un planeur pour 1, un trou pour 0. Des collisions bien réglées réalisent des portes logiques ET, OU, NON. Avec assez de place, on peut donc construire un ordinateur complet <b>à l’intérieur</b> du jeu de la vie. Conséquence étonnante : aucun programme ne peut dire, pour n’importe quel départ, si la grille finira par se vider. C’est lié au « problème de l’arrêt » étudié par Alan Turing en 1936.</p></div>
+<h3>À quoi cela sert-il ?</h3><p>Le jeu de la vie est un <b>automate cellulaire</b>. Le même principe, avec d’autres règles, aide à simuler un feu de forêt, le trafic routier, la croissance de cristaux ou le mouvement d’une foule. On découpe l’espace en cases, et chaque case ne regarde que ses voisines. C’est aussi la manière de travailler de nombreux logiciels d’ingénieur.</p>
+<h3>À retenir</h3><ul><li>Une <b>règle locale</b> très simple peut produire un comportement d’ensemble très riche.</li><li>Une grille se représente par une liste de listes, et l’on calcule la nouvelle sans modifier l’ancienne.</li><li><b>Simuler</b>, c’est faire tourner un modèle pour découvrir ce qu’on ne sait pas calculer directement.</li></ul>
+<p class="small">Pour explorer encore : <a href="https://conwaylife.com/wiki/" target="_blank" rel="noopener">LifeWiki, l’encyclopédie des figures (en anglais)</a>. Les durées et périodes citées ont été vérifiées avec le simulateur de cette page.</p>
+<div class="toolbar"><button class="btn pri" type="button" data-go-v="libre">Retour à l’activité</button></div></section></div>
+<div id="toast" class="toast" hidden role="status"></div>
+<noscript><div style="padding:16px;background:#fff0d8;color:#654500">JavaScript doit être activé pour utiliser cette page. Ouvrez-la dans un navigateur récent.</div></noscript>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+/* ---------- Moteur : grille visible L×H entourée d'une marge invisible M ---------- */
+class Vie{
+ constructor(L,H,M){this.L=L;this.H=H;this.M=M;this.w=L+2*M;this.h=H+2*M;this.a=new Uint8Array(this.w*this.h);this.old=new Uint8Array(this.a.length);this.N=new Uint8Array(9);this.S=new Uint8Array(9);this.N[3]=1;this.S[2]=this.S[3]=1;this.tore=false;this.gen=0}
+ i(x,y){return(y+this.M)*this.w+x+this.M}
+ get(x,y){return this.a[this.i(x,y)]}
+ set(x,y,v){if(x>=-this.M&&y>=-this.M&&x<this.L+this.M&&y<this.H+this.M)this.a[this.i(x,y)]=v}
+ vide(){this.a.fill(0);this.old.fill(0);this.gen=0}
+ pas(){const{a,w,h,N,S,M,L,H}=this,b=this.old;
+  if(this.tore){for(let y=0;y<H;y++)for(let x=0;x<L;x++){let n=0;for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++)if(dx||dy)n+=a[this.i((x+dx+L)%L,(y+dy+H)%H)];b[this.i(x,y)]=(a[this.i(x,y)]?S:N)[n]}}
+  else{b.fill(0);for(let y=1;y<h-1;y++)for(let x=1,i=y*w+1;x<w-1;x++,i++){const n=a[i-w-1]+a[i-w]+a[i-w+1]+a[i-1]+a[i+1]+a[i+w-1]+a[i+w]+a[i+w+1];b[i]=(a[i]?S:N)[n]}
+   /* au bord de la marge, on efface : une figure qui s'en va ne revient pas */
+   if(M>6){const e=4;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(x<e||y<e||x>=w-e||y>=h-e)b[y*w+x]=0}}
+  this.old=a;this.a=b;this.gen++}
+ pop(){let n=0;for(const v of this.a)n+=v;return n}
+ vis(){let n=0;for(let y=0;y<this.H;y++)for(let x=0;x<this.L;x++)n+=this.get(x,y);return n}
+}
+const lire=s=>{const r=s.split('/'),o=[];r.forEach((l,y)=>[...l].forEach((c,x)=>{if(c==='O')o.push([x,y])}));return{c:o,l:Math.max(...r.map(x=>x.length)),h:r.length}};
+const FIG={
+ bloc:['Bloc','OO/OO','Figure stable : chaque cellule a exactement 3 voisines.'],ruche:['Ruche','.OO./O..O/.OO.','Figure stable, très fréquente dans les débris.'],
+ clig:['Clignotant','OOO','Oscillateur de période 2, le plus petit de tous.'],crap:['Crapaud','.OOO/OOO.','Oscillateur de période 2.'],pulsar:['Pulsar','..OOO...OOO../............./O....O.O....O/O....O.O....O/O....O.O....O/..OOO...OOO../............./..OOO...OOO../O....O.O....O/O....O.O....O/O....O.O....O/............./..OOO...OOO..','Oscillateur de période 3.'],
+ plan:['Planeur','.O./..O/OOO','Il avance d’une case en diagonale toutes les 4 générations.'],lwss:['Vaisseau léger','O..O./....O/O...O/.OOOO','Il avance de 2 cases toutes les 4 générations.'],
+ canon:['Canon de Gosper','........................O.........../......................O.O.........../............OO......OO............OO/...........O...O....OO............OO/OO........O.....O...OO............../OO........O...O.OO....O.O.........../..........O.....O.......O.........../...........O...O..................../............OO......................','Il lance un planeur toutes les 30 générations, sans fin.'],
+ rp:['R-pentomino','.OO/OO./.O.','5 cellules, et plus de mille générations d’agitation. Regardez la courbe !'],gland:['Gland','.O...../...O.../OO..OOO','7 cellules, et plus de 5 000 générations avant le calme.'],dur:['Dur à cuire','......O./OO....../.O...OOO','7 cellules qui disparaissent toutes, mais seulement après 130 générations.']};
+const GR=[['Stables',['bloc','ruche']],['Oscillateurs',['clig','crap','pulsar']],['Voyageurs',['plan','lwss','canon']],['Explosifs',['rp','gland','dur']]];
+function pose(v,f,x,y,sx=1){const p=lire(f);for(const[i,j]of p.c)v.set(x+(sx<0?p.l-1-i:i)-(p.l>>1),y+j-(p.h>>1),1)}
+/* ---------- Affichage d'une grille sur un canvas ---------- */
+const coul=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+class Ecran{
+ constructor(id,v,apres,peint){this.c=$(id);this.v=v;this.neuf=true;let mode=null,ox,oy;
+  const xy=e=>{const r=this.c.getBoundingClientRect();return[Math.floor((e.clientX-r.left-1)/(r.width-2)*v.L),Math.floor((e.clientY-r.top-1)/(r.height-2)*v.H)]};
+  const trait=(x0,y0,x1,y1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1);for(let k=0;k<=n;k++){const x=Math.round(x0+(x1-x0)*k/n),y=Math.round(y0+(y1-y0)*k/n);if(x>=0&&y>=0&&x<v.L&&y<v.H){v.set(x,y,mode);v.old[v.i(x,y)]=mode}}};
+  this.c.onpointerdown=e=>{const[x,y]=xy(e);if(x<0||y<0||x>=v.L||y>=v.H)return;if(peint&&peint(x,y)){apres();return}mode=v.get(x,y)?0:1;ox=x;oy=y;trait(x,y,x,y);this.c.setPointerCapture(e.pointerId);apres()};
+  this.c.onpointermove=e=>{if(mode===null)return;const[x,y]=xy(e);if(x===ox&&y===oy)return;trait(ox,oy,x,y);ox=x;oy=y;apres()};
+  this.c.onpointerup=this.c.onpointercancel=()=>mode=null}
+ trace(){const{c,v}=this,l=c.clientWidth;if(!l)return;const d=Math.min(2,devicePixelRatio||1),s=Math.max(1,Math.round(l*d/v.L));if(c.width!==s*v.L){c.width=s*v.L;c.height=s*v.H}const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+  if(s>5){g.strokeStyle=coul('--line');g.globalAlpha=.45;g.lineWidth=1;g.beginPath();for(let x=1;x<v.L;x++){g.moveTo(x*s+.5,0);g.lineTo(x*s+.5,c.height)}for(let y=1;y<v.H;y++){g.moveTo(0,y*s+.5);g.lineTo(c.width,y*s+.5)}g.stroke();g.globalAlpha=1}
+  const A=coul('--accent'),t=s>5?1:0;for(let y=0;y<v.H;y++)for(let x=0;x<v.L;x++){const i=v.i(x,y);if(v.a[i]){g.fillStyle=this.neuf&&v.gen&&!v.old[i]?'#e08a1e':A;g.fillRect(x*s+t,y*s+t,s-t,s-t)}}}
+}
+/* ---------- 1. Expérimenter ---------- */
+const V=new Vie(80,48,30);let run=null,init=null,fig=null,hist=[],msg='';
+const E1=new Ecran('#g1',V,()=>{init=null;hist=[];V.gen=0;maj1()},(x,y)=>{if(!fig)return false;pose(V,FIG[fig][1],x,y);msg=`${FIG[fig][0]}. ${FIG[fig][2]}`;return true});
+function maj1(){E1.trace();const n=V.vis();$('#gen').textContent=V.gen.toLocaleString('fr-FR');$('#viv').textContent=n;if(hist.length<=V.gen)hist.push(n);courbe();
+ $('#m1').textContent=run?(n?'La règle s’applique à toutes les cases en même temps.':'Plus aucune cellule à l’écran.'):msg||(n?'Prêt. Appuyez sur Lecture.':'La grille est vide. Cliquez, ou faites glisser pour dessiner.')}
+function courbe(){const c=$('#pop'),l=c.clientWidth,h=130,d=devicePixelRatio||1;if(!l)return;c.width=l*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);const n=hist.length,m=Math.max(10,...hist.slice(-3000)),f=hist.slice(-3000);g.font='11px IBM Plex Mono,monospace';g.fillStyle=coul('--muted');g.fillText(m+' cellules',6,13);g.textAlign='right';g.fillText('génération '+(n?n-1:0),l-6,h-5);if(f.length<2)return;g.strokeStyle=coul('--accent');g.lineWidth=1.6;g.beginPath();f.forEach((v,i)=>{const x=i/(f.length-1)*(l-12)+6,y=h-18-v/m*(h-36);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+function etape1(){if(!init)init=V.a.slice();V.pas();msg=''}
+function stop1(){clearTimeout(run);run=null;$('#play1').textContent='▶ Lecture'}
+function boucle1(){const s=+$('#sp').value;etape1();maj1();if(!V.pop()){stop1();msg='Tout le monde a disparu. Retour au départ ?';maj1();return}run=setTimeout(boucle1,1000/s)}
+$('#play1').onclick=()=>{if(run){stop1();maj1()}else if(!V.pop())toast('Dessinez d’abord quelques cellules.');else{msg='';$('#play1').textContent='⏸ Pause';run=1;boucle1()}};
+$('#step1').onclick=()=>{stop1();etape1();maj1()};
+$('#back1').onclick=()=>{stop1();if(init){V.a.set(init);V.old.set(init);V.gen=0;hist=[];init=null;msg='Retour au dessin de départ.'}maj1()};
+$('#clr1').onclick=()=>{stop1();V.vide();init=null;hist=[];msg='';maj1()};
+function hasard(v,p,r){for(let y=0;y<v.H;y++)for(let x=0;x<v.L;x++)if(!r||Math.hypot(x-v.L/2,y-v.H/2)<r)v.set(x,y,Math.random()<p?1:0);v.old.set(v.a)}
+$('#rnd1').onclick=()=>{stop1();V.vide();hasard(V,.3);init=null;hist=[];msg='Une soupe au hasard : 30 % de cellules vivantes. Que va-t-il en rester ?';maj1()};
+$('#sp').oninput=()=>$('#spV').textContent=$('#sp').value+' générations par seconde';$('#sp').oninput();
+$('#neuf').onchange=e=>{E1.neuf=e.target.checked;maj1()};$('#tore').onchange=e=>{V.tore=e.target.checked;const t=V.a.slice();V.a.fill(0);for(let y=0;y<V.H;y++)for(let x=0;x<V.L;x++)V.a[V.i(x,y)]=t[V.i(x,y)];maj1()};
+const mini=s=>{const p=lire(s);return`<svg viewBox="0 0 ${p.l} ${p.h}">${p.c.map(([x,y])=>`<rect x="${x+.06}" y="${y+.06}" width=".88" height=".88"/>`).join('')}</svg>`};
+$('#pal').innerHTML=GR.map(([t,l])=>`<h4>${t}</h4>`+l.map(k=>`<button type="button" data-f="${k}" aria-pressed="false">${mini(FIG[k][1])}${FIG[k][0]}</button>`).join('')).join('');
+function choix(k){fig=fig===k?null:k;$('#pal').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fig));if(fig)msg=`${FIG[k][0]} : cliquez sur la grille pour la poser. ${FIG[k][2]}`;else msg='';if(!run)maj1()}
+$('#pal').querySelectorAll('button').forEach(b=>b.onclick=()=>choix(b.dataset.f));
+/* ---------- 2. La règle : prédire ---------- */
+let R=null,nEx=0,nOk=0;
+const voisR=(a,i)=>{const x=i%7,y=i/7|0;let n=0;for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++)if((dx||dy)&&x+dx>=0&&x+dx<7&&y+dy>=0&&y+dy<7)n+=a[(y+dy)*7+x+dx];return n};
+const FACILES=['OOO','OO/OO','OO/O.','.O./..O/OOO','OOO/.O.','O.O/.O.','OOOO','OO/OO/O.'];
+function nouvel(){const a=new Array(49).fill(0);if(nEx<FACILES.length)for(const[x,y]of lire(FACILES[nEx]).c)a[(y+2)*7+x+2]=1;else{for(let y=1;y<6;y++)for(let x=1;x<6;x++)a[y*7+x]=Math.random()<.36?1:0}if(!a.some(x=>x))a[24]=a[25]=a[23]=1;
+ const s=a.map((v,i)=>{const n=voisR(a,i);return n===3||v&&n===2?1:0});nEx++;R={a,s,r:new Array(49).fill(0),fini:false,essai:0};$('#eM').textContent='Cliquez, à droite, les cases qui seront vivantes. Comptez les voisines de chaque case, y compris des cases mortes : des naissances sont possibles.';$('#eM').className='infob';$('#eT').textContent=nEx;dessEx()}
+function dessEx(){const nb=$('#eNb').getAttribute('aria-pressed')==='true';
+ $('#eA').innerHTML=R.a.map((v,i)=>`<span class="${v?'v':''}" data-i="${i}">${nb&&(voisR(R.a,i)||v)?voisR(R.a,i):''}</span>`).join('');
+ $('#eB').innerHTML=R.r.map((v,i)=>`<button type="button" class="${v?'v':''}${R.verif?(v!==R.s[i]?' ko':v?' okk':''):''}" data-i="${i}" aria-label="Ligne ${(i/7|0)+1}, colonne ${i%7+1}" aria-pressed="${!!v}"></button>`).join('');
+ const vois=i=>{$('#eA').querySelectorAll('.n').forEach(x=>x.classList.remove('n'));if(i>=0)$('#eA').children[i].classList.add('n')};
+ $('#eB').querySelectorAll('button').forEach(b=>{const i=+b.dataset.i;b.onclick=()=>{R.verif=false;R.r[i]^=1;dessEx();$('#eB').children[i].focus({preventScroll:true});vois(i)};b.onpointerenter=()=>vois(i)})}
+$('#eOk').onclick=()=>{R.verif=true;R.essai++;const k=R.r.filter((v,i)=>v!==R.s[i]).length;if(!k&&!R.fini){R.fini=true;if(R.essai===1)nOk++;$('#eS').textContent=nOk}$('#eM').className='infob '+(k?'bad0':'win0');$('#eM').textContent=k?`${k} case${k>1?'s':''} à revoir, entourée${k>1?'s':''} en rouge. Comptez encore les voisines.`:'Exact ! Vous venez de faire le travail d’un ordinateur, sur 49 cases.';dessEx()};
+$('#eNb').onclick=()=>{const b=$('#eNb');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');dessEx()};$('#eNew').onclick=nouvel;
+/* ---------- 3. Défis ---------- */
+const D=new Vie(26,18,60);let iD=0,dRun=null,dInit=null,fait=[];try{fait=JSON.parse(localStorage.getItem('snt-vie')||'[]')}catch(e){/* stockage indisponible */}
+const forme=v=>{let x0=1e9,y0=1e9;const p=[];for(let y=0;y<v.h;y++)for(let x=0;x<v.w;x++)if(v.a[y*v.w+x]){p.push([x,y]);x0=Math.min(x0,x);y0=Math.min(y0,y)}return{f:p.map(([x,y])=>(x-x0)+','+(y-y0)).join(' '),x0,y0,n:p.length}};
+/* verdict(defi, départ) : simule et renvoie [réussi, message, générations à montrer] */
+function juge(k,v){const c=new Vie(v.L,v.H,v.M);c.a.set(v.a);const d=DEF[k],F=[forme(c)],n0=F[0].n;if(!n0)return[false,'La grille est vide.',0];if(d.max&&n0>d.max)return[false,`Vous avez posé ${n0} cellules. Maximum : ${d.max}.`,0];if(d.pile&&n0!==d.pile)return[false,`Il faut exactement ${d.pile} cellules. Vous en avez posé ${n0}.`,0];
+ for(let t=0;t<d.T;t++){c.pas();F.push(forme(c))}return d.but(F)}
+const DEF=[
+ {t:'L’immortelle',x:'Dessinez une figure de 6 cellules au maximum qui ne change plus jamais.',max:6,T:3,h:'Chaque cellule vivante doit avoir 2 ou 3 voisines, et aucune case morte ne doit en avoir 3. Essayez un carré.',sol:'OO/OO',but:F=>F[1].n===0?[false,'Tout le monde est mort d’isolement.',1]:F[1].f===F[0].f&&F[1].x0===F[0].x0&&F[1].y0===F[0].y0?[true,'Cette figure est stable : elle restera là pour toujours.',3]:[false,'La figure a changé dès la première génération.',2]},
+ {t:'Elle clignote',x:'Trois cellules seulement, et la figure doit revenir exactement à son départ après 2 générations, en ayant changé entre les deux.',pile:3,T:2,h:'Trois cellules alignées : que deviennent celles des bouts ?',sol:'OOO',but:F=>F[2].n&&F[2].f===F[0].f&&F[2].x0===F[0].x0&&F[2].y0===F[0].y0&&F[1].f!==F[0].f?[true,'C’est un oscillateur de période 2.',6]:[false,F[2].n===0?'Tout a disparu.':'La figure ne revient pas à son départ.',3]},
+ {t:'Le compte à rebours',x:'Posez au maximum 8 cellules. Toutes doivent avoir disparu, mais pas avant la génération 4.',max:8,T:60,h:'Une ligne en diagonale perd ses deux extrémités à chaque génération.',sol:'O....../.O...../..O..../...O.../....O../.....O./......O',but:F=>{const t=F.findIndex(f=>!f.n);return t<0?[false,'Il reste des survivantes après 60 générations.',20]:t<4?[false,`Tout a disparu dès la génération ${t}. Il faut tenir plus longtemps.`,t]:[true,`Dernière disparition à la génération ${t}.`,t]}},
+ {t:'La voyageuse',x:'Avec 5 cellules, créez une figure qui se déplace : elle doit retrouver sa forme, mais ailleurs.',pile:5,T:12,h:'Elle tient dans un carré de 3 × 3 : trois cellules en bas, une à droite au-dessus, une en haut au milieu.',sol:'.O./..O/OOO',but:F=>{for(let t=1;t<=12;t++)if(F[t].n&&F[t].f===F[0].f&&(F[t].x0!==F[0].x0||F[t].y0!==F[0].y0))return[true,`La figure retrouve sa forme toutes les ${t} générations, en s’étant déplacée. C’est un planeur !`,32];return[false,'La figure ne se déplace pas.',12]}},
+ {t:'L’explosion',x:'Avec 5 cellules au maximum, atteignez plus de 60 cellules vivantes avant la génération 120.',max:5,T:120,h:'Les 5 cellules se touchent et tiennent dans un carré de 3 × 3. Partez d’une croix, puis déplacez une seule branche d’un cran.',sol:'.OO/OO./.O.',but:F=>{const m=Math.max(...F.map(f=>f.n)),t=F.findIndex(f=>f.n>60);return t>0?[true,`Le cap des 60 est passé à la génération ${t}. Maximum observé : ${m} cellules.`,120]:[false,`Maximum atteint : ${m} cellules.`,Math.min(60,F.findIndex((f,i)=>i>1&&f.f===F[i-1].f)+5||60)]}},
+ {t:'★ Collision parfaite',x:'Posez exactement 10 cellules, par exemple deux planeurs qui se foncent dessus. La figure doit vivre au moins 10 générations, puis disparaître entièrement.',pile:10,T:200,h:'Deux planeurs face à face : l’un va en bas à droite, l’autre, son image retournée, en haut à gauche. Décalez-les d’une case et recommencez.',sol:'@',but:F=>{const t=F.findIndex(f=>!f.n);return t<0?[false,`Il reste ${F[200].n} cellules après 200 générations. Décalez l’un des planeurs.`,60]:t<10?[false,`Disparition trop rapide, à la génération ${t}.`,t]:[true,`Plus rien à la génération ${t} : les deux planeurs se sont annulés.`,t]}}];
+const E3=new Ecran('#g3',D,()=>{stop3();dInit=null;D.gen=0;E3.trace();$('#dM').className='infob';$('#dM').textContent=`${D.pop()} cellule${D.pop()>1?'s':''} posée${D.pop()>1?'s':''}.`});
+function stop3(){clearTimeout(dRun);dRun=null}
+function ret3(){stop3();if(dInit){D.a.set(dInit);D.old.set(dInit);D.gen=0}dInit=null;E3.trace()}
+function defi(i){iD=i;stop3();D.vide();dInit=null;$('#dT').textContent=`Défi ${i+1} : ${DEF[i].t}`;$('#dX').textContent=DEF[i].x;$('#dM').className='infob';$('#dM').textContent='Dessinez votre figure, puis lancez.';E3.trace();listeD()}
+function listeD(){$('#dL').innerHTML=DEF.map((d,i)=>`<button type="button" class="btn${fait.includes(i)?' done':''}" aria-pressed="${i===iD}" data-i="${i}">${fait.includes(i)?'✓':i+1+'.'} ${d.t}</button>`).join('');$('#dL').querySelectorAll('button').forEach(b=>b.onclick=()=>defi(+b.dataset.i))}
+$('#dGo').onclick=()=>{ret3();const[ok,m,n]=juge(iD,D);dInit=D.a.slice();$('#dM').className='infob';if(n)$('#dM').textContent='Simulation en cours…';let t=0;const fin=()=>{$('#dM').className='infob '+(ok?'win0':'bad0');$('#dM').textContent=(ok?'Réussi ! ':'Pas encore. ')+m;if(ok&&!fait.includes(iD)){fait.push(iD);try{localStorage.setItem('snt-vie',JSON.stringify(fait))}catch(e){/* stockage indisponible */}listeD()}dRun=null};
+ const go=()=>{if(t>=n)return fin();D.pas();t++;E3.trace();dRun=setTimeout(go,n>40?45:n>12?110:280)};go()};
+$('#dBack').onclick=()=>{ret3();$('#dM').className='infob';$('#dM').textContent='Voici votre dessin de départ.'};$('#dClr').onclick=()=>defi(iD);$('#dH').onclick=()=>{$('#dM').className='infob';$('#dM').textContent='💡 '+DEF[iD].h};
+function solution(k){D.vide();if(DEF[k].sol!=='@')pose(D,DEF[k].sol,13,9);else{for(const[x,y]of lire('.O./..O/OOO').c){D.set(7+x,4+y,1);D.set(SOLC[0]-x,SOLC[1]-y,1)}}D.old.set(D.a)}
+const SOLC=[17,13];
+$('#dS').onclick=()=>{stop3();solution(iD);dInit=null;D.gen=0;E3.trace();$('#dM').className='infob';$('#dM').textContent='Une solution possible. Lancez-la pour la voir vivre.'};
+/* ---------- 4. Autres règles ---------- */
+const M=new Vie(100,60,1);M.tore=true;let r4=null;const E4=new Ecran('#g4',M,()=>{E4.trace()});
+const MON=[['Jeu de la vie','3','23','Un équilibre rare entre le calme et l’explosion.','h'],['HighLife','36','23','Presque la même règle, mais une figure y sait se recopier toute seule.','h'],['Graines','2','','Personne ne survit, et pourtant tout explose.','c'],['Jour et nuit','3678','34678','Échangez les vivantes et les mortes : la règle reste la même.','h'],['Labyrinthe','3','12345','Des couloirs se creusent, puis se figent.','c'],['Corail','3','45678','Une croissance lente et pleine.','c'],['Cristal','1','012345678','Une seule graine suffit, et rien ne meurt.','1']];
+function regle(b,s,m){M.N.fill(0);M.S.fill(0);for(const c of b)M.N[+c]=1;for(const c of s)M.S[+c]=1;if(m)$('#m4').textContent=m;dessBS()}
+function dessBS(){const t=(a)=>[...a].map((v,i)=>v?i:'').join('');$('#bsT').textContent=`B${t(M.N)}/S${t(M.S)}`;
+ $('#bs').innerHTML='<span class="l">Voisines</span>'+[0,1,2,3,4,5,6,7,8].map(i=>`<span>${i}</span>`).join('')+['N','S'].map(k=>`<span class="l">${k==='N'?'Naître':'Survivre'}</span>`+[...M[k]].map((v,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-pressed="${!!v}" aria-label="${k==='N'?'Naissance':'Survie'} avec ${i}">${v?'✓':'·'}</button>`).join('')).join('');
+ $('#bs').querySelectorAll('button').forEach(b=>b.onclick=()=>{M[b.dataset.k][+b.dataset.i]^=1;dessBS();$('#m4').textContent=b.dataset.k==='N'&&b.dataset.i==='0'&&M.N[0]?'Naissance avec 0 voisine : tout l’écran va clignoter !':'Règle modifiée. Que change-t-elle ?'})}
+function seme(k){M.vide();if(k==='1')M.set(50,30,1);else hasard(M,k==='c'?.35:.3,k==='c'?6:0);E4.trace()}
+$('#mond').innerHTML=MON.map((m,i)=>`<button type="button" class="btn" data-i="${i}">${m[0]} <span class="small">B${m[1]}/S${m[2]}</span></button>`).join('');
+$('#mond').querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=MON[+b.dataset.i];regle(m[1],m[2],`${m[0]}. ${m[3]}`);seme(m[4]);if(!r4)lec4()});
+function stop4(){clearTimeout(r4);r4=null;$('#play4').textContent='▶ Lecture'}
+function lec4(){$('#play4').textContent='⏸ Pause';const f=()=>{M.pas();E4.trace();r4=setTimeout(f,80)};r4=setTimeout(f,80)}
+$('#play4').onclick=()=>r4?stop4():lec4();$('#step4').onclick=()=>{stop4();M.pas();E4.trace()};$('#rnd4').onclick=()=>seme('h');$('#cen4').onclick=()=>seme('c');$('#clr4').onclick=()=>{stop4();M.vide();E4.trace()};
+/* ---------- Textes ---------- */
+const PY=`def voisines(grille, l, c):
+    """Nombre de cellules vivantes autour de la case (l, c)."""
+    total = 0
+    for i in range(l - 1, l + 2):
+        for j in range(c - 1, c + 2):
+            dedans = 0 <= i < len(grille) and 0 <= j < len(grille[0])
+            if dedans and (i, j) != (l, c):
+                total = total + grille[i][j]
+    return total
+
+def generation_suivante(grille):
+    nouvelle = []
+    for l in range(len(grille)):
+        ligne = []
+        for c in range(len(grille[0])):
+            n = voisines(grille, l, c)
+            if n == 3 or (n == 2 and grille[l][c] == 1):
+                ligne.append(1)
+            else:
+                ligne.append(0)
+        nouvelle.append(ligne)
+    return nouvelle
+
+grille = [[0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0],
+          [0, 1, 1, 1, 0],
+          [0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0]]
+for etape in range(3):
+    for ligne in grille:
+        print("".join("#" if x == 1 else "." for x in ligne))
+    print()
+    grille = generation_suivante(grille)
+`;
+$('#py').textContent=PY;$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(PY);toast('Programme copié.')}catch(e){toast('Copie impossible : sélectionnez le texte à la main.')}};
+const CONSIGNES=`<p class="small">Niveau découverte · 30 à 45 min · seul ou à deux</p><div class="goal"><b>Objectif.</b> Comprendre comment une règle très simple, répétée, crée des comportements surprenants.</div><ol style="padding-left:20px"><li>Onglet <b>Expérimenter</b> : dessinez 3 cellules côte à côte, puis « Une étape » plusieurs fois. Que se passe-t-il ?</li><li>Posez un <b>planeur</b>. Dans quelle direction part-il ? Mettez-en plusieurs.</li><li>Onglet <b>La règle</b> : réussissez 3 exercices sans afficher les nombres.</li><li>Revenez au premier onglet, effacez, posez un <b>R-pentomino</b> et poussez la vitesse. Quand la courbe se calme-t-elle ?</li><li>Posez le <b>canon de Gosper</b>, à gauche de la grille. Comptez les planeurs après 120 générations.</li><li>Onglet <b>Défis</b> : réussissez les défis 1 à 4.</li></ol><div class="panel"><b>Question</b><p>On relance exactement le même dessin. Le résultat peut-il être différent ?</p><details><summary>Voir une réponse</summary><p>Non. La règle ne contient aucun hasard. L’évolution semble imprévisible, mais elle est toujours la même.</p></details></div><div class="plus"><b>★ Pour les motivés</b><p style="margin-bottom:0">Copiez le programme Python du Cours et remplacez la grille pour faire avancer un planeur.</p><details><summary>Un indice</summary><p>Agrandissez la grille à 8 × 8 : sinon le planeur heurte le bord et se transforme en bloc.</p></details></div>`;
+const AIDE=`<p><b>Dessiner</b> : cliquez ou faites glisser. Si vous partez d’une cellule vivante, vous gommez.</p><p><b>Poser une figure</b> : choisissez-la, puis cliquez sur la grille. Cliquez encore sur son nom pour revenir au dessin.</p><p><b>Couleurs</b> : orange pour une cellule qui vient de naître, bleu pour une plus ancienne.</p><p><b>Bords</b> : la grille continue hors de l’écran. Les figures qui s’éloignent beaucoup sont effacées : la fin d’un très long calcul peut donc différer un peu du vrai plan infini.</p><p><b>Retour au départ</b> : retrouve votre dessin avant la lecture.</p><p class="small">Tout le calcul se fait dans votre navigateur. Seuls les défis réussis sont gardés, sur cet appareil.</p>`;
+const QUIZ=[
+ {q:'Une case morte a exactement 3 voisines vivantes. Que se passe-t-il ?',a:['Elle reste morte','Elle devient vivante','Cela dépend du hasard'],ok:1,e:'C’est une naissance, et il n’y a jamais de hasard.'},
+ {q:'Une cellule vivante a 5 voisines vivantes. Que devient-elle ?',a:['Elle meurt','Elle survit','Elle se déplace'],ok:0,e:'À partir de 4 voisines, elle étouffe.'},
+ {q:'Combien de voisines a une case, loin des bords ?',a:['4','6','8'],ok:2,e:'On compte aussi les diagonales.'},
+ {q:'Le planeur « se déplace ». Que se passe-t-il en réalité ?',a:['Des cellules glissent d’une case à l’autre','Des cellules naissent devant et meurent derrière','La grille tourne'],ok:1,e:'Aucune cellule ne bouge. C’est la forme qui avance, comme une ola dans un stade.'},
+ {q:'Dans le programme, pourquoi fabriquer une nouvelle grille ?',a:['Pour gagner de la place','Pour que tous les calculs utilisent l’ancienne génération','Pour changer les couleurs'],ok:1,e:'Toutes les cases changent en même temps. Il ne faut donc pas modifier la grille que l’on est en train de lire.'},
+ {q:'Un oscillateur de période 3 est à la génération 0. Quand retrouve-t-il sa forme ?',a:['Générations 3, 6, 9…','Génération 3 seulement','Générations 2, 4, 6…'],ok:0,e:'Il répète sans fin le même cycle de 3 générations.'},
+ {q:'Qu’appelle-t-on l’émergence ?',a:['Une erreur de programme','Un comportement d’ensemble qui n’est pas écrit dans les règles de détail','La disparition de toutes les cellules'],ok:1,e:'La règle ne parle pas de planeur, et pourtant il apparaît.'},
+ {q:'Pourquoi peut-on construire un ordinateur dans le jeu de la vie ?',a:['Parce que la grille est un écran','Parce que des flux de planeurs peuvent jouer le rôle de bits et de portes logiques','Parce que Conway était informaticien'],ok:1,e:'Des collisions réglées réalisent ET, OU et NON, qui suffisent à tout calculer.',s:1}];
+function onShow(v){if(v!=='libre')stop1();if(v!=='mondes')stop4();if(v!=='defis')stop3();if(v==='libre')maj1();if(v==='defis')E3.trace();if(v==='mondes'){if(!M.pop())seme('h');E4.trace()}}
+function onResize(){if(view==='libre')maj1();if(view==='defis')E3.trace();if(view==='mondes')E4.trace()}
+addEventListener('resize',onResize);new MutationObserver(onResize).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+pose(V,FIG.canon[1],24,10);pose(V,FIG.pulsar[1],60,34);msg='Un canon à planeurs et un pulsar vous attendent. Appuyez sur Lecture.';nouvel();regle('3','23','Le vrai jeu de la vie. Essayez un autre monde, ou changez une seule case de la règle.');defi(0);
+
+/* ---------- Navigation, activité, quiz et aide ---------- */
+const HINT={"libre": "Dessinez des cellules sur la grille ou posez une figure, puis appuyez sur Lecture.", "regle": "Jouez le rôle de l’ordinateur : quelles cellules vivront à la génération suivante ?", "defis": "Peu de cellules, un but précis. À vous de trouver le bon départ.", "mondes": "Et si l’on changeait la règle ? Inventez votre propre monde."};
+let view='',actTab='cons',seulEss=false;
+function show(v){const avant=view;view=v;const c=v==='course';$('#work').hidden=c;$('#course').hidden=!c;
+ for(const k in HINT)$('#v_'+k).hidden=k!==v;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#bCourse').setAttribute('aria-pressed',c);
+ if(c)$('#course').scrollTop=0;else{$('#hint').textContent=HINT[v];$('#scroller').scrollTop=0}
+ if(typeof onShow==='function')onShow(v,avant)}
+const PREM=Object.keys(HINT)[0];
+document.querySelectorAll('.seg [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('#bCourse').onclick=()=>show(view==='course'?PREM:'course');
+document.querySelectorAll('[data-go-v]').forEach(b=>b.onclick=()=>show(b.dataset.goV));
+function renderAct(){
+ const a=$('#act'),tab=(id,l)=>`<button type="button" role="tab" aria-selected="${actTab===id}" data-t="${id}">${l}</button>`;
+ const body=actTab==='cons'?CONSIGNES+'<button type="button" class="btn pri" data-go="quiz">Passer au quiz →</button>':actTab==='aide'?AIDE:
+  `<label class="chk"><input type="checkbox" id="ess" ${seulEss?'checked':''}><span>Seulement l’essentiel (sans les questions ★)</span></label>`+QUIZ.map((x,i)=>x.s&&seulEss?'':`<div class="q" id="q${i}"><p><b>${i+1}.</b> ${x.s?'<span title="Pour aller plus loin" style="color:var(--plus)">★</span> ':''}${x.q}</p>${x.a.map((r,j)=>`<label><input type="radio" name="q${i}" value="${j}">${r}</label>`).join('')}<div class="expl" hidden></div></div>`).join('')+'<div class="toolbar"><button type="button" class="btn pri" id="check">Corriger</button><button type="button" class="btn" id="redo">Recommencer</button></div><p id="score" role="status"></p>';
+ a.innerHTML=`<div class="head"><b>Activité guidée</b><button type="button" class="btn" id="closeAct">Fermer</button></div><div class="tabs" role="tablist">${tab('cons','Consignes')}${tab('quiz','Quiz')}${tab('aide','Aide')}</div><div class="body">${body}</div>`;
+ a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{actTab=b.dataset.t;renderAct()});
+ a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actTab=b.dataset.go;renderAct()});
+ $('#closeAct').onclick=()=>toggleAct(false);
+ if(actTab==='quiz'){
+  $('#ess').onchange=e=>{seulEss=e.target.checked;renderAct()};
+  $('#check').onclick=()=>{let n=0,ans=0,tot=0;QUIZ.forEach((x,i)=>{const box=$('#q'+i);if(!box)return;tot++;const v=box.querySelector('input:checked'),ex=box.querySelector('.expl');box.querySelectorAll('label').forEach(l=>l.className='');if(!v){ex.hidden=true;return}ans++;const good=+v.value===x.ok;if(good)n++;v.parentElement.className=good?'good':'bad';ex.hidden=false;ex.textContent=(good?'Exact. ':'Pas tout à fait. ')+x.e});$('#score').textContent=`Score : ${n} / ${tot}`+(ans<tot?` (${tot-ans} question(s) sans réponse).`:n===tot?' : bravo !':'')};
+  $('#redo').onclick=renderAct;
+ }
+}
+function toggleAct(open){const a=$('#act');a.hidden=!open;$('#bAct').setAttribute('aria-pressed',open?'true':'false');if(open){if($('#work').hidden)show(PREM);renderAct()}if(typeof onResize==='function')onResize()}
+$('#bAct').onclick=()=>{if($('#act').hidden||$('#work').hidden){actTab='cons';toggleAct(true)}else toggleAct(false)};
+$('#bHelp').onclick=()=>{actTab='aide';toggleAct(true)};
+function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>x.hidden=true,2400)}
+(function(){
+ const bT=$('#bThemeC'),cur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+ function sync(){const d=cur()==='dark';bT.setAttribute('aria-pressed',d?'true':'false');bT.title=d?'Passer en thème clair':'Passer en thème sombre';bT.setAttribute('aria-label',bT.title)}
+ bT.onclick=()=>{const t=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('sii-theme',t)}catch(e){/* stockage indisponible */}sync()};
+ window.addEventListener('storage',e=>{if(e.key==='sii-theme'&&e.newValue){document.documentElement.setAttribute('data-theme',e.newValue);sync()}});sync();
+})();
+
+show(HINT[location.hash.slice(1)]?location.hash.slice(1):location.hash==='#cours'?'course':PREM);
+</script>
+</body></html>

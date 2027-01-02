@@ -565,6 +565,16 @@
      "type": "Atelier",
      "repere": "Bonus",
      "action": "Commencer"
+    },
+    {
+     "t": "Jeu de la vie",
+     "u": "jeu_de_la_vie.html",
+     "d": "Trois lignes de règles, et des figures qui voyagent, clignotent ou explosent. À dessiner, à prédire, à programmer.",
+     "motif": "planeur",
+     "icone": "👾",
+     "type": "Atelier",
+     "repere": "Bonus",
+     "action": "Commencer"
     }
    ],
    "court": "S’entraîner"

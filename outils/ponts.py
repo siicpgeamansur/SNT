@@ -18,6 +18,7 @@ P=json.loads(lire('outils/ponts.json'));noms={};cat=json.loads(lire('catalogue.j
 for r in cat['rubriques']:
     for p in r['pages']: noms.setdefault(p['u'],p['t'])
 themes={}
+apres={p['u'] for r in cat['rubriques'] if r['id']=='apres' for p in r['pages']}      # ces pages ne sont pas dans « Culture »
 def chapitre(c):
     t,i=c.split('#');f=f'activite_snt_{t}.html'
     if f not in themes: themes[f]=dict(re.findall(r"COURSE\.push\(\{ id: '(\w+)', t: '([^']*)'",lire(f)))
@@ -43,7 +44,7 @@ for(const s of COURSE)if(P[s.id])s.h+='<div class="pont-c"><p><b>🔭 Pour voir 
 const ouvre=()=>{const m=/^#cours-(\\w+)$/.exec(location.hash);if(m&&COURSE.some(s=>s.id===m[1]))openCourse(m[1])};addEventListener('hashchange',ouvre);ouvre()})()</script>'''
 TP='''<style>.pont-t{margin:14px 0;padding:11px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}.pont-t p{margin:0 0 4px}.pont-t ul{margin:0;padding-left:20px}.pont-t li{margin:3px 0}</style>
 <script>(function(){const P=__P__,z=document.querySelector('#tp>div');if(!z)return;
-const pose=()=>{const o=document.querySelector('#seg [aria-selected="true"]');if(!o||o.textContent!=='Bilan'||z.querySelector('.pont-t'))return;const r=z.querySelector('.fb.ok')||z.querySelector('.pbar');if(!r)return;const d=document.createElement('div');d.className='pont-t noprint';d.innerHTML='<p><b>🔭 Pour aller plus loin, en culture scientifique</b></p><ul>'+P.map(l=>'<li><a href="'+l[0]+'" target="_blank" rel="noopener">'+l[1]+'</a> : '+l[2]+'.</li>').join('')+'</ul>';r.after(d)};
+const pose=()=>{const o=document.querySelector('#seg [aria-selected="true"]');if(!o||o.textContent!=='Bilan'||z.querySelector('.pont-t'))return;const r=z.querySelector('.fb.ok')||z.querySelector('.pbar');if(!r)return;const d=document.createElement('div');d.className='pont-t noprint';d.innerHTML='<p><b>🔭 __T__</b></p><ul>'+P.map(l=>'<li><a href="'+l[0]+'" target="_blank" rel="noopener">'+l[1]+'</a> : '+l[2]+'.</li>').join('')+'</ul>';r.after(d)};
 new MutationObserver(pose).observe(z,{childList:true});pose()})()</script>'''
 PLUS=P.pop('_tp',{})
 retour={};vers={}
@@ -66,5 +67,5 @@ for t,L in vers.items():            # au plus trois pages par TP, les plus liée
     o=[]
     for g in sorted(choix,key=lambda g:-pages.count(g))[:3]:
         u,_,h=choix[g][0].partition('#');o.append([u+'.html'+('#'+h if h else ''),nb(noms[u+'.html']),nb(choix[g][1])])
-    injecte(t+'.html',TP.replace('__P__',js(o)))
+    injecte(t+'.html',TP.replace('__T__','Pour aller plus loin' if any(x[0].split('#')[0] in apres for x in o) else 'Pour aller plus loin, en culture scientifique').replace('__P__',js(o)))
 print(f'ponts.py : {sum(map(len,P.values()))} ponts, {len(P)} pages Culture, {len(retour)} pages de thème, {len(vers)} TP')

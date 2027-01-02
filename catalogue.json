@@ -543,7 +543,7 @@
    "id": "culture",
    "titre": "Culture scientifique",
    "couleur": "#AD5B00",
-   "desc": "Pour le plaisir de comprendre : codes, jeux, sons, drones et ponts, dès la seconde.",
+   "desc": "Pour le plaisir de comprendre : codes, jeux, sons, drones, ponts et œuvres d’art, dès la seconde.",
    "court": "Culture",
    "pages": [
     {
@@ -627,26 +627,6 @@
      "action": "Enquêter"
     },
     {
-     "t": "La prépa, c’est quoi ?",
-     "u": "la_prepa_cest_quoi.html",
-     "d": "Les filières, une semaine type, les idées reçues et les métiers. Un test pour trouver des pistes et la carte de France des prépas.",
-     "motif": "toque",
-     "icone": "🎓",
-     "type": "Orientation",
-     "repere": "Dès la seconde",
-     "action": "Découvrir"
-    },
-    {
-     "t": "De la seconde à l’ingénieur",
-     "u": "de_la_seconde_a_l_ingenieur.html",
-     "d": "Un même drone expliqué en seconde, en PCSI puis en PSI*. Montez les marches, puis concevez le vôtre.",
-     "motif": "marches",
-     "icone": "🪜",
-     "type": "Atelier",
-     "repere": "Dès la seconde",
-     "action": "Monter"
-    },
-    {
      "t": "L’art et le code",
      "u": "art_et_code.html",
      "d": "Dessiner avec des règles, du hasard et des points, à la manière de Vera Molnár, Morellet, LeWitt et Seurat.",
@@ -665,6 +645,35 @@
      "type": "Atelier",
      "repere": "Dès la seconde",
      "action": "Créer"
+    }
+   ]
+  },
+  {
+   "id": "apres",
+   "titre": "Après la seconde",
+   "couleur": "#4E7A1F",
+   "desc": "Découvrir la prépa et le métier d’ingénieur, pour préparer la suite sans se presser.",
+   "court": "Après la seconde",
+   "pages": [
+    {
+     "t": "La prépa, c’est quoi ?",
+     "u": "la_prepa_cest_quoi.html",
+     "d": "Les filières, une semaine type, les idées reçues et les métiers. Un test pour trouver des pistes et la carte de France des prépas.",
+     "motif": "toque",
+     "icone": "🎓",
+     "type": "Orientation",
+     "repere": "Dès la seconde",
+     "action": "Découvrir"
+    },
+    {
+     "t": "De la seconde à l’ingénieur",
+     "u": "de_la_seconde_a_l_ingenieur.html",
+     "d": "Un même drone expliqué en seconde, en PCSI puis en PSI*. Montez les marches, puis concevez le vôtre.",
+     "motif": "marches",
+     "icone": "🪜",
+     "type": "Atelier",
+     "repere": "Dès la seconde",
+     "action": "Monter"
     }
    ]
   },

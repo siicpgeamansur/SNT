@@ -789,7 +789,7 @@ const Player=(()=>{
  function load(){playing=false;pos=0;if(ok3d){build();for(const m of parseSeq(setup).seq)turnP(m,0)}paint()}
  function open(host,c,title){if(!box)init();playing=false;const wait=()=>new Promise(r=>{(function w(){busyP?setTimeout(w,30):r()})()});
   wait().then(()=>{setup=c.setup;seq=parseSeq(c.alg).seq;box.querySelector('#pTitle').textContent=title||'';host.insertAdjacentElement('afterend',box);size();load();box.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(toggle,500)})}
- function close(){playing=false;box.remove()}
+ function close(){playing=false;if(box)box.remove()}
  return{open,close};
 })();
 

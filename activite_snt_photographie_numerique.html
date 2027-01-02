@@ -1287,4 +1287,8 @@ $('#bHelp').addEventListener('click', () => {
 })();
 </script>
 
+<!-- ponts:debut --><style>.pont-c{margin:20px 0 4px;padding:11px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}.cbody .pont-c a{color:var(--accent)}.cbody .pont-c p{margin:0 0 4px}.cbody .pont-c ul{margin:0}</style>
+<script>(function(){const P={"pixels":[["jeu_de_la_vie.html#libre","Jeu de la vie","une grille où chaque case ne vaut que 0 ou 1"],["jeu_de_hex.html","Jeu de Hex","un plateau de jeu rangé comme une image"]],"traitement":[["jeu_de_la_vie.html#defis","Jeu de la vie","le calcul des voisins, comme dans un filtre de flou"]],"capteur":[["shazam.html#son","Shazam, comment ça marche ?","le micro mesure l’air comme le capteur mesure la lumière"]],"compression":[["shazam.html#carte","Shazam, comment ça marche ?","on ne garde que quelques points d’un son"],["art_et_machines.html#paver","L’art, la science et les machines","un seul carreau suffit pour remplir le plan"]],"couleurs":[["art_et_code.html#points","L’art et le code","les points de Seurat et ceux de l’écran"]],"droit":[["art_et_code.html#debat","L’art et le code","à qui appartient une image faite avec une machine ?"]]};if(typeof COURSE==='undefined'||typeof openCourse!=='function')return;
+for(const s of COURSE)if(P[s.id])s.h+='<div class="pont-c"><p><b>🔭 Pour voir cette notion autrement</b></p><ul>'+P[s.id].map(l=>'<li><a href="'+l[0]+'" target="_blank" rel="noopener">'+l[1]+'</a> : '+l[2]+'.</li>').join('')+'</ul></div>';
+const ouvre=()=>{const m=/^#cours-(\w+)$/.exec(location.hash);if(m&&COURSE.some(s=>s.id===m[1]))openCourse(m[1])};addEventListener('hashchange',ouvre);ouvre()})()</script><!-- ponts:fin -->
 </body></html>

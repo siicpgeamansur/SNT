@@ -169,6 +169,8 @@ La liste des activités n'est écrite qu'à un seul endroit : `catalogue.json` (
 2. Lancer `python3 outils/construire.py`, qui régénère `index.html` et `search-index.json`.
 3. Publier ces trois fichiers.
 
+**Ponts entre « Culture scientifique » et les thèmes** : les rappels de cours, exercices et liens croisés sont décrits dans `outils/ponts.json`. Après une modification, ou après avoir remplacé une page concernée, lancer `python3 outils/ponts.py`. Un chapitre de cours s'ouvre directement avec l'adresse `activite_snt_<thème>.html#cours-<chapitre>`.
+
 Ne pas modifier `index.html` à la main : il serait écrasé à la prochaine génération. Après une modification du contenu d'une page, relancer aussi le script pour mettre la recherche à jour.
 
 ---

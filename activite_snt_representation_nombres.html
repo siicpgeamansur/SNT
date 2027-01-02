@@ -1685,4 +1685,8 @@ $('#bHelp').addEventListener('click', () => {
 })();
 </script>
 
+<!-- ponts:debut --><style>.pont-c{margin:20px 0 4px;padding:11px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}.cbody .pont-c a{color:var(--accent)}.cbody .pont-c p{margin:0 0 4px}.cbody .pont-c ul{margin:0}</style>
+<script>(function(){const P={"binaire":[["jeu_de_la_vie.html#mondes","Jeu de la vie","chaque règle du monde est un nombre de 18 bits"],["pourquoi_ca_a_rate.html","Pourquoi ça a raté ?","une case de 16 bits trop petite a détruit une fusée"],["art_et_machines.html#ecouter","L’art, la science et les machines","les octaves suivent les puissances de 2"]]};if(typeof COURSE==='undefined'||typeof openCourse!=='function')return;
+for(const s of COURSE)if(P[s.id])s.h+='<div class="pont-c"><p><b>🔭 Pour voir cette notion autrement</b></p><ul>'+P[s.id].map(l=>'<li><a href="'+l[0]+'" target="_blank" rel="noopener">'+l[1]+'</a> : '+l[2]+'.</li>').join('')+'</ul></div>';
+const ouvre=()=>{const m=/^#cours-(\w+)$/.exec(location.hash);if(m&&COURSE.some(s=>s.id===m[1]))openCourse(m[1])};addEventListener('hashchange',ouvre);ouvre()})()</script><!-- ponts:fin -->
 </body></html>

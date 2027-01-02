@@ -2491,4 +2491,8 @@ $('#bHelp').addEventListener('click', () => {
 })();
 </script>
 
+<!-- ponts:debut --><style>.pont-c{margin:20px 0 4px;padding:11px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}.cbody .pont-c a{color:var(--accent)}.cbody .pont-c p{margin:0 0 4px}.cbody .pont-c ul{margin:0}</style>
+<script>(function(){const P={"cables":[["art_et_code.html#consigne","L’art et le code","relier des points comme on relie des ordinateurs"]]};if(typeof COURSE==='undefined'||typeof openCourse!=='function')return;
+for(const s of COURSE)if(P[s.id])s.h+='<div class="pont-c"><p><b>🔭 Pour voir cette notion autrement</b></p><ul>'+P[s.id].map(l=>'<li><a href="'+l[0]+'" target="_blank" rel="noopener">'+l[1]+'</a> : '+l[2]+'.</li>').join('')+'</ul></div>';
+const ouvre=()=>{const m=/^#cours-(\w+)$/.exec(location.hash);if(m&&COURSE.some(s=>s.id===m[1]))openCourse(m[1])};addEventListener('hashchange',ouvre);ouvre()})()</script><!-- ponts:fin -->
 </body></html>

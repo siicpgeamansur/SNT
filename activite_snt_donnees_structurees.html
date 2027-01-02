@@ -1358,4 +1358,8 @@ $('#bHelp').addEventListener('click', () => {
 })();
 </script>
 
+<!-- ponts:debut --><style>.pont-c{margin:20px 0 4px;padding:11px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}.cbody .pont-c a{color:var(--accent)}.cbody .pont-c p{margin:0 0 4px}.cbody .pont-c ul{margin:0}</style>
+<script>(function(){const P={"calculs":[["codes_secrets.html#casser","Codes secrets","compter les lettres suffit à casser un code"]],"traitement":[["construisez_un_pont.html#formes","Construisez un pont","choisir un pont comme on interroge une table"],["de_la_seconde_a_l_ingenieur.html#concevoir","De la seconde à l’ingénieur","un cahier des charges est un filtre"]],"croiser":[["la_prepa_cest_quoi.html#metiers","La prépa, c’est quoi ?","croiser une table de métiers et une table d’études"]]};if(typeof COURSE==='undefined'||typeof openCourse!=='function')return;
+for(const s of COURSE)if(P[s.id])s.h+='<div class="pont-c"><p><b>🔭 Pour voir cette notion autrement</b></p><ul>'+P[s.id].map(l=>'<li><a href="'+l[0]+'" target="_blank" rel="noopener">'+l[1]+'</a> : '+l[2]+'.</li>').join('')+'</ul></div>';
+const ouvre=()=>{const m=/^#cours-(\w+)$/.exec(location.hash);if(m&&COURSE.some(s=>s.id===m[1]))openCourse(m[1])};addEventListener('hashchange',ouvre);ouvre()})()</script><!-- ponts:fin -->
 </body></html>

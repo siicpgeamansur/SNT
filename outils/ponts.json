@@ -1,0 +1,662 @@
+{
+ "codes_secrets": [
+  {
+   "sel": "cesar",
+   "n": "le reste de la division",
+   "r": "En Python, <code>%</code> donne le reste d’une division : <code>7 % 2</code> vaut 1. Avec César, on numérote les lettres de A = 0 à Z = 25. On ajoute la clé, puis on prend le reste par 26 pour revenir au début de l’alphabet.",
+   "c": "python#calculs",
+   "tp": "tp_nombres_2_tintin",
+   "v": "le reste <code>%</code> fait revenir à A après Z",
+   "q": "Clé 5. La lettre X porte le numéro 23. Par quelle lettre est-elle remplacée ?",
+   "e": "(23 + 5) % 26 = 28 % 26 = 2, et la lettre numéro 2 est C.",
+   "a": [
+    "C",
+    "B",
+    "D"
+   ]
+  },
+  {
+   "sel": "casser",
+   "n": "les fréquences dans des données",
+   "r": "Pour résumer des données, on compte. L’<b>effectif</b> est le nombre de fois où une valeur apparaît. La <b>fréquence</b> est l’effectif divisé par le total. Un message est une collection de lettres comme une autre.",
+   "c": "donnees_structurees#calculs",
+   "tp": "tp_donnees_1_pokemon",
+   "v": "compter les lettres suffit à casser un code",
+   "q": "Dans un message chiffré, la lettre la plus fréquente est le H. En français, c’est le E. Quelle est la clé la plus probable ?",
+   "e": "E porte le numéro 4 et H le numéro 7. Le décalage est donc 7 − 4 = 3.",
+   "rep": 3
+  },
+  {
+   "sel": "enigma",
+   "n": "compter les combinaisons",
+   "r": "Pour un mot de passe de L caractères choisis parmi N, il y a <b>N<sup>L</sup></b> combinaisons. Chaque caractère de plus multiplie le travail de l’attaquant par N. Les rotors d’Enigma suivent la même règle.",
+   "c": "objets_connectes#securite",
+   "tp": "tp_objets_2_zombies",
+   "v": "les rotors se comptent comme un mot de passe",
+   "q": "Trois rotors, 26 positions chacun. Combien de positions de départ ?",
+   "e": "26 × 26 × 26 = 17 576. Les câbles du tableau en ajoutent énormément d’autres.",
+   "rep": 17576
+  },
+  {
+   "sel": "defis",
+   "n": "le cadenas du navigateur",
+   "r": "Une adresse en <b>HTTPS</b> chiffre les échanges entre votre navigateur et le site. Personne ne peut les lire en chemin. C’est l’héritier direct des codes de cette page.",
+   "c": "Web#secu",
+   "tp": "tp_web_1_harry_potter",
+   "v": "chiffrer et déchiffrer à la main, pour comprendre HTTPS",
+   "q": "Un site affiche le cadenas. Que peut-on en conclure ?",
+   "e": "Un faux site peut aussi avoir un cadenas. Il faut toujours lire le nom de domaine.",
+   "a": [
+    "Les échanges sont chiffrés",
+    "Le site est honnête",
+    "Le site ne garde aucune donnée"
+   ]
+  }
+ ],
+ "jeu_de_la_vie": [
+  {
+   "sel": "libre",
+   "n": "une grille de pixels",
+   "r": "Une image numérique est une <b>grille de pixels</b>. Sa taille brute est le nombre de pixels multiplié par la place de chacun. Ici, une cellule est vivante ou morte : 1 bit suffit. Et 8 bits font un octet.",
+   "c": "photographie_numerique#pixels",
+   "tp": "tp_photo_1_asterix",
+   "v": "une grille où chaque case ne vaut que 0 ou 1",
+   "q": "Une grille de 64 × 32 cellules, avec 1 bit par cellule. Combien d’octets pour l’enregistrer ?",
+   "e": "64 × 32 = 2 048 bits, et 2 048 ÷ 8 = 256 octets.",
+   "rep": 256,
+   "u": "octets"
+  },
+  {
+   "sel": "regle",
+   "n": "les conditions en Python",
+   "r": "Une instruction <code>if</code> choisit selon une <b>condition</b>, vraie ou fausse. On combine les conditions avec <code>and</code> (les deux) et <code>or</code> (au moins une). Toute la règle de Conway tient dans une seule condition.",
+   "c": "python#conditions",
+   "tp": "tp_python_2_pokemon",
+   "v": "toute la règle tient dans une seule condition",
+   "q": "<code>n</code> est le nombre de voisines vivantes. Quelle condition dit que la case sera vivante ?",
+   "e": "Avec 3 voisines, la case vit toujours. Avec 2, elle ne vit que si elle était déjà vivante.",
+   "a": [
+    "n == 3 or (vivante and n == 2)",
+    "n == 3 and vivante",
+    "n == 2 or n == 3"
+   ]
+  },
+  {
+   "sel": "defis",
+   "n": "regarder les 8 voisins",
+   "r": "Pour rendre une photo floue, un filtre parcourt tous les pixels et regarde chaque fois les <b>8 voisins</b>. C’est exactement ce que fait le Jeu de la vie avec ses cellules.",
+   "c": "photographie_numerique#traitement",
+   "tp": "tp_photo_2_asterix",
+   "v": "le calcul des voisins, comme dans un filtre de flou",
+   "q": "Une grille de 100 × 100 cellules. Combien de voisines le programme doit-il regarder à chaque génération ?",
+   "e": "10 000 cellules × 8 voisines = 80 000, en reliant les bords.",
+   "rep": 80000
+  },
+  {
+   "sel": "mondes",
+   "n": "les puissances de 2",
+   "r": "Un <b>bit</b> vaut 0 ou 1. Avec n bits, on peut écrire 2<sup>n</sup> valeurs différentes. Une case à cocher est un bit : cochée ou non.",
+   "c": "representation_nombres#binaire",
+   "tp": "tp_nombres_1_tintin",
+   "v": "chaque règle du monde est un nombre de 18 bits",
+   "q": "Si la page n’avait que 10 cases à cocher, combien de règles pourrait-on écrire ?",
+   "e": "2¹⁰ = 1 024.",
+   "rep": 1024
+  }
+ ],
+ "shazam": [
+  {
+   "sel": "son",
+   "n": "du capteur au nombre",
+   "r": "Un <b>capteur</b> transforme une grandeur physique en tension, puis en <b>nombre</b>. L’appareil photo mesure la lumière de chaque pixel. Le micro, lui, mesure la pression de l’air, des milliers de fois par seconde.",
+   "c": "photographie_numerique#capteur",
+   "tp": "tp_nombres_2_tintin",
+   "v": "le micro mesure l’air comme le capteur mesure la lumière",
+   "q": "On prend 44 100 mesures par seconde, de 2 octets chacune. Combien d’octets pour 3 secondes de son ?",
+   "e": "44 100 × 2 × 3 = 264 600 octets, soit environ 0,26 Mo.",
+   "rep": 264600,
+   "u": "octets"
+  },
+  {
+   "sel": "note",
+   "n": "capteur, programme, actionneur",
+   "r": "Un système embarqué suit toujours le même schéma. Les <b>capteurs</b> mesurent, le <b>programme</b> décide, les <b>actionneurs</b> agissent. Un accordeur de guitare est un petit système de ce genre.",
+   "c": "objets_connectes#composants",
+   "tp": "tp_objets_1_zombies",
+   "v": "un accordeur est un système embarqué",
+   "q": "Dans un accordeur, quel est le capteur ?",
+   "e": "Le micro mesure. Le calcul du spectre est le programme. L’écran affiche le résultat.",
+   "a": [
+    "Le micro",
+    "L’aiguille ou l’écran",
+    "Le calcul du spectre"
+   ]
+  },
+  {
+   "sel": "carte",
+   "n": "compresser avec perte",
+   "r": "Une compression <b>avec perte</b> supprime des détails pour gagner de la place. Une compression <b>sans perte</b> permet de retrouver l’original. Le JPEG, comme Shazam, travaille sur des fréquences.",
+   "c": "photographie_numerique#compression",
+   "tp": "tp_photo_2_asterix",
+   "v": "on ne garde que quelques points d’un son",
+   "q": "À partir de la carte d’étoiles, peut-on retrouver exactement le morceau ?",
+   "e": "On ne garde que les points les plus forts. C’est assez pour reconnaître, pas pour réécouter.",
+   "a": [
+    "Non, presque tout a été supprimé",
+    "Oui, comme avec un fichier PNG",
+    "Oui, si la carte est assez grande"
+   ]
+  },
+  {
+   "sel": "reco",
+   "n": "le dictionnaire Python",
+   "r": "Dans une liste, il faut parcourir les valeurs une à une. Dans un <b>dictionnaire</b>, on va directement à la bonne <b>clé</b>. Ici, la clé est une empreinte, et la valeur dit dans quel morceau elle se trouve.",
+   "c": "python#listes",
+   "tp": "tp_internet_2_one_piece",
+   "v": "une empreinte sert de clé dans un immense dictionnaire",
+   "q": "<code>base = {\"A7\": \"Morceau 1\", \"C2\": \"Morceau 4\"}</code>. Que vaut <code>base[\"C2\"]</code> ?",
+   "e": "On donne la clé \"C2\", et le dictionnaire renvoie la valeur associée.",
+   "a": [
+    "\"Morceau 4\"",
+    "2",
+    "\"C2\""
+   ]
+  }
+ ],
+ "faites_tenir_le_drone": [
+  {
+   "sel": "main",
+   "n": "capteurs et actionneurs",
+   "r": "Dans un objet connecté, les <b>capteurs</b> mesurent, le <b>microcontrôleur</b> exécute le programme, et les <b>actionneurs</b> agissent sur le monde réel.",
+   "c": "objets_connectes#composants",
+   "tp": "tp_objets_1_zombies",
+   "v": "piloter soi-même, puis laisser le programme faire",
+   "q": "Dans un drone, quels sont les actionneurs ?",
+   "e": "L’altimètre mesure, le microcontrôleur calcule, et les moteurs agissent.",
+   "a": [
+    "Les moteurs des hélices",
+    "L’altimètre et l’accéléromètre",
+    "Le microcontrôleur"
+   ]
+  },
+  {
+   "sel": "pid",
+   "n": "la régulation",
+   "r": "Un thermostat mesure la température, la compare à la <b>consigne</b>, agit, puis recommence. Le drone fait pareil avec son altitude. Mais il ne se contente pas d’allumer ou d’éteindre : il dose.",
+   "c": "objets_connectes#regulation",
+   "tp": "tp_objets_1_zombies",
+   "v": "le thermostat du cours, en beaucoup plus rapide",
+   "q": "Altitude demandée : 5 m. Altitude mesurée : 4,4 m. Avec P = 10, de combien le réglage P augmente-t-il la poussée, en newtons ?",
+   "e": "L’écart est 5 − 4,4 = 0,6 m, et 10 × 0,6 = 6 N.",
+   "rep": 6,
+   "u": "N"
+  },
+  {
+   "sel": "missions",
+   "n": "le programme qui tourne en boucle",
+   "r": "Un programme embarqué répète sans fin les mêmes étapes : lire le capteur, décider, agir, attendre. Changer un seul réglage change tout le comportement. C’est toujours un <b>compromis</b>.",
+   "c": "objets_connectes#programme",
+   "tp": "tp_objets_1_zombies",
+   "v": "six missions, une seule boucle de programme",
+   "q": "Le programme fait 50 tours de boucle par seconde. Combien de tours pendant une épreuve de 30 secondes ?",
+   "e": "50 × 30 = 1 500 tours.",
+   "rep": 1500,
+   "u": "tours"
+  },
+  {
+   "sel": "compar",
+   "n": "l’accumulateur",
+   "r": "Un <b>accumulateur</b> est une variable qui grossit à chaque tour de boucle : <code>total = total + n</code>. Le réglage I n’est rien d’autre : il additionne les écarts.",
+   "c": "python#boucles",
+   "tp": "tp_python_3_asterix",
+   "v": "le réglage I est un accumulateur",
+   "q": "Écarts mesurés : 0,5 puis 0,4 puis 0,2 puis −0,1. Que vaut leur somme ?",
+   "e": "0,5 + 0,4 + 0,2 − 0,1 = 1. Un écart négatif fait redescendre la somme.",
+   "rep": 1
+  }
+ ],
+ "construisez_un_pont": [
+  {
+   "sel": "construire",
+   "n": "un pont est un graphe",
+   "r": "Un <b>graphe</b> est fait de <b>sommets</b> et d’<b>arêtes</b>. Dans un réseau social, ce sont des personnes et des amitiés. Ici, ce sont des points et des barres. Le <b>degré</b> d’un sommet est son nombre d’arêtes.",
+   "c": "reseaux_sociaux#graphe",
+   "tp": "tp_reseaux_1_naruto",
+   "v": "des points et des barres au lieu d’amis et d’amitiés",
+   "q": "Un pont a 7 barres. Quelle est la somme des degrés de tous ses points ?",
+   "e": "Chaque barre touche deux points. Elle compte donc deux fois : 2 × 7 = 14.",
+   "rep": 14
+  },
+  {
+   "sel": "triangle",
+   "n": "trois longueurs suffisent",
+   "r": "Un récepteur GPS trouve sa position grâce à ses <b>distances</b> à plusieurs satellites. Le triangle marche avec la même idée : quand ses longueurs sont fixées, sa forme l’est aussi.",
+   "c": "carte_GPS#gps",
+   "tp": "tp_gps_1_seigneur_des_anneaux",
+   "v": "des distances connues fixent une position",
+   "q": "On donne les longueurs des côtés. Pour quelle figure la forme est-elle alors complètement fixée ?",
+   "e": "Quatre côtés égaux donnent un carré, mais aussi tous les losanges.",
+   "a": [
+    "Le triangle",
+    "Le carré",
+    "Les deux"
+   ]
+  },
+  {
+   "sel": "forces",
+   "n": "choisir avec if, elif, else",
+   "r": "Une seule branche est exécutée dans <code>if / elif / else</code>. Les ingénieurs notent une traction avec un nombre positif et une compression avec un nombre négatif. Le programme peut alors choisir le mot.",
+   "c": "python#conditions",
+   "tp": "tp_python_2_pokemon",
+   "v": "le signe d’une force décide du mot à afficher",
+   "q": "<code>if F &gt; 0: print(\"étirée\")</code><br><code>elif F &lt; 0: print(\"écrasée\")</code><br><code>else: print(\"rien\")</code><br>Qu’affiche ce programme pour F = −12 ?",
+   "e": "−12 n’est pas positif, mais il est négatif : c’est la deuxième branche.",
+   "a": [
+    "écrasée",
+    "étirée",
+    "rien"
+   ]
+  },
+  {
+   "sel": "formes",
+   "n": "filtrer, puis trier",
+   "r": "<b>Filtrer</b>, c’est garder les lignes qui vérifient une condition. <b>Trier</b>, c’est les ranger selon un critère. Pour choisir un pont, on fait les deux.",
+   "c": "donnees_structurees#traitement",
+   "tp": "tp_donnees_2_pokemon",
+   "v": "choisir un pont comme on interroge une table",
+   "q": "Exemple inventé. Pont A : 140 kN, 320 €. Pont B : 90 kN, 410 €. Pont C : 170 kN, 250 €. On garde ceux dont la force ne dépasse pas 150 kN, puis on prend le moins cher. Lequel ?",
+   "e": "C est éliminé par le filtre. Entre A et B, le tri par prix met A en premier.",
+   "a": [
+    "A",
+    "B",
+    "C"
+   ]
+  }
+ ],
+ "pourquoi_ca_a_rate": [
+  {
+   "sel": "main",
+   "n": "la place des nombres",
+   "r": "Avec n <b>bits</b>, on peut écrire 2<sup>n</sup> valeurs, et pas une de plus. Si un nombre est trop grand pour sa case, il y a <b>dépassement</b>. C’est ce qui a perdu Ariane 5.",
+   "c": "representation_nombres#binaire",
+   "tp": "tp_nombres_1_tintin",
+   "v": "une case de 16 bits trop petite a détruit une fusée",
+   "q": "Combien de valeurs différentes peut-on écrire avec 16 bits ?",
+   "e": "2¹⁶ = 65 536. Avec les nombres négatifs, cela donne de −32 768 à 32 767.",
+   "rep": 65536,
+   "x": [
+    "podcasts_snt.html#ep1",
+    "Podcast : du binaire au crash d’Ariane 5"
+   ]
+  },
+  {
+   "sel": "tacoma",
+   "n": "un seuil et une alerte",
+   "r": "Un programme embarqué compare une mesure à un <b>seuil</b> : si la mesure le dépasse, il agit. Beaucoup de grands ponts sont aujourd’hui surveillés ainsi, avec des capteurs de vent.",
+   "c": "objets_connectes#programme",
+   "tp": "tp_objets_1_zombies",
+   "v": "un capteur de vent et un seuil auraient pu prévenir",
+   "q": "Dans ce modèle, le danger commence vers 58 km/h. Quel seuil choisir pour fermer le pont à temps ?",
+   "e": "Il faut une marge : le vent peut forcir pendant que le pont se vide.",
+   "a": [
+    "40 km/h",
+    "58 km/h",
+    "70 km/h"
+   ]
+  },
+  {
+   "sel": "londres",
+   "n": "la boucle de rétroaction",
+   "r": "Dans un thermostat, le résultat revient vers le programme, qui <b>corrige</b>. Sur la passerelle, c’est l’inverse : elle bouge, les piétons s’adaptent, et elle bouge encore plus. La boucle <b>amplifie</b>.",
+   "c": "objets_connectes#regulation",
+   "tp": "tp_reseaux_2_naruto",
+   "v": "une boucle qui amplifie au lieu de corriger",
+   "q": "Laquelle de ces situations est aussi une boucle qui amplifie ?",
+   "e": "Le succès crée le succès, comme le balancement crée le balancement.",
+   "a": [
+    "Une vidéo très vue est recommandée, donc encore plus vue",
+    "Un chauffage s’arrête quand il fait 20 °C",
+    "Une lampe s’allume quand il fait nuit"
+   ]
+  },
+  {
+   "sel": "enquete",
+   "n": "lire une erreur",
+   "r": "Quand un programme échoue, le message donne la <b>ligne</b> et le <b>type</b> d’erreur. On cherche la cause, on corrige une seule chose, puis on recommence. Un ingénieur enquête de la même façon.",
+   "c": "python#erreurs",
+   "tp": "tp_python_6_zombies",
+   "v": "enquêter sur un échec, comme sur une erreur Python",
+   "q": "<code>notes = [12, 8, 15]</code> puis <code>print(notes[3])</code> affiche IndexError. Pourquoi ?",
+   "e": "Les indices commencent à 0. Une liste de 3 valeurs va donc de notes[0] à notes[2].",
+   "a": [
+    "Le dernier indice est 2",
+    "La liste est vide",
+    "Il manque des guillemets"
+   ]
+  }
+ ],
+ "la_prepa_cest_quoi": [
+  {
+   "sel": "main",
+   "n": "un score de recommandation",
+   "r": "Un réseau social calcule un <b>score</b> pour chaque contenu, puis montre les meilleurs. Ce test fait pareil avec les filières, en beaucoup plus simple : il compte vos réponses.",
+   "c": "reseaux_sociaux#algo",
+   "tp": "tp_reseaux_2_naruto",
+   "v": "un petit algorithme de recommandation, mais transparent",
+   "q": "Pourquoi le test affiche-t-il plusieurs filières, et pas une seule ?",
+   "e": "Quatre questions ne suffisent pas à vous connaître. Un algorithme non plus.",
+   "a": [
+    "Un score donne des pistes, pas une certitude",
+    "Il ne sait pas calculer le maximum",
+    "Toutes les filières ont le même score"
+   ]
+  },
+  {
+   "sel": "filieres",
+   "n": "un graphe orienté",
+   "r": "Quand les relations ont un sens, comme un abonnement, le graphe est <b>orienté</b> : ses arêtes sont des flèches. Le plan des filières est un graphe orienté. La longueur d’un <b>chemin</b> est son nombre de flèches.",
+   "c": "reseaux_sociaux#graphe",
+   "tp": "tp_reseaux_1_naruto",
+   "v": "les études forment un graphe orienté",
+   "q": "Seconde → première → terminale → PCSI → PSI → école. Quelle est la longueur de ce chemin ?",
+   "e": "Six étapes, donc cinq flèches.",
+   "rep": 5
+  },
+  {
+   "sel": "semaine",
+   "n": "les variables",
+   "r": "Une <b>variable</b> garde une valeur sous un nom. On peut alors écrire le calcul une fois, et changer les valeurs ensuite : <code>libre = 168 - sommeil - cours</code>.",
+   "c": "python#variables",
+   "tp": "tp_python_1_harry_potter",
+   "v": "le budget d’une semaine en trois variables",
+   "q": "Avec 8 h de sommeil par nuit et 34 h de cours par semaine, que vaut <code>libre</code> ?",
+   "e": "168 − 7 × 8 − 34 = 78 heures, pour le travail, les repas, les trajets et le reste.",
+   "rep": 78,
+   "u": "heures"
+  },
+  {
+   "sel": "idees",
+   "n": "vérifier une information",
+   "r": "Une rumeur se répète sans être vérifiée. Avant d’y croire, on se demande <b>qui</b> parle, <b>quand</b>, et d’après quelle <b>source</b>.",
+   "c": "reseaux_sociaux#desinfo",
+   "tp": "tp_reseaux_2_naruto",
+   "v": "douze idées reçues à vérifier",
+   "q": "Un ami affirme : « Personne n’a d’école après la prépa. » Quelle est la meilleure vérification ?",
+   "e": "On remonte à la source des chiffres. Elle est citée dans le cours de cette page.",
+   "a": [
+    "Chercher les chiffres du ministère",
+    "Demander à un autre ami",
+    "Lire les commentaires d’une vidéo"
+   ]
+  },
+  {
+   "sel": "metiers",
+   "n": "croiser deux tables",
+   "r": "Une <b>jointure</b> relie deux tables grâce à une valeur commune. Ici, une table donne les métiers d’un objet, et une autre les études de chaque métier.",
+   "c": "donnees_structurees#croiser",
+   "tp": "tp_donnees_2_pokemon",
+   "v": "croiser une table de métiers et une table d’études",
+   "q": "Table 1 : objet, métier. Table 2 : métier, études. Quelle colonne permet de les croiser ?",
+   "e": "C’est la seule colonne présente dans les deux tables.",
+   "a": [
+    "métier",
+    "objet",
+    "études"
+   ]
+  },
+  {
+   "sel": "ou",
+   "n": "l’échelle d’une carte",
+   "r": "L’<b>échelle</b> compare une longueur sur la carte à la longueur réelle. Au 1/25 000, 1 cm sur la carte représente 25 000 cm, soit 250 m.",
+   "c": "carte_GPS#cartes",
+   "tp": "tp_gps_1_seigneur_des_anneaux",
+   "v": "une carte de France pour chercher une prépa",
+   "q": "Sur une carte au 1/100 000, combien de centimètres représentent 25 km ?",
+   "e": "1 cm représente 100 000 cm, soit 1 km. Il faut donc 25 cm.",
+   "rep": 25,
+   "u": "cm"
+  }
+ ],
+ "de_la_seconde_a_l_ingenieur": [
+  {
+   "sel": "main",
+   "n": "une formule devient une fonction",
+   "r": "Une <b>fonction</b> reçoit des valeurs et renvoie un résultat avec <code>return</code>. Une formule de physique devient ainsi un outil : <code>def force(m, n): return m * 9.8 / n</code>.",
+   "c": "python#fonctions",
+   "tp": "tp_python_4_naruto",
+   "v": "une formule de physique écrite comme une fonction",
+   "q": "Un drone de 2 kg a 4 hélices. Que renvoie <code>force(2, 4)</code>, en newtons ?",
+   "e": "2 × 9,8 ÷ 4 = 4,9 N par hélice.",
+   "rep": 4.9,
+   "u": "N"
+  },
+  {
+   "sel": "tenir",
+   "n": "la consigne",
+   "r": "Dans une <b>régulation</b>, on mesure, on compare à la valeur souhaitée, on agit, puis on recommence. Le thermostat et le drone suivent la même boucle.",
+   "c": "objets_connectes#regulation",
+   "tp": "tp_objets_1_zombies",
+   "v": "la même boucle expliquée en seconde, en PCSI et en PSI*",
+   "q": "Le drone doit rester à 5 m. Comment appelle-t-on cette valeur souhaitée ?",
+   "e": "La mesure est l’altitude réelle. L’écart est la différence entre les deux.",
+   "a": [
+    "La consigne",
+    "La mesure",
+    "L’actionneur"
+   ]
+  },
+  {
+   "sel": "durer",
+   "n": "l’autonomie",
+   "r": "La <b>capacité</b> d’une batterie se compte en mAh. L’<b>autonomie</b> est la capacité divisée par le courant moyen. C’est vrai pour une montre comme pour un drone.",
+   "c": "objets_connectes#reseaux",
+   "tp": "tp_objets_1_zombies",
+   "v": "calculer l’autonomie, puis l’optimiser",
+   "q": "Une batterie de 5 000 mAh fournit 20 000 mA à un drone. Combien de minutes dure le vol ?",
+   "e": "5 000 ÷ 20 000 = 0,25 heure, soit 15 minutes.",
+   "rep": 15,
+   "u": "minutes"
+  },
+  {
+   "sel": "concevoir",
+   "n": "plusieurs conditions à la fois",
+   "r": "Pour filtrer une table, on combine des conditions. Avec <b>ET</b>, elles doivent toutes être vraies. Un cahier des charges est un grand filtre.",
+   "c": "donnees_structurees#traitement",
+   "tp": "tp_donnees_1_pokemon",
+   "v": "un cahier des charges est un filtre",
+   "q": "On veut une masse d’au plus 1 000 g ET au moins 20 min de vol. Quel drone convient ?",
+   "e": "Les deux conditions doivent être vraies en même temps.",
+   "a": [
+    "950 g et 22 min",
+    "900 g et 18 min",
+    "1 200 g et 25 min"
+   ]
+  }
+ ],
+ "art_et_code": [
+  {
+   "sel": "main",
+   "n": "les boucles imbriquées",
+   "r": "Une boucle <code>for</code> répète un bloc. Une boucle dans une boucle parcourt une <b>grille</b> : pour chaque ligne, pour chaque colonne. C’est le squelette de ce dessin.",
+   "c": "python#boucles",
+   "tp": "tp_python_3_asterix",
+   "v": "une grille de carrés dessinée par des boucles",
+   "q": "8 lignes, 8 colonnes, 5 carrés emboîtés dans chaque case. Combien de carrés le programme trace-t-il ?",
+   "e": "8 × 8 × 5 = 320.",
+   "rep": 320
+  },
+  {
+   "sel": "hasard",
+   "n": "pair ou impair ?",
+   "r": "Un nombre est pair si le reste de sa division par 2 est nul : <code>n % 2 == 0</code>. Une seule condition suffit donc à choisir la couleur d’un carré.",
+   "c": "python#conditions",
+   "tp": "tp_python_2_pokemon",
+   "v": "une condition choisit la couleur de chaque carré",
+   "q": "Les premiers chiffres de π sont 3, 1, 4, 1, 5, 9, 2, 6. Combien de carrés « pairs » ?",
+   "e": "Les chiffres pairs sont 4, 2 et 6.",
+   "rep": 3
+  },
+  {
+   "sel": "consigne",
+   "n": "compter tous les liens",
+   "r": "Pour relier chaque ordinateur à tous les autres, il faut beaucoup de câbles. Chacun est relié à tous, sauf à lui-même, et chaque câble ne compte qu’une fois : n(n − 1)/2. Les traits d’un dessin se comptent pareil.",
+   "c": "internet#cables",
+   "tp": "tp_internet_1_one_piece",
+   "v": "relier des points comme on relie des ordinateurs",
+   "q": "La consigne dit : « Placez 10 points, reliez chaque point à tous les autres. » Combien de traits ?",
+   "e": "10 × 9 ÷ 2 = 45.",
+   "rep": 45,
+   "u": "traits"
+  },
+  {
+   "sel": "points",
+   "n": "rouge, vert, bleu",
+   "r": "Un écran mélange trois lumières : <b>rouge, vert et bleu</b>. Chaque couleur va de 0 à 255. De loin, l’œil ne voit plus les points, comme devant un tableau de Seurat.",
+   "c": "photographie_numerique#couleurs",
+   "tp": "tp_photo_1_asterix",
+   "v": "les points de Seurat et ceux de l’écran",
+   "q": "Quelle couleur donne (255, 255, 0) ?",
+   "e": "Lumière rouge et lumière verte ensemble donnent du jaune. Ce n’est pas comme en peinture.",
+   "a": [
+    "Jaune",
+    "Violet",
+    "Orange"
+   ]
+  },
+  {
+   "sel": "debat",
+   "n": "le droit d’auteur",
+   "r": "Une œuvre est protégée dès sa <b>création</b>. La trouver sur Internet ne la rend pas libre. Une <b>licence libre</b> indique ce que l’on a le droit d’en faire.",
+   "c": "photographie_numerique#droit",
+   "tp": "tp_photo_2_asterix",
+   "v": "à qui appartient une image faite avec une machine ?",
+   "q": "Vous voulez mettre sur votre site la photo d’une artiste vivante. Que faut-il ?",
+   "e": "Citer l’auteur est nécessaire, mais cela ne remplace pas son accord.",
+   "a": [
+    "Son accord, ou une licence qui le permet",
+    "Rien, si la photo est sur le Web",
+    "Seulement écrire son nom"
+   ]
+  }
+ ],
+ "art_et_machines": [
+  {
+   "sel": "main",
+   "n": "une règle, une fonction",
+   "r": "Une <b>fonction</b> évite de refaire le même calcul : on change seulement ses arguments. Ici : <code>def accroche(L, g, d): return L * d / (g + d)</code>.",
+   "c": "python#fonctions",
+   "tp": "tp_python_4_naruto",
+   "v": "une seule fonction équilibre tout un mobile",
+   "q": "Tige de 40 cm, 10 g à gauche, 30 g à droite. Que renvoie <code>accroche(40, 10, 30)</code> ?",
+   "e": "40 × 30 ÷ 40 = 30 cm du bout gauche. Le point est plus près du côté lourd.",
+   "rep": 30,
+   "u": "cm"
+  },
+  {
+   "sel": "marcher",
+   "n": "essayer toutes les possibilités",
+   "r": "Une <b>boucle</b> permet d’essayer beaucoup de valeurs et de garder la meilleure. Mais le nombre d’essais grandit très vite. C’est pour cela que Theo Jansen a cherché une méthode plus rusée.",
+   "c": "python#boucles",
+   "tp": "tp_python_5_one_piece",
+   "v": "chercher la meilleure patte parmi des milliers",
+   "q": "4 longueurs à régler, 10 valeurs possibles pour chacune. Combien de pattes à essayer ?",
+   "e": "10 × 10 × 10 × 10 = 10 000. Avec 11 longueurs, il y en aurait 100 milliards.",
+   "rep": 10000
+  },
+  {
+   "sel": "paver",
+   "n": "répéter au lieu de stocker",
+   "r": "Pour <b>compresser sans perte</b>, on note une répétition au lieu de tout recopier. Un pavage s’y prête très bien : un seul carreau et une règle suffisent.",
+   "c": "photographie_numerique#compression",
+   "tp": "tp_photo_2_asterix",
+   "v": "un seul carreau suffit pour remplir le plan",
+   "q": "Un carreau de 50 × 50 pixels, 3 octets par pixel. Combien d’octets pour garder un seul carreau ?",
+   "e": "50 × 50 × 3 = 7 500 octets. Une image de 100 carreaux en demanderait 750 000.",
+   "rep": 7500,
+   "u": "octets"
+  },
+  {
+   "sel": "bouger",
+   "n": "la vitesse à partir des positions",
+   "r": "Une application de navigation reçoit des <b>positions</b> datées. Distance divisée par durée : elle obtient la vitesse. Marey faisait ce calcul sur ses plaques, 100 ans plus tôt.",
+   "c": "carte_GPS#trafic",
+   "tp": "tp_gps_2_seigneur_des_anneaux",
+   "v": "des positions à intervalles réguliers, comme une trace GPS",
+   "q": "12 images par seconde. Entre deux images, un marcheur avance de 0,1 m. Quelle est sa vitesse, en m/s ?",
+   "e": "0,1 m en 1/12 de seconde : 0,1 × 12 = 1,2 m/s.",
+   "rep": 1.2,
+   "u": "m/s"
+  },
+  {
+   "sel": "ecouter",
+   "n": "doubler à chaque fois",
+   "r": "En binaire, chaque position vaut le <b>double</b> de la précédente : 1, 2, 4, 8… En musique aussi, on double : monter d’une octave, c’est multiplier la fréquence par 2.",
+   "c": "representation_nombres#binaire",
+   "tp": "tp_nombres_1_tintin",
+   "v": "les octaves suivent les puissances de 2",
+   "q": "La note la plus grave de la partition est à 110 Hz. Quelle fréquence a-t-on deux octaves plus haut ?",
+   "e": "110 × 2 × 2 = 440 Hz. C’est le la du diapason.",
+   "rep": 440,
+   "u": "Hz"
+  }
+ ],
+ "atelier_rubiks_cube": [
+  {
+   "sel": "#work .layout",
+   "n": "une suite de coups est une liste",
+   "r": "En Python, une <b>liste</b> garde des valeurs dans l’ordre : <code>[\"R\", \"U\"]</code>. Pour annuler une suite de coups, on parcourt la liste à l’envers et on inverse chaque coup.",
+   "c": "python#listes",
+   "tp": "tp_python_5_one_piece",
+   "v": "annuler des coups en parcourant une liste à l’envers",
+   "q": "Quelle suite annule R puis U ?",
+   "e": "On défait d’abord le dernier coup, comme on enlève ses chaussures avant ses chaussettes.",
+   "a": [
+    "U' puis R'",
+    "R' puis U'",
+    "U puis R"
+   ],
+   "x": [
+    "podcasts_snt.html#hs1",
+    "Podcast : le Rubik’s Cube"
+   ]
+  },
+  {
+   "sel": "#work .layout",
+   "n": "répéter jusqu’au retour",
+   "r": "Une boucle <code>while</code> répète un bloc tant qu’une condition est vraie. Pour trouver l’<b>ordre</b> d’une séquence, on la rejoue tant que le cube n’est pas revenu à son départ.",
+   "c": "python#boucles",
+   "tp": "tp_python_3_asterix",
+   "v": "répéter une séquence tant que le cube n’est pas revenu au départ",
+   "q": "La séquence R U R' U' ramène le cube au départ après 6 répétitions. Combien de mouvements en tout ?",
+   "e": "4 mouvements × 6 répétitions = 24. Vérifiez avec le bouton de l’atelier.",
+   "rep": 24
+  }
+ ],
+ "jeu_de_hex": [
+  {
+   "sel": "#vPlay",
+   "n": "un plateau est une grille",
+   "r": "Une image est une grille de pixels, repérés par leur ligne et leur colonne. Le plateau de Hex est rangé de la même façon dans la mémoire de l’ordinateur.",
+   "c": "photographie_numerique#pixels",
+   "tp": "tp_photo_1_asterix",
+   "v": "un plateau de jeu rangé comme une image",
+   "q": "Combien de cases contient un plateau de 11 × 11 ?",
+   "e": "11 × 11 = 121.",
+   "rep": 121,
+   "u": "cases",
+   "h": ""
+  },
+  {
+   "sel": "#vAlgo",
+   "n": "chercher un chemin dans un graphe",
+   "r": "Pour calculer un <b>itinéraire</b>, on part d’un sommet et on visite ses voisins de proche en proche. Pour savoir qui a gagné à Hex, l’ordinateur cherche un chemin entre deux bords.",
+   "c": "carte_GPS#itineraire",
+   "tp": "tp_gps_2_seigneur_des_anneaux",
+   "v": "chercher un chemin d’un bord à l’autre, comme un GPS",
+   "q": "Au milieu du plateau, combien de voisines possède une case ?",
+   "e": "Chaque case est un hexagone. Son degré dans le graphe est donc 6.",
+   "rep": 6,
+   "h": "algorithmes"
+  }
+ ]
+}

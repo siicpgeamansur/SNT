@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){try{var t=localStorage.getItem('sii-theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<title>Pourquoi ça a raté ? Ariane 5, pont de Tacoma, Millennium Bridge : simulations (seconde, CPGE)</title>
+<meta name="description" content="Trois échecs célèbres de l’ingénierie, rejoués en simulation : la fusée Ariane 5 et son nombre trop grand, le pont de Tacoma dans le vent, la passerelle de Londres sous les piétons. Puis quatre enquêtes à mener.">
+<link rel="canonical" href="https://siicpgeamansur.github.io/SNT/pourquoi_ca_a_rate.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pourquoi ça a raté ? Ariane 5, pont de Tacoma, Millennium Bridge : simulations (seconde, CPGE)">
+<meta property="og:description" content="Trois échecs célèbres de l’ingénierie, rejoués en simulation : la fusée Ariane 5 et son nombre trop grand, le pont de Tacoma dans le vent, la passerelle de Londres sous les piétons. Puis quatre enquêtes à mener.">
+<meta property="og:url" content="https://siicpgeamansur.github.io/SNT/pourquoi_ca_a_rate.html">
+<meta property="og:locale" content="fr_FR">
+<meta name="keywords" content="Ariane 5, vol 501, dépassement d&#x27;entier, pont de Tacoma, flottement, Millennium Bridge, résonance, retour d&#x27;expérience, sciences de l&#x27;ingénieur, seconde, SNT, CPGE">
+<meta name="robots" content="index, follow">
+<meta http-equiv="content-language" content="fr">
+<meta name="theme-color" content="#2e6da4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%231f5fa8'/%3E%3Cpath d='M15 3c4 4 5 9 4 15h-8c-1-6 0-11 4-15z' fill='white'/%3E%3Cpath d='M11 14l-4 6 4-1M19 14l4 6-4-1M13 21l-1 5M17 21l1 5M15 21v6' fill='none' stroke='white' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Pourquoi ça a raté ?", "description": "Trois échecs célèbres de l’ingénierie, rejoués en simulation : la fusée Ariane 5 et son nombre trop grand, le pont de Tacoma dans le vent, la passerelle de Londres sous les piétons. Puis quatre enquêtes à mener.", "inLanguage": "fr", "educationalLevel": "Seconde", "learningResourceType": ["Simulation", "Exercice"], "teaches": ["Dépassement d’entier", "Oscillation auto-entretenue", "Amortissement", "Retour d’expérience"], "isAccessibleForFree": true}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--font-ui:'IBM Plex Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',monospace;--bg:#fff;--bar:#eee;--panel:#fff;--panel2:#f1f3f6;--field:#fff;--line:#b9bfc7;--fg:#111;--muted:#5a6068;--accent:#2e6da4;--accent-fg:#fff;--accent-soft:#dcebf8;--accent-ink:#1b4a76;--ok:#1e7a2e;--bad:#c0281f;--plus:#6a3fb5;--plus-soft:#efe8fa;color-scheme:light}
+:root[data-theme=dark]{--bg:#14181d;--bar:#1d232a;--panel:#191e24;--panel2:#212830;--field:#14181d;--line:#3b4551;--fg:#e8ecf0;--muted:#9ba6b2;--accent:#5b9bd5;--accent-fg:#0b1620;--accent-soft:#203449;--accent-ink:#b3d4f2;--ok:#62c673;--bad:#f2766d;--plus:#b99cf0;--plus-soft:#2a2340;color-scheme:dark}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--font-ui)}button,input{font:inherit;color:inherit}.inner{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+#app{height:100%;display:flex;flex-direction:column;min-height:0}.band{background:var(--bar);border-bottom:1px solid var(--line);flex:none}.row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-block:7px}.spacer{flex:1}
+.brand{font-weight:600;font-size:16px;display:flex;gap:9px;align-items:center}.brand small{font-weight:400;color:var(--muted);font-size:13px}
+.files{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font-size:13px;font-weight:500;padding:6px 11px;border:1px solid var(--line);background:var(--panel);border-radius:7px;cursor:pointer;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:var(--accent)}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.btn.icon{padding:6px 8px}.btn.icon svg{width:17px;height:17px}.btn[aria-pressed=true]{border-color:var(--accent)}
+.seg{display:flex;max-width:100%;border:1px solid var(--line);border-radius:8px;overflow-x:auto;overflow-y:hidden;background:var(--panel);-webkit-overflow-scrolling:touch}.seg button{flex:0 0 auto;border:0;border-right:1px solid var(--line);background:transparent;padding:7px 14px;font-size:13px;white-space:nowrap;cursor:pointer}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.work{flex:1;min-height:0;display:flex;gap:10px;padding-block:10px}#stage{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}#hint{padding:6px 12px;background:var(--bar);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}#scroller{overflow:auto;min-height:0;flex:1}#ws{padding:16px;max-width:1200px;margin:auto}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;margin-bottom:10px}.panel h3{margin:0 0 7px;font-size:15px}.small{font-size:12.5px;color:var(--muted)}
+.goal,.infob{background:var(--accent-soft);color:var(--accent-ink);padding:9px 12px;border-radius:8px;margin:9px 0}.infob.ok{color:var(--ok)}
+.plus{background:var(--plus-soft);border-left:3px solid var(--plus);padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}.plus>b:first-child{color:var(--plus)}
+.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:9px 0}.stat{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel)}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{font:500 13px var(--font-mono)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:12px}
+.fld{display:block;font-size:12.5px;color:var(--muted);margin:7px 0}.fld input[type=range]{width:100%;accent-color:var(--accent)}
+.txt{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--field);font-family:var(--font-mono)}
+kbd,code{font-family:var(--font-mono);font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+#act{width:clamp(280px,26vw,360px);border:1px solid var(--line);border-radius:10px;background:var(--panel);display:flex;flex-direction:column;min-height:0}#act .head{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}#act .body{padding:12px;overflow:auto}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:5px 8px;gap:5px}.tabs button{border:0;background:transparent;padding:6px 9px;color:var(--muted);cursor:pointer}.tabs button[aria-selected=true]{color:var(--fg);border-bottom:2px solid var(--accent)}
+.q{border:1px solid var(--line);border-radius:8px;padding:9px;margin:8px 0}.q p{margin:0 0 4px}.q label{display:block;padding:4px;border-radius:5px;cursor:pointer}.q input{margin-right:7px}.good{background:rgba(30,122,46,.16)}.bad{background:rgba(192,40,31,.16)}.q .expl{font-size:12.5px;margin-top:5px}
+.course{padding:18px;max-width:900px;margin:0 auto;flex:1;min-height:0;overflow:auto;width:100%;overscroll-behavior:contain}.course p,.course li{max-width:78ch}.course .toolbar{align-items:flex-start}.course h2{font-size:25px;margin:4px 0 10px}.course h3{margin-top:24px}
+.formula{font:14px var(--font-mono);padding:10px 12px;background:var(--panel2);border-left:3px solid var(--accent);overflow:auto;margin:12px 0}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 10px;font-size:12.5px}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:13px;height:13px;border-radius:3px;border:1px solid #0005;flex:none}
+.memo{background:#fff6d6;color:#5b4300;border-left:3px solid #e0a800;padding:9px 12px;border-radius:0 8px 8px 0;margin:12px 0}:root[data-theme=dark] .memo{background:#3a3018;color:#f5e2a8}
+select.txt{font-family:var(--font-ui)}
+.ctable{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}.ctable th,.ctable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.ctable th{background:var(--panel2)}
+.toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;max-width:90vw}
+:root{--red:#c0281f;--blue:#1f5fa8;--cell:#fff;--cellline:#8b939d}:root[data-theme=dark]{--red:#e0574d;--blue:#4c93dc;--cell:#232b34;--cellline:#56616e}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0;cursor:pointer}.chk input{margin-top:3px;accent-color:var(--accent)}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px}.dlist .btn{justify-content:flex-start;text-align:left}.dlist .btn.done{color:var(--ok);border-color:var(--ok)}.dlist .btn[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}
+pre.code{font:12.5px/1.5 var(--font-mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;max-width:100%}
+.infob.bad0{background:#fbe3e1;color:#8c1d16}:root[data-theme=dark] .infob.bad0{background:#47211e;color:#ffb9b3}.infob.win0{background:#dcf3e1;color:#15602a}:root[data-theme=dark] .infob.win0{background:#1d4028;color:#9fe3b0}
+pre.code code{background:none;border:0;padding:0;font-size:inherit}#vPlay .stats{grid-template-columns:1fr 1fr}
+
+.layout{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);align-items:start}.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.opts .fld{margin:0}.fld b{color:var(--fg);font-family:var(--font-mono);font-weight:500}canvas{max-width:100%}.cv{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}textarea.txt{resize:vertical;min-height:64px}#ws a,.course a{color:var(--accent-ink)}
+.scroll{overflow-x:auto}
+.scene{display:block;width:100%;height:330px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.dl{display:grid;gap:6px}.dl .btn{justify-content:flex-start;text-align:left;white-space:normal;height:auto}.dl .btn.done{color:var(--ok);border-color:var(--ok)}.dl .btn.faux{color:var(--bad);border-color:var(--bad)}.dl .btn[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--accent)}.dl .btn .st{margin-left:auto;white-space:nowrap}
+.bits{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin:9px 0;font:500 12px var(--font-mono);text-align:center}.bits i{font-style:normal;padding:4px 0;border:1px solid var(--line);border-radius:4px;background:var(--panel2)}.bits i.u{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.bits i:first-child{outline:2px solid #c0782a;outline-offset:-1px}
+.ind{padding-left:22px}.ind li{margin:6px 0}
+.dl .btn.done:disabled,.dl .btn.faux:disabled{opacity:1}.dl .btn.done:disabled{font-weight:600}
+
+@media(max-width:820px){.alg{white-space:normal}.inner{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.work{flex-direction:column}#act{position:fixed;z-index:5;bottom:0;left:0;right:0;width:auto;height:68%;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px #0003}.layout{grid-template-columns:minmax(0,1fr)}#ws{padding:10px}.seg button{padding:7px 10px}}
+@media(max-width:820px){.scene{height:290px}}
+</style></head>
+<body><div id="app">
+<header class="band"><div class="inner row">
+ <div class="brand"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3c4 4 5 9 4 15h-8c-1-6 0-11 4-15z" fill="var(--accent)"/><path d="M11 14l-4 6 4-1M19 14l4 6-4-1M13 21l-1 5M17 21l1 5M15 21v6" fill="none" stroke="var(--fg)" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg><h1 style="all:unset">Pourquoi ça a raté ? <small>Culture scientifique · dès la seconde</small></h1></div>
+ <span class="spacer"></span>
+ <div class="files">
+  <a class="btn" href="https://siicpgeamansur.github.io/SNT/" title="Toutes les activités SNT">← Accueil SNT</a>
+  <button class="btn" id="bAct" type="button" aria-pressed="false">Activité</button>
+  <button class="btn" id="bCourse" type="button" aria-pressed="false">Cours</button>
+  <button class="btn" id="bHelp" type="button">Aide</button>
+  <button class="btn icon" id="bThemeC" type="button" aria-pressed="false" aria-label="Thème sombre" title="Passer en thème sombre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ </div>
+</div></header>
+<div class="band"><div class="inner row"><div class="seg" role="group" aria-label="Parties"><button type="button" data-v="main" aria-pressed="false">1. Ariane 5</button><button type="button" data-v="tacoma" aria-pressed="false">2. Tacoma</button><button type="button" data-v="londres" aria-pressed="false">3. Millennium Bridge</button><button type="button" data-v="enquete" aria-pressed="false">4. À vous d’enquêter</button></div></div></div>
+<main class="inner work" id="work"><section id="stage"><div id="hint"></div><div id="scroller"><div id="ws">
+<div id="v_main" class="layout" hidden><div><div class="panel"><canvas class="scene" id="s1" role="img" aria-label="Fusée en vol"></canvas>
+ <div class="toolbar"><button class="btn pri" type="button" id="a5">🚀 Lancer Ariane 5</button><button class="btn" type="button" id="a4">Lancer Ariane 4</button></div><div class="infob" id="m1" role="status"></div>
+ <h3>La valeur calculée à bord</h3><canvas class="cv" id="c1" style="height:170px"></canvas><p class="small" style="margin-bottom:0">Courbes simplifiées : elles respectent les instants du rapport d’enquête, pas les valeurs exactes du vol.</p></div></div>
+ <div><div class="panel"><h3>L’histoire</h3><p>Le 4 juin 1996, Ariane 5 décolle pour la première fois. Son calculateur de navigation vient d’Ariane 4, où il a toujours bien marché. Il range une valeur liée à la <b>vitesse horizontale</b> dans une case de <b>16 bits</b>, qui ne dépasse pas <b>32 767</b>.</p></div>
+ <div class="panel"><h3>Que changez-vous avant le tir ?</h3><div class="dl" id="fix"></div></div>
+ <div class="panel"><h3>La case de 16 bits</h3><label class="fld">Nombre à ranger : <b id="bV"></b><input type="range" id="bR" min="-40000" max="70000" step="1"></label><div class="bits" id="bits"></div><p id="bT" style="margin-bottom:0"></p><div class="toolbar" style="margin-bottom:0"><button class="btn" type="button" id="bM">−1</button><button class="btn" type="button" id="bL">32 767</button><button class="btn" type="button" id="bP">+1</button></div></div></div></div>
+
+<div id="v_tacoma" class="layout" hidden><div><div class="panel"><canvas class="scene" id="s2" role="img" aria-label="Pont suspendu dans le vent"></canvas>
+ <div class="toolbar"><button class="btn pri" type="button" id="tP">👋 Donner une petite secousse</button><button class="btn" type="button" id="tR">Réparer le pont</button></div><div class="infob" id="m2" role="status"></div>
+ <h3>Torsion du tablier au cours du temps</h3><canvas class="cv" id="c2" style="height:140px"></canvas></div></div>
+ <div><div class="panel"><h3>Vos réglages</h3><label class="fld">Vent : <b id="tVV"></b><input type="range" id="tV" min="0" max="140" step="1"></label><p style="margin:10px 0 6px"><b>Forme du tablier</b></p><div class="dl" id="tF"></div></div>
+ <div class="panel"><div class="stats" style="margin:0;grid-template-columns:1fr 1fr"><div class="stat"><span>Torsion maximale</span><b id="tA">0°</b></div><div class="stat"><span>Le vent…</span><b id="tE">–</b></div><div class="stat"><span>Rythme du pont</span><b>0,2 fois/s</b></div><div class="stat"><span>Rythme des tourbillons</span><b id="tK">–</b></div></div></div>
+ <div class="panel"><h3>À chercher</h3><ol style="margin:0;padding-left:20px"><li>Pour quel vent les deux rythmes sont-ils égaux ? Le pont bouge-t-il beaucoup ?</li><li>À partir de quel vent une petite secousse ne se calme-t-elle plus ?</li><li>Refaites l’essai avec le tablier de 1950.</li></ol></div>
+ <div class="panel"><h3>L’histoire</h3><p style="margin-bottom:0">Le pont de Tacoma ouvre le 1<sup>er</sup> juillet 1940, près de Seattle. Il ondule si souvent qu’on le surnomme « Gertie la galopante ». Le 7 novembre, par un vent d’environ 68 km/h, il se met à se tordre, puis s’effondre. Il avait été prévu pour un vent de 190 km/h.</p></div></div></div>
+
+<div id="v_londres" class="layout" hidden><div><div class="panel"><canvas class="scene" id="s3" role="img" aria-label="Passerelle vue de dessus avec des piétons"></canvas>
+ <div class="toolbar"><button class="btn pri" type="button" id="lE">🚶 Ouvrir au public</button><button class="btn" type="button" id="lZ">Vider la passerelle</button></div><div class="infob" id="m3" role="status"></div>
+ <h3>Balancement selon le nombre de piétons</h3><canvas class="cv" id="c3" style="height:170px"></canvas><p class="small" style="margin-bottom:0">Dessin très exagéré. Dans ce modèle simplifié, le balancement s’installe plus vite qu’en vrai.</p></div></div>
+ <div><div class="panel"><h3>Vos réglages</h3><label class="fld">Piétons sur la travée : <b id="lNV"></b><input type="range" id="lN" min="0" max="400" step="5"></label><div class="toolbar" style="margin-bottom:0"><button class="btn" type="button" id="lA" aria-pressed="false">🛠️ Installer les amortisseurs</button></div></div>
+ <div class="panel"><div class="stats" style="margin:0;grid-template-columns:1fr 1fr"><div class="stat"><span>Balancement</span><b id="lX">0 cm</b></div><div class="stat"><span>Piétons au même pas</span><b id="lS">0 %</b></div></div></div>
+ <div class="panel"><h3>À chercher</h3><ol style="margin:0;padding-left:20px"><li>Montez de 20 en 20, en attendant un peu. À partir de combien la passerelle se balance-t-elle ?</li><li>Avec 20 piétons de moins, que se passe-t-il ?</li><li>Installez les amortisseurs, puis remplissez-la.</li></ol></div>
+ <div class="panel"><h3>L’histoire</h3><p style="margin-bottom:0">La passerelle ouvre à Londres le 10 juin 2000, devant près de 90 000 visiteurs. Elle se balance de gauche à droite et ferme deux jours plus tard. On lui ajoute 89 amortisseurs, et elle rouvre en février 2002. Le problème a disparu.</p></div></div></div>
+
+<div id="v_enquete" class="layout" hidden><div><div class="panel"><h3 id="eT"></h3><p id="eI"></p><ol class="ind" id="eL"></ol><div class="toolbar"><button class="btn" type="button" id="eM">🔎 Un indice de plus</button></div><p style="margin:12px 0 6px"><b>Votre conclusion : pourquoi ça a raté ?</b></p><div class="dl" id="eR"></div><div class="infob" id="m4" role="status"></div></div></div>
+ <div><div class="panel"><h3>Les dossiers</h3><div class="dl" id="eD"></div><p class="small" style="margin-bottom:0">★★★ avec un seul indice, ★★ avec deux, ★ avec davantage. Une erreur coûte une étoile.</p></div><div class="panel"><h3>La méthode de l’enquêteur</h3><ul style="margin:0;padding-left:20px"><li>Chercher la <b>cause</b>, pas un coupable.</li><li>Se demander « pourquoi ? » plusieurs fois de suite.</li><li>Vérifier par un <b>essai</b> que la cause produit bien l’échec.</li></ul></div></div></div>
+
+</div></div></section><aside id="act" hidden aria-label="Activité"></aside></main>
+<section id="course" hidden class="course"><h2>Apprendre de ce qui a raté</h2>
+<p>Une machine qui marche ne dit pas pourquoi elle marche. Une machine qui échoue oblige à comprendre. C’est pour cela que les rapports d’accident sont publiés et étudiés dans les écoles d’ingénieurs.</p>
+<h3>Le point commun : une idée vraie hier, fausse aujourd’hui</h3>
+<table class="ctable"><tr><th>Échec</th><th>Ce que l’on croyait</th><th>Ce qui avait changé</th><th>Ce que l’on a appris</th></tr>
+<tr><td>Ariane 5 (1996)</td><td>« Ce programme a toujours bien marché. »</td><td>La nouvelle fusée prend de la vitesse horizontale bien plus vite.</td><td>Tester un programme dans les conditions où il servira vraiment.</td></tr>
+<tr><td>Tacoma (1940)</td><td>« Il suffit de résister à la poussée du vent. »</td><td>Le tablier est plus mince et plus souple que tous les précédents.</td><td>Essayer la forme des grands ponts en soufflerie.</td></tr>
+<tr><td>Millennium Bridge (2000)</td><td>« Les pas des gens poussent vers le bas. »</td><td>Une passerelle très fine, et une foule entière dessus.</td><td>Compter aussi les petites poussées sur le côté.</td></tr></table>
+<h3>Ariane 5 : un nombre trop grand pour sa case</h3><p>Un ordinateur range chaque nombre dans une case de taille fixe. Avec 16 bits, dont un pour le signe, on va de −32 768 à 32 767. Au-delà, le nombre n’entre plus : c’est un <b>dépassement</b>.</p>
+<p>Voici la chaîne des événements, selon le rapport d’enquête :</p><ol><li>Environ 37 secondes après l’allumage, la valeur dépasse la limite. Le calculateur de secours s’arrête, puis le principal, moins d’un dixième de seconde plus tard. Ils ont le <b>même programme</b>, donc la même erreur.</li><li>À la place des mesures, le calculateur envoie un message d’erreur. L’ordinateur de bord le lit comme une position de la fusée.</li><li>Il croit que la fusée part de travers et braque les tuyères à fond.</li><li>La fusée se met de travers dans l’air, se casse, et son système de sécurité la détruit, vers 4 km d’altitude.</li></ol><p>Le calcul en cause ne servait qu’<b>avant</b> le décollage. Il continuait pendant 40 secondes, par habitude d’Ariane 4. Personne n’était à bord. Les quatre satellites scientifiques Cluster ont été perdus, puis reconstruits et lancés en 2000.</p>
+<h3>Le même problème en Python</h3><p>En Python, un entier peut être aussi grand que l’on veut. Ce programme imite une case de 16 bits.</p><pre class="code"><code id="py"></code></pre><div class="toolbar"><button class="btn" type="button" id="copy">Copier le programme</button></div><p>32 768 devient −32 768 : le compteur a « fait le tour ». Sur Ariane 5, le langage employé, Ada, a détecté le problème et s’est arrêté. Mais personne n’avait prévu quoi faire ensuite.</p>
+<h3>Tacoma : le pont prend son énergie au vent</h3><p>On lit souvent que le pont est entré en <b>résonance</b>. La résonance, c’est pousser une balançoire au bon rythme : il faut une poussée qui revient à la même cadence que le mouvement. Or les tourbillons du vent battaient environ une fois par seconde, et le pont se tordait une fois toutes les cinq secondes. Les rythmes ne correspondent pas.</p><p>L’explication actuelle est le <b>flottement</b>. Quand le tablier se tord un peu, il change l’écoulement de l’air, et l’air pousse dans le sens du mouvement. Plus il se tord, plus il est poussé. Au-delà d’une certaine vitesse de vent, chaque oscillation est plus grande que la précédente. Un drapeau qui claque fait la même chose dans un vent régulier.</p><p>Le nouveau pont, ouvert en 1950, a un tablier en <b>treillis</b> : l’air passe au travers, et il est bien plus difficile à tordre.</p>
+<h3>Londres : la foule et la passerelle</h3><p>Quand vous marchez, vous poussez un peu à gauche, puis un peu à droite. Si le sol bouge sous vos pieds, vous écartez les jambes et vous ajustez vos pas pour garder l’équilibre. Sans le vouloir, vous rendez alors un peu d’énergie à la passerelle. Avec peu de monde, les frottements absorbent tout. Au-delà d’un <b>nombre critique</b>, environ 165 personnes selon les études, ils ne suffisent plus et le balancement grandit d’un coup.</p><p>Les chercheurs débattent encore d’un détail : les gens marchent-ils au même pas <i>parce que</i> la passerelle bouge, ou est-ce leur pas commun qui la fait bouger ? Des travaux récents penchent pour la première idée.</p><p>La solution n’a pas été de la rendre plus lourde, mais de la <b>freiner</b>, avec des amortisseurs comme ceux d’une voiture.</p>
+<h3>Ce que font les ingénieurs depuis</h3><ul><li><b>Tester en conditions réelles</b>, et pas seulement chaque pièce séparément.</li><li><b>Varier les secours</b> : deux calculateurs identiques ont les mêmes défauts.</li><li><b>Chercher les limites</b> : jusqu’où cela marche-t-il encore ?</li><li><b>Écouter les doutes</b> : souvent, quelqu’un avait remarqué quelque chose.</li><li><b>Partager ses erreurs</b> : c’est le <b>retour d’expérience</b>.</li></ul>
+<div class="plus"><b>★ Pour aller plus loin : l’amortissement négatif</b><p>Un pont qui oscille suit une équation du type m × a + c × v + k × x = 0 : a est l’accélération, v la vitesse, x l’écart. Le terme c × v est le frottement, qui calme le mouvement. À Tacoma, le vent retire à c une part qui grandit avec sa vitesse. À Londres, chaque piéton en retire un peu : c − N × p. Quand le total devient négatif, le frottement devient un moteur et l’amplitude grandit au lieu de diminuer. Le nombre critique est donc N = c / p. Doubler l’amortissement double le nombre de piétons admissible. Vous étudierez cette équation en terminale et en prépa.</p></div>
+<div class="plus"><b>★ Pourquoi trois conversions n’étaient pas protégées</b><p>Sept variables pouvaient déborder. Quatre étaient protégées. Pour les trois autres, l’équipe avait estimé que c’était physiquement impossible, et voulait garder du temps de calcul. C’était vrai pour Ariane 4. L’hypothèse n’a pas été revue pour Ariane 5.</p></div>
+<h3>Sources</h3><ul><li><a href="https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html" target="_blank" rel="noopener">Rapport de la commission d’enquête sur le vol 501</a> (en anglais)</li><li><a href="https://www.aps.org/apsnews/2016/11/collapse-of-tacoma-narrows-bridge" target="_blank" rel="noopener">American Physical Society, l’effondrement du pont de Tacoma</a> (en anglais)</li><li><a href="https://www.structuremag.org/article/revisiting-the-galloping-gertie/" target="_blank" rel="noopener">Structure Magazine, retour sur Tacoma</a> (en anglais)</li><li><a href="https://ingenia.org.uk/articles/stabilising-the-london-millennium-bridge/" target="_blank" rel="noopener">Ingenia, stabiliser la passerelle de Londres</a> (en anglais)</li><li><a href="https://www.nature.com/articles/s41467-021-27568-y" target="_blank" rel="noopener">Nature Communications, 2021, piétons et instabilité des passerelles</a> (en anglais)</li></ul>
+<div class="toolbar"><button class="btn pri" type="button" data-go-v="main">Retour à l’activité</button></div></section></div>
+<div id="toast" class="toast" hidden role="status"></div>
+<noscript><div style="padding:16px;background:#fff0d8;color:#654500">JavaScript doit être activé pour utiliser cette page. Ouvrez-la dans un navigateur récent.</div></noscript>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const coul=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),fr=(x,n=1)=>x.toFixed(n).replace('.',','),ent=n=>(n<0?'−':'')+String(Math.abs(n)).replace(/\B(?=(\d{3})+$)/g,'\u202f'),sombre=()=>document.documentElement.getAttribute('data-theme')==='dark';
+function toile(id){const c=$(id),l=c.clientWidth,h=c.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!l)return null;if(c.width!==Math.round(l*d)||c.height!==Math.round(h*d)){c.width=Math.round(l*d);c.height=Math.round(h*d)}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,l,h);g.textAlign='left';g.font='11px IBM Plex Mono,monospace';return{g,l,h}}
+function dit(id,t,c=''){const e=$(id),k='infob '+c;if(e.className!==k)e.className=k;if(e.dataset.t!==t){e.dataset.t=t;e.innerHTML=t}}
+/* ---------- 1. Ariane ---------- */
+const LIM=32767,T0=36.7,FIX=[
+ ['Rien : le vol tel qu’il a eu lieu',''],
+ ['Ajouter un troisième calculateur identique','Le troisième calculateur exécute le même programme, avec la même valeur. Il s’arrête comme les deux autres. Un secours identique ne protège pas d’une erreur de programme.'],
+ ['Bloquer la valeur à 32 767 si elle dépasse','La valeur devient fausse, mais le calculateur continue de tourner. Comme elle ne sert plus en vol, la fusée n’est pas gênée. C’est la protection qui existait déjà pour quatre autres variables.'],
+ ['Arrêter ce calcul dès le décollage','Ce calcul ne servait qu’à préparer la fusée au sol. C’est la première recommandation de la commission d’enquête : aucun programme ne doit tourner en vol s’il n’y est pas utile.'],
+ ['Ranger la valeur sur 32 bits','Avec 32 bits, la limite dépasse deux milliards. La valeur a toute la place. Cela demande un peu plus de mémoire et de temps de calcul, que l’équipe voulait économiser.']];
+let fix=0,vol=null,traces={};
+$('#fix').innerHTML=FIX.map((f,i)=>`<button class="btn" type="button" data-f="${i}" aria-pressed="${i===0}">${f[0]}</button>`).join('');
+$('#fix').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;fix=+b.dataset.f;for(const x of $('#fix').children)x.setAttribute('aria-pressed',x===b);vol=null;traces={};dit('#m1',fix?'Correction notée. Relancez Ariane 5 pour voir si elle suffit.':ACC);dess1()};
+const ACC='Lancez d’abord Ariane 4, puis Ariane 5, et comparez les deux courbes.';
+const brut=(t,a5)=>t<=0?0:LIM*Math.pow(t/T0,2.2)/(a5?1:5);
+function valeur(t,a5,f){if(f===3&&t>0)return null;const b=brut(t,a5);return f===2?Math.min(LIM,b):b}
+function lance(a5){vol={a5,f:fix,t:-1.5,ko:false,fin:false,L:[],rot:0};traces[a5?5:4]=vol.L;dit('#m1',a5?'Ariane 5 décolle…':'Ariane 4 décolle…')}
+function avance1(dt){const v=vol;if(!v||v.fin)return;dt*=v.ko||v.a5&&v.t>35.5?.7:4;v.t+=dt;const x=valeur(v.t,v.a5,v.f);
+ if(!v.ko){if(v.t>=0&&x!==null)v.L.push([v.t,x]);if(x!==null&&x>LIM&&v.f!==4&&v.f!==2){v.ko=true;v.tk=v.t;dit('#m1',`⚠️ ${fr(v.t,1)} s : la valeur dépasse 32 767. Les ${v.f===1?'trois':'deux'} calculateurs s’arrêtent et envoient un message d’erreur.`,'bad0')}}
+ else{const q=v.t-v.tk;if(q>.5&&q<2.4)dit('#m1','L’ordinateur de bord lit le message d’erreur comme une position. Il braque les tuyères à fond pour corriger une déviation qui n’existe pas.','bad0');v.rot=q<.5?0:Math.min(1.5,Math.pow((q-.5)/1.9,2)*.9);if(q>2.4&&!v.boum){v.boum=true;dit('#m1',(v.f?FIX[v.f][1]:'La fusée se casse, 39 secondes après l’allumage. Rien n’était en panne : le matériel a fait ce que le programme demandait.')+' <b>Changez quelque chose et relancez.</b>','bad0')}if(q>5)v.fin=true}
+ if(!v.ko&&v.t>46){v.fin=true;if(!v.a5)dit('#m1',`Ariane 4 passe sans problème : sa valeur reste cinq fois plus petite. ${v.f?'':'Le programme semblait donc sûr. Essayez-le maintenant sur Ariane 5.'}`,'win0');else dit('#m1','La fusée continue sa route. '+FIX[v.f][1],'win0')}}
+function fusee(g,a5,flam,tuy){const c=sombre()?'#e6ebf0':'#fbfcfd',b='#5b6b7a';g.lineWidth=1.3;g.strokeStyle=b;
+ const corps=(x,w,y0,y1,p)=>{g.fillStyle=c;g.beginPath();g.moveTo(x-w,y1);g.lineTo(x-w,y0);g.quadraticCurveTo(x-w,y0-p,x,y0-p*1.5);g.quadraticCurveTo(x+w,y0-p,x+w,y0);g.lineTo(x+w,y1);g.closePath();g.fill();g.stroke()};
+ const feu=(x,y,w,L)=>{g.save();g.translate(x,y);g.rotate(tuy);g.fillStyle=b;g.beginPath();g.moveTo(-w*.5,0);g.lineTo(w*.5,0);g.lineTo(w*.8,7);g.lineTo(-w*.8,7);g.fill();if(flam){const k=L*(.85+Math.random()*.3);g.fillStyle='#ffb03a';g.beginPath();g.moveTo(-w*.8,7);g.quadraticCurveTo(0,k*1.6,w*.8,7);g.fill();g.fillStyle='#fff3c4';g.beginPath();g.moveTo(-w*.4,7);g.quadraticCurveTo(0,k*.9,w*.4,7);g.fill()}g.restore()};
+ if(a5){feu(-15,46,6,46);feu(15,46,6,46);feu(0,50,6,26);corps(-15,5.5,-12,46,9);corps(15,5.5,-12,46,9);corps(0,10,-50,50,14)}else{feu(-11,48,4,36);feu(11,48,4,36);feu(0,50,6,30);corps(-11,4,14,48,7);corps(11,4,14,48,7);corps(0,7,-56,50,13)}
+ g.fillStyle='#2e6da4';g.fillRect(a5?-10:-7,-34,a5?20:14,4)}
+function dess1(){const T=toile('#s1');if(T){const{g,l,h}=T,v=vol,t=v?Math.max(0,v.t):0,z=3.7*Math.pow(t/37,2),x=l*.42,a5=v?v.a5:true;
+ const k=Math.min(1,z/6),m=(a,b)=>a.map((q,i)=>Math.round(q+(b[i]-q)*k)).join(),q=g.createLinearGradient(0,0,0,h);if(sombre()){q.addColorStop(0,`rgb(${m([22,38,58],[8,12,26])})`);q.addColorStop(1,`rgb(${m([36,52,70],[20,34,58])})`)}else{q.addColorStop(0,`rgb(${m([170,211,243],[70,125,195])})`);q.addColorStop(1,`rgb(${m([240,247,253],[165,205,240])})`)}g.fillStyle=q;g.fillRect(0,0,l,h);
+ const dz=z*260;g.fillStyle=sombre()?'rgba(200,215,230,.14)':'rgba(255,255,255,.8)';for(let i=0;i<9;i++){const cy=((i*97+dz*(1+i%3*.15))%(h+120))-60,cx=(i*173+40)%l;if(z<.05&&cy>h-90)continue;g.beginPath();g.ellipse(cx,cy,42,11,0,0,7);g.ellipse(cx+22,cy-8,24,11,0,0,7);g.fill()}
+ const sol=h-30+dz*1.6;if(sol<h+20){g.fillStyle=sombre()?'#2c4a33':'#a9cf9b';g.fillRect(0,sol,l,h);g.fillStyle='#77828c';g.fillRect(x-40,sol-4,80,8);g.fillRect(x+34,sol-150,7,150)}
+ const y=Math.max(h*.5,h-96-dz*1.1);if(v&&v.boum){const d=v.t-v.tk-2.4;g.save();g.translate(x,y);for(let i=0;i<26;i++){const a=i*2.4,r=(14+(i*37%50))*Math.sqrt(d+.05)*1.3;g.fillStyle=i%3?`rgba(255,${120+i*4},50,${Math.max(0,.9-d*.33)})`:`rgba(130,135,140,${Math.max(.25,.85-d*.2)})`;g.beginPath();g.arc(Math.cos(a)*r,Math.sin(a)*r*.8+d*d*3,3+(i*13%11)*(1+d*.25),0,7);g.fill()}g.restore()}
+ else{g.save();g.translate(x,y);g.rotate((t>8?Math.min(.28,(t-8)*.01):0)+(v?v.rot:0));fusee(g,a5,v&&v.t>-.8&&!(v.fin&&v.ko),v&&v.ko&&v.t-v.tk>.5?-.5:0);g.restore()}
+ const W=Math.min(168,l*.44),X=l-W-10;g.fillStyle=sombre()?'rgba(20,26,33,.86)':'rgba(255,255,255,.9)';g.strokeStyle=coul('--line');g.lineWidth=1;const nb=v&&v.f===1||!v&&fix===1?3:2;g.beginPath();g.roundRect(X,10,W,100+nb*24,8);g.fill();g.stroke();g.fillStyle=coul('--fg');g.font='600 12px IBM Plex Sans,sans-serif';g.fillText(a5?'Ariane 5':'Ariane 4',X+10,28);g.font='11px IBM Plex Mono,monospace';g.fillText('temps    '+fr(t,1)+' s',X+10,46);g.fillText('altitude '+fr(z,1)+' km',X+10,62);
+ const b=v?valeur(v.t,v.a5,v.f):0;g.fillText('valeur   '+(v&&v.ko?'ERREUR':b===null?'arrêtée':ent(Math.round(b))),X+10,78);for(let i=0;i<nb;i++){const yy=92+i*24;g.fillStyle=v&&v.ko?'#c0392b':'#2e9e46';g.beginPath();g.roundRect(X+10,yy,W-20,19,4);g.fill();g.fillStyle='#fff';g.fillText((i?'secours'+(nb>2?' '+i:''):'principal')+(v&&v.ko?' : arrêt':' : OK'),X+17,yy+13)}}
+ courbe1()}
+function courbe1(){const T=toile('#c1');if(!T)return;const{g,l,h}=T,M=52000,X=t=>54+t/46*(l-66),Y=v=>h-22-v/M*(h-34);g.strokeStyle=coul('--line');g.fillStyle=coul('--muted');g.lineWidth=1;g.beginPath();for(const t of[0,10,20,30,40]){g.moveTo(X(t),10);g.lineTo(X(t),h-22);g.fillText(t+' s',X(t)-8,h-7)}g.moveTo(54,Y(0));g.lineTo(l-12,Y(0));g.stroke();g.fillText('0',40,Y(0)+4);
+ if(!(vol?vol.f===4:fix===4)){g.strokeStyle=coul('--bad');g.setLineDash([6,4]);g.beginPath();g.moveTo(54,Y(LIM));g.lineTo(l-12,Y(LIM));g.stroke();g.setLineDash([]);g.fillStyle=coul('--bad');g.fillText('32\u202f767',4,Y(LIM)+4);g.fillText('limite des 16 bits',60,Y(LIM)-6)}else g.fillText('Limite : plus de 2 milliards, très au-dessus',60,20);
+ for(const[k,c]of[[4,sombre()?'#62c673':'#1e8449'],[5,sombre()?'#f0a35e':'#b85c00']]){const L=traces[k];if(!L||!L.length)continue;g.strokeStyle=c;g.lineWidth=2.5;g.beginPath();L.forEach((p,i)=>i?g.lineTo(X(Math.min(46,p[0])),Y(Math.min(M,p[1]))):g.moveTo(X(p[0]),Y(p[1])));g.stroke();const p=L[L.length-1];g.fillStyle=c;g.beginPath();g.arc(X(Math.min(46,p[0])),Y(Math.min(M,p[1])),4,0,7);g.fill();if(p[0]>14){const q=L[Math.floor(L.length*.72)];g.font='600 12px IBM Plex Sans,sans-serif';g.textAlign='right';g.fillText('Ariane '+k,X(q[0])-8,Y(q[1])-5);g.textAlign='left';g.font='11px IBM Plex Mono,monospace'}}
+ if(traces[5]&&traces[5].length===0&&vol&&vol.a5&&vol.f===3&&vol.t>1){g.fillStyle=coul('--muted');g.fillText('Ariane 5 : plus aucun calcul après le décollage',60,h-32)}}
+$('#a5').onclick=()=>lance(true);$('#a4').onclick=()=>lance(false);
+function bits(){const v=+$('#bR').value,u=((v%65536)+65536)%65536,r=u>32767?u-65536:u;$('#bV').textContent=ent(v);$('#bits').innerHTML=[...u.toString(2).padStart(16,'0')].map(b=>`<i class="${b==='1'?'u':''}">${b}</i>`).join('');$('#bT').innerHTML=v===r?'Le nombre tient dans la case. Le premier bit, entouré, indique le signe.':`⚠️ Le nombre ne tient pas. Ces 16 bits se relisent <b>${ent(r)}</b>, ce qui n’a plus rien à voir.`}
+$('#bR').oninput=bits;$('#bM').onclick=()=>{$('#bR').value--;bits()};$('#bP').onclick=()=>{$('#bR').value++;bits()};$('#bL').onclick=()=>{$('#bR').value=LIM;bits()};
+/* ---------- 2. Tacoma ---------- */
+const W0=2*Math.PI*.2,FORMES=[['Plein et mince (pont de 1940)',58,1],['En treillis (pont de 1950)',260,.2],['En aile d’avion (ponts récents)',320,.1]];
+const B={th:.005,w:0,ph:0,V:30,f:0,t:0,env:0,haut:0,ko:0,L:[]};
+const rV=()=>.11*(B.V/3.6)/2.4;
+$('#tF').innerHTML=FORMES.map((f,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="${!i}">${f[0]}</button>`).join('');
+$('#tF').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;B.f=+b.dataset.i;for(const x of $('#tF').children)x.setAttribute('aria-pressed',x===b);repare()};
+function repare(){Object.assign(B,{th:.005,w:0,env:0,haut:0,ko:0,L:[],t:0})}
+function pas2(dt){if(B.ko){B.ko+=dt;return}const[,Vc,a]=FORMES[B.f],c=Math.min(.25,1.2*(1-B.V/Vc)),v=B.V/3.6;B.ph+=2*Math.PI*rV()*dt;const F=.00085*a*v*v*Math.sin(B.ph);B.w+=dt*(-W0*W0*B.th-(c+1.05*B.th*B.th)*B.w+F);B.th+=dt*B.w;B.t+=dt;B.env=Math.hypot(B.th,B.w/W0);B.haut=B.env>.66?B.haut+dt:0;if(B.haut>14)B.ko=.001}
+function avance2(dt){dt=Math.min(dt,.1)*2.5;for(let i=0;i<10;i++)pas2(dt/10);if(!B.ko){B.L.push([B.t,B.th]);while(B.L.length&&B.L[0][0]<B.t-60)B.L.shift()}texte2()}
+function texte2(){const Vc=FORMES[B.f][1],d=B.env*57.3,r=Math.abs(rV()-.2);$('#tA').textContent=B.ko?'rompu':fr(d,d<10?1:0)+'°';$('#tE').textContent=B.ko?'–':B.V>Vc?'alimente':'calme';$('#tK').textContent=fr(rV(),2)+' fois/s';
+ if(B.ko)dit('#m2','Le tablier s’est tordu trop longtemps : les suspentes lâchent et la travée tombe. Le vent n’était pas exceptionnel. C’est la <b>forme</b> du pont qui ne convenait pas.','bad0');
+ else if(B.V>Vc)dit('#m2',d<4?'Le mouvement est encore petit, mais regardez la courbe : chaque oscillation est un peu plus grande que la précédente.':d<30?'Le pont se tord, et sa torsion aide le vent à pousser. <b>Il prend son énergie au vent.</b>':'La torsion est énorme. Le pont ne tiendra pas longtemps.',d<4?'':'bad0');
+ else if(B.f===0&&r<.03)dit('#m2','Ici, les tourbillons battent au même rythme que le pont : c’est une vraie <b>résonance</b>. Le vent est si faible que le pont bouge à peine.');
+ else if(B.f)dit('#m2',`${B.f===1?'L’air passe au travers, et ce tablier est difficile à tordre.':'L’air glisse autour du tablier sans le pousser.'} Toute secousse se calme, même à 140 km/h.`,'win0');
+ else dit('#m2','Le pont résiste. Donnez une petite secousse : elle se calme toute seule.','win0')}
+let brise=0;
+function dess2(){const T=toile('#s2');if(T){const{g,l,h}=T,S=sombre();let q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,S?'#1b2b3d':'#c9d9e6');q.addColorStop(1,S?'#223243':'#eaf1f6');g.fillStyle=q;g.fillRect(0,0,l,h);const eau=h-48;g.fillStyle=S?'#234a66':'#86b3cf';g.fillRect(0,eau,l,48);
+ const x0=l*.13,x1=l*.87,y0=h*.56,n=48,dp=13,A=34,pt=(u,s)=>{const t=B.th*Math.sin(2*Math.PI*u),y=Math.sin(t)*s*A*1.5;return[x0+(x1-x0)*u+(s>0?-dp*.5:dp*.5),y0+s*dp*Math.cos(t)+y]},haut=h*.14,cab=u=>haut+(y0-34-haut)*(1-Math.pow(2*u-1,2));
+ brise+=B.V*.05;g.strokeStyle=S?'rgba(255,255,255,.3)':'rgba(60,90,120,.35)';g.lineWidth=1.5;if(B.V>2){g.beginPath();for(let i=0;i<11;i++){const u=((brise*1.1+i*71)%170)/170,xx=(i+.5)*l/11+u*14,yy=eau+26-u*(h*.55),L=6+B.V*.16;g.moveTo(xx,yy);g.lineTo(xx+L*.25,yy-L);g.lineTo(xx+L*.25-4,yy-L+5);g.moveTo(xx+L*.25,yy-L);g.lineTo(xx+L*.25+3,yy-L+6)}g.stroke()}
+ const ac=S?'#8fa3b3':'#56697a',pyl=(x,s)=>{g.strokeStyle=ac;g.lineWidth=s>0?7:5;g.beginPath();g.moveTo(x,haut-4);g.lineTo(x,eau+14);g.stroke()};
+ const tombe=u=>B.ko&&u>.3&&u<.7,chute=u=>B.ko?Math.min(eau-y0+20,60*Math.pow(Math.max(0,B.ko/2.5-Math.abs(u-.5)*1.6),2)*4):0;
+ const cable=s=>{const dx=s>0?-dp*.5:dp*.5,dy=s*6;g.strokeStyle=ac;g.lineWidth=2;g.beginPath();for(let i=0;i<=n;i++){const u=i/n,x=x0+(x1-x0)*u+dx,y=cab(u)+dy;i?g.lineTo(x,y):g.moveTo(x,y)}g.moveTo(x0+dx,haut+dy);g.lineTo(-10,y0+dy);g.moveTo(x1+dx,haut+dy);g.lineTo(l+10,y0+dy);g.stroke();g.lineWidth=.8;g.beginPath();for(let i=1;i<24;i++){const u=i/24,p=pt(u,s);g.moveTo(x0+(x1-x0)*u+dx,cab(u)+dy);if(tombe(u))g.lineTo(x0+(x1-x0)*u+dx+4,cab(u)+dy+16);else g.lineTo(p[0],p[1])}g.stroke()};
+ pyl(x0+dp*.5,-1);pyl(x1+dp*.5,-1);cable(-1);g.fillStyle=S?'#6b7a88':'#8b98a3';for(const[a,b]of[[-10,x0],[x1,l+10]]){g.beginPath();g.moveTo(a-6,y0+dp);g.lineTo(b-6,y0+dp);g.lineTo(b+6,y0-dp);g.lineTo(a+6,y0-dp);g.fill()}
+ for(let i=0;i<n;i++){const u=i/n,w=(i+1)/n,um=(u+w)/2,ch=tombe(um)?chute(um):0;if(ch&&y0+ch>eau+8)continue;const a=pt(u,-1),b=pt(w,-1),c=pt(w,1),d=pt(u,1),pente=c[1]-b[1];g.fillStyle=pente<0?(S?'#4b3a30':'#7a5f50'):S?`rgb(${95+pente},${108+pente},${122+pente})`:`rgb(${140+pente},${152+pente},${163+pente})`;g.beginPath();g.moveTo(a[0],a[1]+ch);g.lineTo(b[0],b[1]+ch);g.lineTo(c[0],c[1]+ch);g.lineTo(d[0],d[1]+ch);g.fill();
+  const e=B.f===1?10:B.f===2?4:6;if(B.f===1){g.strokeStyle=ac;g.lineWidth=1.2;g.beginPath();g.moveTo(d[0],d[1]+ch);g.lineTo(c[0],c[1]+ch);g.moveTo(d[0],d[1]+e+ch);g.lineTo(c[0],c[1]+e+ch);if(i%2){g.moveTo(d[0],d[1]+ch);g.lineTo(c[0],c[1]+e+ch)}else{g.moveTo(d[0],d[1]+e+ch);g.lineTo(c[0],c[1]+ch)}g.stroke()}else{g.fillStyle=B.f===2?'#2e6da4':ac;g.beginPath();g.moveTo(d[0],d[1]+ch);g.lineTo(c[0],c[1]+ch);g.lineTo(c[0],c[1]+e+ch);g.lineTo(d[0],d[1]+e+ch);g.fill()}}
+ cable(1);pyl(x0-dp*.5,1);pyl(x1-dp*.5,1);g.fillStyle=coul('--fg');g.font='600 12px IBM Plex Sans,sans-serif';g.fillText('Vent : '+B.V+' km/h',12,h-16)}
+ const U=toile('#c2');if(U){const{g,l,h}=U,X=t=>40+(t-Math.max(0,B.t-60))/60*(l-50),Y=a=>h/2-a*57.3/60*(h/2-10);g.strokeStyle=coul('--line');g.fillStyle=coul('--muted');g.beginPath();for(const a of[-45,0,45]){g.moveTo(40,Y(a/57.3));g.lineTo(l-8,Y(a/57.3));g.fillText(a+'°',6,Y(a/57.3)+4)}g.stroke();g.strokeStyle=coul('--accent');g.lineWidth=2;g.beginPath();B.L.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.stroke()}}
+$('#tV').oninput=()=>{B.V=+$('#tV').value;$('#tVV').textContent=B.V+' km/h'};$('#tP').onclick=()=>{if(!B.ko)B.w+=.09};$('#tR').onclick=repare;
+/* ---------- 3. Millennium Bridge ---------- */
+const WL=2*Math.PI*.49,NC=165,P={x:0,v:0,N:0,am:false,t:0,ts:0,auto:false,env:0,R:0,G:[],pts:[{},{}],ref:0,tr:0};
+const gauss=()=>{let s=0;for(let i=0;i<6;i++)s+=Math.random();return(s-3)*1.41};
+function peuple(n){P.N=n;while(P.G.length<n)P.G.push({u:Math.random(),k:Math.random()*2-1,s:Math.random()<.5?-1:1,ph:Math.random()*6.28,w:WL+gauss()*.22,c:Math.floor(Math.random()*4)});P.G.length=n;$('#lN').value=n;$('#lNV').textContent=n}
+function pas3(dt){const c=(P.am?25:1)-P.N/NC,F=.05*Math.sqrt(P.N)*gauss();P.v+=dt*(-WL*WL*P.x-(c+.067*P.x*P.x)*P.v+F);P.x+=dt*P.v;P.t+=dt;P.env+=dt*1.2*(Math.hypot(P.x,P.v/WL)-P.env)}
+function avance3(dt){dt=Math.min(dt,.1)*1.6;for(let i=0;i<8;i++)pas3(dt/8);const psi=Math.atan2(-P.v/WL,P.x),K=.22*P.env;let sx=0,sy=0;for(const p of P.G){p.ph+=dt*(p.w+K*Math.sin(psi-p.ph));p.u+=dt*.012*p.s;if(p.u>1)p.u=0;if(p.u<0)p.u=1;sx+=Math.cos(p.ph);sy+=Math.sin(p.ph)}P.R=P.N?Math.hypot(sx,sy)/P.N:0;P.Rm=(P.Rm||0)+dt*.8*(P.R-(P.Rm||0));
+ if(P.auto){P.tr+=dt;if(P.tr>.3){P.tr=0;if(P.env>3.5||P.N>=400){P.auto=false}else peuple(P.N+1);P.ts=0}}else P.ts+=dt;
+ if(P.ts>9&&P.N&&P.t-P.ref>3){const o=P.old||0;if(Math.abs(P.env-o)<Math.max(.25,P.env*.05))P.pts[+P.am][P.N]=P.env;P.old=P.env;P.ref=P.t}
+ $('#lX').textContent='± '+fr(P.env)+' cm';$('#lS').textContent=P.N<20?'–':Math.round(P.Rm*100)+' %';
+ if(!P.N)dit('#m3','La passerelle est vide. Ouvrez-la au public, ou choisissez un nombre de piétons.');
+ else if(P.am)dit('#m3',P.env>1?'Les amortisseurs freinent la passerelle…':'Avec les amortisseurs, le mouvement est freiné plus vite que la foule ne peut le nourrir. La passerelle reste calme.','win0');
+ else if(P.N>NC&&P.env>2)dit('#m3',`Avec ${P.N} piétons, la passerelle se balance. Les gens ajustent leurs pas pour garder l’équilibre, et <b>poussent ainsi la passerelle un peu plus</b>.`,'bad0');
+ else if(P.N>NC)dit('#m3','Il ne se passe presque rien… pour l’instant. Attendez un peu.');
+ else dit('#m3',P.env>1.2?'Il y a moins de monde : le balancement se calme peu à peu.':'Chacun marche à son rythme et les petites poussées se compensent. Tout va bien.','win0')}
+function dess3(){const T=toile('#s3');if(T){const{g,l,h}=T,S=sombre();g.fillStyle=S?'#234a66':'#8fbad4';g.fillRect(0,0,l,h);g.strokeStyle=S?'rgba(255,255,255,.09)':'rgba(255,255,255,.4)';g.lineWidth=2;g.beginPath();for(let i=0;i<14;i++){const y=(i*53+P.t*6)%h,x=(i*137)%l;g.moveTo(x,y);g.quadraticCurveTo(x+14,y-5,x+28,y)}g.stroke();
+ g.fillStyle=S?'#39434c':'#c9c3b6';g.fillRect(0,0,34,h);g.fillRect(l-34,0,34,h);const Lg=34,Y=u=>h/2+P.x*7.5*Math.sin(Math.PI*u),X=u=>Lg+(l-2*Lg)*u;
+ for(const[w,c]of[[56,S?'#7d8c99':'#6d7c89'],[46,S?'#aab5be':'#e9edf0']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<=40;i++){const u=i/40;i?g.lineTo(X(u),Y(u)):g.moveTo(X(u),Y(u))}g.stroke()}
+ g.setLineDash([5,6]);g.strokeStyle=S?'rgba(255,255,255,.55)':'rgba(20,40,60,.5)';g.lineWidth=1;g.beginPath();g.moveTo(Lg,h/2);g.lineTo(l-Lg,h/2);g.stroke();g.setLineDash([]);
+ if(P.am){g.strokeStyle='#1e8449';g.lineWidth=3;g.beginPath();for(const u of[.2,.35,.5,.65,.8])for(const s of[-1,1]){g.moveTo(X(u)-7,Y(u)+s*32);g.lineTo(X(u)+7,Y(u)+s*32);g.moveTo(X(u),Y(u)+s*28);g.lineTo(X(u),Y(u)+s*38)}g.stroke()}
+ const C=['#2e6da4','#b85c00','#7b4397','#1e6e3a'];for(const p of P.G){const y=Y(p.u)+p.k*18+Math.cos(p.ph)*2.5,x=X(p.u);g.fillStyle=C[p.c];g.beginPath();g.ellipse(x,y,2.6,4,0,0,7);g.fill();g.fillStyle='#f0d2b0';g.beginPath();g.arc(x,y,1.7,0,7);g.fill()}
+ g.fillStyle=S?'#e6ebf0':'#14232f';g.font='600 12px IBM Plex Sans,sans-serif';g.fillText('Vue de dessus · '+P.N+' piétons',44,20)}
+ const U=toile('#c3');if(U){const{g,l,h}=U,X=n=>48+n/400*(l-62),Y=a=>h-24-a/10*(h-36);g.strokeStyle=coul('--line');g.fillStyle=coul('--muted');g.lineWidth=1;g.beginPath();for(const n of[0,100,200,300,400]){g.moveTo(X(n),10);g.lineTo(X(n),h-24);g.fillText(n,X(n)-9,h-8)}for(const a of[0,5,10]){g.moveTo(48,Y(a));g.lineTo(l-12,Y(a));g.fillText(a+' cm',6,Y(a)+4)}g.stroke();[[0,coul('--bad')],[1,'#1e8449']].forEach(([k,c])=>{g.fillStyle=c;for(const n in P.pts[k]){g.beginPath();g.arc(X(+n),Y(P.pts[k][n]),4,0,7);g.fill()}});g.strokeStyle=coul('--accent');g.lineWidth=2.5;g.beginPath();g.arc(X(P.N),Y(P.env),6,0,7);g.stroke();if(!Object.keys(P.pts[0]).length&&!Object.keys(P.pts[1]).length){g.fillStyle=coul('--muted');g.fillText('Un point s’ajoute quand le balancement est stable.',62,24)}}}
+$('#lN').oninput=()=>{P.auto=false;P.ts=0;peuple(+$('#lN').value)};$('#lE').onclick=()=>{peuple(0);P.x=P.v=P.env=0;P.auto=true;P.tr=0};$('#lZ').onclick=()=>{P.auto=false;P.ts=0;peuple(0)};$('#lA').onclick=()=>{P.am=!P.am;P.ts=0;$('#lA').setAttribute('aria-pressed',P.am);$('#lA').textContent=P.am?'Retirer les amortisseurs':'🛠️ Installer les amortisseurs'};
+/* ---------- 4. Enquêtes ---------- */
+const DOS=[
+{t:'Le Vasa, Stockholm, 1628',i:'Le plus beau navire de guerre du roi de Suède quitte le port pour la première fois. Il parcourt environ 1 300 mètres, se couche sur le côté et coule. Trente personnes meurent.',
+ l:['Une rafale le fait pencher. L’eau entre par les ouvertures des canons du bas.','Avant le départ, trente marins ont couru d’un bord à l’autre du pont. L’amiral a arrêté l’essai au troisième passage, par peur de chavirer.','Le navire porte deux étages complets de canons, ce qui est rare à l’époque.','Aucun calcul ne permettait alors de prévoir si un navire tiendrait droit.'],
+ r:['La coque a heurté un rocher','Trop de poids placé trop haut','Les canons ont explosé','Les voiles étaient trop petites'],ok:1,e:'Le Vasa était trop lourd dans le haut : une simple rafale suffisait à le coucher. L’essai des marins l’avait montré, mais le navire est parti quand même. Personne n’a été puni. Retrouvé presque intact, il a été remonté en 1961, et il est aujourd’hui dans un musée.'},
+{t:'L’avion Comet, 1954',i:'Le Comet est le premier avion de ligne à réaction. En quelques mois, deux appareils se brisent en plein vol, en altitude, par beau temps. Il n’y a aucun survivant.',
+ l:['Les deux avions étaient récents, mais avaient déjà fait beaucoup de vols.','À chaque vol, la cabine est gonflée d’air en montée, puis dégonflée en descente.','Les enquêteurs plongent un avion entier dans une piscine, puis gonflent et dégonflent la cabine sans arrêt. Elle se déchire après 1 830 cycles de ce traitement.','La déchirure part du coin d’une ouverture presque carrée.'],
+ r:['Une panne de carburant','La foudre','Le métal s’est usé à force d’être gonflé et dégonflé','Une erreur de pilotage'],ok:2,e:'C’est la <b>fatigue du métal</b> : une force trop faible pour casser une pièce en une fois finit par la fissurer, si on la répète des milliers de fois. Pliez et dépliez un trombone pour le voir. Les efforts se concentrent dans les coins, et c’est une des raisons pour lesquelles les hublots sont arrondis.'},
+{t:'La sonde Mars Climate Orbiter, 1999',i:'Après neuf mois et demi de voyage, une sonde de la NASA allume son moteur pour se mettre en orbite autour de Mars. Elle passe derrière la planète. On ne la reverra jamais.',
+ l:['Elle devait passer à environ 226 km d’altitude. Elle est passée à 57 km, dans l’atmosphère.','Pendant tout le voyage, de petites corrections de trajectoire ont eu un effet différent de l’effet calculé.','L’écart est toujours le même : un facteur 4,45.','Le programme au sol a été écrit par une équipe américaine, et celui de navigation par une autre.'],
+ r:['Une météorite','Deux équipes n’utilisaient pas les mêmes unités','Une tempête sur Mars','Une batterie vide'],ok:1,e:'Un programme donnait les poussées en livres-force, et l’autre les lisait comme des newtons. Une livre-force vaut 4,45 newtons. Des navigateurs avaient remarqué des écarts, mais en avaient parlé sans le signaler officiellement. Voilà pourquoi votre professeur réclame toujours l’unité !'},
+{t:'Le télescope Hubble, 1990',i:'Le télescope spatial est lancé en avril 1990, après des années de travail. Les premières images sont floues. Aucun réglage n’y change rien.',
+ l:['Le miroir principal est l’un des plus lisses jamais polis.','Le bord du miroir est trop plat d’environ un cinquantième de l’épaisseur d’un cheveu.','Pendant le polissage, un seul appareil de contrôle servait de référence.','Dans cet appareil, une lentille était décalée de 1,3 mm.'],
+ r:['Le miroir a été poli très précisément, mais selon une forme fausse','Une poussière sur le miroir','Le télescope tremble','Le miroir s’est cassé au décollage'],ok:0,e:'Le miroir suivait parfaitement un modèle faux, car l’appareil de mesure était mal monté. Cela s’appelle une <b>erreur systématique</b> : recommencer la mesure donne toujours la même erreur. En décembre 1993, des astronautes ont posé une optique de correction, comme des lunettes. Hubble a ensuite fourni des images superbes.'}];
+const EN=DOS.map(()=>({n:1,f:[],ok:false,s:0}));let dos=0;
+function dossier(k){dos=k;const D=DOS[k],E=EN[k];$('#eT').textContent=D.t;$('#eI').textContent=D.i;$('#eL').innerHTML=D.l.slice(0,E.ok?4:E.n).map(x=>`<li>${x}</li>`).join('');$('#eM').disabled=E.ok||E.n>3;$('#eR').innerHTML=D.r.map((x,i)=>`<button class="btn ${E.ok&&i===D.ok?'done':E.f.includes(i)?'faux':''}" type="button" data-i="${i}" ${E.ok||E.f.includes(i)?'disabled':''}>${x}</button>`).join('');
+ dit('#m4',E.ok?'<b>Dossier résolu.</b> '+D.e:E.f.length?'Ce n’est pas cela. Relisez les indices : lequel votre idée n’explique-t-elle pas ?':'Vous avez un indice. Concluez tout de suite, ou demandez-en un autre.',E.ok?'win0':E.f.length?'bad0':'');
+ $('#eD').innerHTML=DOS.map((d,i)=>`<button class="btn ${EN[i].ok?'done':''}" type="button" data-k="${i}" aria-pressed="${i===k}">${d.t}<span class="st">${EN[i].ok?'★'.repeat(EN[i].s)+'☆'.repeat(3-EN[i].s):'☆☆☆'}</span></button>`).join('')}
+$('#eM').onclick=()=>{EN[dos].n++;dossier(dos)};$('#eD').onclick=e=>{const b=e.target.closest('[data-k]');if(b)dossier(+b.dataset.k)};
+$('#eR').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const E=EN[dos],i=+b.dataset.i;if(i===DOS[dos].ok){E.ok=true;E.s=Math.max(0,Math.max(1,4-E.n)-E.f.length);if(EN.every(x=>x.ok))toast('Les quatre dossiers sont résolus. Bravo !')}else E.f.push(i);dossier(dos)};
+/* ---------- Boucle ---------- */
+let raf=0,der=0;
+function anime(t){const dt=Math.min(.1,(t-der)/1000);der=t;if(view==='main'){if(vol&&!vol.fin){avance1(dt);dess1()}}else if(view==='tacoma'){avance2(dt);dess2()}else if(view==='londres'){avance3(dt);dess3()}else return;raf=requestAnimationFrame(anime)}
+const PY=`def ranger_sur_16_bits(nombre):
+    """Renvoie ce que l'on relit dans une case de 16 bits."""
+    reste = nombre % 65536          # 2 ** 16 valeurs possibles
+    if reste > 32767:               # premier bit à 1 : nombre négatif
+        reste = reste - 65536
+    return reste
+
+def ranger_avec_protection(nombre):
+    return max(-32768, min(32767, nombre))
+
+for valeur in [6500, 32767, 32768, 40000]:
+    print(valeur, "->", ranger_sur_16_bits(valeur),
+          "| avec protection :", ranger_avec_protection(valeur))
+`;
+$('#py').textContent=PY;$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(PY);toast('Programme copié.')}catch(e){toast('Copie impossible : sélectionnez le texte à la main.')}};
+const CONSIGNES=`<p class="small">Niveau découverte · 45 min · seul ou à deux</p><div class="goal"><b>Objectif.</b> Comprendre comment un objet bien conçu peut échouer, et ce que l’on apprend de ses échecs.</div><ol style="padding-left:20px"><li>Onglet <b>Ariane 5</b> : lancez Ariane 4, puis Ariane 5. Essayez ensuite chaque correction. Laquelle ne sert à rien ?</li><li>Onglet <b>Tacoma</b> : trouvez, à 5 km/h près, le vent à ne pas dépasser.</li><li>Onglet <b>Millennium Bridge</b> : trouvez le nombre critique de piétons.</li><li>Onglet <b>À vous d’enquêter</b> : résolvez les quatre dossiers.</li></ol><p><b>Pour finir.</b> Choisissez l’un des sept échecs. En trois phrases, expliquez ce que l’on croyait, ce qui s’est passé et ce que l’on a changé depuis.</p>`;
+const AIDE=`<p><b>Ariane 5</b> : choisissez une correction dans la liste, puis relancez la fusée. Le vol est accéléré, sauf au moment de l’incident.</p><p><b>Tacoma</b> : le bouton de secousse donne un petit élan au pont. Regardez si la courbe grandit ou se calme.</p><p><b>Millennium Bridge</b> : « Ouvrir au public » fait entrer les piétons un par un. Avec le curseur, attendez une dizaine de secondes après chaque changement.</p><p><b>À vous d’enquêter</b> : moins vous demandez d’indices, plus vous gagnez d’étoiles.</p><p>Ces modèles sont simplifiés. Ils montrent le mécanisme, pas les valeurs exactes.</p>`;
+const QUIZ=[
+ {q:'Pourquoi le calculateur d’Ariane 5 s’est-il arrêté ?',a:['Il a pris feu','Un nombre était trop grand pour sa case','Il manquait d’électricité'],ok:1,e:'La valeur a dépassé 32 767, la limite d’un entier de 16 bits avec signe.'},
+ {q:'Pourquoi le calculateur de secours n’a-t-il servi à rien ?',a:['Il avait le même programme, donc la même erreur','Il était débranché','Il était trop lent'],ok:0,e:'Un secours identique protège d’une panne, pas d’une erreur de conception.'},
+ {q:'Le programme marchait très bien sur Ariane 4. Que fallait-il faire ?',a:['L’utiliser sans rien vérifier','Le tester avec la trajectoire d’Ariane 5','Le réécrire dans un autre langage'],ok:1,e:'Un programme est sûr dans les conditions où on l’a testé, pas dans toutes.'},
+ {q:'Que fait le pont de Tacoma quand le vent dépasse la vitesse critique ?',a:['Il plie une fois, puis casse','Chaque oscillation devient plus grande que la précédente','Il ne bouge plus'],ok:1,e:'Le mouvement prend son énergie au vent : il s’entretient tout seul.'},
+ {q:'Pourquoi la passerelle de Londres se balance-t-elle d’un coup au-delà d’un certain nombre de piétons ?',a:['Elle devient trop lourde','Les frottements ne suffisent plus à absorber l’énergie des pas','Le vent se lève'],ok:1,e:'Sous le nombre critique, le mouvement se calme. Au-dessus, il grandit.'},
+ {q:'Comment l’a-t-on réparée ?',a:['En limitant l’entrée à 100 personnes','En la reconstruisant en béton','En ajoutant des amortisseurs'],ok:2,e:'89 amortisseurs freinent maintenant le mouvement.'},
+ {q:'Pourquoi publie-t-on les rapports d’accident ?',a:['Pour que l’erreur ne se reproduise pas ailleurs','Pour punir les responsables','Pour faire de la publicité'],ok:0,e:'C’est le retour d’expérience, essentiel dans l’aviation, l’espace ou le nucléaire.'},
+ {q:'Combien de valeurs différentes peut-on ranger sur 16 bits ?',a:['32 767','65 536','16'],ok:1,e:'2¹⁶ = 65 536 valeurs, de −32 768 à 32 767 si l’on garde un bit pour le signe.',s:1},
+ {q:'On double l’amortissement de la passerelle. Que devient le nombre critique de piétons ?',a:['Il ne change pas','Il double','Il est divisé par deux'],ok:1,e:'Chaque piéton retire la même part d’amortissement : N = c / p, donc N double avec c.',s:1}];
+function onShow(v){der=performance.now();if(v==='main')dess1();cancelAnimationFrame(raf);raf=requestAnimationFrame(anime)}
+function onResize(){if(view==='main')dess1()}
+addEventListener('resize',onResize);new MutationObserver(onResize).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+setTimeout(()=>{$('#bR').value=6500;bits();B.V=30;$('#tV').value=30;$('#tVV').textContent='30 km/h';peuple(0);dossier(0);if(!vol)dit('#m1',ACC);dess1()},0);
+
+/* ---------- Navigation, activité, quiz et aide ---------- */
+const HINT={"main": "1996 : une fusée neuve se détruit 39 secondes après le décollage. Trouvez ce qui pouvait la sauver.", "tacoma": "1940 : un pont se tord dans un vent ordinaire. Réglez le vent et cherchez la vitesse à ne pas dépasser.", "londres": "2000 : une passerelle neuve se balance sous les pas. Combien de piétons faut-il ?", "enquete": "Quatre autres échecs. Demandez le moins d’indices possible avant de conclure."};
+let view='',actTab='cons',seulEss=false;
+function show(v){const avant=view;view=v;const c=v==='course';$('#work').hidden=c;$('#course').hidden=!c;
+ for(const k in HINT)$('#v_'+k).hidden=k!==v;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#bCourse').setAttribute('aria-pressed',c);
+ if(c)$('#course').scrollTop=0;else{$('#hint').textContent=HINT[v];$('#scroller').scrollTop=0}
+ if(typeof onShow==='function')onShow(v,avant)}
+const PREM=Object.keys(HINT)[0];
+document.querySelectorAll('.seg [data-v]').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('#bCourse').onclick=()=>show(view==='course'?PREM:'course');
+document.querySelectorAll('[data-go-v]').forEach(b=>b.onclick=()=>show(b.dataset.goV));
+function renderAct(){
+ const a=$('#act'),tab=(id,l)=>`<button type="button" role="tab" aria-selected="${actTab===id}" data-t="${id}">${l}</button>`;
+ const body=actTab==='cons'?CONSIGNES+'<button type="button" class="btn pri" data-go="quiz">Passer au quiz →</button>':actTab==='aide'?AIDE:
+  `<label class="chk"><input type="checkbox" id="ess" ${seulEss?'checked':''}><span>Seulement l’essentiel (sans les questions ★)</span></label>`+QUIZ.map((x,i)=>x.s&&seulEss?'':`<div class="q" id="q${i}"><p><b>${i+1}.</b> ${x.s?'<span title="Pour aller plus loin" style="color:var(--plus)">★</span> ':''}${x.q}</p>${x.a.map((r,j)=>`<label><input type="radio" name="q${i}" value="${j}">${r}</label>`).join('')}<div class="expl" hidden></div></div>`).join('')+'<div class="toolbar"><button type="button" class="btn pri" id="check">Corriger</button><button type="button" class="btn" id="redo">Recommencer</button></div><p id="score" role="status"></p>';
+ a.innerHTML=`<div class="head"><b>Activité guidée</b><button type="button" class="btn" id="closeAct">Fermer</button></div><div class="tabs" role="tablist">${tab('cons','Consignes')}${tab('quiz','Quiz')}${tab('aide','Aide')}</div><div class="body">${body}</div>`;
+ a.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{actTab=b.dataset.t;renderAct()});
+ a.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{actTab=b.dataset.go;renderAct()});
+ $('#closeAct').onclick=()=>toggleAct(false);
+ if(actTab==='quiz'){
+  $('#ess').onchange=e=>{seulEss=e.target.checked;renderAct()};
+  $('#check').onclick=()=>{let n=0,ans=0,tot=0;QUIZ.forEach((x,i)=>{const box=$('#q'+i);if(!box)return;tot++;const v=box.querySelector('input:checked'),ex=box.querySelector('.expl');box.querySelectorAll('label').forEach(l=>l.className='');if(!v){ex.hidden=true;return}ans++;const good=+v.value===x.ok;if(good)n++;v.parentElement.className=good?'good':'bad';ex.hidden=false;ex.textContent=(good?'Exact. ':'Pas tout à fait. ')+x.e});$('#score').textContent=`Score : ${n} / ${tot}`+(ans<tot?` (${tot-ans} question(s) sans réponse).`:n===tot?' : bravo !':'')};
+  $('#redo').onclick=renderAct;
+ }
+}
+function toggleAct(open){const a=$('#act');a.hidden=!open;$('#bAct').setAttribute('aria-pressed',open?'true':'false');if(open){if($('#work').hidden)show(PREM);renderAct()}if(typeof onResize==='function')onResize()}
+$('#bAct').onclick=()=>{if($('#act').hidden||$('#work').hidden){actTab='cons';toggleAct(true)}else toggleAct(false)};
+$('#bHelp').onclick=()=>{actTab='aide';toggleAct(true)};
+function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>x.hidden=true,2400)}
+(function(){
+ const bT=$('#bThemeC'),cur=()=>document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+ function sync(){const d=cur()==='dark';bT.setAttribute('aria-pressed',d?'true':'false');bT.title=d?'Passer en thème clair':'Passer en thème sombre';bT.setAttribute('aria-label',bT.title)}
+ bT.onclick=()=>{const t=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('sii-theme',t)}catch(e){/* stockage indisponible */}sync()};
+ window.addEventListener('storage',e=>{if(e.key==='sii-theme'&&e.newValue){document.documentElement.setAttribute('data-theme',e.newValue);sync()}});sync();
+})();
+
+show(HINT[location.hash.slice(1)]?location.hash.slice(1):location.hash==='#cours'?'course':PREM);
+</script>
+</body></html>

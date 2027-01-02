@@ -615,6 +615,16 @@
      "type": "Jeu",
      "repere": "Dès la seconde",
      "action": "Jouer"
+    },
+    {
+     "t": "Pourquoi ça a raté ?",
+     "u": "pourquoi_ca_a_rate.html",
+     "d": "Ariane 5, le pont de Tacoma, la passerelle de Londres : trois échecs célèbres à rejouer, puis quatre enquêtes.",
+     "motif": "fusee",
+     "icone": "🚀",
+     "type": "Atelier",
+     "repere": "Dès la seconde",
+     "action": "Enquêter"
     }
    ]
   },

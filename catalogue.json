@@ -625,6 +625,16 @@
      "type": "Atelier",
      "repere": "Dès la seconde",
      "action": "Enquêter"
+    },
+    {
+     "t": "La prépa, c’est quoi ?",
+     "u": "la_prepa_cest_quoi.html",
+     "d": "Les filières, une semaine type, les idées reçues et les métiers. Un test pour trouver des pistes et la carte de France des prépas.",
+     "motif": "toque",
+     "icone": "🎓",
+     "type": "Orientation",
+     "repere": "Dès la seconde",
+     "action": "Découvrir"
     }
    ]
   },

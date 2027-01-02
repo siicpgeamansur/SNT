@@ -6,15 +6,17 @@ entrée dans catalogue.json puis relancer ce script :
 
     python3 outils/construire.py
 
-Produit index.html (cartes) et search-index.json (texte de chaque page du dépôt).
+Produit index.html (cartes), search-index.json (texte de chaque page du dépôt) et sitemap.xml (plan du site
+pour Google). Le script s'arrête si une page n'a pas de titre, de description ou d'adresse canonique.
 Ce dépôt est autonome : il ne dépend pas du catalogue CPGE. Aucune bibliothèque à installer (Python 3.8+).
 """
-import datetime, html, json, os, re, sys, unicodedata
+import datetime, html, json, os, re, subprocess, sys, unicodedata
 from html.parser import HTMLParser
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>'
+BASE = 'https://siicpgeamansur.github.io/SNT/'
 MAX_TEXTE = 9000          # caractères de texte conservés par page (pour les extraits)
 
 
@@ -189,9 +191,44 @@ def rendu(cat):
     return total
 
 
+# ---------------------------------------------------------------- référencement Google
+def referencement(cat):
+    """Contrôle les balises lues par Google, ajoute le fil d'Ariane s'il manque, puis écrit sitemap.xml.
+    Une page en « noindex » (podcasts, évaluation) reste volontairement hors du plan du site."""
+    titres = {}
+    for r in cat['rubriques']:
+        for p in r['pages']: titres.setdefault(p['u'].split('#')[0], p['t'])
+    plan = os.path.join(RACINE, 'sitemap.xml')
+    deja = [u for u in re.findall(r'<loc>' + re.escape(BASE) + r'([^<]+)</loc>', open(plan, encoding='utf-8').read())]      # pages hors catalogue (jeux de la LAN)
+    pages, pb = [''], []
+    for f in dict.fromkeys(list(titres) + deja):
+        chemin = os.path.join(RACINE, f)
+        if not f.endswith('.html') or not os.path.exists(chemin): continue
+        s = open(chemin, encoding='utf-8').read()
+        if re.search(r'<meta name="robots" content="[^"]*noindex', s): continue
+        for nom, motif in (('titre', r'<title>[^<]{10,}</title>'), ('description', r'<meta name="description" content="[^"]{50,}"'),
+                           ('adresse canonique', r'<link rel="canonical" href="' + re.escape(BASE + f) + '"')):
+            if not re.search(motif, s): pb.append(f'{f} : {nom} absent ou incorrect')
+        if f in titres and 'BreadcrumbList' not in s:
+            fil = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'SNT en seconde', 'item': BASE}, {'@type': 'ListItem', 'position': 2, 'name': titres[f], 'item': BASE + f}]}
+            s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps(fil, ensure_ascii=False).replace('</', '<\\/') + '</script>\n</head>', 1)
+            open(chemin, 'w', encoding='utf-8').write(s)
+        pages.append(f)
+    if pb: sys.exit('Référencement à corriger :\n  ' + '\n  '.join(pb))
+    def date(f):
+        git = lambda *a: subprocess.run(['git', '-C', RACINE, *a, '--', f or 'index.html'], capture_output=True, text=True).stdout.strip()
+        return datetime.date.today().isoformat() if git('status', '--porcelain') else git('log', '-1', '--format=%cs') or datetime.date.today().isoformat()
+    with open(plan, 'w', encoding='utf-8') as x:
+        x.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + ''.join(f'  <url>\n    <loc>{BASE}{f}</loc>\n    <lastmod>{date(f)}</lastmod>\n  </url>\n' for f in pages) + '</urlset>\n')
+    return len(pages)
+
+
 def main():
     cat = json.load(open(os.path.join(RACINE, 'catalogue.json'), encoding='utf-8'))
     print(f'index.html : {rendu(cat)} cartes')
+    print(f'sitemap.xml : {referencement(cat)} adresses, balises contrôlées')
     brutes = []
     for r in cat['rubriques']:
         for p in r['pages']:

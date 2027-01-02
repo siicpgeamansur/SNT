@@ -166,7 +166,7 @@ La liste des activités n'est écrite qu'à un seul endroit : `catalogue.json` (
 
 1. Modifier `catalogue.json`. Le champ `motif` choisit le dessin en filigrane, parmi les `<symbol id="m-…">` de `outils/modele.html`.
    Les parcours guidés se modifient dans la liste `parcours` : chaque étape est le nom de fichier d'une page du catalogue. Chaque parcours a son lien (`?p=ds-python`).
-2. Lancer `python3 outils/construire.py`, qui régénère `index.html` et `search-index.json`.
+2. Lancer `python3 outils/construire.py`, qui régénère `index.html`, `search-index.json` et `sitemap.xml`, et vérifie les balises lues par Google (titre, description, adresse canonique).
 3. Publier ces trois fichiers.
 
 **Ponts entre « Culture scientifique » et les thèmes** : les rappels de cours, exercices et liens croisés sont décrits dans `outils/ponts.json`. Après une modification, ou après avoir remplacé une page concernée, lancer `python3 outils/ponts.py`. Un chapitre de cours s'ouvre directement avec l'adresse `activite_snt_<thème>.html#cours-<chapitre>`.
